@@ -477,7 +477,7 @@ browser.storage.local.get(STATE_KEYS).then(async (res) => {
 browser.commands.onCommand.addListener(async (command) => {
     if (command.startsWith("switch_workspace_")) {
         await initReadyPromise;
-        const index = parseInt(command.replace("switch_workspace_", "")) - 1;
+        const index = parseInt(command.replace("switch_workspace_", ""), 10) - 1;
         
         const res = await browser.storage.local.get('workspaces');
         const currentWorkspaces = (res.workspaces && res.workspaces.length > 0)
@@ -487,6 +487,23 @@ browser.commands.onCommand.addListener(async (command) => {
         if (index >= 0 && index < currentWorkspaces.length) {
             const targetWs = currentWorkspaces[index];
             await switchWorkspace(targetWs.id);
+        }
+    } else if (command.startsWith("move_to_workspace_")) {
+        await initReadyPromise;
+        const index = parseInt(command.replace("move_to_workspace_", ""), 10) - 1;
+
+        const res = await browser.storage.local.get(['workspaces', 'moveTabsFollowTarget']);
+        const currentWorkspaces = (res.workspaces && res.workspaces.length > 0)
+            ? res.workspaces
+            : workspaces;
+
+        if (index >= 0 && index < currentWorkspaces.length) {
+            const targetWs = currentWorkspaces[index];
+            const activeTabs = await browser.tabs.query({ active: true, lastFocusedWindow: true });
+            const activeTab = activeTabs[0];
+            if (activeTab) {
+                await moveTabsToWorkspaceByHotkey(activeTab, targetWs.id, res.moveTabsFollowTarget === true);
+            }
         }
     }
 });
@@ -1143,6 +1160,45 @@ async function moveTabsToWorkspace(info, tab, targetWsId) {
 
     if (currentWorkspaceId && targetWsId !== currentWorkspaceId) {
         await switchWorkspace(currentWorkspaceId, false, { windowId: tab.windowId });
+    } else {
+        await restoreWorkspacePins(tabsToMove, await readWorkspacePins(tabsToMove), currentWorkspaceId);
+    }
+}
+
+async function moveTabsToWorkspaceByHotkey(activeTab, targetWsId, followTarget) {
+    if (!activeTab || !targetWsId || targetWsId === currentWorkspaceId) return;
+
+    const highlightedTabsQuery = await browser.tabs.query({ highlighted: true, windowId: activeTab.windowId });
+    const highlightedTabs = highlightedTabsQuery.filter(
+        t => tabWorkspaceMap[t.id] === currentWorkspaceId || tabWorkspaceMap[t.id] === undefined
+    );
+
+    const isActiveHighlighted = highlightedTabs.some(t => t.id === activeTab.id);
+    const tabsToMove = (isActiveHighlighted && highlightedTabs.length > 1)
+        ? highlightedTabs
+        : [activeTab];
+
+    const pins = await readWorkspacePins(tabsToMove);
+    for (const t of tabsToMove) {
+        if (t.pinned || pins.saved.has(t.id)) {
+            await browser.sessions.setTabValue(t.id, WORKSPACE_PIN_KEY, { workspaceId: targetWsId, order: Number.MAX_SAFE_INTEGER });
+        }
+        await assignTabToWorkspace(t.id, targetWsId);
+    }
+    if (followTarget) {
+        workspaceActiveTabMap[targetWsId] = activeTab.id;
+    }
+    await saveState();
+
+    await moveTabsToEnd(tabsToMove.filter(t => !t.pinned && !pins.saved.has(t.id)).map(t => t.id));
+
+    if (followTarget) {
+        await switchWorkspace(targetWsId, false, { windowId: activeTab.windowId });
+        try {
+            await browser.tabs.update(activeTab.id, { active: true });
+        } catch (_) {}
+    } else if (currentWorkspaceId && targetWsId !== currentWorkspaceId) {
+        await switchWorkspace(currentWorkspaceId, false, { windowId: activeTab.windowId });
     } else {
         await restoreWorkspacePins(tabsToMove, await readWorkspacePins(tabsToMove), currentWorkspaceId);
     }

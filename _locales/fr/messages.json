@@ -1,903 +1,958 @@
 {
-    "iconPickerIcons": { "message": "Icônes" },
-    "iconPickerLogos": { "message": "Logos" },
-    "workspaceTabVisibility": { "message": "Visibilité des onglets" },
-    "sharedTabGroups": { "message": "Afficher les groupes d’onglets dans tous les espaces de travail" },
-    "sharedPinnedTabs": { "message": "Afficher les onglets épinglés dans tous les espaces de travail" },
-    "iconPickerAll": {
-        "message": "Tout"
-    },
-    "iconPickerMore": {
-        "message": "Afficher plus"
-    },
-    "iconPickerLicenses": {
-        "message": "Licences des icônes"
-    },
-    "actionRedone": {
-        "message": "Rétabli"
-    },
-    "actionUndone": {
-        "message": "Annulé"
-    },
-    "addWorkspace": {
-        "message": "Ajouter un espace"
-    },
-    "allTabs": {
-        "message": "Tous les onglets"
-    },
-    "cancel": {
-        "message": "Annuler"
-    },
-    "clearLogs": {
-        "message": "Effacer l'historique"
-    },
-    "clearLogsConfirm": {
-        "message": "Tout effacer ?"
-    },
-    "clearStorageBtn": {
-        "message": "Effacer les données"
-    },
-    "clearStorageConfirm": {
-        "message": "Êtes-vous sûr ? Cela réinitialisera les paramètres. Tous les onglets seront déplacés vers un seul espace de travail, aucun ne sera fermé"
-    },
-    "clearStorageSuccess": {
-        "message": "Réinitialisé"
-    },
-    "closeTabsOnly": {
-        "message": "Fermer les onglets"
-    },
-    "confirmMoveDelete": {
-        "message": "Déplacer & Supprimer"
-    },
-    "copied": {
-        "message": "Copié"
-    },
-    "copyUrls": {
-        "message": "Copier les URL"
-    },
-    "create": {
-        "message": "Créer"
-    },
-    "createDefaultsBtn": {
-        "message": "Créer par défaut"
-    },
-    "customIcons": {
-        "message": "Icônes perso"
-    },
-    "dangerZone": {
-        "message": "Zone de danger"
-    },
-    "dangerZoneWarning": {
-        "message": "Attention : Irréversible"
-    },
-    "dataManagementDesc": {
-        "message": "Sauvegarder et restaurer les espaces de travail et les onglets"
-    },
-    "dataManagementTitle": {
-        "message": "Gestion des données"
-    },
-    "defaultWsCooking": {
-        "message": "Cuisine"
-    },
-    "defaultWsMain": {
-        "message": "Principal"
-    },
-    "defaultWsMusic": {
-        "message": "Musique"
-    },
-    "defaultWsStudy": {
-        "message": "Études"
-    },
-    "defaultWsWork": {
-        "message": "Travail"
-    },
-    "deleteConfirm": {
-        "message": "Supprimer \"$NAME$\" et FERMER ses onglets ?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteMoveConfirm": {
-        "message": "Déplacer les onglets et supprimer \"$NAME$\" ?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteWs": {
-        "message": "Supprimer l'espace"
-    },
-    "emptyStateText": {
-        "message": "Aucun espace"
-    },
-    "exportBtn": {
-        "message": "Exporter"
-    },
-    "exportSuccess": {
-        "message": "Exportation réussie "
-    },
-    "extName": {
-        "message": "Workspaces"
-    },
-    "extensionDescription": {
-        "message": "Organisez les onglets en espaces"
-    },
-    "extensionName": {
-        "message": "Workspaces"
-    },
-    "hideActions": {
-        "message": "Masquer actions"
-    },
-    "icon": {
-        "message": "Icône"
-    },
-    "importBtn": {
-        "message": "Importer"
-    },
-    "importConfirm": {
-        "message": "Cela écrasera les espaces actuels. Continuer ?"
-    },
-    "importMerge": {
-        "message": "Ajouter aux actuels"
-    },
-    "importNoTabs": {
-        "message": "Espaces seuls (sans onglets)"
-    },
-    "importOptionsDesc": {
-        "message": "Choisir la méthode :"
-    },
-    "importOptionsTitle": {
-        "message": "Options d'importation"
-    },
-    "importReplace": {
-        "message": "Remplacer"
-    },
-    "importSuccess": {
-        "message": "Importation réussie "
-    },
-    "importWarning": {
-        "message": "Veuillez n'effectuer aucune action dans le navigateur pendant la restauration des onglets pour éviter tout problème."
-    },
-    "justDelete": {
-        "message": "Supprimer & Fermer"
-    },
-    "logCreated": {
-        "message": "Créé"
-    },
-    "logDeleted": {
-        "message": "Supprimé"
-    },
-    "logDetailsCreated": {
-        "message": "\"$1\""
-    },
-    "logDetailsDeleted": {
-        "message": "\"$1\""
-    },
-    "logDetailsMoved": {
-        "message": "$1 de \"$2\" vers \"$3\""
-    },
-    "logDetailsRenamed": {
-        "message": "\"$1\" en \"$2\""
-    },
-    "logDetailsReset": {
-        "message": "Tout réinitialisé"
-    },
-    "logMoved": {
-        "message": "Déplacé"
-    },
-    "logRenamed": {
-        "message": "Renommé"
-    },
-    "logsTitle": {
-        "message": "Historique"
-    },
-    "manageWsDesc": {
-        "message": "Action pour \"$NAME$\" :",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "manageWsTitle": {
-        "message": "Gérer l'espace"
-    },
-    "moveAll": {
-        "message": "Tout déplacer"
-    },
-    "moveAllTitle": {
-        "message": "Tout déplacer vers :"
-    },
-    "moveAndDelete": {
-        "message": "Déplacer & Supprimer"
-    },
-    "moveTab": {
-        "message": "Déplacer vers"
-    },
-    "moveTabs": {
-        "message": "Déplacer $COUNT$ onglets vers",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "movedTabs": {
-        "message": "$COUNT$ onglets déplacés vers $TARGET$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            },
-            "target": {
-                "content": "$2"
-            }
-        }
-    },
-    "name": {
-        "message": "Nom"
-    },
-    "no": {
-        "message": "Non"
-    },
-    "noLogs": {
-        "message": "Aucun historique"
-    },
-    "noOtherWorkspaces": {
-        "message": "Aucun autre espace"
-    },
-    "onboardingSkip": {
-        "message": "Passer"
-    },
-    "onboardingText": {
-        "message": "Exportons tous vos onglets et espaces de travail par sécurité"
-    },
-    "onboardingTitle": {
-        "message": "Sécurité"
-    },
-    "redoAction": {
-        "message": "Rétablir ?"
-    },
-    "renameWs": {
-        "message": "Renommer"
-    },
-    "resetConfirmBtn": {
-        "message": "Réinitialiser l'espace"
-    },
-    "resetConfirmText": {
-        "message": "Réinitialiser tous les espaces, vos onglets actuels resteront."
-    },
-    "resetConfirmTitle": {
-        "message": "Réinitialiser tous les espaces ?"
-    },
-    "resetDefault": {
-        "message": "Réinitialiser"
-    },
-    "resetWorkspaces": {
-        "message": "Réinitialiser les espaces"
-    },
-    "searchEmoji": {
-        "message": "Rechercher un emoji..."
-    },
-    "noEmojiFound": {
-        "message": "Aucun emoji correspondant"
-    },
-    "selectEmoji": {
-        "message": "Choisir une icône"
-    },
-    "settingsTitle": {
-        "message": "Paramètres"
-    },
-    "shortcutHint": {
-        "message": "Cliquez et appuyez sur les touches"
-    },
-    "shortcutUpdateError": {
-        "message": "Erreur de mise à jour"
-    },
-    "shortcutUpdateSuccess": {
-        "message": "Raccourci mis à jour "
-    },
-    "shortcutsTitle": {
-        "message": "Raccourcis"
-    },
-    "showActions": {
-        "message": "Afficher les actions"
-    },
-    "showTabCounts": {
-        "message": "Afficher le nombre d'onglets"
-    },
-    "showAllTabs": {
-        "message": "Voir tout"
-    },
-    "showLogs": {
-        "message": "Voir l'historique"
-    },
-    "sidebarToggle": {
-        "message": "Ouvrir la barre latérale :"
-    },
-    "supportBoosty": {
-        "message": "Soutenir sur Boosty"
-    },
-    "supportKofi": {
-        "message": "Soutenir sur Ko-fi"
-    },
-    "supportPatreon": {
-        "message": "Soutenir sur Patreon"
-    },
-    "switchToDarkTheme": {
-        "message": "Thème sombre"
-    },
-    "switchToLightTheme": {
-        "message": "Thème clair"
-    },
-    "tabsClosed": {
-        "message": "Onglets fermés"
-    },
-    "toggleTheme": {
-        "message": "Changer de thème"
-    },
-    "tourFinish": {
-        "message": "Commencer"
-    },
-    "tourNext": {
-        "message": "Suivant"
-    },
-    "tourPrev": {
-        "message": "Retour"
-    },
-    "tourSkip": {
-        "message": "Passer"
-    },
-    "tourStep1Text": {
-        "message": "Séparez les onglets par tâches. Gardez votre navigateur organisé"
-    },
-    "tourStep1Title": {
-        "message": "Espaces de travail"
-    },
-    "tourStep2Text": {
-        "message": "Changez d'espace de travail en un clic. Les onglets sont enregistrés automatiquement"
-    },
-    "tourStep2Title": {
-        "message": "Changement"
-    },
-    "tourStep3Text": {
-        "message": "Clic droit pour déplacer les onglets. Cliquez sur '+' pour créer des espaces"
-    },
-    "tourStep3Title": {
-        "message": "Gestion"
-    },
-    "undoAction": {
-        "message": "Annuler ?"
-    },
-    "undoFailed": {
-        "message": "Échec"
-    },
-    "workspaceDefaultName": {
-        "message": "Espace"
-    },
-    "workspaceSwitching": {
-        "message": "Espaces :"
-    },
-    "shortcutOpenWorkspace": {
-        "message": "Ouvrir l’espace $1 :"
-    },
-    "cmdOpenSidebar": {
-        "message": "Ouvrir la barre latérale"
-    },
-    "cmdOpenWorkspace1": {
-        "message": "Ouvrir l’espace 1"
-    },
-    "cmdOpenWorkspace2": {
-        "message": "Ouvrir l’espace 2"
-    },
-    "cmdOpenWorkspace3": {
-        "message": "Ouvrir l’espace 3"
-    },
-    "cmdOpenWorkspace4": {
-        "message": "Ouvrir l’espace 4"
-    },
-    "cmdOpenWorkspace5": {
-        "message": "Ouvrir l’espace 5"
-    },
-    "cmdOpenWorkspace6": {
-        "message": "Ouvrir l’espace 6"
-    },
-    "cmdOpenWorkspace7": {
-        "message": "Ouvrir l’espace 7"
-    },
-    "cmdOpenWorkspace8": {
-        "message": "Ouvrir l’espace 8"
-    },
-    "cmdOpenWorkspace9": {
-        "message": "Ouvrir l’espace 9"
-    },
-    "yes": {
-        "message": "Oui"
-    },
-    "autoBackupTitle": {
-        "message": "Sauvegardes auto"
-    },
-    "autoBackupDesc": {
-        "message": "Configurer les sauvegardes."
-    },
-    "backupOnStartupLabel": {
-        "message": "Sauvegarde au démarrage"
-    },
-    "autoBackupFrequencyLabel": {
-        "message": "Fréquence:"
-    },
-    "autoBackupDisabled": {
-        "message": "Désactivé"
-    },
-    "autoBackup5m": {
-        "message": "5 minutes"
-    },
-    "autoBackup15m": {
-        "message": "15 minutes"
-    },
-    "autoBackup30m": {
-        "message": "30 minutes"
-    },
-    "autoBackup1h": {
-        "message": "1 heure"
-    },
-    "autoBackup3h": {
-        "message": "3 heures"
-    },
-    "autoBackup6h": {
-        "message": "6 heures"
-    },
-    "autoBackup8h": {
-        "message": "8 heures"
-    },
-    "autoBackup12h": {
-        "message": "12 heures"
-    },
-    "autoBackup1d": {
-        "message": "1 jour"
-    },
-    "autoBackup3d": {
-        "message": "3 jours"
-    },
-    "autoBackup1w": {
-        "message": "1 semaine"
-    },
-    "importSourceTitle": {
-        "message": "Sélectionner la source"
-    },
-    "importSourceDesc": {
-        "message": "D'où importer?"
-    },
-    "importFromFile": {
-        "message": "Importer depuis un fichier"
-    },
-    "importFromAutoBackups": {
-        "message": "Depuis les sauvegardes"
-    },
-    "selectBackupTitle": {
-        "message": "Choisir une sauvegarde"
-    },
-    "restoreBtn": {
-        "message": "Restaurer"
-    },
-    "noBackupsFound": {
-        "message": "Aucune sauvegarde"
-    },
-    "downloadBackup": {
-        "message": "Télécharger"
-    },
-    "deleteBackup": {
-        "message": "Supprimer"
-    },
-    "clearAllBackups": {
-        "message": "Tout effacer"
-    },
-    "maxBackupsLabel": {
-        "message": "Sauvegardes automatiques max:"
-    },
-    "backupSizeKB": {
-        "message": "Ko"
-    },
-    "createBackupNow": {
-        "message": "Créer une sauvegarde",
-        "description": "createBackupNow"
-    },
-    "clearBackupsConfirm": {
-        "message": "Voulez-vous vraiment supprimer toutes les sauvegardes automatiques ?",
-        "description": "clearBackupsConfirm"
-    },
-    "wsCount": {
-        "message": "Espaces",
-        "description": "wsCount"
-    },
-    "tabsCount": {
-        "message": "Onglets",
-        "description": "tabsCount"
-    },
-    "currentBackups": {
-        "message": "Sauvegardes actuelles",
-        "description": "currentBackups"
-    },
-    "totalSize": {
-        "message": "Taille totale",
-        "description": "totalSize"
-    },
-    "nextBackup": {
-        "message": "Prochaine sauv.:",
-        "description": "nextBackup"
-    },
-    "oldestBackup": {
-        "message": "Plus ancienne:",
-        "description": "oldestBackup"
-    },
-    "na": {
-        "message": "N/A",
-        "description": "na"
-    },
-    "disabled": {
-        "message": "Désactivé",
-        "description": "disabled"
-    },
-    "maxStorageLabel": {
-        "message": "Limite de Stockage (MB):",
-        "description": "maxStorageLabel"
-    },
-    "creatingBackup": {
-        "message": "Création de la sauvegarde...",
-        "description": "creatingBackup"
-    },
-    "restoringTabs": {
-        "message": "Restauration des onglets...",
-        "description": "restoringTabs"
-    },
-    "ok": {
-        "message": "OK"
-    },
-    "pleaseWaitRestoring": {
-        "message": "Veuillez patienter, cela peut prendre un moment..."
-    },
-    "importWarningTitle": {
-        "message": "Avertissement"
-    },
-    "statusSaved": {
-        "message": "Langue mise à jour. Rechargement..."
-    },
-    "resetCloseTabsBtn": {
-        "message": "Réinitialiser et fermer les onglets",
-        "description": "Button to reset workspaces and close all tabs"
-    },
-    "areYouSureReset": {
-        "message": "Êtes-vous sûr de vouloir réinitialiser tous les espaces de travail ? Vos onglets seront gardés.",
-        "description": "Confirmation message before resetting workspaces"
-    },
-    "areYouSureResetClose": {
-        "message": "Êtes-vous sûr de vouloir réinitialiser tous les espaces de travail ET fermer tous les onglets ?",
-        "description": "Confirmation message before resetting and closing tabs"
-    },
-    "safeModeAllTabs": {
-        "message": "Mode de secours : Tous les onglets"
-    },
-    "crashRecovery": {
-        "message": "Onglets restaurés après la fermeture de la fenêtre"
-    },
-    "syncTitle": {
-        "message": "Firefox Sync"
-    },
-    "syncDesc": {
-        "message": "Les espaces et les onglets se synchronisent automatiquement entre vos appareils. Vous n’avez rien à faire."
-    },
-    "syncToggleLabel": {
-        "message": "Synchroniser les espaces de travail et les onglets"
-    },
-    "syncHelperText": {
-        "message": "Connectez-vous au même compte Mozilla sur chaque appareil et vérifiez que la synchronisation des modules complémentaires est activée. Pour synchroniser maintenant, ouvrez le menu du compte Firefox en haut à droite → Synchronisation → Synchroniser maintenant."
-    },
-    "syncDesktopOnlyNote": {
-        "message": "La synchronisation des modules est disponible sur Firefox pour ordinateur."
-    },
-    "syncStatusOn": {
-        "message": "Synchronisation activée"
-    },
-    "syncStatusOff": {
-        "message": "Synchronisation désactivée"
-    },
-    "syncStatusSyncing": {
-        "message": "Synchronisation..."
-    },
-    "syncNever": {
-        "message": "Jamais"
-    },
-    "syncQuotaLabel": {
-        "message": "Quota :"
-    },
-    "syncQuotaValue": {
-        "message": "$1 Ko sur $2 Ko"
-    },
-    "syncEnabledToast": {
-        "message": "Synchronisation activée"
-    },
-    "syncDisabledToast": {
-        "message": "Synchronisation désactivée"
-    },
-    "syncDisableConfirm": {
-        "message": "Désactiver la synchronisation ? Vos espaces de travail restent sur cet appareil."
-    },
-    "syncSuccess": {
-        "message": "Synchronisation terminée"
-    },
-    "syncFailed": {
-        "message": "Échec de la synchronisation"
-    },
-    "syncErrorQuota": {
-        "message": "Les données compressées dépassent la limite de 100 Ko de Firefox Sync. Réduisez les onglets ou exportez en JSON."
-    },
-    "syncErrorNotSignedIn": {
-        "message": "Connectez-vous à votre compte Firefox et activez « Modules complémentaires » dans les paramètres de Firefox Sync."
-    },
-    "syncErrorGeneric": {
-        "message": "Synchronisation impossible. Veuillez réessayer plus tard."
-    },
-    "syncConflictTitle": {
-        "message": "Conflit de synchronisation"
-    },
-    "syncConflictDesc": {
-        "message": "Les données de cet appareil diffèrent de la copie synchronisée. Choisissez ce qu'il faut conserver :"
-    },
-    "syncLocalSummary": {
-        "message": "Cet appareil : $1 espaces, $2 onglets"
-    },
-    "syncRemoteSummary": {
-        "message": "Copie synchronisée : $1 espaces, $2 onglets"
-    },
-    "syncUseRemote": {
-        "message": "Utiliser la copie synchronisée"
-    },
-    "syncUseRemoteDesc": {
-        "message": "Remplacer les espaces de travail et onglets de cet appareil"
-    },
-    "syncUseLocal": {
-        "message": "Utiliser cet appareil comme source"
-    },
-    "syncUseLocalDesc": {
-        "message": "Envoyer cet appareil et écraser la copie synchronisée"
-    },
-    "syncMerge": {
-        "message": "Fusionner les deux"
-    },
-    "syncMergeDesc": {
-        "message": "Garder les onglets ouverts ici et ajouter les espaces et onglets de la copie. Les mêmes noms fusionnent en un espace."
-    },
-    "syncApplying": {
-        "message": "Application des données synchronisées..."
-    },
-    "syncApplyWarning": {
-        "message": "Veuillez n'effectuer aucune action dans le navigateur pendant la restauration des onglets."
-    },
-    "logSyncApplied": {
-        "message": "Synchronisation appliquée"
-    },
-    "logDetailsSyncApplied": {
-        "message": "$1 espaces, $2 onglets depuis la synchronisation"
-    },
-    "syncJoinHint": {
-        "message": "Sur un nouvel appareil, activez Sync dans l’extension."
-    },
-    "syncJoinTitle": {
-        "message": "Rejoindre Firefox Sync"
-    },
-    "syncJoinDesc": {
-        "message": "Une copie synchronisée existe déjà. Choisissez une fois sur cet appareil. Ensuite Sync tourne automatiquement sans autres invites."
-    },
-    "syncPrefTheme": {
-        "message": "Synchroniser le thème"
-    },
-    "syncPrefLanguage": {
-        "message": "Synchroniser la langue de l’interface"
-    },
-    "syncPrefSidebar": {
-        "message": "Synchroniser la barre latérale"
-    },
-    "syncPrefLogs": {
-        "message": "Synchroniser l’historique des actions"
-    },
-    "syncInfoStatus": {
-        "message": "État"
-    },
-    "syncWaitingFirefox": {
-        "message": "Enregistré pour Sync. Firefox transfère vers les autres appareils (souvent quelques minutes, ou « Synchroniser maintenant » dans Firefox)."
-    },
-    "syncNotJoinedHint": {
-        "message": "Cet appareil n’est pas encore dans le cercle Sync. Cliquez sur « Synchroniser maintenant » pour rejoindre ou créer la première copie."
-    },
-    "syncDevicesTitle": {
-        "message": "Appareils synchronisés"
-    },
-    "syncDevicesEmpty": {
-        "message": "Aucun appareil n’est encore enregistré."
-    },
-    "syncThisDevice": {
-        "message": "cet appareil"
-    },
-    "syncDeviceSynced": {
-        "message": "Synchronisé"
-    },
-    "syncDevicePendingLeave": {
-        "message": "Déconnexion : en attente de la connexion de l’appareil"
-    },
-    "syncDevicePendingJoin": {
-        "message": "Connexion"
-    },
-    "syncDeviceLeft": {
-        "message": "Non synchronisé"
-    },
-    "syncLeaveDevice": {
-        "message": "Déconnecter"
-    },
-    "syncLeaveConfirm": {
-        "message": "Demander le départ de cet appareil ? Sync s’éteindra lorsqu’il sera de nouveau en ligne."
-    },
-    "syncForceRemove": {
-        "message": "Retirer maintenant"
-    },
-    "syncForceRemoveConfirm": {
-        "message": "Retirer « $1 » de la liste sans l’attendre ? À utiliser si l’appareil est perdu, réinitialisé ou n’est plus utilisé. Rien n’est supprimé. S’il se reconnecte un jour, la synchronisation y sera désactivée automatiquement. Pour le reconnecter, activez « Synchroniser les espaces de travail et les onglets » dans les paramètres de Workspaces sur cet appareil."
-    },
-    "syncForgetDevice": {
-        "message": "Retirer de la liste"
-    },
-    "syncForgetConfirm": {
-        "message": "Retirer « $1 » de cette liste ? La synchronisation est déjà désactivée sur cet appareil et rien n’est supprimé. Si elle y est réactivée, l’appareil réapparaîtra ici."
-    },
-    "syncBannerJoin": {
-        "message": "Cet appareil doit rejoindre Sync. Ouvrez les Options et choisissez Remplacer ou Fusionner."
-    },
-    "syncOpenOptions": {
-        "message": "Ouvrir les Options"
-    },
-    "syncPrefUi": {
-        "message": "Synchroniser les paramètres d’interface"
-    },
-    "syncLiveReceived": {
-        "message": "Réception des modifications…"
-    },
-    "syncToastQueued": {
-        "message": "Envoyé — en attente de Firefox"
-    },
-    "syncToastPulled": {
-        "message": "Modifications reçues"
-    },
-    "syncLeaveConfirmSelf": {
-        "message": "Désactiver la synchronisation sur cet appareil ? Vos espaces de travail et onglets restent ici, et vos autres appareils continuent de se synchroniser. Pour synchroniser à nouveau, activez « Synchroniser les espaces de travail et les onglets » sur cette page."
-    },
-    "syncLeaveConfirmOther": {
-        "message": "Déconnecter « $1 » de la synchronisation ? Rien n’est supprimé. La synchronisation se désactivera sur cet appareil la prochaine fois que Firefox y sera lancé avec Internet ; ses espaces de travail et onglets y restent. Pour le reconnecter, activez « Synchroniser les espaces de travail et les onglets » dans les paramètres de Workspaces sur cet appareil."
-    },
-    "syncDevicesHint": {
-        "message": "Déconnecter un appareil désactive seulement la synchronisation sur celui-ci : rien n’est supprimé et les autres appareils continuent de se synchroniser. Pour reconnecter un appareil, activez « Synchroniser les espaces de travail et les onglets » dans les paramètres de Workspaces sur cet appareil."
-    },
-    "syncApplyingTitle": {
-        "message": "Synchronisation : ouverture des onglets…"
-    },
-    "syncApplyPromptTitle": {
-        "message": "Première synchronisation"
-    },
-    "syncApplyPromptDesc": {
-        "message": "Ce compte Firefox a déjà des espaces et des onglets. Les synchroniser sur cet appareil maintenant ? Avec beaucoup d’onglets cela peut prendre quelques minutes. Après une confirmation, les sync suivantes sont automatiques sans demander."
-    },
-    "syncApplyCounts": {
-        "message": "Onglets à ouvrir : $1 · À fermer : $2"
-    },
-    "syncApplyYes": {
-        "message": "Synchroniser maintenant"
-    },
-    "syncApplyLater": {
-        "message": "Plus tard"
-    },
-    "syncApplyDisable": {
-        "message": "Désactiver la synchronisation"
-    },
-    "syncApplySnoozed": {
-        "message": "Reporté. Nous redemanderons dans 10 minutes pour la première sync."
-    },
-    "syncBannerApply": {
-        "message": "La première sync attend : ouvrez les Options pour accepter, reporter ou désactiver Sync."
-    },
-    "syncRunawayError": {
-        "message": "Synchronisation arrêtée : les mêmes onglets s'ouvraient en boucle. Vérifiez vos données, puis réactivez la synchronisation dans les paramètres."
-    },
-    "syncBreathColorLabel": {
-        "message": "Couleur du souffle Sync"
-    },
-    "syncBreathColorHint": {
-        "message": "La lueur apparaît uniquement quand la synchronisation ouvre ou ferme des onglets."
-    },
-    "syncBreathOrange": {
-        "message": "Orange"
-    },
-    "syncBreathAmber": {
-        "message": "Ambre"
-    },
-    "syncBreathMint": {
-        "message": "Menthe"
-    },
-    "syncBreathSky": {
-        "message": "Ciel"
-    },
-    "syncBreathRose": {
-        "message": "Rose"
-    },
-    "syncToastTitle": {
-        "message": "Synchronisé"
-    },
-    "syncToastQuietTitle": {
-        "message": "Sync"
-    },
-    "syncToastQuiet": {
-        "message": "Déjà à jour"
-    },
-    "syncToastChanged": {
-        "message": "Espaces mis à jour"
-    },
-    "syncToastCounts": {
-        "message": "Ouverts +$1 · Fermés −$2"
-    },
-    "syncToastWorking": {
-        "message": "Synchronisation…"
-    },
-    "syncToastWorkingHint": {
-        "message": "Mise à jour des onglets — veuillez patienter"
-    },
-    "syncToastDismissHint": {
-        "message": "Cliquer pour fermer"
-    },
-    "syncBreathEnabled": {
-        "message": "Lueur de synchronisation"
-    },
-    "syncRawSize": {
-        "message": "Avant compression"
-    },
-    "syncPackedSize": {
-        "message": "Données stockées"
-    },
-    "syncCompression": {
-        "message": "Réduction de taille"
-    },
-    "syncStorageRecords": {
-        "message": "$1 onglets · $2 espaces · $3 suppressions enregistrées"
-    },
-    "syncStorageWaiting": {
-        "message": "Les nombres ne sont pas disponibles pendant le transfert des données par Firefox"
-    },
-    "syncLastPrepared": {
-        "message": "Dernière copie préparée localement"
-    },
-    "syncProgressOpening": {
-        "message": "Ouverture des onglets"
-    },
-    "syncProgressClosing": {
-        "message": "Fermeture des onglets"
-    },
-    "syncProgressFinishing": {
-        "message": "Finalisation des changements d’onglets"
-    },
-    "syncProgressComplete": {
-        "message": "Changements d’onglets terminés"
-    },
-    "syncProgressFailed": {
-        "message": "Certains changements d’onglets n’ont pas pu être appliqués"
-    },
-    "syncProgressCounts": {
-        "message": "$1 sur $2 terminés · $3 restants"
-    },
-    "syncDeviceAdded": {
-        "message": "Ajouté à la synchronisation"
-    },
-    "syncDeviceLastUpdate": {
-        "message": "Dernière mise à jour reçue de cet appareil"
-    },
-    "moveTabGroup": {
-        "message": "Déplacer le groupe d’onglets vers un espace de travail"
+  "iconPickerIcons": {
+    "message": "Icônes"
+  },
+  "iconPickerLogos": {
+    "message": "Logos"
+  },
+  "workspaceTabVisibility": {
+    "message": "Visibilité des onglets"
+  },
+  "sharedTabGroups": {
+    "message": "Afficher les groupes d’onglets dans tous les espaces de travail"
+  },
+  "sharedPinnedTabs": {
+    "message": "Afficher les onglets épinglés dans tous les espaces de travail"
+  },
+  "iconPickerAll": {
+    "message": "Tout"
+  },
+  "iconPickerMore": {
+    "message": "Afficher plus"
+  },
+  "iconPickerLicenses": {
+    "message": "Licences des icônes"
+  },
+  "actionRedone": {
+    "message": "Rétabli"
+  },
+  "actionUndone": {
+    "message": "Annulé"
+  },
+  "addWorkspace": {
+    "message": "Ajouter un espace"
+  },
+  "allTabs": {
+    "message": "Tous les onglets"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "clearLogs": {
+    "message": "Effacer l'historique"
+  },
+  "clearLogsConfirm": {
+    "message": "Tout effacer ?"
+  },
+  "clearStorageBtn": {
+    "message": "Effacer les données"
+  },
+  "clearStorageConfirm": {
+    "message": "Êtes-vous sûr ? Cela réinitialisera les paramètres. Tous les onglets seront déplacés vers un seul espace de travail, aucun ne sera fermé"
+  },
+  "clearStorageSuccess": {
+    "message": "Réinitialisé"
+  },
+  "closeTabsOnly": {
+    "message": "Fermer les onglets"
+  },
+  "confirmMoveDelete": {
+    "message": "Déplacer & Supprimer"
+  },
+  "copied": {
+    "message": "Copié"
+  },
+  "copyUrls": {
+    "message": "Copier les URL"
+  },
+  "create": {
+    "message": "Créer"
+  },
+  "createDefaultsBtn": {
+    "message": "Créer par défaut"
+  },
+  "customIcons": {
+    "message": "Icônes perso"
+  },
+  "dangerZone": {
+    "message": "Zone de danger"
+  },
+  "dangerZoneWarning": {
+    "message": "Attention : Irréversible"
+  },
+  "dataManagementDesc": {
+    "message": "Sauvegarder et restaurer les espaces de travail et les onglets"
+  },
+  "dataManagementTitle": {
+    "message": "Gestion des données"
+  },
+  "defaultWsCooking": {
+    "message": "Cuisine"
+  },
+  "defaultWsMain": {
+    "message": "Principal"
+  },
+  "defaultWsMusic": {
+    "message": "Musique"
+  },
+  "defaultWsStudy": {
+    "message": "Études"
+  },
+  "defaultWsWork": {
+    "message": "Travail"
+  },
+  "deleteConfirm": {
+    "message": "Supprimer \"$NAME$\" et FERMER ses onglets ?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
     }
+  },
+  "deleteMoveConfirm": {
+    "message": "Déplacer les onglets et supprimer \"$NAME$\" ?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteWs": {
+    "message": "Supprimer l'espace"
+  },
+  "emptyStateText": {
+    "message": "Aucun espace"
+  },
+  "exportBtn": {
+    "message": "Exporter"
+  },
+  "exportSuccess": {
+    "message": "Exportation réussie "
+  },
+  "extName": {
+    "message": "Workspaces"
+  },
+  "extensionDescription": {
+    "message": "Organisez les onglets en espaces"
+  },
+  "extensionName": {
+    "message": "Workspaces"
+  },
+  "hideActions": {
+    "message": "Masquer actions"
+  },
+  "icon": {
+    "message": "Icône"
+  },
+  "importBtn": {
+    "message": "Importer"
+  },
+  "importConfirm": {
+    "message": "Cela écrasera les espaces actuels. Continuer ?"
+  },
+  "importMerge": {
+    "message": "Ajouter aux actuels"
+  },
+  "importNoTabs": {
+    "message": "Espaces seuls (sans onglets)"
+  },
+  "importOptionsDesc": {
+    "message": "Choisir la méthode :"
+  },
+  "importOptionsTitle": {
+    "message": "Options d'importation"
+  },
+  "importReplace": {
+    "message": "Remplacer"
+  },
+  "importSuccess": {
+    "message": "Importation réussie "
+  },
+  "importWarning": {
+    "message": "Veuillez n'effectuer aucune action dans le navigateur pendant la restauration des onglets pour éviter tout problème."
+  },
+  "justDelete": {
+    "message": "Supprimer & Fermer"
+  },
+  "logCreated": {
+    "message": "Créé"
+  },
+  "logDeleted": {
+    "message": "Supprimé"
+  },
+  "logDetailsCreated": {
+    "message": "\"$1\""
+  },
+  "logDetailsDeleted": {
+    "message": "\"$1\""
+  },
+  "logDetailsMoved": {
+    "message": "$1 de \"$2\" vers \"$3\""
+  },
+  "logDetailsRenamed": {
+    "message": "\"$1\" en \"$2\""
+  },
+  "logDetailsReset": {
+    "message": "Tout réinitialisé"
+  },
+  "logMoved": {
+    "message": "Déplacé"
+  },
+  "logRenamed": {
+    "message": "Renommé"
+  },
+  "logsTitle": {
+    "message": "Historique"
+  },
+  "manageWsDesc": {
+    "message": "Action pour \"$NAME$\" :",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageWsTitle": {
+    "message": "Gérer l'espace"
+  },
+  "moveAll": {
+    "message": "Tout déplacer"
+  },
+  "moveAllTitle": {
+    "message": "Tout déplacer vers :"
+  },
+  "moveAndDelete": {
+    "message": "Déplacer & Supprimer"
+  },
+  "moveTab": {
+    "message": "Déplacer vers"
+  },
+  "moveTabs": {
+    "message": "Déplacer $COUNT$ onglets vers",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "movedTabs": {
+    "message": "$COUNT$ onglets déplacés vers $TARGET$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "name": {
+    "message": "Nom"
+  },
+  "no": {
+    "message": "Non"
+  },
+  "noLogs": {
+    "message": "Aucun historique"
+  },
+  "noOtherWorkspaces": {
+    "message": "Aucun autre espace"
+  },
+  "onboardingSkip": {
+    "message": "Passer"
+  },
+  "onboardingText": {
+    "message": "Exportons tous vos onglets et espaces de travail par sécurité"
+  },
+  "onboardingTitle": {
+    "message": "Sécurité"
+  },
+  "redoAction": {
+    "message": "Rétablir ?"
+  },
+  "renameWs": {
+    "message": "Renommer"
+  },
+  "resetConfirmBtn": {
+    "message": "Réinitialiser l'espace"
+  },
+  "resetConfirmText": {
+    "message": "Réinitialiser tous les espaces, vos onglets actuels resteront."
+  },
+  "resetConfirmTitle": {
+    "message": "Réinitialiser tous les espaces ?"
+  },
+  "resetDefault": {
+    "message": "Réinitialiser"
+  },
+  "resetWorkspaces": {
+    "message": "Réinitialiser les espaces"
+  },
+  "searchEmoji": {
+    "message": "Rechercher un emoji..."
+  },
+  "noEmojiFound": {
+    "message": "Aucun emoji correspondant"
+  },
+  "selectEmoji": {
+    "message": "Choisir une icône"
+  },
+  "settingsTitle": {
+    "message": "Paramètres"
+  },
+  "shortcutHint": {
+    "message": "Cliquez et appuyez sur les touches"
+  },
+  "shortcutUpdateError": {
+    "message": "Erreur de mise à jour"
+  },
+  "shortcutUpdateSuccess": {
+    "message": "Raccourci mis à jour "
+  },
+  "shortcutsTitle": {
+    "message": "Raccourcis"
+  },
+  "showActions": {
+    "message": "Afficher les actions"
+  },
+  "showTabCounts": {
+    "message": "Afficher le nombre d'onglets"
+  },
+  "showAllTabs": {
+    "message": "Voir tout"
+  },
+  "showLogs": {
+    "message": "Voir l'historique"
+  },
+  "sidebarToggle": {
+    "message": "Ouvrir la barre latérale :"
+  },
+  "supportBoosty": {
+    "message": "Soutenir sur Boosty"
+  },
+  "supportKofi": {
+    "message": "Soutenir sur Ko-fi"
+  },
+  "supportPatreon": {
+    "message": "Soutenir sur Patreon"
+  },
+  "switchToDarkTheme": {
+    "message": "Thème sombre"
+  },
+  "switchToLightTheme": {
+    "message": "Thème clair"
+  },
+  "tabsClosed": {
+    "message": "Onglets fermés"
+  },
+  "toggleTheme": {
+    "message": "Changer de thème"
+  },
+  "tourFinish": {
+    "message": "Commencer"
+  },
+  "tourNext": {
+    "message": "Suivant"
+  },
+  "tourPrev": {
+    "message": "Retour"
+  },
+  "tourSkip": {
+    "message": "Passer"
+  },
+  "tourStep1Text": {
+    "message": "Séparez les onglets par tâches. Gardez votre navigateur organisé"
+  },
+  "tourStep1Title": {
+    "message": "Espaces de travail"
+  },
+  "tourStep2Text": {
+    "message": "Changez d'espace de travail en un clic. Les onglets sont enregistrés automatiquement"
+  },
+  "tourStep2Title": {
+    "message": "Changement"
+  },
+  "tourStep3Text": {
+    "message": "Clic droit pour déplacer les onglets. Cliquez sur '+' pour créer des espaces"
+  },
+  "tourStep3Title": {
+    "message": "Gestion"
+  },
+  "undoAction": {
+    "message": "Annuler ?"
+  },
+  "undoFailed": {
+    "message": "Échec"
+  },
+  "workspaceDefaultName": {
+    "message": "Espace"
+  },
+  "workspaceSwitching": {
+    "message": "Espaces :"
+  },
+  "shortcutOpenWorkspace": {
+    "message": "Ouvrir l’espace $1 :"
+  },
+  "cmdOpenSidebar": {
+    "message": "Ouvrir la barre latérale"
+  },
+  "cmdOpenWorkspace1": {
+    "message": "Ouvrir l’espace 1"
+  },
+  "cmdOpenWorkspace2": {
+    "message": "Ouvrir l’espace 2"
+  },
+  "cmdOpenWorkspace3": {
+    "message": "Ouvrir l’espace 3"
+  },
+  "cmdOpenWorkspace4": {
+    "message": "Ouvrir l’espace 4"
+  },
+  "cmdOpenWorkspace5": {
+    "message": "Ouvrir l’espace 5"
+  },
+  "cmdOpenWorkspace6": {
+    "message": "Ouvrir l’espace 6"
+  },
+  "cmdOpenWorkspace7": {
+    "message": "Ouvrir l’espace 7"
+  },
+  "cmdOpenWorkspace8": {
+    "message": "Ouvrir l’espace 8"
+  },
+  "cmdOpenWorkspace9": {
+    "message": "Ouvrir l’espace 9"
+  },
+  "yes": {
+    "message": "Oui"
+  },
+  "autoBackupTitle": {
+    "message": "Sauvegardes auto"
+  },
+  "autoBackupDesc": {
+    "message": "Configurer les sauvegardes."
+  },
+  "backupOnStartupLabel": {
+    "message": "Sauvegarde au démarrage"
+  },
+  "autoBackupFrequencyLabel": {
+    "message": "Fréquence:"
+  },
+  "autoBackupDisabled": {
+    "message": "Désactivé"
+  },
+  "autoBackup5m": {
+    "message": "5 minutes"
+  },
+  "autoBackup15m": {
+    "message": "15 minutes"
+  },
+  "autoBackup30m": {
+    "message": "30 minutes"
+  },
+  "autoBackup1h": {
+    "message": "1 heure"
+  },
+  "autoBackup3h": {
+    "message": "3 heures"
+  },
+  "autoBackup6h": {
+    "message": "6 heures"
+  },
+  "autoBackup8h": {
+    "message": "8 heures"
+  },
+  "autoBackup12h": {
+    "message": "12 heures"
+  },
+  "autoBackup1d": {
+    "message": "1 jour"
+  },
+  "autoBackup3d": {
+    "message": "3 jours"
+  },
+  "autoBackup1w": {
+    "message": "1 semaine"
+  },
+  "importSourceTitle": {
+    "message": "Sélectionner la source"
+  },
+  "importSourceDesc": {
+    "message": "D'où importer?"
+  },
+  "importFromFile": {
+    "message": "Importer depuis un fichier"
+  },
+  "importFromAutoBackups": {
+    "message": "Depuis les sauvegardes"
+  },
+  "selectBackupTitle": {
+    "message": "Choisir une sauvegarde"
+  },
+  "restoreBtn": {
+    "message": "Restaurer"
+  },
+  "noBackupsFound": {
+    "message": "Aucune sauvegarde"
+  },
+  "downloadBackup": {
+    "message": "Télécharger"
+  },
+  "deleteBackup": {
+    "message": "Supprimer"
+  },
+  "clearAllBackups": {
+    "message": "Tout effacer"
+  },
+  "maxBackupsLabel": {
+    "message": "Sauvegardes automatiques max:"
+  },
+  "backupSizeKB": {
+    "message": "Ko"
+  },
+  "createBackupNow": {
+    "message": "Créer une sauvegarde",
+    "description": "createBackupNow"
+  },
+  "clearBackupsConfirm": {
+    "message": "Voulez-vous vraiment supprimer toutes les sauvegardes automatiques ?",
+    "description": "clearBackupsConfirm"
+  },
+  "wsCount": {
+    "message": "Espaces",
+    "description": "wsCount"
+  },
+  "tabsCount": {
+    "message": "Onglets",
+    "description": "tabsCount"
+  },
+  "currentBackups": {
+    "message": "Sauvegardes actuelles",
+    "description": "currentBackups"
+  },
+  "totalSize": {
+    "message": "Taille totale",
+    "description": "totalSize"
+  },
+  "nextBackup": {
+    "message": "Prochaine sauv.:",
+    "description": "nextBackup"
+  },
+  "oldestBackup": {
+    "message": "Plus ancienne:",
+    "description": "oldestBackup"
+  },
+  "na": {
+    "message": "N/A",
+    "description": "na"
+  },
+  "disabled": {
+    "message": "Désactivé",
+    "description": "disabled"
+  },
+  "maxStorageLabel": {
+    "message": "Limite de Stockage (MB):",
+    "description": "maxStorageLabel"
+  },
+  "creatingBackup": {
+    "message": "Création de la sauvegarde...",
+    "description": "creatingBackup"
+  },
+  "restoringTabs": {
+    "message": "Restauration des onglets...",
+    "description": "restoringTabs"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "pleaseWaitRestoring": {
+    "message": "Veuillez patienter, cela peut prendre un moment..."
+  },
+  "importWarningTitle": {
+    "message": "Avertissement"
+  },
+  "statusSaved": {
+    "message": "Langue mise à jour. Rechargement..."
+  },
+  "resetCloseTabsBtn": {
+    "message": "Réinitialiser et fermer les onglets",
+    "description": "Button to reset workspaces and close all tabs"
+  },
+  "areYouSureReset": {
+    "message": "Êtes-vous sûr de vouloir réinitialiser tous les espaces de travail ? Vos onglets seront gardés.",
+    "description": "Confirmation message before resetting workspaces"
+  },
+  "areYouSureResetClose": {
+    "message": "Êtes-vous sûr de vouloir réinitialiser tous les espaces de travail ET fermer tous les onglets ?",
+    "description": "Confirmation message before resetting and closing tabs"
+  },
+  "safeModeAllTabs": {
+    "message": "Mode de secours : Tous les onglets"
+  },
+  "crashRecovery": {
+    "message": "Onglets restaurés après la fermeture de la fenêtre"
+  },
+  "syncTitle": {
+    "message": "Firefox Sync"
+  },
+  "syncDesc": {
+    "message": "Les espaces et les onglets se synchronisent automatiquement entre vos appareils. Vous n’avez rien à faire."
+  },
+  "syncToggleLabel": {
+    "message": "Synchroniser les espaces de travail et les onglets"
+  },
+  "syncHelperText": {
+    "message": "Connectez-vous au même compte Mozilla sur chaque appareil et vérifiez que la synchronisation des modules complémentaires est activée. Pour synchroniser maintenant, ouvrez le menu du compte Firefox en haut à droite → Synchronisation → Synchroniser maintenant."
+  },
+  "syncDesktopOnlyNote": {
+    "message": "La synchronisation des modules est disponible sur Firefox pour ordinateur."
+  },
+  "syncStatusOn": {
+    "message": "Synchronisation activée"
+  },
+  "syncStatusOff": {
+    "message": "Synchronisation désactivée"
+  },
+  "syncStatusSyncing": {
+    "message": "Synchronisation..."
+  },
+  "syncNever": {
+    "message": "Jamais"
+  },
+  "syncQuotaLabel": {
+    "message": "Quota :"
+  },
+  "syncQuotaValue": {
+    "message": "$1 Ko sur $2 Ko"
+  },
+  "syncEnabledToast": {
+    "message": "Synchronisation activée"
+  },
+  "syncDisabledToast": {
+    "message": "Synchronisation désactivée"
+  },
+  "syncDisableConfirm": {
+    "message": "Désactiver la synchronisation ? Vos espaces de travail restent sur cet appareil."
+  },
+  "syncSuccess": {
+    "message": "Synchronisation terminée"
+  },
+  "syncFailed": {
+    "message": "Échec de la synchronisation"
+  },
+  "syncErrorQuota": {
+    "message": "Les données compressées dépassent la limite de 100 Ko de Firefox Sync. Réduisez les onglets ou exportez en JSON."
+  },
+  "syncErrorNotSignedIn": {
+    "message": "Connectez-vous à votre compte Firefox et activez « Modules complémentaires » dans les paramètres de Firefox Sync."
+  },
+  "syncErrorGeneric": {
+    "message": "Synchronisation impossible. Veuillez réessayer plus tard."
+  },
+  "syncConflictTitle": {
+    "message": "Conflit de synchronisation"
+  },
+  "syncConflictDesc": {
+    "message": "Les données de cet appareil diffèrent de la copie synchronisée. Choisissez ce qu'il faut conserver :"
+  },
+  "syncLocalSummary": {
+    "message": "Cet appareil : $1 espaces, $2 onglets"
+  },
+  "syncRemoteSummary": {
+    "message": "Copie synchronisée : $1 espaces, $2 onglets"
+  },
+  "syncUseRemote": {
+    "message": "Utiliser la copie synchronisée"
+  },
+  "syncUseRemoteDesc": {
+    "message": "Remplacer les espaces de travail et onglets de cet appareil"
+  },
+  "syncUseLocal": {
+    "message": "Utiliser cet appareil comme source"
+  },
+  "syncUseLocalDesc": {
+    "message": "Envoyer cet appareil et écraser la copie synchronisée"
+  },
+  "syncMerge": {
+    "message": "Fusionner les deux"
+  },
+  "syncMergeDesc": {
+    "message": "Garder les onglets ouverts ici et ajouter les espaces et onglets de la copie. Les mêmes noms fusionnent en un espace."
+  },
+  "syncApplying": {
+    "message": "Application des données synchronisées..."
+  },
+  "syncApplyWarning": {
+    "message": "Veuillez n'effectuer aucune action dans le navigateur pendant la restauration des onglets."
+  },
+  "logSyncApplied": {
+    "message": "Synchronisation appliquée"
+  },
+  "logDetailsSyncApplied": {
+    "message": "$1 espaces, $2 onglets depuis la synchronisation"
+  },
+  "syncJoinHint": {
+    "message": "Sur un nouvel appareil, activez Sync dans l’extension."
+  },
+  "syncJoinTitle": {
+    "message": "Rejoindre Firefox Sync"
+  },
+  "syncJoinDesc": {
+    "message": "Une copie synchronisée existe déjà. Choisissez une fois sur cet appareil. Ensuite Sync tourne automatiquement sans autres invites."
+  },
+  "syncPrefTheme": {
+    "message": "Synchroniser le thème"
+  },
+  "syncPrefLanguage": {
+    "message": "Synchroniser la langue de l’interface"
+  },
+  "syncPrefSidebar": {
+    "message": "Synchroniser la barre latérale"
+  },
+  "syncPrefLogs": {
+    "message": "Synchroniser l’historique des actions"
+  },
+  "syncInfoStatus": {
+    "message": "État"
+  },
+  "syncWaitingFirefox": {
+    "message": "Enregistré pour Sync. Firefox transfère vers les autres appareils (souvent quelques minutes, ou « Synchroniser maintenant » dans Firefox)."
+  },
+  "syncNotJoinedHint": {
+    "message": "Cet appareil n’est pas encore dans le cercle Sync. Cliquez sur « Synchroniser maintenant » pour rejoindre ou créer la première copie."
+  },
+  "syncDevicesTitle": {
+    "message": "Appareils synchronisés"
+  },
+  "syncDevicesEmpty": {
+    "message": "Aucun appareil n’est encore enregistré."
+  },
+  "syncThisDevice": {
+    "message": "cet appareil"
+  },
+  "syncDeviceSynced": {
+    "message": "Synchronisé"
+  },
+  "syncDevicePendingLeave": {
+    "message": "Déconnexion : en attente de la connexion de l’appareil"
+  },
+  "syncDevicePendingJoin": {
+    "message": "Connexion"
+  },
+  "syncDeviceLeft": {
+    "message": "Non synchronisé"
+  },
+  "syncLeaveDevice": {
+    "message": "Déconnecter"
+  },
+  "syncLeaveConfirm": {
+    "message": "Demander le départ de cet appareil ? Sync s’éteindra lorsqu’il sera de nouveau en ligne."
+  },
+  "syncForceRemove": {
+    "message": "Retirer maintenant"
+  },
+  "syncForceRemoveConfirm": {
+    "message": "Retirer « $1 » de la liste sans l’attendre ? À utiliser si l’appareil est perdu, réinitialisé ou n’est plus utilisé. Rien n’est supprimé. S’il se reconnecte un jour, la synchronisation y sera désactivée automatiquement. Pour le reconnecter, activez « Synchroniser les espaces de travail et les onglets » dans les paramètres de Workspaces sur cet appareil."
+  },
+  "syncForgetDevice": {
+    "message": "Retirer de la liste"
+  },
+  "syncForgetConfirm": {
+    "message": "Retirer « $1 » de cette liste ? La synchronisation est déjà désactivée sur cet appareil et rien n’est supprimé. Si elle y est réactivée, l’appareil réapparaîtra ici."
+  },
+  "syncBannerJoin": {
+    "message": "Cet appareil doit rejoindre Sync. Ouvrez les Options et choisissez Remplacer ou Fusionner."
+  },
+  "syncOpenOptions": {
+    "message": "Ouvrir les Options"
+  },
+  "syncPrefUi": {
+    "message": "Synchroniser les paramètres d’interface"
+  },
+  "syncLiveReceived": {
+    "message": "Réception des modifications…"
+  },
+  "syncToastQueued": {
+    "message": "Envoyé — en attente de Firefox"
+  },
+  "syncToastPulled": {
+    "message": "Modifications reçues"
+  },
+  "syncLeaveConfirmSelf": {
+    "message": "Désactiver la synchronisation sur cet appareil ? Vos espaces de travail et onglets restent ici, et vos autres appareils continuent de se synchroniser. Pour synchroniser à nouveau, activez « Synchroniser les espaces de travail et les onglets » sur cette page."
+  },
+  "syncLeaveConfirmOther": {
+    "message": "Déconnecter « $1 » de la synchronisation ? Rien n’est supprimé. La synchronisation se désactivera sur cet appareil la prochaine fois que Firefox y sera lancé avec Internet ; ses espaces de travail et onglets y restent. Pour le reconnecter, activez « Synchroniser les espaces de travail et les onglets » dans les paramètres de Workspaces sur cet appareil."
+  },
+  "syncDevicesHint": {
+    "message": "Déconnecter un appareil désactive seulement la synchronisation sur celui-ci : rien n’est supprimé et les autres appareils continuent de se synchroniser. Pour reconnecter un appareil, activez « Synchroniser les espaces de travail et les onglets » dans les paramètres de Workspaces sur cet appareil."
+  },
+  "syncApplyingTitle": {
+    "message": "Synchronisation : ouverture des onglets…"
+  },
+  "syncApplyPromptTitle": {
+    "message": "Première synchronisation"
+  },
+  "syncApplyPromptDesc": {
+    "message": "Ce compte Firefox a déjà des espaces et des onglets. Les synchroniser sur cet appareil maintenant ? Avec beaucoup d’onglets cela peut prendre quelques minutes. Après une confirmation, les sync suivantes sont automatiques sans demander."
+  },
+  "syncApplyCounts": {
+    "message": "Onglets à ouvrir : $1 · À fermer : $2"
+  },
+  "syncApplyYes": {
+    "message": "Synchroniser maintenant"
+  },
+  "syncApplyLater": {
+    "message": "Plus tard"
+  },
+  "syncApplyDisable": {
+    "message": "Désactiver la synchronisation"
+  },
+  "syncApplySnoozed": {
+    "message": "Reporté. Nous redemanderons dans 10 minutes pour la première sync."
+  },
+  "syncBannerApply": {
+    "message": "La première sync attend : ouvrez les Options pour accepter, reporter ou désactiver Sync."
+  },
+  "syncRunawayError": {
+    "message": "Synchronisation arrêtée : les mêmes onglets s'ouvraient en boucle. Vérifiez vos données, puis réactivez la synchronisation dans les paramètres."
+  },
+  "syncBreathColorLabel": {
+    "message": "Couleur du souffle Sync"
+  },
+  "syncBreathColorHint": {
+    "message": "La lueur apparaît uniquement quand la synchronisation ouvre ou ferme des onglets."
+  },
+  "syncBreathOrange": {
+    "message": "Orange"
+  },
+  "syncBreathAmber": {
+    "message": "Ambre"
+  },
+  "syncBreathMint": {
+    "message": "Menthe"
+  },
+  "syncBreathSky": {
+    "message": "Ciel"
+  },
+  "syncBreathRose": {
+    "message": "Rose"
+  },
+  "syncToastTitle": {
+    "message": "Synchronisé"
+  },
+  "syncToastQuietTitle": {
+    "message": "Sync"
+  },
+  "syncToastQuiet": {
+    "message": "Déjà à jour"
+  },
+  "syncToastChanged": {
+    "message": "Espaces mis à jour"
+  },
+  "syncToastCounts": {
+    "message": "Ouverts +$1 · Fermés −$2"
+  },
+  "syncToastWorking": {
+    "message": "Synchronisation…"
+  },
+  "syncToastWorkingHint": {
+    "message": "Mise à jour des onglets — veuillez patienter"
+  },
+  "syncToastDismissHint": {
+    "message": "Cliquer pour fermer"
+  },
+  "syncBreathEnabled": {
+    "message": "Lueur de synchronisation"
+  },
+  "syncRawSize": {
+    "message": "Avant compression"
+  },
+  "syncPackedSize": {
+    "message": "Données stockées"
+  },
+  "syncCompression": {
+    "message": "Réduction de taille"
+  },
+  "syncStorageRecords": {
+    "message": "$1 onglets · $2 espaces · $3 suppressions enregistrées"
+  },
+  "syncStorageWaiting": {
+    "message": "Les nombres ne sont pas disponibles pendant le transfert des données par Firefox"
+  },
+  "syncLastPrepared": {
+    "message": "Dernière copie préparée localement"
+  },
+  "syncProgressOpening": {
+    "message": "Ouverture des onglets"
+  },
+  "syncProgressClosing": {
+    "message": "Fermeture des onglets"
+  },
+  "syncProgressFinishing": {
+    "message": "Finalisation des changements d’onglets"
+  },
+  "syncProgressComplete": {
+    "message": "Changements d’onglets terminés"
+  },
+  "syncProgressFailed": {
+    "message": "Certains changements d’onglets n’ont pas pu être appliqués"
+  },
+  "syncProgressCounts": {
+    "message": "$1 sur $2 terminés · $3 restants"
+  },
+  "syncDeviceAdded": {
+    "message": "Ajouté à la synchronisation"
+  },
+  "syncDeviceLastUpdate": {
+    "message": "Dernière mise à jour reçue de cet appareil"
+  },
+  "moveTabGroup": {
+    "message": "Déplacer le groupe d’onglets vers un espace de travail"
+  },
+  "reviewBannerTitle": {
+    "message": "Vous aimez Workspaces ?"
+  },
+  "reviewBannerDesc": {
+    "message": "Laissez un avis sur Firefox Add-ons. Cela aide vraiment l'extension à grandir."
+  },
+  "reviewBannerButton": {
+    "message": "Laisser un avis"
+  },
+  "moveTabsShortcutLabel": {
+    "message": "Envoyer les onglets vers l'espace :"
+  },
+  "moveTabsShortcutHint": {
+    "message": "Déplace les onglets sélectionnés ou l'onglet actif vers cet espace."
+  },
+  "moveTabsFollowTarget": {
+    "message": "Basculer vers l'espace cible après le déplacement"
+  },
+  "cmdMoveToWorkspace1": {
+    "message": "Déplacer les onglets vers l'espace 1"
+  },
+  "cmdMoveToWorkspace2": {
+    "message": "Déplacer les onglets vers l'espace 2"
+  },
+  "cmdMoveToWorkspace3": {
+    "message": "Déplacer les onglets vers l'espace 3"
+  },
+  "cmdMoveToWorkspace4": {
+    "message": "Déplacer les onglets vers l'espace 4"
+  },
+  "cmdMoveToWorkspace5": {
+    "message": "Déplacer les onglets vers l'espace 5"
+  },
+  "cmdMoveToWorkspace6": {
+    "message": "Déplacer les onglets vers l'espace 6"
+  },
+  "cmdMoveToWorkspace7": {
+    "message": "Déplacer les onglets vers l'espace 7"
+  },
+  "cmdMoveToWorkspace8": {
+    "message": "Déplacer les onglets vers l'espace 8"
+  },
+  "cmdMoveToWorkspace9": {
+    "message": "Déplacer les onglets vers l'espace 9"
+  }
 }

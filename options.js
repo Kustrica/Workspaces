@@ -60,6 +60,22 @@ function getShortcutFromEvent(e) {
     return parts.join('+');
 }
 
+function extractModifierPrefix(shortcut) {
+    if (!shortcut) return '';
+    const parts = shortcut.split('+').map(p => p.trim()).filter(Boolean);
+    if (parts.length <= 1) return '';
+    return parts.slice(0, -1).join('+');
+}
+
+function getMoveModifiersFromEvent(e) {
+    const mods = [];
+    if (e.ctrlKey) mods.push('Ctrl');
+    if (e.altKey) mods.push('Alt');
+    if (e.shiftKey) mods.push('Shift');
+    if (e.metaKey) mods.push('Command');
+    return mods;
+}
+
 // Load and display current shortcuts
 async function loadShortcuts() {
     const commands = await browser.commands.getAll();
@@ -69,6 +85,14 @@ async function loadShortcuts() {
         const input = document.getElementById('shortcut-input');
         input.value = sidebarCmd.shortcut || '';
         input.placeholder = sidebarCmd.shortcut ? 'Press keys...' : 'Not set';
+    }
+
+    const moveInput = document.getElementById('move-tabs-shortcut-input');
+    if (moveInput) {
+        const moveCmd = commands.find(c => c.name === 'move_to_workspace_1');
+        const prefix = extractModifierPrefix(moveCmd?.shortcut || '');
+        moveInput.value = prefix;
+        moveInput.placeholder = prefix ? 'Press modifiers...' : 'Not set';
     }
 
     const list = document.getElementById('workspace-shortcuts-list');
@@ -192,6 +216,68 @@ resetShortcutBtn.onclick = async () => {
         showStatus("Error: " + e.message, 'error');
     }
 };
+
+const moveShortcutInput = document.getElementById('move-tabs-shortcut-input');
+const resetMoveShortcutBtn = document.getElementById('reset-move-shortcut-btn');
+let recordedMoveMods = null;
+let isMoveRecording = false;
+
+if (moveShortcutInput) {
+    moveShortcutInput.addEventListener('keydown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const mods = getMoveModifiersFromEvent(e);
+        if (mods.length > 0) {
+            recordedMoveMods = mods;
+            moveShortcutInput.value = mods.join('+');
+            isMoveRecording = true;
+        }
+    });
+
+    moveShortcutInput.addEventListener('keyup', async () => {
+        if (!isMoveRecording || !recordedMoveMods) return;
+        isMoveRecording = false;
+        const mods = recordedMoveMods;
+        recordedMoveMods = null;
+
+        const hasPrimary = mods.some(m => m === 'Ctrl' || m === 'Alt' || m === 'Command');
+        if (!hasPrimary || mods.length > 2) {
+            showStatus(getMessage("shortcutUpdateError") + " (1-2 modifiers: Ctrl/Alt/Command + optional Shift/Alt)", 'error');
+            loadShortcuts();
+            return;
+        }
+
+        const prefix = mods.join('+');
+        try {
+            for (let i = 1; i <= 9; i++) {
+                await browser.commands.update({
+                    name: `move_to_workspace_${i}`,
+                    shortcut: `${prefix}+${i}`
+                });
+            }
+            showStatus(getMessage("shortcutUpdateSuccess"), 'success');
+            loadShortcuts();
+        } catch (err) {
+            showStatus(getMessage("shortcutUpdateError") + " (" + err.message + ")", 'error');
+            loadShortcuts();
+        }
+    });
+}
+
+if (resetMoveShortcutBtn) {
+    resetMoveShortcutBtn.onclick = async () => {
+        try {
+            for (let i = 1; i <= 9; i++) {
+                await browser.commands.reset(`move_to_workspace_${i}`);
+            }
+            showStatus("Reset successful", 'success');
+            loadShortcuts();
+        } catch (err) {
+            showStatus("Error: " + err.message, 'error');
+        }
+    };
+}
 
 // Export data
 document.getElementById('export-btn').onclick = async () => {
@@ -527,13 +613,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         'shared-pinned-tabs': 'sharedPinnedTabs',
         'shared-tab-groups': 'sharedTabGroups'
     };
-    const visibility = await browser.storage.local.get(Object.values(visibilitySettings));
+    const visibility = await browser.storage.local.get([...Object.values(visibilitySettings), 'moveTabsFollowTarget']);
     for (const [id, key] of Object.entries(visibilitySettings)) {
         const checkbox = document.getElementById(id);
         checkbox.checked = visibility[key] === true;
         checkbox.onchange = async () => {
             await browser.storage.local.set({ [key]: checkbox.checked });
             await browser.runtime.sendMessage({ action: 'WORKSPACE_PIN_MODE_CHANGED' });
+        };
+    }
+    const followCheckbox = document.getElementById('move-tabs-follow-target');
+    if (followCheckbox) {
+        followCheckbox.checked = visibility.moveTabsFollowTarget === true;
+        followCheckbox.onchange = async () => {
+            await browser.storage.local.set({ moveTabsFollowTarget: followCheckbox.checked });
         };
     }
     localizePage();

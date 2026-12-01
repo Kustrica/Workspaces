@@ -1,903 +1,958 @@
 {
-    "iconPickerIcons": { "message": "图标" },
-    "iconPickerLogos": { "message": "标志" },
-    "workspaceTabVisibility": { "message": "标签页可见性" },
-    "sharedTabGroups": { "message": "在所有工作区显示标签页组" },
-    "sharedPinnedTabs": { "message": "在所有工作区显示固定标签页" },
-    "iconPickerAll": {
-        "message": "全部"
-    },
-    "iconPickerMore": {
-        "message": "显示更多"
-    },
-    "iconPickerLicenses": {
-        "message": "图标许可证"
-    },
-    "actionRedone": {
-        "message": "已重做"
-    },
-    "actionUndone": {
-        "message": "已撤销"
-    },
-    "addWorkspace": {
-        "message": "添加工作区"
-    },
-    "allTabs": {
-        "message": "所有标签页"
-    },
-    "cancel": {
-        "message": "取消"
-    },
-    "clearLogs": {
-        "message": "清除历史"
-    },
-    "clearLogsConfirm": {
-        "message": "清除所有历史？"
-    },
-    "clearStorageBtn": {
-        "message": "清除数据"
-    },
-    "clearStorageConfirm": {
-        "message": "你确定吗？这将重置设置。所有标签页将移动到一个工作区，不会关闭任何标签页。"
-    },
-    "clearStorageSuccess": {
-        "message": "已重置"
-    },
-    "closeTabsOnly": {
-        "message": "仅关闭标签页"
-    },
-    "confirmMoveDelete": {
-        "message": "移动并删除"
-    },
-    "copied": {
-        "message": "已复制"
-    },
-    "copyUrls": {
-        "message": "复制所有 URL"
-    },
-    "create": {
-        "message": "创建"
-    },
-    "createDefaultsBtn": {
-        "message": "创建默认"
-    },
-    "customIcons": {
-        "message": "自定义图标"
-    },
-    "dangerZone": {
-        "message": "危险区域"
-    },
-    "dangerZoneWarning": {
-        "message": "警告：不可逆。"
-    },
-    "dataManagementDesc": {
-        "message": "备份和恢复工作区和标签页。"
-    },
-    "dataManagementTitle": {
-        "message": "数据管理"
-    },
-    "defaultWsCooking": {
-        "message": "烹饪"
-    },
-    "defaultWsMain": {
-        "message": "主页"
-    },
-    "defaultWsMusic": {
-        "message": "音乐"
-    },
-    "defaultWsStudy": {
-        "message": "学习"
-    },
-    "defaultWsWork": {
-        "message": "工作"
-    },
-    "deleteConfirm": {
-        "message": "删除工作区 \"$NAME$\" 并关闭标签页？",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteMoveConfirm": {
-        "message": "移动标签页并删除 \"$NAME$\"？",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteWs": {
-        "message": "删除工作区"
-    },
-    "emptyStateText": {
-        "message": "无工作区"
-    },
-    "exportBtn": {
-        "message": "导出"
-    },
-    "exportSuccess": {
-        "message": "导出成功！"
-    },
-    "extName": {
-        "message": "Workspaces"
-    },
-    "extensionDescription": {
-        "message": "管理标签页工作区。"
-    },
-    "extensionName": {
-        "message": "Workspaces"
-    },
-    "hideActions": {
-        "message": "隐藏操作"
-    },
-    "icon": {
-        "message": "图标"
-    },
-    "importBtn": {
-        "message": "导入"
-    },
-    "importConfirm": {
-        "message": "这将覆盖当前工作区。继续？"
-    },
-    "importMerge": {
-        "message": "添加到当前"
-    },
-    "importNoTabs": {
-        "message": "仅工作区（无标签页）"
-    },
-    "importOptionsDesc": {
-        "message": "导入方式："
-    },
-    "importOptionsTitle": {
-        "message": "导入选项"
-    },
-    "importReplace": {
-        "message": "替换"
-    },
-    "importSuccess": {
-        "message": "导入成功！"
-    },
-    "importWarning": {
-        "message": "在选项卡恢复期间，请不要在浏览器中执行任何操作，以免出现问题。"
-    },
-    "justDelete": {
-        "message": "删除并关闭"
-    },
-    "logCreated": {
-        "message": "已创建"
-    },
-    "logDeleted": {
-        "message": "已删除"
-    },
-    "logDetailsCreated": {
-        "message": "\"$1\""
-    },
-    "logDetailsDeleted": {
-        "message": "\"$1\""
-    },
-    "logDetailsMoved": {
-        "message": "$1 从 \"$2\" 到 \"$3\""
-    },
-    "logDetailsRenamed": {
-        "message": "\"$1\" 改为 \"$2\""
-    },
-    "logDetailsReset": {
-        "message": "已重置"
-    },
-    "logMoved": {
-        "message": "已移动"
-    },
-    "logRenamed": {
-        "message": "已重命名"
-    },
-    "logsTitle": {
-        "message": "历史记录"
-    },
-    "manageWsDesc": {
-        "message": "操作 \"$NAME$\"：",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "manageWsTitle": {
-        "message": "管理工作区"
-    },
-    "moveAll": {
-        "message": "全部移动"
-    },
-    "moveAllTitle": {
-        "message": "全部移动至："
-    },
-    "moveAndDelete": {
-        "message": "移动并删除"
-    },
-    "moveTab": {
-        "message": "移动标签页至"
-    },
-    "moveTabs": {
-        "message": "移动 $COUNT$ 个标签页至",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "movedTabs": {
-        "message": "已移动 $COUNT$ 个标签页至 $TARGET$。",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            },
-            "target": {
-                "content": "$2"
-            }
-        }
-    },
-    "name": {
-        "message": "名称"
-    },
-    "no": {
-        "message": "否"
-    },
-    "noLogs": {
-        "message": "无记录"
-    },
-    "noOtherWorkspaces": {
-        "message": "无其他工作区。"
-    },
-    "onboardingSkip": {
-        "message": "跳过"
-    },
-    "onboardingText": {
-        "message": "为了安全起见，让我们导出所有的标签页和工作区。"
-    },
-    "onboardingTitle": {
-        "message": "安全"
-    },
-    "redoAction": {
-        "message": "重做？"
-    },
-    "renameWs": {
-        "message": "重命名"
-    },
-    "resetConfirmBtn": {
-        "message": "重置工作区"
-    },
-    "resetConfirmText": {
-        "message": "重置所有工作区，您当前的标签页将保留。"
-    },
-    "resetConfirmTitle": {
-        "message": "重置所有工作区？"
-    },
-    "resetDefault": {
-        "message": "重置"
-    },
-    "resetWorkspaces": {
-        "message": "重置工作区"
-    },
-    "searchEmoji": {
-        "message": "搜索表情..."
-    },
-    "noEmojiFound": {
-        "message": "未找到匹配的表情"
-    },
-    "selectEmoji": {
-        "message": "选择图标"
-    },
-    "settingsTitle": {
-        "message": "设置"
-    },
-    "shortcutHint": {
-        "message": "点击并按键。"
-    },
-    "shortcutUpdateError": {
-        "message": "更新失败。"
-    },
-    "shortcutUpdateSuccess": {
-        "message": "快捷键已更新！"
-    },
-    "shortcutsTitle": {
-        "message": "快捷键"
-    },
-    "showActions": {
-        "message": "显示操作"
-    },
-    "showTabCounts": {
-        "message": "显示标签页数量"
-    },
-    "showAllTabs": {
-        "message": "显示所有"
-    },
-    "showLogs": {
-        "message": "显示日志"
-    },
-    "sidebarToggle": {
-        "message": "打开侧边栏："
-    },
-    "supportBoosty": {
-        "message": "支持 Boosty"
-    },
-    "supportKofi": {
-        "message": "支持 Ko-fi"
-    },
-    "supportPatreon": {
-        "message": "支持 Patreon"
-    },
-    "switchToDarkTheme": {
-        "message": "深色模式"
-    },
-    "switchToLightTheme": {
-        "message": "浅色模式"
-    },
-    "tabsClosed": {
-        "message": "标签页已关闭"
-    },
-    "toggleTheme": {
-        "message": "切换主题"
-    },
-    "tourFinish": {
-        "message": "开始"
-    },
-    "tourNext": {
-        "message": "下一步"
-    },
-    "tourPrev": {
-        "message": "上一步"
-    },
-    "tourSkip": {
-        "message": "跳过"
-    },
-    "tourStep1Text": {
-        "message": "按任务分离标签页。保持浏览器整洁。"
-    },
-    "tourStep1Title": {
-        "message": "工作区"
-    },
-    "tourStep2Text": {
-        "message": "一键切换工作区。标签页会自动保存。"
-    },
-    "tourStep2Title": {
-        "message": "切换"
-    },
-    "tourStep3Text": {
-        "message": "右键点击移动标签页。点击 '+' 创建工作区。"
-    },
-    "tourStep3Title": {
-        "message": "管理"
-    },
-    "undoAction": {
-        "message": "撤销？"
-    },
-    "undoFailed": {
-        "message": "失败"
-    },
-    "workspaceDefaultName": {
-        "message": "工作区"
-    },
-    "workspaceSwitching": {
-        "message": "工作区："
-    },
-    "shortcutOpenWorkspace": {
-        "message": "打开工作区 $1："
-    },
-    "cmdOpenSidebar": {
-        "message": "打开侧边栏"
-    },
-    "cmdOpenWorkspace1": {
-        "message": "打开工作区 1"
-    },
-    "cmdOpenWorkspace2": {
-        "message": "打开工作区 2"
-    },
-    "cmdOpenWorkspace3": {
-        "message": "打开工作区 3"
-    },
-    "cmdOpenWorkspace4": {
-        "message": "打开工作区 4"
-    },
-    "cmdOpenWorkspace5": {
-        "message": "打开工作区 5"
-    },
-    "cmdOpenWorkspace6": {
-        "message": "打开工作区 6"
-    },
-    "cmdOpenWorkspace7": {
-        "message": "打开工作区 7"
-    },
-    "cmdOpenWorkspace8": {
-        "message": "打开工作区 8"
-    },
-    "cmdOpenWorkspace9": {
-        "message": "打开工作区 9"
-    },
-    "yes": {
-        "message": "是"
-    },
-    "autoBackupTitle": {
-        "message": "自动备份"
-    },
-    "autoBackupDesc": {
-        "message": "配置自动备份以防止数据丢失。"
-    },
-    "backupOnStartupLabel": {
-        "message": "启动时备份"
-    },
-    "autoBackupFrequencyLabel": {
-        "message": "频率:"
-    },
-    "autoBackupDisabled": {
-        "message": "已禁用"
-    },
-    "autoBackup5m": {
-        "message": "5 分钟"
-    },
-    "autoBackup15m": {
-        "message": "15 分钟"
-    },
-    "autoBackup30m": {
-        "message": "30 分钟"
-    },
-    "autoBackup1h": {
-        "message": "1小时"
-    },
-    "autoBackup3h": {
-        "message": "3小时"
-    },
-    "autoBackup6h": {
-        "message": "6小时"
-    },
-    "autoBackup8h": {
-        "message": "8小时"
-    },
-    "autoBackup12h": {
-        "message": "12小时"
-    },
-    "autoBackup1d": {
-        "message": "1天"
-    },
-    "autoBackup3d": {
-        "message": "3天"
-    },
-    "autoBackup1w": {
-        "message": "1周"
-    },
-    "importSourceTitle": {
-        "message": "选择导入源"
-    },
-    "importSourceDesc": {
-        "message": "您想从哪里导入？"
-    },
-    "importFromFile": {
-        "message": "从文件导入 (.json)"
-    },
-    "importFromAutoBackups": {
-        "message": "从自动备份导入"
-    },
-    "selectBackupTitle": {
-        "message": "选择自动备份"
-    },
-    "restoreBtn": {
-        "message": "恢复"
-    },
-    "noBackupsFound": {
-        "message": "未找到备份"
-    },
-    "downloadBackup": {
-        "message": "下载"
-    },
-    "deleteBackup": {
-        "message": "删除"
-    },
-    "clearAllBackups": {
-        "message": "全部清除"
-    },
-    "maxBackupsLabel": {
-        "message": "最大自动备份数:"
-    },
-    "backupSizeKB": {
-        "message": "KB"
-    },
-    "createBackupNow": {
-        "message": "立即创建备份",
-        "description": "createBackupNow"
-    },
-    "clearBackupsConfirm": {
-        "message": "您确定要删除所有自动备份吗？",
-        "description": "clearBackupsConfirm"
-    },
-    "wsCount": {
-        "message": "工作区",
-        "description": "wsCount"
-    },
-    "tabsCount": {
-        "message": "标签页",
-        "description": "tabsCount"
-    },
-    "currentBackups": {
-        "message": "当前备份",
-        "description": "currentBackups"
-    },
-    "totalSize": {
-        "message": "总大小",
-        "description": "totalSize"
-    },
-    "nextBackup": {
-        "message": "下次备份:",
-        "description": "nextBackup"
-    },
-    "oldestBackup": {
-        "message": "最旧的:",
-        "description": "oldestBackup"
-    },
-    "na": {
-        "message": "无",
-        "description": "na"
-    },
-    "disabled": {
-        "message": "已禁用",
-        "description": "disabled"
-    },
-    "maxStorageLabel": {
-        "message": "最大存储限制 (MB):",
-        "description": "maxStorageLabel"
-    },
-    "creatingBackup": {
-        "message": "正在创建备份...",
-        "description": "creatingBackup"
-    },
-    "restoringTabs": {
-        "message": "正在恢复标签页...",
-        "description": "restoringTabs"
-    },
-    "ok": {
-        "message": "确定"
-    },
-    "pleaseWaitRestoring": {
-        "message": "请稍候，这可能需要一点时间..."
-    },
-    "importWarningTitle": {
-        "message": "警告"
-    },
-    "statusSaved": {
-        "message": "语言已更新。正在重新加载..."
-    },
-    "resetCloseTabsBtn": {
-        "message": "重置和关闭选项卡",
-        "description": "Button to reset workspaces and close all tabs"
-    },
-    "areYouSureReset": {
-        "message": "您确定要重置所有工作区吗？您的标签将被保留。",
-        "description": "Confirmation message before resetting workspaces"
-    },
-    "areYouSureResetClose": {
-        "message": "您确定要重置所有工作区并关闭所有选项卡吗？",
-        "description": "Confirmation message before resetting and closing tabs"
-    },
-    "safeModeAllTabs": {
-        "message": "安全回退：全部标签页"
-    },
-    "crashRecovery": {
-        "message": "窗口关闭后已恢复标签页"
-    },
-    "syncTitle": {
-        "message": "Firefox Sync"
-    },
-    "syncDesc": {
-        "message": "工作区和标签页会在您的设备之间自动同步，无需手动操作。"
-    },
-    "syncToggleLabel": {
-        "message": "同步工作区和标签页"
-    },
-    "syncHelperText": {
-        "message": "请在每台设备上登录同一个 Mozilla 账户，并确认已启用附加组件同步。如需立即同步，请打开右上角的 Firefox 账户菜单 → 同步 → 立即同步。"
-    },
-    "syncDesktopOnlyNote": {
-        "message": "附加组件同步适用于桌面版 Firefox。"
-    },
-    "syncStatusOn": {
-        "message": "同步已开启"
-    },
-    "syncStatusOff": {
-        "message": "同步已关闭"
-    },
-    "syncStatusSyncing": {
-        "message": "正在同步..."
-    },
-    "syncNever": {
-        "message": "从未"
-    },
-    "syncQuotaLabel": {
-        "message": "配额："
-    },
-    "syncQuotaValue": {
-        "message": "$1 KB / 共 $2 KB"
-    },
-    "syncEnabledToast": {
-        "message": "已开启同步"
-    },
-    "syncDisabledToast": {
-        "message": "已关闭同步"
-    },
-    "syncDisableConfirm": {
-        "message": "要关闭同步吗？你的工作区仍会保留在本设备上。"
-    },
-    "syncSuccess": {
-        "message": "同步完成"
-    },
-    "syncFailed": {
-        "message": "同步失败"
-    },
-    "syncErrorQuota": {
-        "message": "压缩后的数据超过 Firefox Sync 的 100 KB 限制。请减少标签页或导出为 JSON。"
-    },
-    "syncErrorNotSignedIn": {
-        "message": "请登录 Firefox 账户，并在 Firefox Sync 设置中启用“附加组件”。"
-    },
-    "syncErrorGeneric": {
-        "message": "无法同步，请稍后重试。"
-    },
-    "syncConflictTitle": {
-        "message": "同步冲突"
-    },
-    "syncConflictDesc": {
-        "message": "本设备的数据与已同步的副本不同。请选择要保留的内容："
-    },
-    "syncLocalSummary": {
-        "message": "本设备：$1 个工作区，$2 个标签页"
-    },
-    "syncRemoteSummary": {
-        "message": "已同步副本：$1 个工作区，$2 个标签页"
-    },
-    "syncUseRemote": {
-        "message": "使用已同步副本"
-    },
-    "syncUseRemoteDesc": {
-        "message": "替换本设备上的工作区和标签页"
-    },
-    "syncUseLocal": {
-        "message": "以此设备为源"
-    },
-    "syncUseLocalDesc": {
-        "message": "上传此设备并覆盖已同步的副本"
-    },
-    "syncMerge": {
-        "message": "合并两者"
-    },
-    "syncMergeDesc": {
-        "message": "保留此处已打开的标签页，并从副本添加工作区和标签页。同名会合并为一个工作区。"
-    },
-    "syncApplying": {
-        "message": "正在应用已同步的数据..."
-    },
-    "syncApplyWarning": {
-        "message": "标签页恢复期间，请不要在浏览器中进行任何操作。"
-    },
-    "logSyncApplied": {
-        "message": "已应用同步"
-    },
-    "logDetailsSyncApplied": {
-        "message": "来自同步：$1 个工作区，$2 个标签页"
-    },
-    "syncJoinHint": {
-        "message": "在新设备上，请在扩展中打开 Sync。"
-    },
-    "syncJoinTitle": {
-        "message": "加入 Firefox Sync"
-    },
-    "syncJoinDesc": {
-        "message": "已有同步副本。请在此设备上选择一次。之后会自动同步，不再弹出提示。"
-    },
-    "syncPrefTheme": {
-        "message": "同步主题"
-    },
-    "syncPrefLanguage": {
-        "message": "同步界面语言"
-    },
-    "syncPrefSidebar": {
-        "message": "同步侧边栏"
-    },
-    "syncPrefLogs": {
-        "message": "同步操作历史"
-    },
-    "syncInfoStatus": {
-        "message": "状态"
-    },
-    "syncWaitingFirefox": {
-        "message": "已保存到 Sync。Firefox 会传到其他设备（通常几分钟，或在 Firefox 中使用“立即同步”）。"
-    },
-    "syncNotJoinedHint": {
-        "message": "此设备尚未加入同步圈。按“立即同步”以加入或创建首份副本。"
-    },
-    "syncDevicesTitle": {
-        "message": "同步中的设备"
-    },
-    "syncDevicesEmpty": {
-        "message": "尚未注册设备。"
-    },
-    "syncThisDevice": {
-        "message": "此设备"
-    },
-    "syncDeviceSynced": {
-        "message": "已同步"
-    },
-    "syncDevicePendingLeave": {
-        "message": "正在断开：等待设备联网"
-    },
-    "syncDevicePendingJoin": {
-        "message": "正在加入"
-    },
-    "syncDeviceLeft": {
-        "message": "未同步"
-    },
-    "syncLeaveDevice": {
-        "message": "断开"
-    },
-    "syncLeaveConfirm": {
-        "message": "请求此设备离开？设备再次上线后将关闭 Sync。"
-    },
-    "syncForceRemove": {
-        "message": "立即移除"
-    },
-    "syncForceRemoveConfirm": {
-        "message": "不等待该设备，直接将“$1”从列表中移除吗？适用于设备丢失、已重置或不再使用的情况。不会删除任何内容。如果它以后再次联网，该设备上的同步会自动关闭。要重新连接，请在该设备的 Workspaces 设置中开启“同步工作区和标签页”。"
-    },
-    "syncForgetDevice": {
-        "message": "从列表中移除"
-    },
-    "syncForgetConfirm": {
-        "message": "要将“$1”从此列表中移除吗？该设备上的同步已关闭，不会删除任何内容。如果在该设备上重新开启同步，它会再次出现在这里。"
-    },
-    "syncBannerJoin": {
-        "message": "此设备需要加入 Sync。打开选项并选择替换或合并。"
-    },
-    "syncOpenOptions": {
-        "message": "打开选项"
-    },
-    "syncPrefUi": {
-        "message": "同步界面设置"
-    },
-    "syncLiveReceived": {
-        "message": "正在接收更改…"
-    },
-    "syncToastQueued": {
-        "message": "已发送 — 等待 Firefox 传输"
-    },
-    "syncToastPulled": {
-        "message": "已接收更改"
-    },
-    "syncLeaveConfirmSelf": {
-        "message": "要在此设备上关闭同步吗？工作区和标签页会保留在这里，其他设备会继续同步。要重新同步，请在此页面开启“同步工作区和标签页”。"
-    },
-    "syncLeaveConfirmOther": {
-        "message": "要将“$1”断开同步吗？不会删除任何内容。该设备下次联网运行 Firefox 时会关闭同步，它的工作区和标签页仍保留在该设备上。要重新连接，请在该设备的 Workspaces 设置中开启“同步工作区和标签页”。"
-    },
-    "syncDevicesHint": {
-        "message": "断开设备只会关闭该设备上的同步：不会删除任何内容，其他设备会继续同步。要重新连接设备，请在该设备的 Workspaces 设置中开启“同步工作区和标签页”。"
-    },
-    "syncApplyingTitle": {
-        "message": "同步：正在打开标签页…"
-    },
-    "syncApplyPromptTitle": {
-        "message": "首次同步"
-    },
-    "syncApplyPromptDesc": {
-        "message": "此 Firefox 账户已有工作区和标签页。现在同步到此设备？标签很多时可能需要几分钟。确认一次后，之后会自动同步，不再询问。"
-    },
-    "syncApplyCounts": {
-        "message": "将打开标签页：$1 · 将关闭：$2"
-    },
-    "syncApplyYes": {
-        "message": "立即同步"
-    },
-    "syncApplyLater": {
-        "message": "稍后"
-    },
-    "syncApplyDisable": {
-        "message": "关闭同步"
-    },
-    "syncApplySnoozed": {
-        "message": "已推迟。我们将在 10 分钟后再次询问首次同步。"
-    },
-    "syncBannerApply": {
-        "message": "首次同步待确认：打开选项以接受、稍后或关闭 Sync。"
-    },
-    "syncRunawayError": {
-        "message": "同步已停止：相同的标签页被反复打开。请检查数据，然后在设置中重新开启同步。"
-    },
-    "syncBreathColorLabel": {
-        "message": "同步呼吸颜色"
-    },
-    "syncBreathColorHint": {
-        "message": "仅在同步打开或关闭标签页时亮起。"
-    },
-    "syncBreathOrange": {
-        "message": "橙色"
-    },
-    "syncBreathAmber": {
-        "message": "琥珀"
-    },
-    "syncBreathMint": {
-        "message": "薄荷"
-    },
-    "syncBreathSky": {
-        "message": "天蓝"
-    },
-    "syncBreathRose": {
-        "message": "玫瑰"
-    },
-    "syncToastTitle": {
-        "message": "已同步"
-    },
-    "syncToastQuietTitle": {
-        "message": "同步"
-    },
-    "syncToastQuiet": {
-        "message": "已是最新"
-    },
-    "syncToastChanged": {
-        "message": "工作区已更新"
-    },
-    "syncToastCounts": {
-        "message": "打开 +$1 · 关闭 −$2"
-    },
-    "syncToastWorking": {
-        "message": "正在同步…"
-    },
-    "syncToastWorkingHint": {
-        "message": "正在更新标签页 — 请稍候"
-    },
-    "syncToastDismissHint": {
-        "message": "点击关闭"
-    },
-    "syncBreathEnabled": {
-        "message": "同步呼吸灯"
-    },
-    "syncRawSize": {
-        "message": "压缩前"
-    },
-    "syncPackedSize": {
-        "message": "存储数据"
-    },
-    "syncCompression": {
-        "message": "体积缩减"
-    },
-    "syncStorageRecords": {
-        "message": "$1 个标签页 · $2 个工作区 · $3 条删除记录"
-    },
-    "syncStorageWaiting": {
-        "message": "Firefox 正在传输数据，暂时无法统计标签页和删除记录"
-    },
-    "syncLastPrepared": {
-        "message": "上次在本机准备副本"
-    },
-    "syncProgressOpening": {
-        "message": "正在打开标签页"
-    },
-    "syncProgressClosing": {
-        "message": "正在关闭标签页"
-    },
-    "syncProgressFinishing": {
-        "message": "正在完成标签页更改"
-    },
-    "syncProgressComplete": {
-        "message": "标签页更改已完成"
-    },
-    "syncProgressFailed": {
-        "message": "部分标签页更改未能应用"
-    },
-    "syncProgressCounts": {
-        "message": "已完成 $1/$2 · 剩余 $3"
-    },
-    "syncDeviceAdded": {
-        "message": "已加入同步"
-    },
-    "syncDeviceLastUpdate": {
-        "message": "从此设备收到的最近更新"
-    },
-    "moveTabGroup": {
-        "message": "将标签页组移至工作区"
+  "iconPickerIcons": {
+    "message": "图标"
+  },
+  "iconPickerLogos": {
+    "message": "标志"
+  },
+  "workspaceTabVisibility": {
+    "message": "标签页可见性"
+  },
+  "sharedTabGroups": {
+    "message": "在所有工作区显示标签页组"
+  },
+  "sharedPinnedTabs": {
+    "message": "在所有工作区显示固定标签页"
+  },
+  "iconPickerAll": {
+    "message": "全部"
+  },
+  "iconPickerMore": {
+    "message": "显示更多"
+  },
+  "iconPickerLicenses": {
+    "message": "图标许可证"
+  },
+  "actionRedone": {
+    "message": "已重做"
+  },
+  "actionUndone": {
+    "message": "已撤销"
+  },
+  "addWorkspace": {
+    "message": "添加工作区"
+  },
+  "allTabs": {
+    "message": "所有标签页"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "clearLogs": {
+    "message": "清除历史"
+  },
+  "clearLogsConfirm": {
+    "message": "清除所有历史？"
+  },
+  "clearStorageBtn": {
+    "message": "清除数据"
+  },
+  "clearStorageConfirm": {
+    "message": "你确定吗？这将重置设置。所有标签页将移动到一个工作区，不会关闭任何标签页。"
+  },
+  "clearStorageSuccess": {
+    "message": "已重置"
+  },
+  "closeTabsOnly": {
+    "message": "仅关闭标签页"
+  },
+  "confirmMoveDelete": {
+    "message": "移动并删除"
+  },
+  "copied": {
+    "message": "已复制"
+  },
+  "copyUrls": {
+    "message": "复制所有 URL"
+  },
+  "create": {
+    "message": "创建"
+  },
+  "createDefaultsBtn": {
+    "message": "创建默认"
+  },
+  "customIcons": {
+    "message": "自定义图标"
+  },
+  "dangerZone": {
+    "message": "危险区域"
+  },
+  "dangerZoneWarning": {
+    "message": "警告：不可逆。"
+  },
+  "dataManagementDesc": {
+    "message": "备份和恢复工作区和标签页。"
+  },
+  "dataManagementTitle": {
+    "message": "数据管理"
+  },
+  "defaultWsCooking": {
+    "message": "烹饪"
+  },
+  "defaultWsMain": {
+    "message": "主页"
+  },
+  "defaultWsMusic": {
+    "message": "音乐"
+  },
+  "defaultWsStudy": {
+    "message": "学习"
+  },
+  "defaultWsWork": {
+    "message": "工作"
+  },
+  "deleteConfirm": {
+    "message": "删除工作区 \"$NAME$\" 并关闭标签页？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
     }
+  },
+  "deleteMoveConfirm": {
+    "message": "移动标签页并删除 \"$NAME$\"？",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteWs": {
+    "message": "删除工作区"
+  },
+  "emptyStateText": {
+    "message": "无工作区"
+  },
+  "exportBtn": {
+    "message": "导出"
+  },
+  "exportSuccess": {
+    "message": "导出成功！"
+  },
+  "extName": {
+    "message": "Workspaces"
+  },
+  "extensionDescription": {
+    "message": "管理标签页工作区。"
+  },
+  "extensionName": {
+    "message": "Workspaces"
+  },
+  "hideActions": {
+    "message": "隐藏操作"
+  },
+  "icon": {
+    "message": "图标"
+  },
+  "importBtn": {
+    "message": "导入"
+  },
+  "importConfirm": {
+    "message": "这将覆盖当前工作区。继续？"
+  },
+  "importMerge": {
+    "message": "添加到当前"
+  },
+  "importNoTabs": {
+    "message": "仅工作区（无标签页）"
+  },
+  "importOptionsDesc": {
+    "message": "导入方式："
+  },
+  "importOptionsTitle": {
+    "message": "导入选项"
+  },
+  "importReplace": {
+    "message": "替换"
+  },
+  "importSuccess": {
+    "message": "导入成功！"
+  },
+  "importWarning": {
+    "message": "在选项卡恢复期间，请不要在浏览器中执行任何操作，以免出现问题。"
+  },
+  "justDelete": {
+    "message": "删除并关闭"
+  },
+  "logCreated": {
+    "message": "已创建"
+  },
+  "logDeleted": {
+    "message": "已删除"
+  },
+  "logDetailsCreated": {
+    "message": "\"$1\""
+  },
+  "logDetailsDeleted": {
+    "message": "\"$1\""
+  },
+  "logDetailsMoved": {
+    "message": "$1 从 \"$2\" 到 \"$3\""
+  },
+  "logDetailsRenamed": {
+    "message": "\"$1\" 改为 \"$2\""
+  },
+  "logDetailsReset": {
+    "message": "已重置"
+  },
+  "logMoved": {
+    "message": "已移动"
+  },
+  "logRenamed": {
+    "message": "已重命名"
+  },
+  "logsTitle": {
+    "message": "历史记录"
+  },
+  "manageWsDesc": {
+    "message": "操作 \"$NAME$\"：",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageWsTitle": {
+    "message": "管理工作区"
+  },
+  "moveAll": {
+    "message": "全部移动"
+  },
+  "moveAllTitle": {
+    "message": "全部移动至："
+  },
+  "moveAndDelete": {
+    "message": "移动并删除"
+  },
+  "moveTab": {
+    "message": "移动标签页至"
+  },
+  "moveTabs": {
+    "message": "移动 $COUNT$ 个标签页至",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "movedTabs": {
+    "message": "已移动 $COUNT$ 个标签页至 $TARGET$。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "name": {
+    "message": "名称"
+  },
+  "no": {
+    "message": "否"
+  },
+  "noLogs": {
+    "message": "无记录"
+  },
+  "noOtherWorkspaces": {
+    "message": "无其他工作区。"
+  },
+  "onboardingSkip": {
+    "message": "跳过"
+  },
+  "onboardingText": {
+    "message": "为了安全起见，让我们导出所有的标签页和工作区。"
+  },
+  "onboardingTitle": {
+    "message": "安全"
+  },
+  "redoAction": {
+    "message": "重做？"
+  },
+  "renameWs": {
+    "message": "重命名"
+  },
+  "resetConfirmBtn": {
+    "message": "重置工作区"
+  },
+  "resetConfirmText": {
+    "message": "重置所有工作区，您当前的标签页将保留。"
+  },
+  "resetConfirmTitle": {
+    "message": "重置所有工作区？"
+  },
+  "resetDefault": {
+    "message": "重置"
+  },
+  "resetWorkspaces": {
+    "message": "重置工作区"
+  },
+  "searchEmoji": {
+    "message": "搜索表情..."
+  },
+  "noEmojiFound": {
+    "message": "未找到匹配的表情"
+  },
+  "selectEmoji": {
+    "message": "选择图标"
+  },
+  "settingsTitle": {
+    "message": "设置"
+  },
+  "shortcutHint": {
+    "message": "点击并按键。"
+  },
+  "shortcutUpdateError": {
+    "message": "更新失败。"
+  },
+  "shortcutUpdateSuccess": {
+    "message": "快捷键已更新！"
+  },
+  "shortcutsTitle": {
+    "message": "快捷键"
+  },
+  "showActions": {
+    "message": "显示操作"
+  },
+  "showTabCounts": {
+    "message": "显示标签页数量"
+  },
+  "showAllTabs": {
+    "message": "显示所有"
+  },
+  "showLogs": {
+    "message": "显示日志"
+  },
+  "sidebarToggle": {
+    "message": "打开侧边栏："
+  },
+  "supportBoosty": {
+    "message": "支持 Boosty"
+  },
+  "supportKofi": {
+    "message": "支持 Ko-fi"
+  },
+  "supportPatreon": {
+    "message": "支持 Patreon"
+  },
+  "switchToDarkTheme": {
+    "message": "深色模式"
+  },
+  "switchToLightTheme": {
+    "message": "浅色模式"
+  },
+  "tabsClosed": {
+    "message": "标签页已关闭"
+  },
+  "toggleTheme": {
+    "message": "切换主题"
+  },
+  "tourFinish": {
+    "message": "开始"
+  },
+  "tourNext": {
+    "message": "下一步"
+  },
+  "tourPrev": {
+    "message": "上一步"
+  },
+  "tourSkip": {
+    "message": "跳过"
+  },
+  "tourStep1Text": {
+    "message": "按任务分离标签页。保持浏览器整洁。"
+  },
+  "tourStep1Title": {
+    "message": "工作区"
+  },
+  "tourStep2Text": {
+    "message": "一键切换工作区。标签页会自动保存。"
+  },
+  "tourStep2Title": {
+    "message": "切换"
+  },
+  "tourStep3Text": {
+    "message": "右键点击移动标签页。点击 '+' 创建工作区。"
+  },
+  "tourStep3Title": {
+    "message": "管理"
+  },
+  "undoAction": {
+    "message": "撤销？"
+  },
+  "undoFailed": {
+    "message": "失败"
+  },
+  "workspaceDefaultName": {
+    "message": "工作区"
+  },
+  "workspaceSwitching": {
+    "message": "工作区："
+  },
+  "shortcutOpenWorkspace": {
+    "message": "打开工作区 $1："
+  },
+  "cmdOpenSidebar": {
+    "message": "打开侧边栏"
+  },
+  "cmdOpenWorkspace1": {
+    "message": "打开工作区 1"
+  },
+  "cmdOpenWorkspace2": {
+    "message": "打开工作区 2"
+  },
+  "cmdOpenWorkspace3": {
+    "message": "打开工作区 3"
+  },
+  "cmdOpenWorkspace4": {
+    "message": "打开工作区 4"
+  },
+  "cmdOpenWorkspace5": {
+    "message": "打开工作区 5"
+  },
+  "cmdOpenWorkspace6": {
+    "message": "打开工作区 6"
+  },
+  "cmdOpenWorkspace7": {
+    "message": "打开工作区 7"
+  },
+  "cmdOpenWorkspace8": {
+    "message": "打开工作区 8"
+  },
+  "cmdOpenWorkspace9": {
+    "message": "打开工作区 9"
+  },
+  "yes": {
+    "message": "是"
+  },
+  "autoBackupTitle": {
+    "message": "自动备份"
+  },
+  "autoBackupDesc": {
+    "message": "配置自动备份以防止数据丢失。"
+  },
+  "backupOnStartupLabel": {
+    "message": "启动时备份"
+  },
+  "autoBackupFrequencyLabel": {
+    "message": "频率:"
+  },
+  "autoBackupDisabled": {
+    "message": "已禁用"
+  },
+  "autoBackup5m": {
+    "message": "5 分钟"
+  },
+  "autoBackup15m": {
+    "message": "15 分钟"
+  },
+  "autoBackup30m": {
+    "message": "30 分钟"
+  },
+  "autoBackup1h": {
+    "message": "1小时"
+  },
+  "autoBackup3h": {
+    "message": "3小时"
+  },
+  "autoBackup6h": {
+    "message": "6小时"
+  },
+  "autoBackup8h": {
+    "message": "8小时"
+  },
+  "autoBackup12h": {
+    "message": "12小时"
+  },
+  "autoBackup1d": {
+    "message": "1天"
+  },
+  "autoBackup3d": {
+    "message": "3天"
+  },
+  "autoBackup1w": {
+    "message": "1周"
+  },
+  "importSourceTitle": {
+    "message": "选择导入源"
+  },
+  "importSourceDesc": {
+    "message": "您想从哪里导入？"
+  },
+  "importFromFile": {
+    "message": "从文件导入 (.json)"
+  },
+  "importFromAutoBackups": {
+    "message": "从自动备份导入"
+  },
+  "selectBackupTitle": {
+    "message": "选择自动备份"
+  },
+  "restoreBtn": {
+    "message": "恢复"
+  },
+  "noBackupsFound": {
+    "message": "未找到备份"
+  },
+  "downloadBackup": {
+    "message": "下载"
+  },
+  "deleteBackup": {
+    "message": "删除"
+  },
+  "clearAllBackups": {
+    "message": "全部清除"
+  },
+  "maxBackupsLabel": {
+    "message": "最大自动备份数:"
+  },
+  "backupSizeKB": {
+    "message": "KB"
+  },
+  "createBackupNow": {
+    "message": "立即创建备份",
+    "description": "createBackupNow"
+  },
+  "clearBackupsConfirm": {
+    "message": "您确定要删除所有自动备份吗？",
+    "description": "clearBackupsConfirm"
+  },
+  "wsCount": {
+    "message": "工作区",
+    "description": "wsCount"
+  },
+  "tabsCount": {
+    "message": "标签页",
+    "description": "tabsCount"
+  },
+  "currentBackups": {
+    "message": "当前备份",
+    "description": "currentBackups"
+  },
+  "totalSize": {
+    "message": "总大小",
+    "description": "totalSize"
+  },
+  "nextBackup": {
+    "message": "下次备份:",
+    "description": "nextBackup"
+  },
+  "oldestBackup": {
+    "message": "最旧的:",
+    "description": "oldestBackup"
+  },
+  "na": {
+    "message": "无",
+    "description": "na"
+  },
+  "disabled": {
+    "message": "已禁用",
+    "description": "disabled"
+  },
+  "maxStorageLabel": {
+    "message": "最大存储限制 (MB):",
+    "description": "maxStorageLabel"
+  },
+  "creatingBackup": {
+    "message": "正在创建备份...",
+    "description": "creatingBackup"
+  },
+  "restoringTabs": {
+    "message": "正在恢复标签页...",
+    "description": "restoringTabs"
+  },
+  "ok": {
+    "message": "确定"
+  },
+  "pleaseWaitRestoring": {
+    "message": "请稍候，这可能需要一点时间..."
+  },
+  "importWarningTitle": {
+    "message": "警告"
+  },
+  "statusSaved": {
+    "message": "语言已更新。正在重新加载..."
+  },
+  "resetCloseTabsBtn": {
+    "message": "重置和关闭选项卡",
+    "description": "Button to reset workspaces and close all tabs"
+  },
+  "areYouSureReset": {
+    "message": "您确定要重置所有工作区吗？您的标签将被保留。",
+    "description": "Confirmation message before resetting workspaces"
+  },
+  "areYouSureResetClose": {
+    "message": "您确定要重置所有工作区并关闭所有选项卡吗？",
+    "description": "Confirmation message before resetting and closing tabs"
+  },
+  "safeModeAllTabs": {
+    "message": "安全回退：全部标签页"
+  },
+  "crashRecovery": {
+    "message": "窗口关闭后已恢复标签页"
+  },
+  "syncTitle": {
+    "message": "Firefox Sync"
+  },
+  "syncDesc": {
+    "message": "工作区和标签页会在您的设备之间自动同步，无需手动操作。"
+  },
+  "syncToggleLabel": {
+    "message": "同步工作区和标签页"
+  },
+  "syncHelperText": {
+    "message": "请在每台设备上登录同一个 Mozilla 账户，并确认已启用附加组件同步。如需立即同步，请打开右上角的 Firefox 账户菜单 → 同步 → 立即同步。"
+  },
+  "syncDesktopOnlyNote": {
+    "message": "附加组件同步适用于桌面版 Firefox。"
+  },
+  "syncStatusOn": {
+    "message": "同步已开启"
+  },
+  "syncStatusOff": {
+    "message": "同步已关闭"
+  },
+  "syncStatusSyncing": {
+    "message": "正在同步..."
+  },
+  "syncNever": {
+    "message": "从未"
+  },
+  "syncQuotaLabel": {
+    "message": "配额："
+  },
+  "syncQuotaValue": {
+    "message": "$1 KB / 共 $2 KB"
+  },
+  "syncEnabledToast": {
+    "message": "已开启同步"
+  },
+  "syncDisabledToast": {
+    "message": "已关闭同步"
+  },
+  "syncDisableConfirm": {
+    "message": "要关闭同步吗？你的工作区仍会保留在本设备上。"
+  },
+  "syncSuccess": {
+    "message": "同步完成"
+  },
+  "syncFailed": {
+    "message": "同步失败"
+  },
+  "syncErrorQuota": {
+    "message": "压缩后的数据超过 Firefox Sync 的 100 KB 限制。请减少标签页或导出为 JSON。"
+  },
+  "syncErrorNotSignedIn": {
+    "message": "请登录 Firefox 账户，并在 Firefox Sync 设置中启用“附加组件”。"
+  },
+  "syncErrorGeneric": {
+    "message": "无法同步，请稍后重试。"
+  },
+  "syncConflictTitle": {
+    "message": "同步冲突"
+  },
+  "syncConflictDesc": {
+    "message": "本设备的数据与已同步的副本不同。请选择要保留的内容："
+  },
+  "syncLocalSummary": {
+    "message": "本设备：$1 个工作区，$2 个标签页"
+  },
+  "syncRemoteSummary": {
+    "message": "已同步副本：$1 个工作区，$2 个标签页"
+  },
+  "syncUseRemote": {
+    "message": "使用已同步副本"
+  },
+  "syncUseRemoteDesc": {
+    "message": "替换本设备上的工作区和标签页"
+  },
+  "syncUseLocal": {
+    "message": "以此设备为源"
+  },
+  "syncUseLocalDesc": {
+    "message": "上传此设备并覆盖已同步的副本"
+  },
+  "syncMerge": {
+    "message": "合并两者"
+  },
+  "syncMergeDesc": {
+    "message": "保留此处已打开的标签页，并从副本添加工作区和标签页。同名会合并为一个工作区。"
+  },
+  "syncApplying": {
+    "message": "正在应用已同步的数据..."
+  },
+  "syncApplyWarning": {
+    "message": "标签页恢复期间，请不要在浏览器中进行任何操作。"
+  },
+  "logSyncApplied": {
+    "message": "已应用同步"
+  },
+  "logDetailsSyncApplied": {
+    "message": "来自同步：$1 个工作区，$2 个标签页"
+  },
+  "syncJoinHint": {
+    "message": "在新设备上，请在扩展中打开 Sync。"
+  },
+  "syncJoinTitle": {
+    "message": "加入 Firefox Sync"
+  },
+  "syncJoinDesc": {
+    "message": "已有同步副本。请在此设备上选择一次。之后会自动同步，不再弹出提示。"
+  },
+  "syncPrefTheme": {
+    "message": "同步主题"
+  },
+  "syncPrefLanguage": {
+    "message": "同步界面语言"
+  },
+  "syncPrefSidebar": {
+    "message": "同步侧边栏"
+  },
+  "syncPrefLogs": {
+    "message": "同步操作历史"
+  },
+  "syncInfoStatus": {
+    "message": "状态"
+  },
+  "syncWaitingFirefox": {
+    "message": "已保存到 Sync。Firefox 会传到其他设备（通常几分钟，或在 Firefox 中使用“立即同步”）。"
+  },
+  "syncNotJoinedHint": {
+    "message": "此设备尚未加入同步圈。按“立即同步”以加入或创建首份副本。"
+  },
+  "syncDevicesTitle": {
+    "message": "同步中的设备"
+  },
+  "syncDevicesEmpty": {
+    "message": "尚未注册设备。"
+  },
+  "syncThisDevice": {
+    "message": "此设备"
+  },
+  "syncDeviceSynced": {
+    "message": "已同步"
+  },
+  "syncDevicePendingLeave": {
+    "message": "正在断开：等待设备联网"
+  },
+  "syncDevicePendingJoin": {
+    "message": "正在加入"
+  },
+  "syncDeviceLeft": {
+    "message": "未同步"
+  },
+  "syncLeaveDevice": {
+    "message": "断开"
+  },
+  "syncLeaveConfirm": {
+    "message": "请求此设备离开？设备再次上线后将关闭 Sync。"
+  },
+  "syncForceRemove": {
+    "message": "立即移除"
+  },
+  "syncForceRemoveConfirm": {
+    "message": "不等待该设备，直接将“$1”从列表中移除吗？适用于设备丢失、已重置或不再使用的情况。不会删除任何内容。如果它以后再次联网，该设备上的同步会自动关闭。要重新连接，请在该设备的 Workspaces 设置中开启“同步工作区和标签页”。"
+  },
+  "syncForgetDevice": {
+    "message": "从列表中移除"
+  },
+  "syncForgetConfirm": {
+    "message": "要将“$1”从此列表中移除吗？该设备上的同步已关闭，不会删除任何内容。如果在该设备上重新开启同步，它会再次出现在这里。"
+  },
+  "syncBannerJoin": {
+    "message": "此设备需要加入 Sync。打开选项并选择替换或合并。"
+  },
+  "syncOpenOptions": {
+    "message": "打开选项"
+  },
+  "syncPrefUi": {
+    "message": "同步界面设置"
+  },
+  "syncLiveReceived": {
+    "message": "正在接收更改…"
+  },
+  "syncToastQueued": {
+    "message": "已发送 — 等待 Firefox 传输"
+  },
+  "syncToastPulled": {
+    "message": "已接收更改"
+  },
+  "syncLeaveConfirmSelf": {
+    "message": "要在此设备上关闭同步吗？工作区和标签页会保留在这里，其他设备会继续同步。要重新同步，请在此页面开启“同步工作区和标签页”。"
+  },
+  "syncLeaveConfirmOther": {
+    "message": "要将“$1”断开同步吗？不会删除任何内容。该设备下次联网运行 Firefox 时会关闭同步，它的工作区和标签页仍保留在该设备上。要重新连接，请在该设备的 Workspaces 设置中开启“同步工作区和标签页”。"
+  },
+  "syncDevicesHint": {
+    "message": "断开设备只会关闭该设备上的同步：不会删除任何内容，其他设备会继续同步。要重新连接设备，请在该设备的 Workspaces 设置中开启“同步工作区和标签页”。"
+  },
+  "syncApplyingTitle": {
+    "message": "同步：正在打开标签页…"
+  },
+  "syncApplyPromptTitle": {
+    "message": "首次同步"
+  },
+  "syncApplyPromptDesc": {
+    "message": "此 Firefox 账户已有工作区和标签页。现在同步到此设备？标签很多时可能需要几分钟。确认一次后，之后会自动同步，不再询问。"
+  },
+  "syncApplyCounts": {
+    "message": "将打开标签页：$1 · 将关闭：$2"
+  },
+  "syncApplyYes": {
+    "message": "立即同步"
+  },
+  "syncApplyLater": {
+    "message": "稍后"
+  },
+  "syncApplyDisable": {
+    "message": "关闭同步"
+  },
+  "syncApplySnoozed": {
+    "message": "已推迟。我们将在 10 分钟后再次询问首次同步。"
+  },
+  "syncBannerApply": {
+    "message": "首次同步待确认：打开选项以接受、稍后或关闭 Sync。"
+  },
+  "syncRunawayError": {
+    "message": "同步已停止：相同的标签页被反复打开。请检查数据，然后在设置中重新开启同步。"
+  },
+  "syncBreathColorLabel": {
+    "message": "同步呼吸颜色"
+  },
+  "syncBreathColorHint": {
+    "message": "仅在同步打开或关闭标签页时亮起。"
+  },
+  "syncBreathOrange": {
+    "message": "橙色"
+  },
+  "syncBreathAmber": {
+    "message": "琥珀"
+  },
+  "syncBreathMint": {
+    "message": "薄荷"
+  },
+  "syncBreathSky": {
+    "message": "天蓝"
+  },
+  "syncBreathRose": {
+    "message": "玫瑰"
+  },
+  "syncToastTitle": {
+    "message": "已同步"
+  },
+  "syncToastQuietTitle": {
+    "message": "同步"
+  },
+  "syncToastQuiet": {
+    "message": "已是最新"
+  },
+  "syncToastChanged": {
+    "message": "工作区已更新"
+  },
+  "syncToastCounts": {
+    "message": "打开 +$1 · 关闭 −$2"
+  },
+  "syncToastWorking": {
+    "message": "正在同步…"
+  },
+  "syncToastWorkingHint": {
+    "message": "正在更新标签页 — 请稍候"
+  },
+  "syncToastDismissHint": {
+    "message": "点击关闭"
+  },
+  "syncBreathEnabled": {
+    "message": "同步呼吸灯"
+  },
+  "syncRawSize": {
+    "message": "压缩前"
+  },
+  "syncPackedSize": {
+    "message": "存储数据"
+  },
+  "syncCompression": {
+    "message": "体积缩减"
+  },
+  "syncStorageRecords": {
+    "message": "$1 个标签页 · $2 个工作区 · $3 条删除记录"
+  },
+  "syncStorageWaiting": {
+    "message": "Firefox 正在传输数据，暂时无法统计标签页和删除记录"
+  },
+  "syncLastPrepared": {
+    "message": "上次在本机准备副本"
+  },
+  "syncProgressOpening": {
+    "message": "正在打开标签页"
+  },
+  "syncProgressClosing": {
+    "message": "正在关闭标签页"
+  },
+  "syncProgressFinishing": {
+    "message": "正在完成标签页更改"
+  },
+  "syncProgressComplete": {
+    "message": "标签页更改已完成"
+  },
+  "syncProgressFailed": {
+    "message": "部分标签页更改未能应用"
+  },
+  "syncProgressCounts": {
+    "message": "已完成 $1/$2 · 剩余 $3"
+  },
+  "syncDeviceAdded": {
+    "message": "已加入同步"
+  },
+  "syncDeviceLastUpdate": {
+    "message": "从此设备收到的最近更新"
+  },
+  "moveTabGroup": {
+    "message": "将标签页组移至工作区"
+  },
+  "reviewBannerTitle": {
+    "message": "喜欢 Workspaces 吗？"
+  },
+  "reviewBannerDesc": {
+    "message": "欢迎在 Firefox Add-ons 上留下评价，这能大大帮助扩展的持续改进。"
+  },
+  "reviewBannerButton": {
+    "message": "撰写评价"
+  },
+  "moveTabsShortcutLabel": {
+    "message": "发送标签页到工作区："
+  },
+  "moveTabsShortcutHint": {
+    "message": "将选中的标签页或当前标签页移动到对应工作区。"
+  },
+  "moveTabsFollowTarget": {
+    "message": "移动后切换到目标工作区"
+  },
+  "cmdMoveToWorkspace1": {
+    "message": "将标签页移动到工作区 1"
+  },
+  "cmdMoveToWorkspace2": {
+    "message": "将标签页移动到工作区 2"
+  },
+  "cmdMoveToWorkspace3": {
+    "message": "将标签页移动到工作区 3"
+  },
+  "cmdMoveToWorkspace4": {
+    "message": "将标签页移动到工作区 4"
+  },
+  "cmdMoveToWorkspace5": {
+    "message": "将标签页移动到工作区 5"
+  },
+  "cmdMoveToWorkspace6": {
+    "message": "将标签页移动到工作区 6"
+  },
+  "cmdMoveToWorkspace7": {
+    "message": "将标签页移动到工作区 7"
+  },
+  "cmdMoveToWorkspace8": {
+    "message": "将标签页移动到工作区 8"
+  },
+  "cmdMoveToWorkspace9": {
+    "message": "将标签页移动到工作区 9"
+  }
 }

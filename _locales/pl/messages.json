@@ -1,903 +1,958 @@
 {
-    "iconPickerIcons": { "message": "Ikony" },
-    "iconPickerLogos": { "message": "Logo" },
-    "workspaceTabVisibility": { "message": "Widoczność kart" },
-    "sharedTabGroups": { "message": "Pokazuj grupy kart we wszystkich przestrzeniach roboczych" },
-    "sharedPinnedTabs": { "message": "Pokazuj przypięte karty we wszystkich przestrzeniach roboczych" },
-    "iconPickerAll": {
-        "message": "Wszystkie"
-    },
-    "iconPickerMore": {
-        "message": "Pokaż więcej"
-    },
-    "iconPickerLicenses": {
-        "message": "Licencje ikon"
-    },
-    "actionRedone": {
-        "message": "Ponowiono"
-    },
-    "actionUndone": {
-        "message": "Cofnięto"
-    },
-    "addWorkspace": {
-        "message": "Dodaj obszar"
-    },
-    "allTabs": {
-        "message": "Wszystkie karty"
-    },
-    "cancel": {
-        "message": "Anuluj"
-    },
-    "clearLogs": {
-        "message": "Wyczyść"
-    },
-    "clearLogsConfirm": {
-        "message": "Wyczyścić wszystko?"
-    },
-    "clearStorageBtn": {
-        "message": "Wyczyść dane"
-    },
-    "clearStorageConfirm": {
-        "message": "Jesteś pewien? To zresetuje ustawienia. Wszystkie karty zostaną przeniesione do jednego obszaru roboczego, żadna nie zostanie zamknięta"
-    },
-    "clearStorageSuccess": {
-        "message": "Zresetowano"
-    },
-    "closeTabsOnly": {
-        "message": "Zamknij karty"
-    },
-    "confirmMoveDelete": {
-        "message": "Przenieś i usuń"
-    },
-    "copied": {
-        "message": "Skopiowano"
-    },
-    "copyUrls": {
-        "message": "Kopiuj URL"
-    },
-    "create": {
-        "message": "Utwórz"
-    },
-    "createDefaultsBtn": {
-        "message": "Utwórz domyślne"
-    },
-    "customIcons": {
-        "message": "Własne ikony"
-    },
-    "dangerZone": {
-        "message": "Strefa niebezpieczeństwa"
-    },
-    "dangerZoneWarning": {
-        "message": "Uwaga: Nieodwracalne"
-    },
-    "dataManagementDesc": {
-        "message": "Kopia zapasowa i przywracanie obszarów roboczych i kart"
-    },
-    "dataManagementTitle": {
-        "message": "Zarządzanie danymi"
-    },
-    "defaultWsCooking": {
-        "message": "Gotowanie"
-    },
-    "defaultWsMain": {
-        "message": "Główne"
-    },
-    "defaultWsMusic": {
-        "message": "Muzyka"
-    },
-    "defaultWsStudy": {
-        "message": "Nauka"
-    },
-    "defaultWsWork": {
-        "message": "Praca"
-    },
-    "deleteConfirm": {
-        "message": "Usunąć \"$NAME$\" i ZAMKNĄĆ karty?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteMoveConfirm": {
-        "message": "Przenieść karty i usunąć \"$NAME$\"?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteWs": {
-        "message": "Usuń obszar"
-    },
-    "emptyStateText": {
-        "message": "Brak obszarów"
-    },
-    "exportBtn": {
-        "message": "Eksportuj"
-    },
-    "exportSuccess": {
-        "message": "Wyeksportowano"
-    },
-    "extName": {
-        "message": "Workspaces"
-    },
-    "extensionDescription": {
-        "message": "Organizuj karty w obszary robocze"
-    },
-    "extensionName": {
-        "message": "Workspaces"
-    },
-    "hideActions": {
-        "message": "Ukryj akcje"
-    },
-    "icon": {
-        "message": "Ikona"
-    },
-    "importBtn": {
-        "message": "Importuj"
-    },
-    "importConfirm": {
-        "message": "Nadpisze obecne obszary. Kontynuować?"
-    },
-    "importMerge": {
-        "message": "Dodaj do obecnych"
-    },
-    "importNoTabs": {
-        "message": "Tylko obszary"
-    },
-    "importOptionsDesc": {
-        "message": "Metoda:"
-    },
-    "importOptionsTitle": {
-        "message": "Opcje importu"
-    },
-    "importReplace": {
-        "message": "Zastąp"
-    },
-    "importSuccess": {
-        "message": "Zaimportowano"
-    },
-    "importWarning": {
-        "message": "Proszę nie wykonywać żadnych działań w przeglądarce podczas przywracania kart, aby uniknąć problemów."
-    },
-    "justDelete": {
-        "message": "Usuń i zamknij"
-    },
-    "logCreated": {
-        "message": "Utworzono"
-    },
-    "logDeleted": {
-        "message": "Usunięto"
-    },
-    "logDetailsCreated": {
-        "message": "\"$1\""
-    },
-    "logDetailsDeleted": {
-        "message": "\"$1\""
-    },
-    "logDetailsMoved": {
-        "message": "$1 z \"$2\" do \"$3\""
-    },
-    "logDetailsRenamed": {
-        "message": "\"$1\" na \"$2\""
-    },
-    "logDetailsReset": {
-        "message": "Zresetowano"
-    },
-    "logMoved": {
-        "message": "Przeniesiono"
-    },
-    "logRenamed": {
-        "message": "Zmieniono nazwę"
-    },
-    "logsTitle": {
-        "message": "Historia"
-    },
-    "manageWsDesc": {
-        "message": "Akcja dla \"$NAME$\":",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "manageWsTitle": {
-        "message": "Zarządzaj"
-    },
-    "moveAll": {
-        "message": "Przenieś wszystko"
-    },
-    "moveAllTitle": {
-        "message": "Przenieś wszystko do:"
-    },
-    "moveAndDelete": {
-        "message": "Przenieś i usuń"
-    },
-    "moveTab": {
-        "message": "Przenieś kartę do"
-    },
-    "moveTabs": {
-        "message": "Przenieś $COUNT$ karty do",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "movedTabs": {
-        "message": "Przeniesiono $COUNT$ kart do $TARGET$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            },
-            "target": {
-                "content": "$2"
-            }
-        }
-    },
-    "name": {
-        "message": "Nazwa"
-    },
-    "no": {
-        "message": "Nie"
-    },
-    "noLogs": {
-        "message": "Brak historii"
-    },
-    "noOtherWorkspaces": {
-        "message": "Brak innych obszarów"
-    },
-    "onboardingSkip": {
-        "message": "Pomiń"
-    },
-    "onboardingText": {
-        "message": "Wyeksportujmy wszystkie karty i obszary robocze dla bezpieczeństwa"
-    },
-    "onboardingTitle": {
-        "message": "Bezpieczeństwo"
-    },
-    "redoAction": {
-        "message": "Ponowić?"
-    },
-    "renameWs": {
-        "message": "Zmień nazwę"
-    },
-    "resetConfirmBtn": {
-        "message": "Zresetuj obszar"
-    },
-    "resetConfirmText": {
-        "message": "Zresetuj wszystkie przestrzenie, twoje obecne karty pozostaną."
-    },
-    "resetConfirmTitle": {
-        "message": "Zresetować wszystkie przestrzenie?"
-    },
-    "resetDefault": {
-        "message": "Reset"
-    },
-    "resetWorkspaces": {
-        "message": "Resetuj obszary"
-    },
-    "searchEmoji": {
-        "message": "Szukaj emoji..."
-    },
-    "noEmojiFound": {
-        "message": "Brak pasujących emoji"
-    },
-    "selectEmoji": {
-        "message": "Wybierz ikonę"
-    },
-    "settingsTitle": {
-        "message": "Ustawienia"
-    },
-    "shortcutHint": {
-        "message": "Naciśnij klawisze"
-    },
-    "shortcutUpdateError": {
-        "message": "Błąd"
-    },
-    "shortcutUpdateSuccess": {
-        "message": "Zaktualizowano"
-    },
-    "shortcutsTitle": {
-        "message": "Skróty"
-    },
-    "showActions": {
-        "message": "Pokaż akcje"
-    },
-    "showTabCounts": {
-        "message": "Pokaż liczbę kart"
-    },
-    "showAllTabs": {
-        "message": "Pokaż wszystkie"
-    },
-    "showLogs": {
-        "message": "Pokaż historię"
-    },
-    "sidebarToggle": {
-        "message": "Otwórz panel boczny:"
-    },
-    "supportBoosty": {
-        "message": "Wesprzyj na Boosty"
-    },
-    "supportKofi": {
-        "message": "Wesprzyj na Ko-fi"
-    },
-    "supportPatreon": {
-        "message": "Wesprzyj na Patreon"
-    },
-    "switchToDarkTheme": {
-        "message": "Ciemny motyw"
-    },
-    "switchToLightTheme": {
-        "message": "Jasny motyw"
-    },
-    "tabsClosed": {
-        "message": "Zamknięto"
-    },
-    "toggleTheme": {
-        "message": "Zmień motyw"
-    },
-    "tourFinish": {
-        "message": "Start"
-    },
-    "tourNext": {
-        "message": "Dalej"
-    },
-    "tourPrev": {
-        "message": "Wstecz"
-    },
-    "tourSkip": {
-        "message": "Pomiń"
-    },
-    "tourStep1Text": {
-        "message": "Rozdzielaj karty według zadań. Utrzymuj porządek w przeglądarce"
-    },
-    "tourStep1Title": {
-        "message": "Obszary robocze"
-    },
-    "tourStep2Text": {
-        "message": "Przełączaj się między obszarami roboczymi jednym kliknięciem. Karty są zapisywane automatycznie"
-    },
-    "tourStep2Title": {
-        "message": "Przełączanie"
-    },
-    "tourStep3Text": {
-        "message": "Prawy przycisk myszy, by przenieść. Kliknij '+', by utworzyć obszar"
-    },
-    "tourStep3Title": {
-        "message": "Zarządzanie"
-    },
-    "undoAction": {
-        "message": "Cofnąć?"
-    },
-    "undoFailed": {
-        "message": "Błąd"
-    },
-    "workspaceDefaultName": {
-        "message": "Obszar"
-    },
-    "workspaceSwitching": {
-        "message": "Obszary:"
-    },
-    "shortcutOpenWorkspace": {
-        "message": "Otwórz obszar $1:"
-    },
-    "cmdOpenSidebar": {
-        "message": "Otwórz panel boczny"
-    },
-    "cmdOpenWorkspace1": {
-        "message": "Otwórz obszar 1"
-    },
-    "cmdOpenWorkspace2": {
-        "message": "Otwórz obszar 2"
-    },
-    "cmdOpenWorkspace3": {
-        "message": "Otwórz obszar 3"
-    },
-    "cmdOpenWorkspace4": {
-        "message": "Otwórz obszar 4"
-    },
-    "cmdOpenWorkspace5": {
-        "message": "Otwórz obszar 5"
-    },
-    "cmdOpenWorkspace6": {
-        "message": "Otwórz obszar 6"
-    },
-    "cmdOpenWorkspace7": {
-        "message": "Otwórz obszar 7"
-    },
-    "cmdOpenWorkspace8": {
-        "message": "Otwórz obszar 8"
-    },
-    "cmdOpenWorkspace9": {
-        "message": "Otwórz obszar 9"
-    },
-    "yes": {
-        "message": "Tak"
-    },
-    "autoBackupTitle": {
-        "message": "Auto-Kopie zapasowe"
-    },
-    "autoBackupDesc": {
-        "message": "Skonfiguruj kopie zapasowe."
-    },
-    "backupOnStartupLabel": {
-        "message": "Kopia przy starcie"
-    },
-    "autoBackupFrequencyLabel": {
-        "message": "Częstotliwość:"
-    },
-    "autoBackupDisabled": {
-        "message": "Wyłączone"
-    },
-    "autoBackup5m": {
-        "message": "5 minut"
-    },
-    "autoBackup15m": {
-        "message": "15 minut"
-    },
-    "autoBackup30m": {
-        "message": "30 minut"
-    },
-    "autoBackup1h": {
-        "message": "1 godzina"
-    },
-    "autoBackup3h": {
-        "message": "3 godziny"
-    },
-    "autoBackup6h": {
-        "message": "6 godzin"
-    },
-    "autoBackup8h": {
-        "message": "8 godzin"
-    },
-    "autoBackup12h": {
-        "message": "12 godzin"
-    },
-    "autoBackup1d": {
-        "message": "1 dzień"
-    },
-    "autoBackup3d": {
-        "message": "3 dni"
-    },
-    "autoBackup1w": {
-        "message": "1 tydzień"
-    },
-    "importSourceTitle": {
-        "message": "Wybierz źródło"
-    },
-    "importSourceDesc": {
-        "message": "Skąd zaimportować?"
-    },
-    "importFromFile": {
-        "message": "Z pliku (.json)"
-    },
-    "importFromAutoBackups": {
-        "message": "Z Auto-Kopii"
-    },
-    "selectBackupTitle": {
-        "message": "Wybierz kopię"
-    },
-    "restoreBtn": {
-        "message": "Przywróć"
-    },
-    "noBackupsFound": {
-        "message": "Brak kopii"
-    },
-    "downloadBackup": {
-        "message": "Pobierz"
-    },
-    "deleteBackup": {
-        "message": "Usuń"
-    },
-    "clearAllBackups": {
-        "message": "Wyczyść wszystko"
-    },
-    "maxBackupsLabel": {
-        "message": "Maks. auto-kopii zapasowych:"
-    },
-    "backupSizeKB": {
-        "message": "KB"
-    },
-    "createBackupNow": {
-        "message": "Utwórz kopię teraz",
-        "description": "createBackupNow"
-    },
-    "clearBackupsConfirm": {
-        "message": "Czy na pewno chcesz usunąć wszystkie automatyczne kopie zapasowe?",
-        "description": "clearBackupsConfirm"
-    },
-    "wsCount": {
-        "message": "Przestrzenie",
-        "description": "wsCount"
-    },
-    "tabsCount": {
-        "message": "Karty",
-        "description": "tabsCount"
-    },
-    "currentBackups": {
-        "message": "Obecne kopie",
-        "description": "currentBackups"
-    },
-    "totalSize": {
-        "message": "Całkowity rozmiar",
-        "description": "totalSize"
-    },
-    "nextBackup": {
-        "message": "Następna kopia:",
-        "description": "nextBackup"
-    },
-    "oldestBackup": {
-        "message": "Najstarsza:",
-        "description": "oldestBackup"
-    },
-    "na": {
-        "message": "Brak",
-        "description": "na"
-    },
-    "disabled": {
-        "message": "Wyłączone",
-        "description": "disabled"
-    },
-    "maxStorageLabel": {
-        "message": "Limit Pamięci (MB):",
-        "description": "maxStorageLabel"
-    },
-    "creatingBackup": {
-        "message": "Tworzenie kopii...",
-        "description": "creatingBackup"
-    },
-    "restoringTabs": {
-        "message": "Przywracanie kart...",
-        "description": "restoringTabs"
-    },
-    "ok": {
-        "message": "OK"
-    },
-    "pleaseWaitRestoring": {
-        "message": "Proszę czekać, to może chwilę potrwać..."
-    },
-    "importWarningTitle": {
-        "message": "Ostrzeżenie"
-    },
-    "statusSaved": {
-        "message": "Język zaktualizowany. Ponowne ładowanie..."
-    },
-    "resetCloseTabsBtn": {
-        "message": "Zresetuj i zamknij karty",
-        "description": "Button to reset workspaces and close all tabs"
-    },
-    "areYouSureReset": {
-        "message": "Czy na pewno chcesz zresetować wszystkie obszary robocze? Twoje karty zostaną zachowane.",
-        "description": "Confirmation message before resetting workspaces"
-    },
-    "areYouSureResetClose": {
-        "message": "Czy na pewno chcesz zresetować wszystkie obszary robocze ORAZ zamknąć wszystkie karty?",
-        "description": "Confirmation message before resetting and closing tabs"
-    },
-    "safeModeAllTabs": {
-        "message": "Tryb awaryjny: Wszystkie karty"
-    },
-    "crashRecovery": {
-        "message": "Karty przywrócone po zamknięciu okna"
-    },
-    "syncTitle": {
-        "message": "Firefox Sync"
-    },
-    "syncDesc": {
-        "message": "Przestrzenie i karty synchronizują się automatycznie między Twoimi urządzeniami. Nie musisz nic robić."
-    },
-    "syncToggleLabel": {
-        "message": "Synchronizuj przestrzenie i karty"
-    },
-    "syncHelperText": {
-        "message": "Zaloguj się na to samo konto Mozilla na każdym urządzeniu i sprawdź, czy synchronizacja dodatków jest włączona. Aby zsynchronizować teraz, otwórz menu konta Firefox w prawym górnym rogu → Synchronizacja → Synchronizuj teraz."
-    },
-    "syncDesktopOnlyNote": {
-        "message": "Synchronizacja dodatków działa w Firefoksie na komputery."
-    },
-    "syncStatusOn": {
-        "message": "Synchronizacja włączona"
-    },
-    "syncStatusOff": {
-        "message": "Synchronizacja wyłączona"
-    },
-    "syncStatusSyncing": {
-        "message": "Synchronizowanie..."
-    },
-    "syncNever": {
-        "message": "Nigdy"
-    },
-    "syncQuotaLabel": {
-        "message": "Limit:"
-    },
-    "syncQuotaValue": {
-        "message": "$1 KB z $2 KB"
-    },
-    "syncEnabledToast": {
-        "message": "Synchronizacja włączona"
-    },
-    "syncDisabledToast": {
-        "message": "Synchronizacja wyłączona"
-    },
-    "syncDisableConfirm": {
-        "message": "Wyłączyć synchronizację? Twoje przestrzenie pozostaną na tym urządzeniu."
-    },
-    "syncSuccess": {
-        "message": "Synchronizacja zakończona"
-    },
-    "syncFailed": {
-        "message": "Synchronizacja nie udała się"
-    },
-    "syncErrorQuota": {
-        "message": "Skompresowane dane przekraczają limit Firefox Sync wynoszący 100 KB. Zmniejsz liczbę kart lub eksportuj do JSON."
-    },
-    "syncErrorNotSignedIn": {
-        "message": "Zaloguj się na konto Firefox i włącz „Dodatki” w ustawieniach Firefox Sync."
-    },
-    "syncErrorGeneric": {
-        "message": "Nie udało się zsynchronizować. Spróbuj ponownie później."
-    },
-    "syncConflictTitle": {
-        "message": "Konflikt synchronizacji"
-    },
-    "syncConflictDesc": {
-        "message": "Dane na tym urządzeniu różnią się od kopii w synchronizacji. Wybierz, co zachować:"
-    },
-    "syncLocalSummary": {
-        "message": "To urządzenie: $1 przestrzeni, $2 kart"
-    },
-    "syncRemoteSummary": {
-        "message": "Kopia w synchronizacji: $1 przestrzeni, $2 kart"
-    },
-    "syncUseRemote": {
-        "message": "Użyj kopii z synchronizacji"
-    },
-    "syncUseRemoteDesc": {
-        "message": "Zastąp przestrzenie i karty na tym urządzeniu"
-    },
-    "syncUseLocal": {
-        "message": "Użyj tego urządzenia jako źródła"
-    },
-    "syncUseLocalDesc": {
-        "message": "Prześlij to urządzenie i nadpisz kopię w Sync"
-    },
-    "syncMerge": {
-        "message": "Połącz oba"
-    },
-    "syncMergeDesc": {
-        "message": "Zachowaj otwarte karty tutaj i dodaj przestrzenie oraz karty z kopii. Te same nazwy łączą się w jedną przestrzeń."
-    },
-    "syncApplying": {
-        "message": "Stosowanie zsynchronizowanych danych..."
-    },
-    "syncApplyWarning": {
-        "message": "Nie wykonuj żadnych działań w przeglądarce podczas przywracania kart."
-    },
-    "logSyncApplied": {
-        "message": "Zastosowano synchronizację"
-    },
-    "logDetailsSyncApplied": {
-        "message": "$1 przestrzeni, $2 kart z synchronizacji"
-    },
-    "syncJoinHint": {
-        "message": "Na nowym urządzeniu włącz Sync w rozszerzeniu."
-    },
-    "syncJoinTitle": {
-        "message": "Dołącz do Firefox Sync"
-    },
-    "syncJoinDesc": {
-        "message": "Kopia w Sync już istnieje. Wybierz raz na tym urządzeniu. Potem Sync działa automatycznie bez kolejnych monitów."
-    },
-    "syncPrefTheme": {
-        "message": "Synchronizuj motyw"
-    },
-    "syncPrefLanguage": {
-        "message": "Synchronizuj język interfejsu"
-    },
-    "syncPrefSidebar": {
-        "message": "Synchronizuj panel boczny"
-    },
-    "syncPrefLogs": {
-        "message": "Synchronizuj historię działań"
-    },
-    "syncInfoStatus": {
-        "message": "Status"
-    },
-    "syncWaitingFirefox": {
-        "message": "Zapisano dla Sync. Firefox prześle na inne urządzenia (często kilka minut lub «Synchronizuj teraz» w Firefox)."
-    },
-    "syncNotJoinedHint": {
-        "message": "To urządzenie nie jest jeszcze w kręgu Sync. Kliknij «Synchronizuj teraz», aby dołączyć lub utworzyć pierwszą kopię."
-    },
-    "syncDevicesTitle": {
-        "message": "Urządzenia w synchronizacji"
-    },
-    "syncDevicesEmpty": {
-        "message": "Nie zarejestrowano jeszcze żadnych urządzeń."
-    },
-    "syncThisDevice": {
-        "message": "to urządzenie"
-    },
-    "syncDeviceSynced": {
-        "message": "Zsynchronizowano"
-    },
-    "syncDevicePendingLeave": {
-        "message": "Odłączanie: czekamy, aż urządzenie będzie online"
-    },
-    "syncDevicePendingJoin": {
-        "message": "Dołączanie"
-    },
-    "syncDeviceLeft": {
-        "message": "Bez synchronizacji"
-    },
-    "syncLeaveDevice": {
-        "message": "Odłącz"
-    },
-    "syncLeaveConfirm": {
-        "message": "Poprosić o wyjście tego urządzenia? Sync wyłączy się, gdy urządzenie znów będzie online."
-    },
-    "syncForceRemove": {
-        "message": "Usuń teraz"
-    },
-    "syncForceRemoveConfirm": {
-        "message": "Usunąć „$1” z listy bez czekania na nie? Użyj tego, jeśli urządzenie zginęło, zostało zresetowane lub nie jest już używane. Nic nie zostanie usunięte. Jeśli kiedyś znów będzie online, synchronizacja wyłączy się na nim automatycznie. Aby podłączyć je ponownie, włącz „Synchronizuj przestrzenie i karty” w ustawieniach Workspaces na tamtym urządzeniu."
-    },
-    "syncForgetDevice": {
-        "message": "Usuń z listy"
-    },
-    "syncForgetConfirm": {
-        "message": "Usunąć „$1” z tej listy? Synchronizacja na tamtym urządzeniu jest już wyłączona i nic nie zostanie usunięte. Jeśli znów ją tam włączysz, urządzenie ponownie pojawi się tutaj."
-    },
-    "syncBannerJoin": {
-        "message": "To urządzenie musi dołączyć do Sync. Otwórz Opcje i wybierz Zastąp lub Scal."
-    },
-    "syncOpenOptions": {
-        "message": "Otwórz Opcje"
-    },
-    "syncPrefUi": {
-        "message": "Synchronizuj ustawienia interfejsu"
-    },
-    "syncLiveReceived": {
-        "message": "Odbieranie zmian…"
-    },
-    "syncToastQueued": {
-        "message": "Wysłano — czekamy na Firefoksa"
-    },
-    "syncToastPulled": {
-        "message": "Zmiany odebrane"
-    },
-    "syncLeaveConfirmSelf": {
-        "message": "Wyłączyć synchronizację na tym urządzeniu? Przestrzenie i karty zostaną tutaj, a pozostałe urządzenia nadal będą się synchronizować. Aby znów synchronizować, włącz „Synchronizuj przestrzenie i karty” na tej stronie."
-    },
-    "syncLeaveConfirmOther": {
-        "message": "Odłączyć „$1” od synchronizacji? Nic nie zostanie usunięte. Synchronizacja wyłączy się na tamtym urządzeniu, gdy następnym razem uruchomi się na nim Firefox z dostępem do internetu; jego przestrzenie i karty na nim zostaną. Aby podłączyć je ponownie, włącz „Synchronizuj przestrzenie i karty” w ustawieniach Workspaces na tamtym urządzeniu."
-    },
-    "syncDevicesHint": {
-        "message": "Odłączenie urządzenia tylko wyłącza na nim synchronizację: nic nie jest usuwane, a pozostałe urządzenia synchronizują się dalej. Aby ponownie podłączyć urządzenie, włącz na nim „Synchronizuj przestrzenie i karty” w ustawieniach Workspaces."
-    },
-    "syncApplyingTitle": {
-        "message": "Synchronizacja: otwieranie kart…"
-    },
-    "syncApplyPromptTitle": {
-        "message": "Pierwsza synchronizacja"
-    },
-    "syncApplyPromptDesc": {
-        "message": "To konto Firefox ma już przestrzenie i karty. Zsynchronizować je na to urządzenie teraz? Przy wielu kartach może to zająć kilka minut. Po jednym potwierdzeniu dalsza synchronizacja działa automatycznie bez pytań."
-    },
-    "syncApplyCounts": {
-        "message": "Kart do otwarcia: $1 · Do zamknięcia: $2"
-    },
-    "syncApplyYes": {
-        "message": "Synchronizuj teraz"
-    },
-    "syncApplyLater": {
-        "message": "Później"
-    },
-    "syncApplyDisable": {
-        "message": "Wyłącz synchronizację"
-    },
-    "syncApplySnoozed": {
-        "message": "Odłożono. Zapytamy ponownie za 10 minut o pierwszą synchronizację."
-    },
-    "syncBannerApply": {
-        "message": "Czeka pierwsza synchronizacja: otwórz Opcje, aby zaakceptować, odłożyć lub wyłączyć Sync."
-    },
-    "syncRunawayError": {
-        "message": "Synchronizacja zatrzymana: te same karty otwierały się wielokrotnie. Sprawdź dane i włącz synchronizację ponownie w ustawieniach."
-    },
-    "syncBreathColorLabel": {
-        "message": "Kolor oddechu Sync"
-    },
-    "syncBreathColorHint": {
-        "message": "Światło pojawia się tylko, gdy synchronizacja otwiera lub zamyka karty."
-    },
-    "syncBreathOrange": {
-        "message": "Pomarańczowy"
-    },
-    "syncBreathAmber": {
-        "message": "Bursztynowy"
-    },
-    "syncBreathMint": {
-        "message": "Miętowy"
-    },
-    "syncBreathSky": {
-        "message": "Niebieski"
-    },
-    "syncBreathRose": {
-        "message": "Różowy"
-    },
-    "syncToastTitle": {
-        "message": "Zsynchronizowano"
-    },
-    "syncToastQuietTitle": {
-        "message": "Sync"
-    },
-    "syncToastQuiet": {
-        "message": "Już aktualne"
-    },
-    "syncToastChanged": {
-        "message": "Przestrzenie zaktualizowane"
-    },
-    "syncToastCounts": {
-        "message": "Otwarte +$1 · Zamknięte −$2"
-    },
-    "syncToastWorking": {
-        "message": "Synchronizacja…"
-    },
-    "syncToastWorkingHint": {
-        "message": "Karty są aktualizowane — proszę czekać"
-    },
-    "syncToastDismissHint": {
-        "message": "Kliknij, aby zamknąć"
-    },
-    "syncBreathEnabled": {
-        "message": "Światło synchronizacji"
-    },
-    "syncRawSize": {
-        "message": "Przed kompresją"
-    },
-    "syncPackedSize": {
-        "message": "Zapisane dane"
-    },
-    "syncCompression": {
-        "message": "Zmniejszenie rozmiaru"
-    },
-    "syncStorageRecords": {
-        "message": "$1 kart · $2 przestrzeni · $3 zapisów usunięcia"
-    },
-    "syncStorageWaiting": {
-        "message": "Liczba kart i usunięć jest niedostępna podczas przesyłania danych przez Firefoksa"
-    },
-    "syncLastPrepared": {
-        "message": "Ostatnio przygotowana kopia lokalna"
-    },
-    "syncProgressOpening": {
-        "message": "Otwieranie kart"
-    },
-    "syncProgressClosing": {
-        "message": "Zamykanie kart"
-    },
-    "syncProgressFinishing": {
-        "message": "Kończenie zmian kart"
-    },
-    "syncProgressComplete": {
-        "message": "Zmiany kart zakończone"
-    },
-    "syncProgressFailed": {
-        "message": "Nie udało się zastosować niektórych zmian kart"
-    },
-    "syncProgressCounts": {
-        "message": "Ukończono $1 z $2 · pozostało $3"
-    },
-    "syncDeviceAdded": {
-        "message": "Dodano do synchronizacji"
-    },
-    "syncDeviceLastUpdate": {
-        "message": "Ostatnia aktualizacja odebrana z tego urządzenia"
-    },
-    "moveTabGroup": {
-        "message": "Przenieś grupę kart do obszaru roboczego"
+  "iconPickerIcons": {
+    "message": "Ikony"
+  },
+  "iconPickerLogos": {
+    "message": "Logo"
+  },
+  "workspaceTabVisibility": {
+    "message": "Widoczność kart"
+  },
+  "sharedTabGroups": {
+    "message": "Pokazuj grupy kart we wszystkich przestrzeniach roboczych"
+  },
+  "sharedPinnedTabs": {
+    "message": "Pokazuj przypięte karty we wszystkich przestrzeniach roboczych"
+  },
+  "iconPickerAll": {
+    "message": "Wszystkie"
+  },
+  "iconPickerMore": {
+    "message": "Pokaż więcej"
+  },
+  "iconPickerLicenses": {
+    "message": "Licencje ikon"
+  },
+  "actionRedone": {
+    "message": "Ponowiono"
+  },
+  "actionUndone": {
+    "message": "Cofnięto"
+  },
+  "addWorkspace": {
+    "message": "Dodaj obszar"
+  },
+  "allTabs": {
+    "message": "Wszystkie karty"
+  },
+  "cancel": {
+    "message": "Anuluj"
+  },
+  "clearLogs": {
+    "message": "Wyczyść"
+  },
+  "clearLogsConfirm": {
+    "message": "Wyczyścić wszystko?"
+  },
+  "clearStorageBtn": {
+    "message": "Wyczyść dane"
+  },
+  "clearStorageConfirm": {
+    "message": "Jesteś pewien? To zresetuje ustawienia. Wszystkie karty zostaną przeniesione do jednego obszaru roboczego, żadna nie zostanie zamknięta"
+  },
+  "clearStorageSuccess": {
+    "message": "Zresetowano"
+  },
+  "closeTabsOnly": {
+    "message": "Zamknij karty"
+  },
+  "confirmMoveDelete": {
+    "message": "Przenieś i usuń"
+  },
+  "copied": {
+    "message": "Skopiowano"
+  },
+  "copyUrls": {
+    "message": "Kopiuj URL"
+  },
+  "create": {
+    "message": "Utwórz"
+  },
+  "createDefaultsBtn": {
+    "message": "Utwórz domyślne"
+  },
+  "customIcons": {
+    "message": "Własne ikony"
+  },
+  "dangerZone": {
+    "message": "Strefa niebezpieczeństwa"
+  },
+  "dangerZoneWarning": {
+    "message": "Uwaga: Nieodwracalne"
+  },
+  "dataManagementDesc": {
+    "message": "Kopia zapasowa i przywracanie obszarów roboczych i kart"
+  },
+  "dataManagementTitle": {
+    "message": "Zarządzanie danymi"
+  },
+  "defaultWsCooking": {
+    "message": "Gotowanie"
+  },
+  "defaultWsMain": {
+    "message": "Główne"
+  },
+  "defaultWsMusic": {
+    "message": "Muzyka"
+  },
+  "defaultWsStudy": {
+    "message": "Nauka"
+  },
+  "defaultWsWork": {
+    "message": "Praca"
+  },
+  "deleteConfirm": {
+    "message": "Usunąć \"$NAME$\" i ZAMKNĄĆ karty?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
     }
+  },
+  "deleteMoveConfirm": {
+    "message": "Przenieść karty i usunąć \"$NAME$\"?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteWs": {
+    "message": "Usuń obszar"
+  },
+  "emptyStateText": {
+    "message": "Brak obszarów"
+  },
+  "exportBtn": {
+    "message": "Eksportuj"
+  },
+  "exportSuccess": {
+    "message": "Wyeksportowano"
+  },
+  "extName": {
+    "message": "Workspaces"
+  },
+  "extensionDescription": {
+    "message": "Organizuj karty w obszary robocze"
+  },
+  "extensionName": {
+    "message": "Workspaces"
+  },
+  "hideActions": {
+    "message": "Ukryj akcje"
+  },
+  "icon": {
+    "message": "Ikona"
+  },
+  "importBtn": {
+    "message": "Importuj"
+  },
+  "importConfirm": {
+    "message": "Nadpisze obecne obszary. Kontynuować?"
+  },
+  "importMerge": {
+    "message": "Dodaj do obecnych"
+  },
+  "importNoTabs": {
+    "message": "Tylko obszary"
+  },
+  "importOptionsDesc": {
+    "message": "Metoda:"
+  },
+  "importOptionsTitle": {
+    "message": "Opcje importu"
+  },
+  "importReplace": {
+    "message": "Zastąp"
+  },
+  "importSuccess": {
+    "message": "Zaimportowano"
+  },
+  "importWarning": {
+    "message": "Proszę nie wykonywać żadnych działań w przeglądarce podczas przywracania kart, aby uniknąć problemów."
+  },
+  "justDelete": {
+    "message": "Usuń i zamknij"
+  },
+  "logCreated": {
+    "message": "Utworzono"
+  },
+  "logDeleted": {
+    "message": "Usunięto"
+  },
+  "logDetailsCreated": {
+    "message": "\"$1\""
+  },
+  "logDetailsDeleted": {
+    "message": "\"$1\""
+  },
+  "logDetailsMoved": {
+    "message": "$1 z \"$2\" do \"$3\""
+  },
+  "logDetailsRenamed": {
+    "message": "\"$1\" na \"$2\""
+  },
+  "logDetailsReset": {
+    "message": "Zresetowano"
+  },
+  "logMoved": {
+    "message": "Przeniesiono"
+  },
+  "logRenamed": {
+    "message": "Zmieniono nazwę"
+  },
+  "logsTitle": {
+    "message": "Historia"
+  },
+  "manageWsDesc": {
+    "message": "Akcja dla \"$NAME$\":",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageWsTitle": {
+    "message": "Zarządzaj"
+  },
+  "moveAll": {
+    "message": "Przenieś wszystko"
+  },
+  "moveAllTitle": {
+    "message": "Przenieś wszystko do:"
+  },
+  "moveAndDelete": {
+    "message": "Przenieś i usuń"
+  },
+  "moveTab": {
+    "message": "Przenieś kartę do"
+  },
+  "moveTabs": {
+    "message": "Przenieś $COUNT$ karty do",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "movedTabs": {
+    "message": "Przeniesiono $COUNT$ kart do $TARGET$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "name": {
+    "message": "Nazwa"
+  },
+  "no": {
+    "message": "Nie"
+  },
+  "noLogs": {
+    "message": "Brak historii"
+  },
+  "noOtherWorkspaces": {
+    "message": "Brak innych obszarów"
+  },
+  "onboardingSkip": {
+    "message": "Pomiń"
+  },
+  "onboardingText": {
+    "message": "Wyeksportujmy wszystkie karty i obszary robocze dla bezpieczeństwa"
+  },
+  "onboardingTitle": {
+    "message": "Bezpieczeństwo"
+  },
+  "redoAction": {
+    "message": "Ponowić?"
+  },
+  "renameWs": {
+    "message": "Zmień nazwę"
+  },
+  "resetConfirmBtn": {
+    "message": "Zresetuj obszar"
+  },
+  "resetConfirmText": {
+    "message": "Zresetuj wszystkie przestrzenie, twoje obecne karty pozostaną."
+  },
+  "resetConfirmTitle": {
+    "message": "Zresetować wszystkie przestrzenie?"
+  },
+  "resetDefault": {
+    "message": "Reset"
+  },
+  "resetWorkspaces": {
+    "message": "Resetuj obszary"
+  },
+  "searchEmoji": {
+    "message": "Szukaj emoji..."
+  },
+  "noEmojiFound": {
+    "message": "Brak pasujących emoji"
+  },
+  "selectEmoji": {
+    "message": "Wybierz ikonę"
+  },
+  "settingsTitle": {
+    "message": "Ustawienia"
+  },
+  "shortcutHint": {
+    "message": "Naciśnij klawisze"
+  },
+  "shortcutUpdateError": {
+    "message": "Błąd"
+  },
+  "shortcutUpdateSuccess": {
+    "message": "Zaktualizowano"
+  },
+  "shortcutsTitle": {
+    "message": "Skróty"
+  },
+  "showActions": {
+    "message": "Pokaż akcje"
+  },
+  "showTabCounts": {
+    "message": "Pokaż liczbę kart"
+  },
+  "showAllTabs": {
+    "message": "Pokaż wszystkie"
+  },
+  "showLogs": {
+    "message": "Pokaż historię"
+  },
+  "sidebarToggle": {
+    "message": "Otwórz panel boczny:"
+  },
+  "supportBoosty": {
+    "message": "Wesprzyj na Boosty"
+  },
+  "supportKofi": {
+    "message": "Wesprzyj na Ko-fi"
+  },
+  "supportPatreon": {
+    "message": "Wesprzyj na Patreon"
+  },
+  "switchToDarkTheme": {
+    "message": "Ciemny motyw"
+  },
+  "switchToLightTheme": {
+    "message": "Jasny motyw"
+  },
+  "tabsClosed": {
+    "message": "Zamknięto"
+  },
+  "toggleTheme": {
+    "message": "Zmień motyw"
+  },
+  "tourFinish": {
+    "message": "Start"
+  },
+  "tourNext": {
+    "message": "Dalej"
+  },
+  "tourPrev": {
+    "message": "Wstecz"
+  },
+  "tourSkip": {
+    "message": "Pomiń"
+  },
+  "tourStep1Text": {
+    "message": "Rozdzielaj karty według zadań. Utrzymuj porządek w przeglądarce"
+  },
+  "tourStep1Title": {
+    "message": "Obszary robocze"
+  },
+  "tourStep2Text": {
+    "message": "Przełączaj się między obszarami roboczymi jednym kliknięciem. Karty są zapisywane automatycznie"
+  },
+  "tourStep2Title": {
+    "message": "Przełączanie"
+  },
+  "tourStep3Text": {
+    "message": "Prawy przycisk myszy, by przenieść. Kliknij '+', by utworzyć obszar"
+  },
+  "tourStep3Title": {
+    "message": "Zarządzanie"
+  },
+  "undoAction": {
+    "message": "Cofnąć?"
+  },
+  "undoFailed": {
+    "message": "Błąd"
+  },
+  "workspaceDefaultName": {
+    "message": "Obszar"
+  },
+  "workspaceSwitching": {
+    "message": "Obszary:"
+  },
+  "shortcutOpenWorkspace": {
+    "message": "Otwórz obszar $1:"
+  },
+  "cmdOpenSidebar": {
+    "message": "Otwórz panel boczny"
+  },
+  "cmdOpenWorkspace1": {
+    "message": "Otwórz obszar 1"
+  },
+  "cmdOpenWorkspace2": {
+    "message": "Otwórz obszar 2"
+  },
+  "cmdOpenWorkspace3": {
+    "message": "Otwórz obszar 3"
+  },
+  "cmdOpenWorkspace4": {
+    "message": "Otwórz obszar 4"
+  },
+  "cmdOpenWorkspace5": {
+    "message": "Otwórz obszar 5"
+  },
+  "cmdOpenWorkspace6": {
+    "message": "Otwórz obszar 6"
+  },
+  "cmdOpenWorkspace7": {
+    "message": "Otwórz obszar 7"
+  },
+  "cmdOpenWorkspace8": {
+    "message": "Otwórz obszar 8"
+  },
+  "cmdOpenWorkspace9": {
+    "message": "Otwórz obszar 9"
+  },
+  "yes": {
+    "message": "Tak"
+  },
+  "autoBackupTitle": {
+    "message": "Auto-Kopie zapasowe"
+  },
+  "autoBackupDesc": {
+    "message": "Skonfiguruj kopie zapasowe."
+  },
+  "backupOnStartupLabel": {
+    "message": "Kopia przy starcie"
+  },
+  "autoBackupFrequencyLabel": {
+    "message": "Częstotliwość:"
+  },
+  "autoBackupDisabled": {
+    "message": "Wyłączone"
+  },
+  "autoBackup5m": {
+    "message": "5 minut"
+  },
+  "autoBackup15m": {
+    "message": "15 minut"
+  },
+  "autoBackup30m": {
+    "message": "30 minut"
+  },
+  "autoBackup1h": {
+    "message": "1 godzina"
+  },
+  "autoBackup3h": {
+    "message": "3 godziny"
+  },
+  "autoBackup6h": {
+    "message": "6 godzin"
+  },
+  "autoBackup8h": {
+    "message": "8 godzin"
+  },
+  "autoBackup12h": {
+    "message": "12 godzin"
+  },
+  "autoBackup1d": {
+    "message": "1 dzień"
+  },
+  "autoBackup3d": {
+    "message": "3 dni"
+  },
+  "autoBackup1w": {
+    "message": "1 tydzień"
+  },
+  "importSourceTitle": {
+    "message": "Wybierz źródło"
+  },
+  "importSourceDesc": {
+    "message": "Skąd zaimportować?"
+  },
+  "importFromFile": {
+    "message": "Z pliku (.json)"
+  },
+  "importFromAutoBackups": {
+    "message": "Z Auto-Kopii"
+  },
+  "selectBackupTitle": {
+    "message": "Wybierz kopię"
+  },
+  "restoreBtn": {
+    "message": "Przywróć"
+  },
+  "noBackupsFound": {
+    "message": "Brak kopii"
+  },
+  "downloadBackup": {
+    "message": "Pobierz"
+  },
+  "deleteBackup": {
+    "message": "Usuń"
+  },
+  "clearAllBackups": {
+    "message": "Wyczyść wszystko"
+  },
+  "maxBackupsLabel": {
+    "message": "Maks. auto-kopii zapasowych:"
+  },
+  "backupSizeKB": {
+    "message": "KB"
+  },
+  "createBackupNow": {
+    "message": "Utwórz kopię teraz",
+    "description": "createBackupNow"
+  },
+  "clearBackupsConfirm": {
+    "message": "Czy na pewno chcesz usunąć wszystkie automatyczne kopie zapasowe?",
+    "description": "clearBackupsConfirm"
+  },
+  "wsCount": {
+    "message": "Przestrzenie",
+    "description": "wsCount"
+  },
+  "tabsCount": {
+    "message": "Karty",
+    "description": "tabsCount"
+  },
+  "currentBackups": {
+    "message": "Obecne kopie",
+    "description": "currentBackups"
+  },
+  "totalSize": {
+    "message": "Całkowity rozmiar",
+    "description": "totalSize"
+  },
+  "nextBackup": {
+    "message": "Następna kopia:",
+    "description": "nextBackup"
+  },
+  "oldestBackup": {
+    "message": "Najstarsza:",
+    "description": "oldestBackup"
+  },
+  "na": {
+    "message": "Brak",
+    "description": "na"
+  },
+  "disabled": {
+    "message": "Wyłączone",
+    "description": "disabled"
+  },
+  "maxStorageLabel": {
+    "message": "Limit Pamięci (MB):",
+    "description": "maxStorageLabel"
+  },
+  "creatingBackup": {
+    "message": "Tworzenie kopii...",
+    "description": "creatingBackup"
+  },
+  "restoringTabs": {
+    "message": "Przywracanie kart...",
+    "description": "restoringTabs"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "pleaseWaitRestoring": {
+    "message": "Proszę czekać, to może chwilę potrwać..."
+  },
+  "importWarningTitle": {
+    "message": "Ostrzeżenie"
+  },
+  "statusSaved": {
+    "message": "Język zaktualizowany. Ponowne ładowanie..."
+  },
+  "resetCloseTabsBtn": {
+    "message": "Zresetuj i zamknij karty",
+    "description": "Button to reset workspaces and close all tabs"
+  },
+  "areYouSureReset": {
+    "message": "Czy na pewno chcesz zresetować wszystkie obszary robocze? Twoje karty zostaną zachowane.",
+    "description": "Confirmation message before resetting workspaces"
+  },
+  "areYouSureResetClose": {
+    "message": "Czy na pewno chcesz zresetować wszystkie obszary robocze ORAZ zamknąć wszystkie karty?",
+    "description": "Confirmation message before resetting and closing tabs"
+  },
+  "safeModeAllTabs": {
+    "message": "Tryb awaryjny: Wszystkie karty"
+  },
+  "crashRecovery": {
+    "message": "Karty przywrócone po zamknięciu okna"
+  },
+  "syncTitle": {
+    "message": "Firefox Sync"
+  },
+  "syncDesc": {
+    "message": "Przestrzenie i karty synchronizują się automatycznie między Twoimi urządzeniami. Nie musisz nic robić."
+  },
+  "syncToggleLabel": {
+    "message": "Synchronizuj przestrzenie i karty"
+  },
+  "syncHelperText": {
+    "message": "Zaloguj się na to samo konto Mozilla na każdym urządzeniu i sprawdź, czy synchronizacja dodatków jest włączona. Aby zsynchronizować teraz, otwórz menu konta Firefox w prawym górnym rogu → Synchronizacja → Synchronizuj teraz."
+  },
+  "syncDesktopOnlyNote": {
+    "message": "Synchronizacja dodatków działa w Firefoksie na komputery."
+  },
+  "syncStatusOn": {
+    "message": "Synchronizacja włączona"
+  },
+  "syncStatusOff": {
+    "message": "Synchronizacja wyłączona"
+  },
+  "syncStatusSyncing": {
+    "message": "Synchronizowanie..."
+  },
+  "syncNever": {
+    "message": "Nigdy"
+  },
+  "syncQuotaLabel": {
+    "message": "Limit:"
+  },
+  "syncQuotaValue": {
+    "message": "$1 KB z $2 KB"
+  },
+  "syncEnabledToast": {
+    "message": "Synchronizacja włączona"
+  },
+  "syncDisabledToast": {
+    "message": "Synchronizacja wyłączona"
+  },
+  "syncDisableConfirm": {
+    "message": "Wyłączyć synchronizację? Twoje przestrzenie pozostaną na tym urządzeniu."
+  },
+  "syncSuccess": {
+    "message": "Synchronizacja zakończona"
+  },
+  "syncFailed": {
+    "message": "Synchronizacja nie udała się"
+  },
+  "syncErrorQuota": {
+    "message": "Skompresowane dane przekraczają limit Firefox Sync wynoszący 100 KB. Zmniejsz liczbę kart lub eksportuj do JSON."
+  },
+  "syncErrorNotSignedIn": {
+    "message": "Zaloguj się na konto Firefox i włącz „Dodatki” w ustawieniach Firefox Sync."
+  },
+  "syncErrorGeneric": {
+    "message": "Nie udało się zsynchronizować. Spróbuj ponownie później."
+  },
+  "syncConflictTitle": {
+    "message": "Konflikt synchronizacji"
+  },
+  "syncConflictDesc": {
+    "message": "Dane na tym urządzeniu różnią się od kopii w synchronizacji. Wybierz, co zachować:"
+  },
+  "syncLocalSummary": {
+    "message": "To urządzenie: $1 przestrzeni, $2 kart"
+  },
+  "syncRemoteSummary": {
+    "message": "Kopia w synchronizacji: $1 przestrzeni, $2 kart"
+  },
+  "syncUseRemote": {
+    "message": "Użyj kopii z synchronizacji"
+  },
+  "syncUseRemoteDesc": {
+    "message": "Zastąp przestrzenie i karty na tym urządzeniu"
+  },
+  "syncUseLocal": {
+    "message": "Użyj tego urządzenia jako źródła"
+  },
+  "syncUseLocalDesc": {
+    "message": "Prześlij to urządzenie i nadpisz kopię w Sync"
+  },
+  "syncMerge": {
+    "message": "Połącz oba"
+  },
+  "syncMergeDesc": {
+    "message": "Zachowaj otwarte karty tutaj i dodaj przestrzenie oraz karty z kopii. Te same nazwy łączą się w jedną przestrzeń."
+  },
+  "syncApplying": {
+    "message": "Stosowanie zsynchronizowanych danych..."
+  },
+  "syncApplyWarning": {
+    "message": "Nie wykonuj żadnych działań w przeglądarce podczas przywracania kart."
+  },
+  "logSyncApplied": {
+    "message": "Zastosowano synchronizację"
+  },
+  "logDetailsSyncApplied": {
+    "message": "$1 przestrzeni, $2 kart z synchronizacji"
+  },
+  "syncJoinHint": {
+    "message": "Na nowym urządzeniu włącz Sync w rozszerzeniu."
+  },
+  "syncJoinTitle": {
+    "message": "Dołącz do Firefox Sync"
+  },
+  "syncJoinDesc": {
+    "message": "Kopia w Sync już istnieje. Wybierz raz na tym urządzeniu. Potem Sync działa automatycznie bez kolejnych monitów."
+  },
+  "syncPrefTheme": {
+    "message": "Synchronizuj motyw"
+  },
+  "syncPrefLanguage": {
+    "message": "Synchronizuj język interfejsu"
+  },
+  "syncPrefSidebar": {
+    "message": "Synchronizuj panel boczny"
+  },
+  "syncPrefLogs": {
+    "message": "Synchronizuj historię działań"
+  },
+  "syncInfoStatus": {
+    "message": "Status"
+  },
+  "syncWaitingFirefox": {
+    "message": "Zapisano dla Sync. Firefox prześle na inne urządzenia (często kilka minut lub «Synchronizuj teraz» w Firefox)."
+  },
+  "syncNotJoinedHint": {
+    "message": "To urządzenie nie jest jeszcze w kręgu Sync. Kliknij «Synchronizuj teraz», aby dołączyć lub utworzyć pierwszą kopię."
+  },
+  "syncDevicesTitle": {
+    "message": "Urządzenia w synchronizacji"
+  },
+  "syncDevicesEmpty": {
+    "message": "Nie zarejestrowano jeszcze żadnych urządzeń."
+  },
+  "syncThisDevice": {
+    "message": "to urządzenie"
+  },
+  "syncDeviceSynced": {
+    "message": "Zsynchronizowano"
+  },
+  "syncDevicePendingLeave": {
+    "message": "Odłączanie: czekamy, aż urządzenie będzie online"
+  },
+  "syncDevicePendingJoin": {
+    "message": "Dołączanie"
+  },
+  "syncDeviceLeft": {
+    "message": "Bez synchronizacji"
+  },
+  "syncLeaveDevice": {
+    "message": "Odłącz"
+  },
+  "syncLeaveConfirm": {
+    "message": "Poprosić o wyjście tego urządzenia? Sync wyłączy się, gdy urządzenie znów będzie online."
+  },
+  "syncForceRemove": {
+    "message": "Usuń teraz"
+  },
+  "syncForceRemoveConfirm": {
+    "message": "Usunąć „$1” z listy bez czekania na nie? Użyj tego, jeśli urządzenie zginęło, zostało zresetowane lub nie jest już używane. Nic nie zostanie usunięte. Jeśli kiedyś znów będzie online, synchronizacja wyłączy się na nim automatycznie. Aby podłączyć je ponownie, włącz „Synchronizuj przestrzenie i karty” w ustawieniach Workspaces na tamtym urządzeniu."
+  },
+  "syncForgetDevice": {
+    "message": "Usuń z listy"
+  },
+  "syncForgetConfirm": {
+    "message": "Usunąć „$1” z tej listy? Synchronizacja na tamtym urządzeniu jest już wyłączona i nic nie zostanie usunięte. Jeśli znów ją tam włączysz, urządzenie ponownie pojawi się tutaj."
+  },
+  "syncBannerJoin": {
+    "message": "To urządzenie musi dołączyć do Sync. Otwórz Opcje i wybierz Zastąp lub Scal."
+  },
+  "syncOpenOptions": {
+    "message": "Otwórz Opcje"
+  },
+  "syncPrefUi": {
+    "message": "Synchronizuj ustawienia interfejsu"
+  },
+  "syncLiveReceived": {
+    "message": "Odbieranie zmian…"
+  },
+  "syncToastQueued": {
+    "message": "Wysłano — czekamy na Firefoksa"
+  },
+  "syncToastPulled": {
+    "message": "Zmiany odebrane"
+  },
+  "syncLeaveConfirmSelf": {
+    "message": "Wyłączyć synchronizację na tym urządzeniu? Przestrzenie i karty zostaną tutaj, a pozostałe urządzenia nadal będą się synchronizować. Aby znów synchronizować, włącz „Synchronizuj przestrzenie i karty” na tej stronie."
+  },
+  "syncLeaveConfirmOther": {
+    "message": "Odłączyć „$1” od synchronizacji? Nic nie zostanie usunięte. Synchronizacja wyłączy się na tamtym urządzeniu, gdy następnym razem uruchomi się na nim Firefox z dostępem do internetu; jego przestrzenie i karty na nim zostaną. Aby podłączyć je ponownie, włącz „Synchronizuj przestrzenie i karty” w ustawieniach Workspaces na tamtym urządzeniu."
+  },
+  "syncDevicesHint": {
+    "message": "Odłączenie urządzenia tylko wyłącza na nim synchronizację: nic nie jest usuwane, a pozostałe urządzenia synchronizują się dalej. Aby ponownie podłączyć urządzenie, włącz na nim „Synchronizuj przestrzenie i karty” w ustawieniach Workspaces."
+  },
+  "syncApplyingTitle": {
+    "message": "Synchronizacja: otwieranie kart…"
+  },
+  "syncApplyPromptTitle": {
+    "message": "Pierwsza synchronizacja"
+  },
+  "syncApplyPromptDesc": {
+    "message": "To konto Firefox ma już przestrzenie i karty. Zsynchronizować je na to urządzenie teraz? Przy wielu kartach może to zająć kilka minut. Po jednym potwierdzeniu dalsza synchronizacja działa automatycznie bez pytań."
+  },
+  "syncApplyCounts": {
+    "message": "Kart do otwarcia: $1 · Do zamknięcia: $2"
+  },
+  "syncApplyYes": {
+    "message": "Synchronizuj teraz"
+  },
+  "syncApplyLater": {
+    "message": "Później"
+  },
+  "syncApplyDisable": {
+    "message": "Wyłącz synchronizację"
+  },
+  "syncApplySnoozed": {
+    "message": "Odłożono. Zapytamy ponownie za 10 minut o pierwszą synchronizację."
+  },
+  "syncBannerApply": {
+    "message": "Czeka pierwsza synchronizacja: otwórz Opcje, aby zaakceptować, odłożyć lub wyłączyć Sync."
+  },
+  "syncRunawayError": {
+    "message": "Synchronizacja zatrzymana: te same karty otwierały się wielokrotnie. Sprawdź dane i włącz synchronizację ponownie w ustawieniach."
+  },
+  "syncBreathColorLabel": {
+    "message": "Kolor oddechu Sync"
+  },
+  "syncBreathColorHint": {
+    "message": "Światło pojawia się tylko, gdy synchronizacja otwiera lub zamyka karty."
+  },
+  "syncBreathOrange": {
+    "message": "Pomarańczowy"
+  },
+  "syncBreathAmber": {
+    "message": "Bursztynowy"
+  },
+  "syncBreathMint": {
+    "message": "Miętowy"
+  },
+  "syncBreathSky": {
+    "message": "Niebieski"
+  },
+  "syncBreathRose": {
+    "message": "Różowy"
+  },
+  "syncToastTitle": {
+    "message": "Zsynchronizowano"
+  },
+  "syncToastQuietTitle": {
+    "message": "Sync"
+  },
+  "syncToastQuiet": {
+    "message": "Już aktualne"
+  },
+  "syncToastChanged": {
+    "message": "Przestrzenie zaktualizowane"
+  },
+  "syncToastCounts": {
+    "message": "Otwarte +$1 · Zamknięte −$2"
+  },
+  "syncToastWorking": {
+    "message": "Synchronizacja…"
+  },
+  "syncToastWorkingHint": {
+    "message": "Karty są aktualizowane — proszę czekać"
+  },
+  "syncToastDismissHint": {
+    "message": "Kliknij, aby zamknąć"
+  },
+  "syncBreathEnabled": {
+    "message": "Światło synchronizacji"
+  },
+  "syncRawSize": {
+    "message": "Przed kompresją"
+  },
+  "syncPackedSize": {
+    "message": "Zapisane dane"
+  },
+  "syncCompression": {
+    "message": "Zmniejszenie rozmiaru"
+  },
+  "syncStorageRecords": {
+    "message": "$1 kart · $2 przestrzeni · $3 zapisów usunięcia"
+  },
+  "syncStorageWaiting": {
+    "message": "Liczba kart i usunięć jest niedostępna podczas przesyłania danych przez Firefoksa"
+  },
+  "syncLastPrepared": {
+    "message": "Ostatnio przygotowana kopia lokalna"
+  },
+  "syncProgressOpening": {
+    "message": "Otwieranie kart"
+  },
+  "syncProgressClosing": {
+    "message": "Zamykanie kart"
+  },
+  "syncProgressFinishing": {
+    "message": "Kończenie zmian kart"
+  },
+  "syncProgressComplete": {
+    "message": "Zmiany kart zakończone"
+  },
+  "syncProgressFailed": {
+    "message": "Nie udało się zastosować niektórych zmian kart"
+  },
+  "syncProgressCounts": {
+    "message": "Ukończono $1 z $2 · pozostało $3"
+  },
+  "syncDeviceAdded": {
+    "message": "Dodano do synchronizacji"
+  },
+  "syncDeviceLastUpdate": {
+    "message": "Ostatnia aktualizacja odebrana z tego urządzenia"
+  },
+  "moveTabGroup": {
+    "message": "Przenieś grupę kart do obszaru roboczego"
+  },
+  "reviewBannerTitle": {
+    "message": "Podoba Ci się Workspaces?"
+  },
+  "reviewBannerDesc": {
+    "message": "Zostaw opinię na Firefox Add-ons. To bardzo pomaga w rozwoju rozszerzenia."
+  },
+  "reviewBannerButton": {
+    "message": "Napisz opinię"
+  },
+  "moveTabsShortcutLabel": {
+    "message": "Przenieś karty do przestrzeni:"
+  },
+  "moveTabsShortcutHint": {
+    "message": "Przenosi zaznaczone karty lub aktywną kartę do tej przestrzeni."
+  },
+  "moveTabsFollowTarget": {
+    "message": "Przełącz na docelową przestrzeń po przeniesieniu"
+  },
+  "cmdMoveToWorkspace1": {
+    "message": "Przenieś karty do przestrzeni 1"
+  },
+  "cmdMoveToWorkspace2": {
+    "message": "Przenieś karty do przestrzeni 2"
+  },
+  "cmdMoveToWorkspace3": {
+    "message": "Przenieś karty do przestrzeni 3"
+  },
+  "cmdMoveToWorkspace4": {
+    "message": "Przenieś karty do przestrzeni 4"
+  },
+  "cmdMoveToWorkspace5": {
+    "message": "Przenieś karty do przestrzeni 5"
+  },
+  "cmdMoveToWorkspace6": {
+    "message": "Przenieś karty do przestrzeni 6"
+  },
+  "cmdMoveToWorkspace7": {
+    "message": "Przenieś karty do przestrzeni 7"
+  },
+  "cmdMoveToWorkspace8": {
+    "message": "Przenieś karty do przestrzeni 8"
+  },
+  "cmdMoveToWorkspace9": {
+    "message": "Przenieś karty do przestrzeni 9"
+  }
 }

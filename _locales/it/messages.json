@@ -1,903 +1,958 @@
 {
-    "iconPickerIcons": { "message": "Icone" },
-    "iconPickerLogos": { "message": "Loghi" },
-    "workspaceTabVisibility": { "message": "Visibilità delle schede" },
-    "sharedTabGroups": { "message": "Mostra i gruppi di schede in tutti gli spazi di lavoro" },
-    "sharedPinnedTabs": { "message": "Mostra le schede fissate in tutti gli spazi di lavoro" },
-    "iconPickerAll": {
-        "message": "Tutti"
-    },
-    "iconPickerMore": {
-        "message": "Mostra altro"
-    },
-    "iconPickerLicenses": {
-        "message": "Licenze delle icone"
-    },
-    "actionRedone": {
-        "message": "Rifatto"
-    },
-    "actionUndone": {
-        "message": "Annullato"
-    },
-    "addWorkspace": {
-        "message": "Aggiungi spazio"
-    },
-    "allTabs": {
-        "message": "Tutte le schede"
-    },
-    "cancel": {
-        "message": "Annulla"
-    },
-    "clearLogs": {
-        "message": "Pulisci"
-    },
-    "clearLogsConfirm": {
-        "message": "Pulire tutto?"
-    },
-    "clearStorageBtn": {
-        "message": "Cancella dati"
-    },
-    "clearStorageConfirm": {
-        "message": "Sei sicuro? Questo ripristinerà le impostazioni. Tutte le schede verranno spostate in un unico spazio di lavoro, nessuna verrà chiusa"
-    },
-    "clearStorageSuccess": {
-        "message": "Reimpostato"
-    },
-    "closeTabsOnly": {
-        "message": "Chiudi schede"
-    },
-    "confirmMoveDelete": {
-        "message": "Sposta ed Elimina"
-    },
-    "copied": {
-        "message": "Copiato"
-    },
-    "copyUrls": {
-        "message": "Copia URL"
-    },
-    "create": {
-        "message": "Crea"
-    },
-    "createDefaultsBtn": {
-        "message": "Crea predefiniti"
-    },
-    "customIcons": {
-        "message": "Icone personalizzate"
-    },
-    "dangerZone": {
-        "message": "Zona pericolosa"
-    },
-    "dangerZoneWarning": {
-        "message": "Attenzione: Irreversibile"
-    },
-    "dataManagementDesc": {
-        "message": "Backup e ripristino di spazi di lavoro e schede"
-    },
-    "dataManagementTitle": {
-        "message": "Gestione dati"
-    },
-    "defaultWsCooking": {
-        "message": "Cucina"
-    },
-    "defaultWsMain": {
-        "message": "Principale"
-    },
-    "defaultWsMusic": {
-        "message": "Musica"
-    },
-    "defaultWsStudy": {
-        "message": "Studio"
-    },
-    "defaultWsWork": {
-        "message": "Lavoro"
-    },
-    "deleteConfirm": {
-        "message": "Eliminare \"$NAME$\" e CHIUDERE le schede?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteMoveConfirm": {
-        "message": "Spostare schede ed eliminare \"$NAME$\"?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteWs": {
-        "message": "Elimina spazio"
-    },
-    "emptyStateText": {
-        "message": "Nessuno spazio"
-    },
-    "exportBtn": {
-        "message": "Esporta"
-    },
-    "exportSuccess": {
-        "message": "Esportato"
-    },
-    "extName": {
-        "message": "Workspaces"
-    },
-    "extensionDescription": {
-        "message": "Organizza le schede in spazi di lavoro"
-    },
-    "extensionName": {
-        "message": "Workspaces"
-    },
-    "hideActions": {
-        "message": "Nascondi azioni"
-    },
-    "icon": {
-        "message": "Icona"
-    },
-    "importBtn": {
-        "message": "Importa"
-    },
-    "importConfirm": {
-        "message": "Sovrascriverà gli spazi. Continuare?"
-    },
-    "importMerge": {
-        "message": "Aggiungi ai correnti"
-    },
-    "importNoTabs": {
-        "message": "Solo spazi (no schede)"
-    },
-    "importOptionsDesc": {
-        "message": "Metodo:"
-    },
-    "importOptionsTitle": {
-        "message": "Opzioni Import"
-    },
-    "importReplace": {
-        "message": "Sostituisci"
-    },
-    "importSuccess": {
-        "message": "Importato"
-    },
-    "importWarning": {
-        "message": "Si prega di non eseguire alcuna azione nel browser durante il ripristino delle schede per evitare problemi."
-    },
-    "justDelete": {
-        "message": "Elimina e Chiudi"
-    },
-    "logCreated": {
-        "message": "Creato"
-    },
-    "logDeleted": {
-        "message": "Eliminato"
-    },
-    "logDetailsCreated": {
-        "message": "\"$1\""
-    },
-    "logDetailsDeleted": {
-        "message": "\"$1\""
-    },
-    "logDetailsMoved": {
-        "message": "$1 da \"$2\" a \"$3\""
-    },
-    "logDetailsRenamed": {
-        "message": "\"$1\" a \"$2\""
-    },
-    "logDetailsReset": {
-        "message": "Resettato"
-    },
-    "logMoved": {
-        "message": "Spostato"
-    },
-    "logRenamed": {
-        "message": "Rinominato"
-    },
-    "logsTitle": {
-        "message": "Cronologia"
-    },
-    "manageWsDesc": {
-        "message": "Azione per \"$NAME$\":",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "manageWsTitle": {
-        "message": "Gestisci spazio"
-    },
-    "moveAll": {
-        "message": "Sposta tutto"
-    },
-    "moveAllTitle": {
-        "message": "Sposta tutto in:"
-    },
-    "moveAndDelete": {
-        "message": "Sposta ed Elimina"
-    },
-    "moveTab": {
-        "message": "Sposta scheda in"
-    },
-    "moveTabs": {
-        "message": "Sposta $COUNT$ schede in",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "movedTabs": {
-        "message": "$COUNT$ schede spostate in $TARGET$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            },
-            "target": {
-                "content": "$2"
-            }
-        }
-    },
-    "name": {
-        "message": "Nome"
-    },
-    "no": {
-        "message": "No"
-    },
-    "noLogs": {
-        "message": "Nessuna cronologia"
-    },
-    "noOtherWorkspaces": {
-        "message": "Nessun altro spazio"
-    },
-    "onboardingSkip": {
-        "message": "Salta"
-    },
-    "onboardingText": {
-        "message": "Esportiamo tutte le tue schede e spazi di lavoro per sicurezza"
-    },
-    "onboardingTitle": {
-        "message": "Sicurezza"
-    },
-    "redoAction": {
-        "message": "Rifare?"
-    },
-    "renameWs": {
-        "message": "Rinomina"
-    },
-    "resetConfirmBtn": {
-        "message": "Ripristina spazio"
-    },
-    "resetConfirmText": {
-        "message": "Reimpostare tutti gli spazi, le tue schede rimarranno."
-    },
-    "resetConfirmTitle": {
-        "message": "Reimpostare tutti gli spazi?"
-    },
-    "resetDefault": {
-        "message": "Reset"
-    },
-    "resetWorkspaces": {
-        "message": "Reset Spazi"
-    },
-    "searchEmoji": {
-        "message": "Cerca emoji..."
-    },
-    "noEmojiFound": {
-        "message": "Nessuna emoji corrispondente"
-    },
-    "selectEmoji": {
-        "message": "Scegli icona"
-    },
-    "settingsTitle": {
-        "message": "Impostazioni"
-    },
-    "shortcutHint": {
-        "message": "Premi i tasti"
-    },
-    "shortcutUpdateError": {
-        "message": "Errore"
-    },
-    "shortcutUpdateSuccess": {
-        "message": "Scorciatoia aggiornata"
-    },
-    "shortcutsTitle": {
-        "message": "Scorciatoie"
-    },
-    "showActions": {
-        "message": "Mostra azioni"
-    },
-    "showTabCounts": {
-        "message": "Mostra conteggio schede"
-    },
-    "showAllTabs": {
-        "message": "Mostra tutto"
-    },
-    "showLogs": {
-        "message": "Mostra cronologia"
-    },
-    "sidebarToggle": {
-        "message": "Apri la barra laterale:"
-    },
-    "supportBoosty": {
-        "message": "Supporta su Boosty"
-    },
-    "supportKofi": {
-        "message": "Supporta su Ko-fi"
-    },
-    "supportPatreon": {
-        "message": "Supporta su Patreon"
-    },
-    "switchToDarkTheme": {
-        "message": "Tema Scuro"
-    },
-    "switchToLightTheme": {
-        "message": "Tema Chiaro"
-    },
-    "tabsClosed": {
-        "message": "Schede chiuse"
-    },
-    "toggleTheme": {
-        "message": "Cambia tema"
-    },
-    "tourFinish": {
-        "message": "Inizia"
-    },
-    "tourNext": {
-        "message": "Avanti"
-    },
-    "tourPrev": {
-        "message": "Indietro"
-    },
-    "tourSkip": {
-        "message": "Salta"
-    },
-    "tourStep1Text": {
-        "message": "Separa le schede per attività. Mantieni il browser organizzato"
-    },
-    "tourStep1Title": {
-        "message": "Spazi di lavoro"
-    },
-    "tourStep2Text": {
-        "message": "Passa da uno spazio di lavoro all'altro con un clic. Le schede vengono salvate automaticamente"
-    },
-    "tourStep2Title": {
-        "message": "Cambio"
-    },
-    "tourStep3Text": {
-        "message": "Tasto destro per spostare le schede. Clicca '+' per creare spazi"
-    },
-    "tourStep3Title": {
-        "message": "Gestione"
-    },
-    "undoAction": {
-        "message": "Annullare?"
-    },
-    "undoFailed": {
-        "message": "Fallito"
-    },
-    "workspaceDefaultName": {
-        "message": "Spazio"
-    },
-    "workspaceSwitching": {
-        "message": "Spazi:"
-    },
-    "shortcutOpenWorkspace": {
-        "message": "Apri lo spazio $1:"
-    },
-    "cmdOpenSidebar": {
-        "message": "Apri la barra laterale"
-    },
-    "cmdOpenWorkspace1": {
-        "message": "Apri lo spazio 1"
-    },
-    "cmdOpenWorkspace2": {
-        "message": "Apri lo spazio 2"
-    },
-    "cmdOpenWorkspace3": {
-        "message": "Apri lo spazio 3"
-    },
-    "cmdOpenWorkspace4": {
-        "message": "Apri lo spazio 4"
-    },
-    "cmdOpenWorkspace5": {
-        "message": "Apri lo spazio 5"
-    },
-    "cmdOpenWorkspace6": {
-        "message": "Apri lo spazio 6"
-    },
-    "cmdOpenWorkspace7": {
-        "message": "Apri lo spazio 7"
-    },
-    "cmdOpenWorkspace8": {
-        "message": "Apri lo spazio 8"
-    },
-    "cmdOpenWorkspace9": {
-        "message": "Apri lo spazio 9"
-    },
-    "yes": {
-        "message": "Sì"
-    },
-    "autoBackupTitle": {
-        "message": "Backup automatici"
-    },
-    "autoBackupDesc": {
-        "message": "Configura i backup automatici."
-    },
-    "backupOnStartupLabel": {
-        "message": "Backup all'avvio"
-    },
-    "autoBackupFrequencyLabel": {
-        "message": "Frequenza:"
-    },
-    "autoBackupDisabled": {
-        "message": "Disabilitato"
-    },
-    "autoBackup5m": {
-        "message": "5 minuti"
-    },
-    "autoBackup15m": {
-        "message": "15 minuti"
-    },
-    "autoBackup30m": {
-        "message": "30 minuti"
-    },
-    "autoBackup1h": {
-        "message": "1 ora"
-    },
-    "autoBackup3h": {
-        "message": "3 ore"
-    },
-    "autoBackup6h": {
-        "message": "6 ore"
-    },
-    "autoBackup8h": {
-        "message": "8 ore"
-    },
-    "autoBackup12h": {
-        "message": "12 ore"
-    },
-    "autoBackup1d": {
-        "message": "1 giorno"
-    },
-    "autoBackup3d": {
-        "message": "3 giorni"
-    },
-    "autoBackup1w": {
-        "message": "1 settimana"
-    },
-    "importSourceTitle": {
-        "message": "Seleziona fonte"
-    },
-    "importSourceDesc": {
-        "message": "Da dove importare?"
-    },
-    "importFromFile": {
-        "message": "Importa da file"
-    },
-    "importFromAutoBackups": {
-        "message": "Dai backup automatici"
-    },
-    "selectBackupTitle": {
-        "message": "Scegli backup"
-    },
-    "restoreBtn": {
-        "message": "Ripristina"
-    },
-    "noBackupsFound": {
-        "message": "Nessun backup"
-    },
-    "downloadBackup": {
-        "message": "Scarica"
-    },
-    "deleteBackup": {
-        "message": "Elimina"
-    },
-    "clearAllBackups": {
-        "message": "Cancella tutto"
-    },
-    "maxBackupsLabel": {
-        "message": "Max Auto-Backup:"
-    },
-    "backupSizeKB": {
-        "message": "KB"
-    },
-    "createBackupNow": {
-        "message": "Crea backup ora",
-        "description": "createBackupNow"
-    },
-    "clearBackupsConfirm": {
-        "message": "Sei sicuro di voler eliminare tutti i backup automatici?",
-        "description": "clearBackupsConfirm"
-    },
-    "wsCount": {
-        "message": "Spazi di lavoro",
-        "description": "wsCount"
-    },
-    "tabsCount": {
-        "message": "Schede",
-        "description": "tabsCount"
-    },
-    "currentBackups": {
-        "message": "Backup attuali",
-        "description": "currentBackups"
-    },
-    "totalSize": {
-        "message": "Dimensione totale",
-        "description": "totalSize"
-    },
-    "nextBackup": {
-        "message": "Prossimo backup:",
-        "description": "nextBackup"
-    },
-    "oldestBackup": {
-        "message": "Più vecchio:",
-        "description": "oldestBackup"
-    },
-    "na": {
-        "message": "N/A",
-        "description": "na"
-    },
-    "disabled": {
-        "message": "Disattivato",
-        "description": "disabled"
-    },
-    "maxStorageLabel": {
-        "message": "Limite Memoria (MB):",
-        "description": "maxStorageLabel"
-    },
-    "creatingBackup": {
-        "message": "Creazione backup...",
-        "description": "creatingBackup"
-    },
-    "restoringTabs": {
-        "message": "Ripristino schede in corso...",
-        "description": "restoringTabs"
-    },
-    "ok": {
-        "message": "OK"
-    },
-    "pleaseWaitRestoring": {
-        "message": "Attendere prego, potrebbe volerci un momento..."
-    },
-    "importWarningTitle": {
-        "message": "Avvertimento"
-    },
-    "statusSaved": {
-        "message": "Lingua aggiornata. Ricaricamento..."
-    },
-    "resetCloseTabsBtn": {
-        "message": "Reimposta e chiudi le schede",
-        "description": "Button to reset workspaces and close all tabs"
-    },
-    "areYouSureReset": {
-        "message": "Sei sicuro di voler reimpostare tutte le aree di lavoro? Le tue schede saranno mantenute.",
-        "description": "Confirmation message before resetting workspaces"
-    },
-    "areYouSureResetClose": {
-        "message": "Sei sicuro di voler reimpostare tutte le aree di lavoro E chiudere tutte le schede?",
-        "description": "Confirmation message before resetting and closing tabs"
-    },
-    "safeModeAllTabs": {
-        "message": "Modalità di emergenza: Tutte le schede"
-    },
-    "crashRecovery": {
-        "message": "Schede ripristinate dopo la chiusura della finestra"
-    },
-    "syncTitle": {
-        "message": "Firefox Sync"
-    },
-    "syncDesc": {
-        "message": "Gli spazi e le schede si sincronizzano automaticamente tra i tuoi dispositivi. Non devi fare nulla."
-    },
-    "syncToggleLabel": {
-        "message": "Sincronizza spazi di lavoro e schede"
-    },
-    "syncHelperText": {
-        "message": "Accedi allo stesso account Mozilla su ogni dispositivo e verifica che la sincronizzazione dei componenti aggiuntivi sia attiva. Per sincronizzare subito, apri il menu dell’account Firefox in alto a destra → Sincronizzazione → Sincronizza adesso."
-    },
-    "syncDesktopOnlyNote": {
-        "message": "La sincronizzazione dei componenti aggiuntivi è disponibile su Firefox per desktop."
-    },
-    "syncStatusOn": {
-        "message": "Sincronizzazione attiva"
-    },
-    "syncStatusOff": {
-        "message": "Sincronizzazione disattivata"
-    },
-    "syncStatusSyncing": {
-        "message": "Sincronizzazione..."
-    },
-    "syncNever": {
-        "message": "Mai"
-    },
-    "syncQuotaLabel": {
-        "message": "Quota:"
-    },
-    "syncQuotaValue": {
-        "message": "$1 KB su $2 KB"
-    },
-    "syncEnabledToast": {
-        "message": "Sincronizzazione attivata"
-    },
-    "syncDisabledToast": {
-        "message": "Sincronizzazione disattivata"
-    },
-    "syncDisableConfirm": {
-        "message": "Disattivare la sincronizzazione? I tuoi spazi di lavoro restano su questo dispositivo."
-    },
-    "syncSuccess": {
-        "message": "Sincronizzazione completata"
-    },
-    "syncFailed": {
-        "message": "Sincronizzazione non riuscita"
-    },
-    "syncErrorQuota": {
-        "message": "I dati compressi superano il limite di 100 KB di Firefox Sync. Riduci le schede o esporta in JSON."
-    },
-    "syncErrorNotSignedIn": {
-        "message": "Accedi al tuo account Firefox e attiva «Componenti aggiuntivi» nelle impostazioni di Firefox Sync."
-    },
-    "syncErrorGeneric": {
-        "message": "Sincronizzazione non possibile. Riprova più tardi."
-    },
-    "syncConflictTitle": {
-        "message": "Conflitto di sincronizzazione"
-    },
-    "syncConflictDesc": {
-        "message": "I dati su questo dispositivo sono diversi dalla copia sincronizzata. Scegli cosa mantenere:"
-    },
-    "syncLocalSummary": {
-        "message": "Questo dispositivo: $1 spazi, $2 schede"
-    },
-    "syncRemoteSummary": {
-        "message": "Copia sincronizzata: $1 spazi, $2 schede"
-    },
-    "syncUseRemote": {
-        "message": "Usa la copia sincronizzata"
-    },
-    "syncUseRemoteDesc": {
-        "message": "Sostituisci spazi di lavoro e schede su questo dispositivo"
-    },
-    "syncUseLocal": {
-        "message": "Usa questo dispositivo come origine"
-    },
-    "syncUseLocalDesc": {
-        "message": "Carica questo dispositivo e sovrascrivi la copia sincronizzata"
-    },
-    "syncMerge": {
-        "message": "Unisci entrambi"
-    },
-    "syncMergeDesc": {
-        "message": "Tieni le schede aperte qui e aggiungi spazi e schede dalla copia. Gli stessi nomi si uniscono in uno spazio."
-    },
-    "syncApplying": {
-        "message": "Applicazione dei dati sincronizzati..."
-    },
-    "syncApplyWarning": {
-        "message": "Non eseguire alcuna azione nel browser durante il ripristino delle schede."
-    },
-    "logSyncApplied": {
-        "message": "Sincronizzazione applicata"
-    },
-    "logDetailsSyncApplied": {
-        "message": "$1 spazi, $2 schede dalla sincronizzazione"
-    },
-    "syncJoinHint": {
-        "message": "Su un nuovo dispositivo, attiva Sync nell’estensione."
-    },
-    "syncJoinTitle": {
-        "message": "Unisci a Firefox Sync"
-    },
-    "syncJoinDesc": {
-        "message": "Esiste già una copia sincronizzata. Scegli una volta su questo dispositivo. Poi Sync procede automaticamente senza altri avvisi."
-    },
-    "syncPrefTheme": {
-        "message": "Sincronizza tema"
-    },
-    "syncPrefLanguage": {
-        "message": "Sincronizza lingua dell’interfaccia"
-    },
-    "syncPrefSidebar": {
-        "message": "Sincronizza barra laterale"
-    },
-    "syncPrefLogs": {
-        "message": "Sincronizza la cronologia delle azioni"
-    },
-    "syncInfoStatus": {
-        "message": "Stato"
-    },
-    "syncWaitingFirefox": {
-        "message": "Salvato per Sync. Firefox lo trasferisce ad altri dispositivi (spesso pochi minuti, oppure «Sincronizza ora» in Firefox)."
-    },
-    "syncNotJoinedHint": {
-        "message": "Questo dispositivo non è ancora nel cerchio Sync. Premi «Sincronizza ora» per unirti o creare la prima copia."
-    },
-    "syncDevicesTitle": {
-        "message": "Dispositivi in sync"
-    },
-    "syncDevicesEmpty": {
-        "message": "Nessun dispositivo è ancora registrato."
-    },
-    "syncThisDevice": {
-        "message": "questo dispositivo"
-    },
-    "syncDeviceSynced": {
-        "message": "Sincronizzato"
-    },
-    "syncDevicePendingLeave": {
-        "message": "Disconnessione: in attesa che il dispositivo sia online"
-    },
-    "syncDevicePendingJoin": {
-        "message": "In ingresso"
-    },
-    "syncDeviceLeft": {
-        "message": "Non sincronizzato"
-    },
-    "syncLeaveDevice": {
-        "message": "Disconnetti"
-    },
-    "syncLeaveConfirm": {
-        "message": "Richiedere l’uscita di questo dispositivo? Sync si spegne al prossimo collegamento online."
-    },
-    "syncForceRemove": {
-        "message": "Rimuovi ora"
-    },
-    "syncForceRemoveConfirm": {
-        "message": "Rimuovere «$1» dall’elenco senza attenderlo? Usalo se il dispositivo è perso, ripristinato o non più usato. Non viene eliminato nulla. Se tornerà online, la sincronizzazione lì si disattiverà automaticamente. Per ricollegarlo, attiva «Sincronizza spazi di lavoro e schede» nelle impostazioni di Workspaces su quel dispositivo."
-    },
-    "syncForgetDevice": {
-        "message": "Rimuovi dall’elenco"
-    },
-    "syncForgetConfirm": {
-        "message": "Rimuovere «$1» da questo elenco? La sincronizzazione su quel dispositivo è già disattivata e non viene eliminato nulla. Se viene riattivata lì, il dispositivo ricomparirà qui."
-    },
-    "syncBannerJoin": {
-        "message": "Questo dispositivo deve unirsi a Sync. Apri Opzioni e scegli Sostituisci o Unisci."
-    },
-    "syncOpenOptions": {
-        "message": "Apri Opzioni"
-    },
-    "syncPrefUi": {
-        "message": "Sincronizza impostazioni interfaccia"
-    },
-    "syncLiveReceived": {
-        "message": "Ricezione delle modifiche…"
-    },
-    "syncToastQueued": {
-        "message": "Inviato — in attesa di Firefox"
-    },
-    "syncToastPulled": {
-        "message": "Modifiche ricevute"
-    },
-    "syncLeaveConfirmSelf": {
-        "message": "Disattivare la sincronizzazione su questo dispositivo? Spazi di lavoro e schede restano qui, e gli altri dispositivi continuano a sincronizzarsi. Per sincronizzare di nuovo, attiva «Sincronizza spazi di lavoro e schede» in questa pagina."
-    },
-    "syncLeaveConfirmOther": {
-        "message": "Disconnettere «$1» dalla sincronizzazione? Non viene eliminato nulla. La sincronizzazione si disattiverà su quel dispositivo la prossima volta che Firefox vi sarà avviato con Internet; i suoi spazi di lavoro e le sue schede restano lì. Per ricollegarlo, attiva «Sincronizza spazi di lavoro e schede» nelle impostazioni di Workspaces su quel dispositivo."
-    },
-    "syncDevicesHint": {
-        "message": "Disconnettere un dispositivo disattiva solo la sincronizzazione su di esso: non viene eliminato nulla e gli altri dispositivi continuano a sincronizzarsi. Per ricollegare un dispositivo, attiva «Sincronizza spazi di lavoro e schede» nelle impostazioni di Workspaces su quel dispositivo."
-    },
-    "syncApplyingTitle": {
-        "message": "Sincronizzazione: apertura delle schede…"
-    },
-    "syncApplyPromptTitle": {
-        "message": "Prima sincronizzazione"
-    },
-    "syncApplyPromptDesc": {
-        "message": "Questo account Firefox ha già spazi e schede. Sincronizzarli su questo dispositivo ora? Con molte schede può richiedere alcuni minuti. Dopo una conferma, le sync successive sono automatiche senza chiedere."
-    },
-    "syncApplyCounts": {
-        "message": "Schede da aprire: $1 · Da chiudere: $2"
-    },
-    "syncApplyYes": {
-        "message": "Sincronizza ora"
-    },
-    "syncApplyLater": {
-        "message": "Più tardi"
-    },
-    "syncApplyDisable": {
-        "message": "Disattiva la sincronizzazione"
-    },
-    "syncApplySnoozed": {
-        "message": "Rimandato. Chiederemo di nuovo tra 10 minuti per la prima sync."
-    },
-    "syncBannerApply": {
-        "message": "La prima sync è in attesa: apri Opzioni per accettare, rimandare o disattivare Sync."
-    },
-    "syncRunawayError": {
-        "message": "Sincronizzazione interrotta: le stesse schede venivano aperte più volte. Controlla i dati e riattiva la sincronizzazione nelle impostazioni."
-    },
-    "syncBreathColorLabel": {
-        "message": "Colore respiro Sync"
-    },
-    "syncBreathColorHint": {
-        "message": "La luce appare solo quando la sincronizzazione apre o chiude schede."
-    },
-    "syncBreathOrange": {
-        "message": "Arancione"
-    },
-    "syncBreathAmber": {
-        "message": "Ambra"
-    },
-    "syncBreathMint": {
-        "message": "Menta"
-    },
-    "syncBreathSky": {
-        "message": "Cielo"
-    },
-    "syncBreathRose": {
-        "message": "Rosa"
-    },
-    "syncToastTitle": {
-        "message": "Sincronizzato"
-    },
-    "syncToastQuietTitle": {
-        "message": "Sync"
-    },
-    "syncToastQuiet": {
-        "message": "Già aggiornato"
-    },
-    "syncToastChanged": {
-        "message": "Spazi aggiornati"
-    },
-    "syncToastCounts": {
-        "message": "Aperte +$1 · Chiuse −$2"
-    },
-    "syncToastWorking": {
-        "message": "Sincronizzazione…"
-    },
-    "syncToastWorkingHint": {
-        "message": "Schede in aggiornamento — attendere"
-    },
-    "syncToastDismissHint": {
-        "message": "Clic per chiudere"
-    },
-    "syncBreathEnabled": {
-        "message": "Luce di sincronizzazione"
-    },
-    "syncRawSize": {
-        "message": "Prima della compressione"
-    },
-    "syncPackedSize": {
-        "message": "Dati archiviati"
-    },
-    "syncCompression": {
-        "message": "Riduzione delle dimensioni"
-    },
-    "syncStorageRecords": {
-        "message": "$1 schede · $2 spazi · $3 registri di eliminazione"
-    },
-    "syncStorageWaiting": {
-        "message": "I conteggi non sono disponibili durante il trasferimento dei dati da parte di Firefox"
-    },
-    "syncLastPrepared": {
-        "message": "Ultima copia preparata localmente"
-    },
-    "syncProgressOpening": {
-        "message": "Apertura schede"
-    },
-    "syncProgressClosing": {
-        "message": "Chiusura schede"
-    },
-    "syncProgressFinishing": {
-        "message": "Completamento delle modifiche alle schede"
-    },
-    "syncProgressComplete": {
-        "message": "Modifiche alle schede completate"
-    },
-    "syncProgressFailed": {
-        "message": "Impossibile applicare alcune modifiche alle schede"
-    },
-    "syncProgressCounts": {
-        "message": "$1 di $2 completate · ne restano $3"
-    },
-    "syncDeviceAdded": {
-        "message": "Aggiunto alla sincronizzazione"
-    },
-    "syncDeviceLastUpdate": {
-        "message": "Ultimo aggiornamento ricevuto da questo dispositivo"
-    },
-    "moveTabGroup": {
-        "message": "Sposta gruppo di schede nello spazio di lavoro"
+  "iconPickerIcons": {
+    "message": "Icone"
+  },
+  "iconPickerLogos": {
+    "message": "Loghi"
+  },
+  "workspaceTabVisibility": {
+    "message": "Visibilità delle schede"
+  },
+  "sharedTabGroups": {
+    "message": "Mostra i gruppi di schede in tutti gli spazi di lavoro"
+  },
+  "sharedPinnedTabs": {
+    "message": "Mostra le schede fissate in tutti gli spazi di lavoro"
+  },
+  "iconPickerAll": {
+    "message": "Tutti"
+  },
+  "iconPickerMore": {
+    "message": "Mostra altro"
+  },
+  "iconPickerLicenses": {
+    "message": "Licenze delle icone"
+  },
+  "actionRedone": {
+    "message": "Rifatto"
+  },
+  "actionUndone": {
+    "message": "Annullato"
+  },
+  "addWorkspace": {
+    "message": "Aggiungi spazio"
+  },
+  "allTabs": {
+    "message": "Tutte le schede"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
+  "clearLogs": {
+    "message": "Pulisci"
+  },
+  "clearLogsConfirm": {
+    "message": "Pulire tutto?"
+  },
+  "clearStorageBtn": {
+    "message": "Cancella dati"
+  },
+  "clearStorageConfirm": {
+    "message": "Sei sicuro? Questo ripristinerà le impostazioni. Tutte le schede verranno spostate in un unico spazio di lavoro, nessuna verrà chiusa"
+  },
+  "clearStorageSuccess": {
+    "message": "Reimpostato"
+  },
+  "closeTabsOnly": {
+    "message": "Chiudi schede"
+  },
+  "confirmMoveDelete": {
+    "message": "Sposta ed Elimina"
+  },
+  "copied": {
+    "message": "Copiato"
+  },
+  "copyUrls": {
+    "message": "Copia URL"
+  },
+  "create": {
+    "message": "Crea"
+  },
+  "createDefaultsBtn": {
+    "message": "Crea predefiniti"
+  },
+  "customIcons": {
+    "message": "Icone personalizzate"
+  },
+  "dangerZone": {
+    "message": "Zona pericolosa"
+  },
+  "dangerZoneWarning": {
+    "message": "Attenzione: Irreversibile"
+  },
+  "dataManagementDesc": {
+    "message": "Backup e ripristino di spazi di lavoro e schede"
+  },
+  "dataManagementTitle": {
+    "message": "Gestione dati"
+  },
+  "defaultWsCooking": {
+    "message": "Cucina"
+  },
+  "defaultWsMain": {
+    "message": "Principale"
+  },
+  "defaultWsMusic": {
+    "message": "Musica"
+  },
+  "defaultWsStudy": {
+    "message": "Studio"
+  },
+  "defaultWsWork": {
+    "message": "Lavoro"
+  },
+  "deleteConfirm": {
+    "message": "Eliminare \"$NAME$\" e CHIUDERE le schede?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
     }
+  },
+  "deleteMoveConfirm": {
+    "message": "Spostare schede ed eliminare \"$NAME$\"?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteWs": {
+    "message": "Elimina spazio"
+  },
+  "emptyStateText": {
+    "message": "Nessuno spazio"
+  },
+  "exportBtn": {
+    "message": "Esporta"
+  },
+  "exportSuccess": {
+    "message": "Esportato"
+  },
+  "extName": {
+    "message": "Workspaces"
+  },
+  "extensionDescription": {
+    "message": "Organizza le schede in spazi di lavoro"
+  },
+  "extensionName": {
+    "message": "Workspaces"
+  },
+  "hideActions": {
+    "message": "Nascondi azioni"
+  },
+  "icon": {
+    "message": "Icona"
+  },
+  "importBtn": {
+    "message": "Importa"
+  },
+  "importConfirm": {
+    "message": "Sovrascriverà gli spazi. Continuare?"
+  },
+  "importMerge": {
+    "message": "Aggiungi ai correnti"
+  },
+  "importNoTabs": {
+    "message": "Solo spazi (no schede)"
+  },
+  "importOptionsDesc": {
+    "message": "Metodo:"
+  },
+  "importOptionsTitle": {
+    "message": "Opzioni Import"
+  },
+  "importReplace": {
+    "message": "Sostituisci"
+  },
+  "importSuccess": {
+    "message": "Importato"
+  },
+  "importWarning": {
+    "message": "Si prega di non eseguire alcuna azione nel browser durante il ripristino delle schede per evitare problemi."
+  },
+  "justDelete": {
+    "message": "Elimina e Chiudi"
+  },
+  "logCreated": {
+    "message": "Creato"
+  },
+  "logDeleted": {
+    "message": "Eliminato"
+  },
+  "logDetailsCreated": {
+    "message": "\"$1\""
+  },
+  "logDetailsDeleted": {
+    "message": "\"$1\""
+  },
+  "logDetailsMoved": {
+    "message": "$1 da \"$2\" a \"$3\""
+  },
+  "logDetailsRenamed": {
+    "message": "\"$1\" a \"$2\""
+  },
+  "logDetailsReset": {
+    "message": "Resettato"
+  },
+  "logMoved": {
+    "message": "Spostato"
+  },
+  "logRenamed": {
+    "message": "Rinominato"
+  },
+  "logsTitle": {
+    "message": "Cronologia"
+  },
+  "manageWsDesc": {
+    "message": "Azione per \"$NAME$\":",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageWsTitle": {
+    "message": "Gestisci spazio"
+  },
+  "moveAll": {
+    "message": "Sposta tutto"
+  },
+  "moveAllTitle": {
+    "message": "Sposta tutto in:"
+  },
+  "moveAndDelete": {
+    "message": "Sposta ed Elimina"
+  },
+  "moveTab": {
+    "message": "Sposta scheda in"
+  },
+  "moveTabs": {
+    "message": "Sposta $COUNT$ schede in",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "movedTabs": {
+    "message": "$COUNT$ schede spostate in $TARGET$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "name": {
+    "message": "Nome"
+  },
+  "no": {
+    "message": "No"
+  },
+  "noLogs": {
+    "message": "Nessuna cronologia"
+  },
+  "noOtherWorkspaces": {
+    "message": "Nessun altro spazio"
+  },
+  "onboardingSkip": {
+    "message": "Salta"
+  },
+  "onboardingText": {
+    "message": "Esportiamo tutte le tue schede e spazi di lavoro per sicurezza"
+  },
+  "onboardingTitle": {
+    "message": "Sicurezza"
+  },
+  "redoAction": {
+    "message": "Rifare?"
+  },
+  "renameWs": {
+    "message": "Rinomina"
+  },
+  "resetConfirmBtn": {
+    "message": "Ripristina spazio"
+  },
+  "resetConfirmText": {
+    "message": "Reimpostare tutti gli spazi, le tue schede rimarranno."
+  },
+  "resetConfirmTitle": {
+    "message": "Reimpostare tutti gli spazi?"
+  },
+  "resetDefault": {
+    "message": "Reset"
+  },
+  "resetWorkspaces": {
+    "message": "Reset Spazi"
+  },
+  "searchEmoji": {
+    "message": "Cerca emoji..."
+  },
+  "noEmojiFound": {
+    "message": "Nessuna emoji corrispondente"
+  },
+  "selectEmoji": {
+    "message": "Scegli icona"
+  },
+  "settingsTitle": {
+    "message": "Impostazioni"
+  },
+  "shortcutHint": {
+    "message": "Premi i tasti"
+  },
+  "shortcutUpdateError": {
+    "message": "Errore"
+  },
+  "shortcutUpdateSuccess": {
+    "message": "Scorciatoia aggiornata"
+  },
+  "shortcutsTitle": {
+    "message": "Scorciatoie"
+  },
+  "showActions": {
+    "message": "Mostra azioni"
+  },
+  "showTabCounts": {
+    "message": "Mostra conteggio schede"
+  },
+  "showAllTabs": {
+    "message": "Mostra tutto"
+  },
+  "showLogs": {
+    "message": "Mostra cronologia"
+  },
+  "sidebarToggle": {
+    "message": "Apri la barra laterale:"
+  },
+  "supportBoosty": {
+    "message": "Supporta su Boosty"
+  },
+  "supportKofi": {
+    "message": "Supporta su Ko-fi"
+  },
+  "supportPatreon": {
+    "message": "Supporta su Patreon"
+  },
+  "switchToDarkTheme": {
+    "message": "Tema Scuro"
+  },
+  "switchToLightTheme": {
+    "message": "Tema Chiaro"
+  },
+  "tabsClosed": {
+    "message": "Schede chiuse"
+  },
+  "toggleTheme": {
+    "message": "Cambia tema"
+  },
+  "tourFinish": {
+    "message": "Inizia"
+  },
+  "tourNext": {
+    "message": "Avanti"
+  },
+  "tourPrev": {
+    "message": "Indietro"
+  },
+  "tourSkip": {
+    "message": "Salta"
+  },
+  "tourStep1Text": {
+    "message": "Separa le schede per attività. Mantieni il browser organizzato"
+  },
+  "tourStep1Title": {
+    "message": "Spazi di lavoro"
+  },
+  "tourStep2Text": {
+    "message": "Passa da uno spazio di lavoro all'altro con un clic. Le schede vengono salvate automaticamente"
+  },
+  "tourStep2Title": {
+    "message": "Cambio"
+  },
+  "tourStep3Text": {
+    "message": "Tasto destro per spostare le schede. Clicca '+' per creare spazi"
+  },
+  "tourStep3Title": {
+    "message": "Gestione"
+  },
+  "undoAction": {
+    "message": "Annullare?"
+  },
+  "undoFailed": {
+    "message": "Fallito"
+  },
+  "workspaceDefaultName": {
+    "message": "Spazio"
+  },
+  "workspaceSwitching": {
+    "message": "Spazi:"
+  },
+  "shortcutOpenWorkspace": {
+    "message": "Apri lo spazio $1:"
+  },
+  "cmdOpenSidebar": {
+    "message": "Apri la barra laterale"
+  },
+  "cmdOpenWorkspace1": {
+    "message": "Apri lo spazio 1"
+  },
+  "cmdOpenWorkspace2": {
+    "message": "Apri lo spazio 2"
+  },
+  "cmdOpenWorkspace3": {
+    "message": "Apri lo spazio 3"
+  },
+  "cmdOpenWorkspace4": {
+    "message": "Apri lo spazio 4"
+  },
+  "cmdOpenWorkspace5": {
+    "message": "Apri lo spazio 5"
+  },
+  "cmdOpenWorkspace6": {
+    "message": "Apri lo spazio 6"
+  },
+  "cmdOpenWorkspace7": {
+    "message": "Apri lo spazio 7"
+  },
+  "cmdOpenWorkspace8": {
+    "message": "Apri lo spazio 8"
+  },
+  "cmdOpenWorkspace9": {
+    "message": "Apri lo spazio 9"
+  },
+  "yes": {
+    "message": "Sì"
+  },
+  "autoBackupTitle": {
+    "message": "Backup automatici"
+  },
+  "autoBackupDesc": {
+    "message": "Configura i backup automatici."
+  },
+  "backupOnStartupLabel": {
+    "message": "Backup all'avvio"
+  },
+  "autoBackupFrequencyLabel": {
+    "message": "Frequenza:"
+  },
+  "autoBackupDisabled": {
+    "message": "Disabilitato"
+  },
+  "autoBackup5m": {
+    "message": "5 minuti"
+  },
+  "autoBackup15m": {
+    "message": "15 minuti"
+  },
+  "autoBackup30m": {
+    "message": "30 minuti"
+  },
+  "autoBackup1h": {
+    "message": "1 ora"
+  },
+  "autoBackup3h": {
+    "message": "3 ore"
+  },
+  "autoBackup6h": {
+    "message": "6 ore"
+  },
+  "autoBackup8h": {
+    "message": "8 ore"
+  },
+  "autoBackup12h": {
+    "message": "12 ore"
+  },
+  "autoBackup1d": {
+    "message": "1 giorno"
+  },
+  "autoBackup3d": {
+    "message": "3 giorni"
+  },
+  "autoBackup1w": {
+    "message": "1 settimana"
+  },
+  "importSourceTitle": {
+    "message": "Seleziona fonte"
+  },
+  "importSourceDesc": {
+    "message": "Da dove importare?"
+  },
+  "importFromFile": {
+    "message": "Importa da file"
+  },
+  "importFromAutoBackups": {
+    "message": "Dai backup automatici"
+  },
+  "selectBackupTitle": {
+    "message": "Scegli backup"
+  },
+  "restoreBtn": {
+    "message": "Ripristina"
+  },
+  "noBackupsFound": {
+    "message": "Nessun backup"
+  },
+  "downloadBackup": {
+    "message": "Scarica"
+  },
+  "deleteBackup": {
+    "message": "Elimina"
+  },
+  "clearAllBackups": {
+    "message": "Cancella tutto"
+  },
+  "maxBackupsLabel": {
+    "message": "Max Auto-Backup:"
+  },
+  "backupSizeKB": {
+    "message": "KB"
+  },
+  "createBackupNow": {
+    "message": "Crea backup ora",
+    "description": "createBackupNow"
+  },
+  "clearBackupsConfirm": {
+    "message": "Sei sicuro di voler eliminare tutti i backup automatici?",
+    "description": "clearBackupsConfirm"
+  },
+  "wsCount": {
+    "message": "Spazi di lavoro",
+    "description": "wsCount"
+  },
+  "tabsCount": {
+    "message": "Schede",
+    "description": "tabsCount"
+  },
+  "currentBackups": {
+    "message": "Backup attuali",
+    "description": "currentBackups"
+  },
+  "totalSize": {
+    "message": "Dimensione totale",
+    "description": "totalSize"
+  },
+  "nextBackup": {
+    "message": "Prossimo backup:",
+    "description": "nextBackup"
+  },
+  "oldestBackup": {
+    "message": "Più vecchio:",
+    "description": "oldestBackup"
+  },
+  "na": {
+    "message": "N/A",
+    "description": "na"
+  },
+  "disabled": {
+    "message": "Disattivato",
+    "description": "disabled"
+  },
+  "maxStorageLabel": {
+    "message": "Limite Memoria (MB):",
+    "description": "maxStorageLabel"
+  },
+  "creatingBackup": {
+    "message": "Creazione backup...",
+    "description": "creatingBackup"
+  },
+  "restoringTabs": {
+    "message": "Ripristino schede in corso...",
+    "description": "restoringTabs"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "pleaseWaitRestoring": {
+    "message": "Attendere prego, potrebbe volerci un momento..."
+  },
+  "importWarningTitle": {
+    "message": "Avvertimento"
+  },
+  "statusSaved": {
+    "message": "Lingua aggiornata. Ricaricamento..."
+  },
+  "resetCloseTabsBtn": {
+    "message": "Reimposta e chiudi le schede",
+    "description": "Button to reset workspaces and close all tabs"
+  },
+  "areYouSureReset": {
+    "message": "Sei sicuro di voler reimpostare tutte le aree di lavoro? Le tue schede saranno mantenute.",
+    "description": "Confirmation message before resetting workspaces"
+  },
+  "areYouSureResetClose": {
+    "message": "Sei sicuro di voler reimpostare tutte le aree di lavoro E chiudere tutte le schede?",
+    "description": "Confirmation message before resetting and closing tabs"
+  },
+  "safeModeAllTabs": {
+    "message": "Modalità di emergenza: Tutte le schede"
+  },
+  "crashRecovery": {
+    "message": "Schede ripristinate dopo la chiusura della finestra"
+  },
+  "syncTitle": {
+    "message": "Firefox Sync"
+  },
+  "syncDesc": {
+    "message": "Gli spazi e le schede si sincronizzano automaticamente tra i tuoi dispositivi. Non devi fare nulla."
+  },
+  "syncToggleLabel": {
+    "message": "Sincronizza spazi di lavoro e schede"
+  },
+  "syncHelperText": {
+    "message": "Accedi allo stesso account Mozilla su ogni dispositivo e verifica che la sincronizzazione dei componenti aggiuntivi sia attiva. Per sincronizzare subito, apri il menu dell’account Firefox in alto a destra → Sincronizzazione → Sincronizza adesso."
+  },
+  "syncDesktopOnlyNote": {
+    "message": "La sincronizzazione dei componenti aggiuntivi è disponibile su Firefox per desktop."
+  },
+  "syncStatusOn": {
+    "message": "Sincronizzazione attiva"
+  },
+  "syncStatusOff": {
+    "message": "Sincronizzazione disattivata"
+  },
+  "syncStatusSyncing": {
+    "message": "Sincronizzazione..."
+  },
+  "syncNever": {
+    "message": "Mai"
+  },
+  "syncQuotaLabel": {
+    "message": "Quota:"
+  },
+  "syncQuotaValue": {
+    "message": "$1 KB su $2 KB"
+  },
+  "syncEnabledToast": {
+    "message": "Sincronizzazione attivata"
+  },
+  "syncDisabledToast": {
+    "message": "Sincronizzazione disattivata"
+  },
+  "syncDisableConfirm": {
+    "message": "Disattivare la sincronizzazione? I tuoi spazi di lavoro restano su questo dispositivo."
+  },
+  "syncSuccess": {
+    "message": "Sincronizzazione completata"
+  },
+  "syncFailed": {
+    "message": "Sincronizzazione non riuscita"
+  },
+  "syncErrorQuota": {
+    "message": "I dati compressi superano il limite di 100 KB di Firefox Sync. Riduci le schede o esporta in JSON."
+  },
+  "syncErrorNotSignedIn": {
+    "message": "Accedi al tuo account Firefox e attiva «Componenti aggiuntivi» nelle impostazioni di Firefox Sync."
+  },
+  "syncErrorGeneric": {
+    "message": "Sincronizzazione non possibile. Riprova più tardi."
+  },
+  "syncConflictTitle": {
+    "message": "Conflitto di sincronizzazione"
+  },
+  "syncConflictDesc": {
+    "message": "I dati su questo dispositivo sono diversi dalla copia sincronizzata. Scegli cosa mantenere:"
+  },
+  "syncLocalSummary": {
+    "message": "Questo dispositivo: $1 spazi, $2 schede"
+  },
+  "syncRemoteSummary": {
+    "message": "Copia sincronizzata: $1 spazi, $2 schede"
+  },
+  "syncUseRemote": {
+    "message": "Usa la copia sincronizzata"
+  },
+  "syncUseRemoteDesc": {
+    "message": "Sostituisci spazi di lavoro e schede su questo dispositivo"
+  },
+  "syncUseLocal": {
+    "message": "Usa questo dispositivo come origine"
+  },
+  "syncUseLocalDesc": {
+    "message": "Carica questo dispositivo e sovrascrivi la copia sincronizzata"
+  },
+  "syncMerge": {
+    "message": "Unisci entrambi"
+  },
+  "syncMergeDesc": {
+    "message": "Tieni le schede aperte qui e aggiungi spazi e schede dalla copia. Gli stessi nomi si uniscono in uno spazio."
+  },
+  "syncApplying": {
+    "message": "Applicazione dei dati sincronizzati..."
+  },
+  "syncApplyWarning": {
+    "message": "Non eseguire alcuna azione nel browser durante il ripristino delle schede."
+  },
+  "logSyncApplied": {
+    "message": "Sincronizzazione applicata"
+  },
+  "logDetailsSyncApplied": {
+    "message": "$1 spazi, $2 schede dalla sincronizzazione"
+  },
+  "syncJoinHint": {
+    "message": "Su un nuovo dispositivo, attiva Sync nell’estensione."
+  },
+  "syncJoinTitle": {
+    "message": "Unisci a Firefox Sync"
+  },
+  "syncJoinDesc": {
+    "message": "Esiste già una copia sincronizzata. Scegli una volta su questo dispositivo. Poi Sync procede automaticamente senza altri avvisi."
+  },
+  "syncPrefTheme": {
+    "message": "Sincronizza tema"
+  },
+  "syncPrefLanguage": {
+    "message": "Sincronizza lingua dell’interfaccia"
+  },
+  "syncPrefSidebar": {
+    "message": "Sincronizza barra laterale"
+  },
+  "syncPrefLogs": {
+    "message": "Sincronizza la cronologia delle azioni"
+  },
+  "syncInfoStatus": {
+    "message": "Stato"
+  },
+  "syncWaitingFirefox": {
+    "message": "Salvato per Sync. Firefox lo trasferisce ad altri dispositivi (spesso pochi minuti, oppure «Sincronizza ora» in Firefox)."
+  },
+  "syncNotJoinedHint": {
+    "message": "Questo dispositivo non è ancora nel cerchio Sync. Premi «Sincronizza ora» per unirti o creare la prima copia."
+  },
+  "syncDevicesTitle": {
+    "message": "Dispositivi in sync"
+  },
+  "syncDevicesEmpty": {
+    "message": "Nessun dispositivo è ancora registrato."
+  },
+  "syncThisDevice": {
+    "message": "questo dispositivo"
+  },
+  "syncDeviceSynced": {
+    "message": "Sincronizzato"
+  },
+  "syncDevicePendingLeave": {
+    "message": "Disconnessione: in attesa che il dispositivo sia online"
+  },
+  "syncDevicePendingJoin": {
+    "message": "In ingresso"
+  },
+  "syncDeviceLeft": {
+    "message": "Non sincronizzato"
+  },
+  "syncLeaveDevice": {
+    "message": "Disconnetti"
+  },
+  "syncLeaveConfirm": {
+    "message": "Richiedere l’uscita di questo dispositivo? Sync si spegne al prossimo collegamento online."
+  },
+  "syncForceRemove": {
+    "message": "Rimuovi ora"
+  },
+  "syncForceRemoveConfirm": {
+    "message": "Rimuovere «$1» dall’elenco senza attenderlo? Usalo se il dispositivo è perso, ripristinato o non più usato. Non viene eliminato nulla. Se tornerà online, la sincronizzazione lì si disattiverà automaticamente. Per ricollegarlo, attiva «Sincronizza spazi di lavoro e schede» nelle impostazioni di Workspaces su quel dispositivo."
+  },
+  "syncForgetDevice": {
+    "message": "Rimuovi dall’elenco"
+  },
+  "syncForgetConfirm": {
+    "message": "Rimuovere «$1» da questo elenco? La sincronizzazione su quel dispositivo è già disattivata e non viene eliminato nulla. Se viene riattivata lì, il dispositivo ricomparirà qui."
+  },
+  "syncBannerJoin": {
+    "message": "Questo dispositivo deve unirsi a Sync. Apri Opzioni e scegli Sostituisci o Unisci."
+  },
+  "syncOpenOptions": {
+    "message": "Apri Opzioni"
+  },
+  "syncPrefUi": {
+    "message": "Sincronizza impostazioni interfaccia"
+  },
+  "syncLiveReceived": {
+    "message": "Ricezione delle modifiche…"
+  },
+  "syncToastQueued": {
+    "message": "Inviato — in attesa di Firefox"
+  },
+  "syncToastPulled": {
+    "message": "Modifiche ricevute"
+  },
+  "syncLeaveConfirmSelf": {
+    "message": "Disattivare la sincronizzazione su questo dispositivo? Spazi di lavoro e schede restano qui, e gli altri dispositivi continuano a sincronizzarsi. Per sincronizzare di nuovo, attiva «Sincronizza spazi di lavoro e schede» in questa pagina."
+  },
+  "syncLeaveConfirmOther": {
+    "message": "Disconnettere «$1» dalla sincronizzazione? Non viene eliminato nulla. La sincronizzazione si disattiverà su quel dispositivo la prossima volta che Firefox vi sarà avviato con Internet; i suoi spazi di lavoro e le sue schede restano lì. Per ricollegarlo, attiva «Sincronizza spazi di lavoro e schede» nelle impostazioni di Workspaces su quel dispositivo."
+  },
+  "syncDevicesHint": {
+    "message": "Disconnettere un dispositivo disattiva solo la sincronizzazione su di esso: non viene eliminato nulla e gli altri dispositivi continuano a sincronizzarsi. Per ricollegare un dispositivo, attiva «Sincronizza spazi di lavoro e schede» nelle impostazioni di Workspaces su quel dispositivo."
+  },
+  "syncApplyingTitle": {
+    "message": "Sincronizzazione: apertura delle schede…"
+  },
+  "syncApplyPromptTitle": {
+    "message": "Prima sincronizzazione"
+  },
+  "syncApplyPromptDesc": {
+    "message": "Questo account Firefox ha già spazi e schede. Sincronizzarli su questo dispositivo ora? Con molte schede può richiedere alcuni minuti. Dopo una conferma, le sync successive sono automatiche senza chiedere."
+  },
+  "syncApplyCounts": {
+    "message": "Schede da aprire: $1 · Da chiudere: $2"
+  },
+  "syncApplyYes": {
+    "message": "Sincronizza ora"
+  },
+  "syncApplyLater": {
+    "message": "Più tardi"
+  },
+  "syncApplyDisable": {
+    "message": "Disattiva la sincronizzazione"
+  },
+  "syncApplySnoozed": {
+    "message": "Rimandato. Chiederemo di nuovo tra 10 minuti per la prima sync."
+  },
+  "syncBannerApply": {
+    "message": "La prima sync è in attesa: apri Opzioni per accettare, rimandare o disattivare Sync."
+  },
+  "syncRunawayError": {
+    "message": "Sincronizzazione interrotta: le stesse schede venivano aperte più volte. Controlla i dati e riattiva la sincronizzazione nelle impostazioni."
+  },
+  "syncBreathColorLabel": {
+    "message": "Colore respiro Sync"
+  },
+  "syncBreathColorHint": {
+    "message": "La luce appare solo quando la sincronizzazione apre o chiude schede."
+  },
+  "syncBreathOrange": {
+    "message": "Arancione"
+  },
+  "syncBreathAmber": {
+    "message": "Ambra"
+  },
+  "syncBreathMint": {
+    "message": "Menta"
+  },
+  "syncBreathSky": {
+    "message": "Cielo"
+  },
+  "syncBreathRose": {
+    "message": "Rosa"
+  },
+  "syncToastTitle": {
+    "message": "Sincronizzato"
+  },
+  "syncToastQuietTitle": {
+    "message": "Sync"
+  },
+  "syncToastQuiet": {
+    "message": "Già aggiornato"
+  },
+  "syncToastChanged": {
+    "message": "Spazi aggiornati"
+  },
+  "syncToastCounts": {
+    "message": "Aperte +$1 · Chiuse −$2"
+  },
+  "syncToastWorking": {
+    "message": "Sincronizzazione…"
+  },
+  "syncToastWorkingHint": {
+    "message": "Schede in aggiornamento — attendere"
+  },
+  "syncToastDismissHint": {
+    "message": "Clic per chiudere"
+  },
+  "syncBreathEnabled": {
+    "message": "Luce di sincronizzazione"
+  },
+  "syncRawSize": {
+    "message": "Prima della compressione"
+  },
+  "syncPackedSize": {
+    "message": "Dati archiviati"
+  },
+  "syncCompression": {
+    "message": "Riduzione delle dimensioni"
+  },
+  "syncStorageRecords": {
+    "message": "$1 schede · $2 spazi · $3 registri di eliminazione"
+  },
+  "syncStorageWaiting": {
+    "message": "I conteggi non sono disponibili durante il trasferimento dei dati da parte di Firefox"
+  },
+  "syncLastPrepared": {
+    "message": "Ultima copia preparata localmente"
+  },
+  "syncProgressOpening": {
+    "message": "Apertura schede"
+  },
+  "syncProgressClosing": {
+    "message": "Chiusura schede"
+  },
+  "syncProgressFinishing": {
+    "message": "Completamento delle modifiche alle schede"
+  },
+  "syncProgressComplete": {
+    "message": "Modifiche alle schede completate"
+  },
+  "syncProgressFailed": {
+    "message": "Impossibile applicare alcune modifiche alle schede"
+  },
+  "syncProgressCounts": {
+    "message": "$1 di $2 completate · ne restano $3"
+  },
+  "syncDeviceAdded": {
+    "message": "Aggiunto alla sincronizzazione"
+  },
+  "syncDeviceLastUpdate": {
+    "message": "Ultimo aggiornamento ricevuto da questo dispositivo"
+  },
+  "moveTabGroup": {
+    "message": "Sposta gruppo di schede nello spazio di lavoro"
+  },
+  "reviewBannerTitle": {
+    "message": "Ti piace Workspaces?"
+  },
+  "reviewBannerDesc": {
+    "message": "Lascia una recensione su Firefox Add-ons. Aiuta molto la crescita dell'estensione."
+  },
+  "reviewBannerButton": {
+    "message": "Scrivi una recensione"
+  },
+  "moveTabsShortcutLabel": {
+    "message": "Sposta schede nello spazio:"
+  },
+  "moveTabsShortcutHint": {
+    "message": "Sposta le schede selezionate o la scheda attiva in quello spazio."
+  },
+  "moveTabsFollowTarget": {
+    "message": "Passa allo spazio di destinazione dopo lo spostamento"
+  },
+  "cmdMoveToWorkspace1": {
+    "message": "Sposta schede nello spazio 1"
+  },
+  "cmdMoveToWorkspace2": {
+    "message": "Sposta schede nello spazio 2"
+  },
+  "cmdMoveToWorkspace3": {
+    "message": "Sposta schede nello spazio 3"
+  },
+  "cmdMoveToWorkspace4": {
+    "message": "Sposta schede nello spazio 4"
+  },
+  "cmdMoveToWorkspace5": {
+    "message": "Sposta schede nello spazio 5"
+  },
+  "cmdMoveToWorkspace6": {
+    "message": "Sposta schede nello spazio 6"
+  },
+  "cmdMoveToWorkspace7": {
+    "message": "Sposta schede nello spazio 7"
+  },
+  "cmdMoveToWorkspace8": {
+    "message": "Sposta schede nello spazio 8"
+  },
+  "cmdMoveToWorkspace9": {
+    "message": "Sposta schede nello spazio 9"
+  }
 }

@@ -194,6 +194,116 @@
         .icon-license-footer { border-top: 1px solid #444; margin-top: 16px; padding: 12px 0; color: #b8b6c3; font-size: 13px; }
         .icon-license-section li { margin-block: 4px; }
         .icon-license-section a { color: inherit; text-decoration-color: currentColor; text-underline-offset: 3px; }
+
+        .review-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: linear-gradient(135deg, rgba(255, 148, 0, 0.13) 0%, rgba(255, 148, 0, 0.04) 100%);
+            border: 1px solid rgba(255, 148, 0, 0.38);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+        }
+        .review-banner-left { display: flex; align-items: flex-start; gap: 13px; min-width: 0; }
+        .review-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(255, 148, 0, 0.16);
+            border: 1px solid rgba(255, 148, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #ff9400;
+            margin-top: 1px;
+        }
+        .review-copy { min-width: 0; }
+        .review-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fbfbfe;
+            margin: 0 0 3px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .review-stars { color: #ff9400; letter-spacing: 1px; font-size: 13px; }
+        .review-desc { font-size: 13px; color: #c8c7d2; margin: 0; line-height: 1.45; }
+        .review-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #ff9400;
+            color: #1c1b22;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 9px 15px;
+            border-radius: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(255, 148, 0, 0.25);
+            transition: background 0.15s, transform 0.15s;
+        }
+        .review-cta:hover { background: #ffb347; transform: translateY(-1px); }
+
+        .move-hotkey-block {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #3d3c47;
+        }
+        .move-hotkey-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .move-hotkey-label {
+            min-width: 200px;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+        .move-combo-wrap {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            gap: 8px;
+            min-width: 0;
+        }
+        .digit-badge {
+            background: rgba(255, 148, 0, 0.14);
+            color: #ffb347;
+            border: 1px solid rgba(255, 148, 0, 0.35);
+            border-radius: 6px;
+            padding: 8px 11px;
+            font-family: monospace;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .move-hotkey-hint {
+            color: #b8b6c3;
+            font-size: 12.5px;
+            margin: 8px 0 14px 0;
+            line-height: 1.4;
+        }
+        .move-follow-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        @media (max-width: 600px) {
+            .review-banner { flex-direction: column; align-items: stretch; }
+            .review-cta { justify-content: center; }
+            .move-hotkey-row { flex-wrap: wrap; }
+        }
     </style>
 </head>
 <body>
@@ -257,6 +367,29 @@
         </div>
     </div>
 
+    <div class="review-banner">
+        <div class="review-banner-left">
+            <div class="review-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/>
+                </svg>
+            </div>
+            <div class="review-copy">
+                <p class="review-title">
+                    <span data-i18n="reviewBannerTitle">Enjoying Workspaces?</span>
+                    <span class="review-stars" aria-hidden="true">★★★★★</span>
+                </p>
+                <p class="review-desc" data-i18n="reviewBannerDesc">Please leave a review on Firefox Add-ons. It really helps the extension grow.</p>
+            </div>
+        </div>
+        <a class="review-cta" href="https://addons.mozilla.org/firefox/addon/workspaces-sidebar/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="reviewBannerButton">Leave a review</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+            </svg>
+        </a>
+    </div>
+
     <div class="section">
         <h2 data-i18n="shortcutsTitle">Keyboard Shortcuts</h2>
         <div class="shortcut-container">
@@ -276,6 +409,22 @@
             <div id="workspace-shortcuts-list" style="display: flex; flex-direction: column; gap: 8px;">
                 <!-- Generated by JS -->
             </div>
+        </div>
+
+        <div class="move-hotkey-block">
+            <div class="move-hotkey-row">
+                <span class="move-hotkey-label" data-i18n="moveTabsShortcutLabel">Move tabs to workspace:</span>
+                <div class="move-combo-wrap">
+                    <input type="text" id="move-tabs-shortcut-input" class="shortcut-input" placeholder="Press keys..." readonly style="flex: 1; padding: 8px; font-size: 14px;">
+                    <span class="digit-badge">+ 1-9</span>
+                </div>
+                <button id="reset-move-shortcut-btn" class="btn" data-i18n="resetDefault" style="padding: 8px 12px; min-width: 80px; justify-content: center;">Reset</button>
+            </div>
+            <p class="move-hotkey-hint" data-i18n="moveTabsShortcutHint">Moves selected tabs (or the active tab) to that workspace.</p>
+            <label class="move-follow-label">
+                <input type="checkbox" id="move-tabs-follow-target">
+                <span data-i18n="moveTabsFollowTarget">Switch to target workspace after moving</span>
+            </label>
         </div>
     </div>
 

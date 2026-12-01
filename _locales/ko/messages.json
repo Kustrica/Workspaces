@@ -1,903 +1,958 @@
 {
-    "iconPickerIcons": { "message": "아이콘" },
-    "iconPickerLogos": { "message": "로고" },
-    "workspaceTabVisibility": { "message": "탭 표시" },
-    "sharedTabGroups": { "message": "모든 작업 공간에 탭 그룹 표시" },
-    "sharedPinnedTabs": { "message": "모든 작업 공간에서 고정 탭 표시" },
-    "iconPickerAll": {
-        "message": "전체"
-    },
-    "iconPickerMore": {
-        "message": "더 보기"
-    },
-    "iconPickerLicenses": {
-        "message": "아이콘 라이선스"
-    },
-    "actionRedone": {
-        "message": "다시 실행됨"
-    },
-    "actionUndone": {
-        "message": "취소됨"
-    },
-    "addWorkspace": {
-        "message": "워크스페이스 추가"
-    },
-    "allTabs": {
-        "message": "모든 탭"
-    },
-    "cancel": {
-        "message": "취소"
-    },
-    "clearLogs": {
-        "message": "기록 삭제"
-    },
-    "clearLogsConfirm": {
-        "message": "모두 삭제?"
-    },
-    "clearStorageBtn": {
-        "message": "데이터 삭제"
-    },
-    "clearStorageConfirm": {
-        "message": "확실합니까? 설정이 초기화됩니다. 모든 탭은 하나의 작업 공간으로 이동하며 닫히지 않습니다"
-    },
-    "clearStorageSuccess": {
-        "message": "초기화됨"
-    },
-    "closeTabsOnly": {
-        "message": "탭 닫기"
-    },
-    "confirmMoveDelete": {
-        "message": "이동 및 삭제"
-    },
-    "copied": {
-        "message": "복사됨"
-    },
-    "copyUrls": {
-        "message": "URL 복사"
-    },
-    "create": {
-        "message": "생성"
-    },
-    "createDefaultsBtn": {
-        "message": "기본값 생성"
-    },
-    "customIcons": {
-        "message": "아이콘"
-    },
-    "dangerZone": {
-        "message": "위험 구역"
-    },
-    "dangerZoneWarning": {
-        "message": "경고: 되돌릴 수 없습니다"
-    },
-    "dataManagementDesc": {
-        "message": "워크스페이스 및 탭 백업 및 복원"
-    },
-    "dataManagementTitle": {
-        "message": "데이터 관리"
-    },
-    "defaultWsCooking": {
-        "message": "요리"
-    },
-    "defaultWsMain": {
-        "message": "메인"
-    },
-    "defaultWsMusic": {
-        "message": "음악"
-    },
-    "defaultWsStudy": {
-        "message": "공부"
-    },
-    "defaultWsWork": {
-        "message": "업무"
-    },
-    "deleteConfirm": {
-        "message": "\"$NAME$\" 삭제하고 탭도 닫으시겠습니까?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteMoveConfirm": {
-        "message": "탭을 이동하고 \"$NAME$\" 삭제?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteWs": {
-        "message": "삭제"
-    },
-    "emptyStateText": {
-        "message": "공간 없음"
-    },
-    "exportBtn": {
-        "message": "내보내기"
-    },
-    "exportSuccess": {
-        "message": "내보내기 성공"
-    },
-    "extName": {
-        "message": "Workspaces"
-    },
-    "extensionDescription": {
-        "message": "탭을 워크스페이스로 정리하세요"
-    },
-    "extensionName": {
-        "message": "Workspaces"
-    },
-    "hideActions": {
-        "message": "작업 숨기기"
-    },
-    "icon": {
-        "message": "아이콘"
-    },
-    "importBtn": {
-        "message": "가져오기"
-    },
-    "importConfirm": {
-        "message": "현재 공간을 덮어씁니다. 계속?"
-    },
-    "importMerge": {
-        "message": "현재에 추가"
-    },
-    "importNoTabs": {
-        "message": "공간만 (탭 없음)"
-    },
-    "importOptionsDesc": {
-        "message": "방법:"
-    },
-    "importOptionsTitle": {
-        "message": "가져오기 옵션"
-    },
-    "importReplace": {
-        "message": "교체"
-    },
-    "importSuccess": {
-        "message": "가져오기 성공"
-    },
-    "importWarning": {
-        "message": "문제를 방지하려면 탭을 복원하는 동안 브라우저에서 아무 작업도 수행하지 마십시오."
-    },
-    "justDelete": {
-        "message": "삭제 및 닫기"
-    },
-    "logCreated": {
-        "message": "생성됨"
-    },
-    "logDeleted": {
-        "message": "삭제됨"
-    },
-    "logDetailsCreated": {
-        "message": "\"$1\""
-    },
-    "logDetailsDeleted": {
-        "message": "\"$1\""
-    },
-    "logDetailsMoved": {
-        "message": "$1 (\"$2\" → \"$3\")"
-    },
-    "logDetailsRenamed": {
-        "message": "\"$1\" → \"$2\""
-    },
-    "logDetailsReset": {
-        "message": "초기화됨"
-    },
-    "logMoved": {
-        "message": "이동됨"
-    },
-    "logRenamed": {
-        "message": "이름 변경됨"
-    },
-    "logsTitle": {
-        "message": "기록"
-    },
-    "manageWsDesc": {
-        "message": "\"$NAME$\" 작업:",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "manageWsTitle": {
-        "message": "관리"
-    },
-    "moveAll": {
-        "message": "모두 이동"
-    },
-    "moveAllTitle": {
-        "message": "모두 이동:"
-    },
-    "moveAndDelete": {
-        "message": "이동 및 삭제"
-    },
-    "moveTab": {
-        "message": "탭 이동"
-    },
-    "moveTabs": {
-        "message": "$COUNT$개 탭 이동",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "movedTabs": {
-        "message": "$COUNT$개 탭을 $TARGET$로 이동",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            },
-            "target": {
-                "content": "$2"
-            }
-        }
-    },
-    "name": {
-        "message": "이름"
-    },
-    "no": {
-        "message": "아니요"
-    },
-    "noLogs": {
-        "message": "기록 없음"
-    },
-    "noOtherWorkspaces": {
-        "message": "다른 공간이 없습니다"
-    },
-    "onboardingSkip": {
-        "message": "건너뛰기"
-    },
-    "onboardingText": {
-        "message": "안전을 위해 모든 탭과 작업 공간을 내보내겠습니다"
-    },
-    "onboardingTitle": {
-        "message": "보안"
-    },
-    "redoAction": {
-        "message": "다시 실행?"
-    },
-    "renameWs": {
-        "message": "이름 변경"
-    },
-    "resetConfirmBtn": {
-        "message": "작업 공간 초기화"
-    },
-    "resetConfirmText": {
-        "message": "모든 작업 공간을 초기화합니다. 현재 탭은 유지됩니다."
-    },
-    "resetConfirmTitle": {
-        "message": "모든 작업 공간을 초기화하시겠습니까?"
-    },
-    "resetDefault": {
-        "message": "초기화"
-    },
-    "resetWorkspaces": {
-        "message": "공간 초기화"
-    },
-    "searchEmoji": {
-        "message": "이모지 검색..."
-    },
-    "noEmojiFound": {
-        "message": "일치하는 이모지 없음"
-    },
-    "selectEmoji": {
-        "message": "아이콘 선택"
-    },
-    "settingsTitle": {
-        "message": "설정"
-    },
-    "shortcutHint": {
-        "message": "키를 누르세요"
-    },
-    "shortcutUpdateError": {
-        "message": "오류 발생"
-    },
-    "shortcutUpdateSuccess": {
-        "message": "단축키 업데이트됨"
-    },
-    "shortcutsTitle": {
-        "message": "단축키"
-    },
-    "showActions": {
-        "message": "작업 표시"
-    },
-    "showTabCounts": {
-        "message": "탭 수 표시"
-    },
-    "showAllTabs": {
-        "message": "모두 보기"
-    },
-    "showLogs": {
-        "message": "기록 보기"
-    },
-    "sidebarToggle": {
-        "message": "사이드바 열기:"
-    },
-    "supportBoosty": {
-        "message": "Boosty 후원"
-    },
-    "supportKofi": {
-        "message": "Ko-fi 후원"
-    },
-    "supportPatreon": {
-        "message": "Patreon 후원"
-    },
-    "switchToDarkTheme": {
-        "message": "다크 테마"
-    },
-    "switchToLightTheme": {
-        "message": "라이트 테마"
-    },
-    "tabsClosed": {
-        "message": "탭 닫힘"
-    },
-    "toggleTheme": {
-        "message": "테마 변경"
-    },
-    "tourFinish": {
-        "message": "시작"
-    },
-    "tourNext": {
-        "message": "다음"
-    },
-    "tourPrev": {
-        "message": "이전"
-    },
-    "tourSkip": {
-        "message": "건너뛰기"
-    },
-    "tourStep1Text": {
-        "message": "작업별로 탭을 분리하세요. 브라우저를 깔끔하게 유지하세요"
-    },
-    "tourStep1Title": {
-        "message": "작업 공간"
-    },
-    "tourStep2Text": {
-        "message": "한 번의 클릭으로 작업 공간을 전환하세요. 탭은 자동으로 저장됩니다"
-    },
-    "tourStep2Title": {
-        "message": "전환"
-    },
-    "tourStep3Text": {
-        "message": "우클릭으로 탭 이동. '+'로 작업 공간 생성"
-    },
-    "tourStep3Title": {
-        "message": "관리"
-    },
-    "undoAction": {
-        "message": "실행 취소?"
-    },
-    "undoFailed": {
-        "message": "실패"
-    },
-    "workspaceDefaultName": {
-        "message": "워크스페이스"
-    },
-    "workspaceSwitching": {
-        "message": "워크스페이스:"
-    },
-    "shortcutOpenWorkspace": {
-        "message": "워크스페이스 $1 열기:"
-    },
-    "cmdOpenSidebar": {
-        "message": "사이드바 열기"
-    },
-    "cmdOpenWorkspace1": {
-        "message": "워크스페이스 1 열기"
-    },
-    "cmdOpenWorkspace2": {
-        "message": "워크스페이스 2 열기"
-    },
-    "cmdOpenWorkspace3": {
-        "message": "워크스페이스 3 열기"
-    },
-    "cmdOpenWorkspace4": {
-        "message": "워크스페이스 4 열기"
-    },
-    "cmdOpenWorkspace5": {
-        "message": "워크스페이스 5 열기"
-    },
-    "cmdOpenWorkspace6": {
-        "message": "워크스페이스 6 열기"
-    },
-    "cmdOpenWorkspace7": {
-        "message": "워크스페이스 7 열기"
-    },
-    "cmdOpenWorkspace8": {
-        "message": "워크스페이스 8 열기"
-    },
-    "cmdOpenWorkspace9": {
-        "message": "워크스페이스 9 열기"
-    },
-    "yes": {
-        "message": "예"
-    },
-    "autoBackupTitle": {
-        "message": "자동 백업"
-    },
-    "autoBackupDesc": {
-        "message": "자동 백업을 구성합니다."
-    },
-    "backupOnStartupLabel": {
-        "message": "시작 시 백업"
-    },
-    "autoBackupFrequencyLabel": {
-        "message": "빈도:"
-    },
-    "autoBackupDisabled": {
-        "message": "비활성화됨"
-    },
-    "autoBackup5m": {
-        "message": "5분"
-    },
-    "autoBackup15m": {
-        "message": "15분"
-    },
-    "autoBackup30m": {
-        "message": "30분"
-    },
-    "autoBackup1h": {
-        "message": "1시간"
-    },
-    "autoBackup3h": {
-        "message": "3시간"
-    },
-    "autoBackup6h": {
-        "message": "6시간"
-    },
-    "autoBackup8h": {
-        "message": "8시간"
-    },
-    "autoBackup12h": {
-        "message": "12시간"
-    },
-    "autoBackup1d": {
-        "message": "1일"
-    },
-    "autoBackup3d": {
-        "message": "3일"
-    },
-    "autoBackup1w": {
-        "message": "1주"
-    },
-    "importSourceTitle": {
-        "message": "가져오기 소스"
-    },
-    "importSourceDesc": {
-        "message": "어디에서 가져오시겠습니까?"
-    },
-    "importFromFile": {
-        "message": "파일에서 가져오기"
-    },
-    "importFromAutoBackups": {
-        "message": "자동 백업에서 가져오기"
-    },
-    "selectBackupTitle": {
-        "message": "백업 선택"
-    },
-    "restoreBtn": {
-        "message": "복원"
-    },
-    "noBackupsFound": {
-        "message": "백업 없음"
-    },
-    "downloadBackup": {
-        "message": "다운로드"
-    },
-    "deleteBackup": {
-        "message": "삭제"
-    },
-    "clearAllBackups": {
-        "message": "모두 지우기"
-    },
-    "maxBackupsLabel": {
-        "message": "최대 자동 백업 수:"
-    },
-    "backupSizeKB": {
-        "message": "KB"
-    },
-    "createBackupNow": {
-        "message": "지금 백업 만들기",
-        "description": "createBackupNow"
-    },
-    "clearBackupsConfirm": {
-        "message": "모든 자동 백업을 삭제하시겠습니까?",
-        "description": "clearBackupsConfirm"
-    },
-    "wsCount": {
-        "message": "작업 공간",
-        "description": "wsCount"
-    },
-    "tabsCount": {
-        "message": "탭",
-        "description": "tabsCount"
-    },
-    "currentBackups": {
-        "message": "현재 백업",
-        "description": "currentBackups"
-    },
-    "totalSize": {
-        "message": "전체 크기",
-        "description": "totalSize"
-    },
-    "nextBackup": {
-        "message": "다음 백업:",
-        "description": "nextBackup"
-    },
-    "oldestBackup": {
-        "message": "가장 오래된:",
-        "description": "oldestBackup"
-    },
-    "na": {
-        "message": "없음",
-        "description": "na"
-    },
-    "disabled": {
-        "message": "비활성화됨",
-        "description": "disabled"
-    },
-    "maxStorageLabel": {
-        "message": "저장 용량 제한 (MB):",
-        "description": "maxStorageLabel"
-    },
-    "creatingBackup": {
-        "message": "백업 생성 중...",
-        "description": "creatingBackup"
-    },
-    "restoringTabs": {
-        "message": "탭 복원 중...",
-        "description": "restoringTabs"
-    },
-    "ok": {
-        "message": "확인"
-    },
-    "pleaseWaitRestoring": {
-        "message": "잠시만 기다려주세요..."
-    },
-    "importWarningTitle": {
-        "message": "경고"
-    },
-    "statusSaved": {
-        "message": "언어가 업데이트되었습니다. 다시 로드 중..."
-    },
-    "resetCloseTabsBtn": {
-        "message": "탭 재설정 및 닫기",
-        "description": "Button to reset workspaces and close all tabs"
-    },
-    "areYouSureReset": {
-        "message": "모든 작업공간을 재설정하시겠습니까? 귀하의 탭은 유지됩니다.",
-        "description": "Confirmation message before resetting workspaces"
-    },
-    "areYouSureResetClose": {
-        "message": "모든 작업공간을 재설정하고 모든 탭을 닫으시겠습니까?",
-        "description": "Confirmation message before resetting and closing tabs"
-    },
-    "safeModeAllTabs": {
-        "message": "안전 모드: 모든 탭"
-    },
-    "crashRecovery": {
-        "message": "창이 닫힌 후 탭이 복원됨"
-    },
-    "syncTitle": {
-        "message": "Firefox Sync"
-    },
-    "syncDesc": {
-        "message": "작업 공간과 탭은 기기 간에 자동으로 동기화됩니다. 따로 조작할 필요가 없습니다."
-    },
-    "syncToggleLabel": {
-        "message": "작업 공간과 탭 동기화"
-    },
-    "syncHelperText": {
-        "message": "각 기기에서 같은 Mozilla 계정에 로그인하고 부가 기능 동기화가 켜져 있는지 확인하세요. 바로 동기화하려면 오른쪽 위의 Firefox 계정 메뉴 → 동기화 → 지금 동기화를 선택하세요."
-    },
-    "syncDesktopOnlyNote": {
-        "message": "부가 기능 동기화는 데스크톱용 Firefox에서 사용할 수 있습니다."
-    },
-    "syncStatusOn": {
-        "message": "동기화 켜짐"
-    },
-    "syncStatusOff": {
-        "message": "동기화 꺼짐"
-    },
-    "syncStatusSyncing": {
-        "message": "동기화 중..."
-    },
-    "syncNever": {
-        "message": "없음"
-    },
-    "syncQuotaLabel": {
-        "message": "용량:"
-    },
-    "syncQuotaValue": {
-        "message": "$2 KB 중 $1 KB"
-    },
-    "syncEnabledToast": {
-        "message": "동기화를 켰습니다"
-    },
-    "syncDisabledToast": {
-        "message": "동기화를 껐습니다"
-    },
-    "syncDisableConfirm": {
-        "message": "동기화를 끌까요? 작업 공간은 이 기기에 그대로 남습니다."
-    },
-    "syncSuccess": {
-        "message": "동기화 완료"
-    },
-    "syncFailed": {
-        "message": "동기화 실패"
-    },
-    "syncErrorQuota": {
-        "message": "압축된 데이터가 Firefox Sync의 100 KB 한도를 초과합니다. 탭을 줄이거나 JSON으로 내보내세요."
-    },
-    "syncErrorNotSignedIn": {
-        "message": "Firefox 계정에 로그인하고 Firefox Sync 설정에서 '부가 기능'을 켜세요."
-    },
-    "syncErrorGeneric": {
-        "message": "동기화할 수 없습니다. 나중에 다시 시도하세요."
-    },
-    "syncConflictTitle": {
-        "message": "동기화 충돌"
-    },
-    "syncConflictDesc": {
-        "message": "이 기기의 데이터가 동기화된 사본과 다릅니다. 무엇을 유지할지 선택하세요:"
-    },
-    "syncLocalSummary": {
-        "message": "이 기기: 작업 공간 $1개, 탭 $2개"
-    },
-    "syncRemoteSummary": {
-        "message": "동기화된 사본: 작업 공간 $1개, 탭 $2개"
-    },
-    "syncUseRemote": {
-        "message": "동기화된 사본 사용"
-    },
-    "syncUseRemoteDesc": {
-        "message": "이 기기의 작업 공간과 탭을 대체합니다"
-    },
-    "syncUseLocal": {
-        "message": "이 기기를 원본으로 사용"
-    },
-    "syncUseLocalDesc": {
-        "message": "이 기기를 업로드하고 동기화 복사본을 덮어씁니다"
-    },
-    "syncMerge": {
-        "message": "둘 다 병합"
-    },
-    "syncMergeDesc": {
-        "message": "여기 열린 탭을 유지하고 복사본의 작업 공간과 탭을 추가합니다. 같은 이름은 하나의 작업 공간으로 합쳐집니다."
-    },
-    "syncApplying": {
-        "message": "동기화된 데이터 적용 중..."
-    },
-    "syncApplyWarning": {
-        "message": "탭을 복원하는 동안 브라우저에서 아무 작업도 하지 마세요."
-    },
-    "logSyncApplied": {
-        "message": "동기화 적용됨"
-    },
-    "logDetailsSyncApplied": {
-        "message": "동기화에서 작업 공간 $1개, 탭 $2개"
-    },
-    "syncJoinHint": {
-        "message": "새 기기에서는 확장 기능에서 Sync를 켜세요."
-    },
-    "syncJoinTitle": {
-        "message": "Firefox Sync 참가"
-    },
-    "syncJoinDesc": {
-        "message": "동기화 복사본이 이미 있습니다. 이 기기에서 한 번만 선택하세요. 이후에는 자동으로 동기화되며 추가 안내가 없습니다."
-    },
-    "syncPrefTheme": {
-        "message": "테마 동기화"
-    },
-    "syncPrefLanguage": {
-        "message": "인터페이스 언어 동기화"
-    },
-    "syncPrefSidebar": {
-        "message": "사이드바 동기화"
-    },
-    "syncPrefLogs": {
-        "message": "작업 기록 동기화"
-    },
-    "syncInfoStatus": {
-        "message": "상태"
-    },
-    "syncWaitingFirefox": {
-        "message": "Sync용으로 저장됨. Firefox가 다른 기기로 전송합니다(대개 몇 분, 또는 Firefox의 «지금 동기화»)."
-    },
-    "syncNotJoinedHint": {
-        "message": "이 기기는 아직 Sync 원에 없습니다. «지금 동기화»를 눌러 참가하거나 첫 복사본을 만드세요."
-    },
-    "syncDevicesTitle": {
-        "message": "동기화 중인 기기"
-    },
-    "syncDevicesEmpty": {
-        "message": "등록된 기기가 아직 없습니다."
-    },
-    "syncThisDevice": {
-        "message": "이 기기"
-    },
-    "syncDeviceSynced": {
-        "message": "동기화됨"
-    },
-    "syncDevicePendingLeave": {
-        "message": "연결 해제 중: 기기가 온라인이 되기를 기다리는 중"
-    },
-    "syncDevicePendingJoin": {
-        "message": "참가 중"
-    },
-    "syncDeviceLeft": {
-        "message": "동기화 안 됨"
-    },
-    "syncLeaveDevice": {
-        "message": "연결 해제"
-    },
-    "syncLeaveConfirm": {
-        "message": "이 기기의 나가기를 요청할까요? 기기가 다시 온라인되면 Sync가 꺼집니다."
-    },
-    "syncForceRemove": {
-        "message": "지금 제거"
-    },
-    "syncForceRemoveConfirm": {
-        "message": "기다리지 않고 “$1”을(를) 목록에서 제거할까요? 기기를 잃어버렸거나 초기화했거나 더 이상 사용하지 않을 때 사용하세요. 아무것도 삭제되지 않습니다. 나중에 다시 온라인이 되면 그 기기의 동기화는 자동으로 꺼집니다. 다시 연결하려면 해당 기기의 Workspaces 설정에서 “작업 공간과 탭 동기화”을(를) 켜세요."
-    },
-    "syncForgetDevice": {
-        "message": "목록에서 제거"
-    },
-    "syncForgetConfirm": {
-        "message": "“$1”을(를) 이 목록에서 제거할까요? 해당 기기의 동기화는 이미 꺼져 있으며 아무것도 삭제되지 않습니다. 그 기기에서 동기화를 다시 켜면 여기에 다시 표시됩니다."
-    },
-    "syncBannerJoin": {
-        "message": "이 기기는 Sync에 참가해야 합니다. 옵션을 열고 바꾸기 또는 병합을 선택하세요."
-    },
-    "syncOpenOptions": {
-        "message": "옵션 열기"
-    },
-    "syncPrefUi": {
-        "message": "UI 설정 동기화"
-    },
-    "syncLiveReceived": {
-        "message": "변경 사항 받는 중…"
-    },
-    "syncToastQueued": {
-        "message": "보냈습니다 — Firefox 전송 대기 중"
-    },
-    "syncToastPulled": {
-        "message": "변경 사항을 받았습니다"
-    },
-    "syncLeaveConfirmSelf": {
-        "message": "이 기기에서 동기화를 끌까요? 작업 공간과 탭은 여기에 남고, 다른 기기는 계속 동기화됩니다. 다시 동기화하려면 이 페이지에서 “작업 공간과 탭 동기화”을(를) 켜세요."
-    },
-    "syncLeaveConfirmOther": {
-        "message": "“$1”의 동기화 연결을 해제할까요? 아무것도 삭제되지 않습니다. 해당 기기에서 다음에 인터넷에 연결된 상태로 Firefox가 실행되면 동기화가 꺼지며, 그 기기의 작업 공간과 탭은 그대로 남습니다. 다시 연결하려면 해당 기기의 Workspaces 설정에서 “작업 공간과 탭 동기화”을(를) 켜세요."
-    },
-    "syncDevicesHint": {
-        "message": "기기 연결을 해제하면 그 기기의 동기화만 꺼집니다. 아무것도 삭제되지 않으며 다른 기기는 계속 동기화됩니다. 기기를 다시 연결하려면 해당 기기의 Workspaces 설정에서 “작업 공간과 탭 동기화”을(를) 켜세요."
-    },
-    "syncApplyingTitle": {
-        "message": "동기화: 탭을 여는 중…"
-    },
-    "syncApplyPromptTitle": {
-        "message": "첫 동기화"
-    },
-    "syncApplyPromptDesc": {
-        "message": "이 Firefox 계정에 이미 작업 공간과 탭이 있습니다. 지금 이 기기에 동기화할까요? 탭이 많으면 몇 분이 걸릴 수 있습니다. 한 번 확인하면 이후 동기화는 묻지 않고 자동으로 진행됩니다."
-    },
-    "syncApplyCounts": {
-        "message": "열 탭: $1 · 닫을 탭: $2"
-    },
-    "syncApplyYes": {
-        "message": "지금 동기화"
-    },
-    "syncApplyLater": {
-        "message": "나중에"
-    },
-    "syncApplyDisable": {
-        "message": "동기화 끄기"
-    },
-    "syncApplySnoozed": {
-        "message": "미뤄 두었습니다. 10분 후 첫 동기화를 다시 묻습니다."
-    },
-    "syncBannerApply": {
-        "message": "첫 동기화 대기 중: 옵션에서 수락, 나중에, 또는 Sync 끄기를 선택하세요."
-    },
-    "syncRunawayError": {
-        "message": "동기화를 중단했습니다: 같은 탭이 반복해서 열렸습니다. 데이터를 확인한 뒤 설정에서 동기화를 다시 켜세요."
-    },
-    "syncBreathColorLabel": {
-        "message": "동기화 숨결 색"
-    },
-    "syncBreathColorHint": {
-        "message": "동기화로 탭이 열리거나 닫힐 때만 빛납니다."
-    },
-    "syncBreathOrange": {
-        "message": "주황"
-    },
-    "syncBreathAmber": {
-        "message": "호박"
-    },
-    "syncBreathMint": {
-        "message": "민트"
-    },
-    "syncBreathSky": {
-        "message": "하늘"
-    },
-    "syncBreathRose": {
-        "message": "장미"
-    },
-    "syncToastTitle": {
-        "message": "동기화됨"
-    },
-    "syncToastQuietTitle": {
-        "message": "동기화"
-    },
-    "syncToastQuiet": {
-        "message": "이미 최신입니다"
-    },
-    "syncToastChanged": {
-        "message": "작업 공간이 업데이트됨"
-    },
-    "syncToastCounts": {
-        "message": "열림 +$1 · 닫힘 −$2"
-    },
-    "syncToastWorking": {
-        "message": "동기화 중…"
-    },
-    "syncToastWorkingHint": {
-        "message": "탭을 업데이트하는 중 — 잠시만 기다려 주세요"
-    },
-    "syncToastDismissHint": {
-        "message": "클릭하여 닫기"
-    },
-    "syncBreathEnabled": {
-        "message": "동기화 조명"
-    },
-    "syncRawSize": {
-        "message": "압축 전"
-    },
-    "syncPackedSize": {
-        "message": "저장된 데이터"
-    },
-    "syncCompression": {
-        "message": "크기 감소율"
-    },
-    "syncStorageRecords": {
-        "message": "$1개 탭 · $2개 작업 공간 · 삭제 기록 $3개"
-    },
-    "syncStorageWaiting": {
-        "message": "Firefox가 데이터를 전송하는 동안 탭 및 삭제 수를 확인할 수 없습니다"
-    },
-    "syncLastPrepared": {
-        "message": "마지막 로컬 복사본 준비"
-    },
-    "syncProgressOpening": {
-        "message": "탭 여는 중"
-    },
-    "syncProgressClosing": {
-        "message": "탭 닫는 중"
-    },
-    "syncProgressFinishing": {
-        "message": "탭 변경 마무리 중"
-    },
-    "syncProgressComplete": {
-        "message": "탭 변경 완료"
-    },
-    "syncProgressFailed": {
-        "message": "일부 탭 변경을 적용하지 못했습니다"
-    },
-    "syncProgressCounts": {
-        "message": "$2개 중 $1개 완료 · $3개 남음"
-    },
-    "syncDeviceAdded": {
-        "message": "동기화에 추가됨"
-    },
-    "syncDeviceLastUpdate": {
-        "message": "이 기기에서 받은 마지막 업데이트"
-    },
-    "moveTabGroup": {
-        "message": "탭 그룹을 작업 공간으로 이동"
+  "iconPickerIcons": {
+    "message": "아이콘"
+  },
+  "iconPickerLogos": {
+    "message": "로고"
+  },
+  "workspaceTabVisibility": {
+    "message": "탭 표시"
+  },
+  "sharedTabGroups": {
+    "message": "모든 작업 공간에 탭 그룹 표시"
+  },
+  "sharedPinnedTabs": {
+    "message": "모든 작업 공간에서 고정 탭 표시"
+  },
+  "iconPickerAll": {
+    "message": "전체"
+  },
+  "iconPickerMore": {
+    "message": "더 보기"
+  },
+  "iconPickerLicenses": {
+    "message": "아이콘 라이선스"
+  },
+  "actionRedone": {
+    "message": "다시 실행됨"
+  },
+  "actionUndone": {
+    "message": "취소됨"
+  },
+  "addWorkspace": {
+    "message": "워크스페이스 추가"
+  },
+  "allTabs": {
+    "message": "모든 탭"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "clearLogs": {
+    "message": "기록 삭제"
+  },
+  "clearLogsConfirm": {
+    "message": "모두 삭제?"
+  },
+  "clearStorageBtn": {
+    "message": "데이터 삭제"
+  },
+  "clearStorageConfirm": {
+    "message": "확실합니까? 설정이 초기화됩니다. 모든 탭은 하나의 작업 공간으로 이동하며 닫히지 않습니다"
+  },
+  "clearStorageSuccess": {
+    "message": "초기화됨"
+  },
+  "closeTabsOnly": {
+    "message": "탭 닫기"
+  },
+  "confirmMoveDelete": {
+    "message": "이동 및 삭제"
+  },
+  "copied": {
+    "message": "복사됨"
+  },
+  "copyUrls": {
+    "message": "URL 복사"
+  },
+  "create": {
+    "message": "생성"
+  },
+  "createDefaultsBtn": {
+    "message": "기본값 생성"
+  },
+  "customIcons": {
+    "message": "아이콘"
+  },
+  "dangerZone": {
+    "message": "위험 구역"
+  },
+  "dangerZoneWarning": {
+    "message": "경고: 되돌릴 수 없습니다"
+  },
+  "dataManagementDesc": {
+    "message": "워크스페이스 및 탭 백업 및 복원"
+  },
+  "dataManagementTitle": {
+    "message": "데이터 관리"
+  },
+  "defaultWsCooking": {
+    "message": "요리"
+  },
+  "defaultWsMain": {
+    "message": "메인"
+  },
+  "defaultWsMusic": {
+    "message": "음악"
+  },
+  "defaultWsStudy": {
+    "message": "공부"
+  },
+  "defaultWsWork": {
+    "message": "업무"
+  },
+  "deleteConfirm": {
+    "message": "\"$NAME$\" 삭제하고 탭도 닫으시겠습니까?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
     }
+  },
+  "deleteMoveConfirm": {
+    "message": "탭을 이동하고 \"$NAME$\" 삭제?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteWs": {
+    "message": "삭제"
+  },
+  "emptyStateText": {
+    "message": "공간 없음"
+  },
+  "exportBtn": {
+    "message": "내보내기"
+  },
+  "exportSuccess": {
+    "message": "내보내기 성공"
+  },
+  "extName": {
+    "message": "Workspaces"
+  },
+  "extensionDescription": {
+    "message": "탭을 워크스페이스로 정리하세요"
+  },
+  "extensionName": {
+    "message": "Workspaces"
+  },
+  "hideActions": {
+    "message": "작업 숨기기"
+  },
+  "icon": {
+    "message": "아이콘"
+  },
+  "importBtn": {
+    "message": "가져오기"
+  },
+  "importConfirm": {
+    "message": "현재 공간을 덮어씁니다. 계속?"
+  },
+  "importMerge": {
+    "message": "현재에 추가"
+  },
+  "importNoTabs": {
+    "message": "공간만 (탭 없음)"
+  },
+  "importOptionsDesc": {
+    "message": "방법:"
+  },
+  "importOptionsTitle": {
+    "message": "가져오기 옵션"
+  },
+  "importReplace": {
+    "message": "교체"
+  },
+  "importSuccess": {
+    "message": "가져오기 성공"
+  },
+  "importWarning": {
+    "message": "문제를 방지하려면 탭을 복원하는 동안 브라우저에서 아무 작업도 수행하지 마십시오."
+  },
+  "justDelete": {
+    "message": "삭제 및 닫기"
+  },
+  "logCreated": {
+    "message": "생성됨"
+  },
+  "logDeleted": {
+    "message": "삭제됨"
+  },
+  "logDetailsCreated": {
+    "message": "\"$1\""
+  },
+  "logDetailsDeleted": {
+    "message": "\"$1\""
+  },
+  "logDetailsMoved": {
+    "message": "$1 (\"$2\" → \"$3\")"
+  },
+  "logDetailsRenamed": {
+    "message": "\"$1\" → \"$2\""
+  },
+  "logDetailsReset": {
+    "message": "초기화됨"
+  },
+  "logMoved": {
+    "message": "이동됨"
+  },
+  "logRenamed": {
+    "message": "이름 변경됨"
+  },
+  "logsTitle": {
+    "message": "기록"
+  },
+  "manageWsDesc": {
+    "message": "\"$NAME$\" 작업:",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageWsTitle": {
+    "message": "관리"
+  },
+  "moveAll": {
+    "message": "모두 이동"
+  },
+  "moveAllTitle": {
+    "message": "모두 이동:"
+  },
+  "moveAndDelete": {
+    "message": "이동 및 삭제"
+  },
+  "moveTab": {
+    "message": "탭 이동"
+  },
+  "moveTabs": {
+    "message": "$COUNT$개 탭 이동",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "movedTabs": {
+    "message": "$COUNT$개 탭을 $TARGET$로 이동",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "name": {
+    "message": "이름"
+  },
+  "no": {
+    "message": "아니요"
+  },
+  "noLogs": {
+    "message": "기록 없음"
+  },
+  "noOtherWorkspaces": {
+    "message": "다른 공간이 없습니다"
+  },
+  "onboardingSkip": {
+    "message": "건너뛰기"
+  },
+  "onboardingText": {
+    "message": "안전을 위해 모든 탭과 작업 공간을 내보내겠습니다"
+  },
+  "onboardingTitle": {
+    "message": "보안"
+  },
+  "redoAction": {
+    "message": "다시 실행?"
+  },
+  "renameWs": {
+    "message": "이름 변경"
+  },
+  "resetConfirmBtn": {
+    "message": "작업 공간 초기화"
+  },
+  "resetConfirmText": {
+    "message": "모든 작업 공간을 초기화합니다. 현재 탭은 유지됩니다."
+  },
+  "resetConfirmTitle": {
+    "message": "모든 작업 공간을 초기화하시겠습니까?"
+  },
+  "resetDefault": {
+    "message": "초기화"
+  },
+  "resetWorkspaces": {
+    "message": "공간 초기화"
+  },
+  "searchEmoji": {
+    "message": "이모지 검색..."
+  },
+  "noEmojiFound": {
+    "message": "일치하는 이모지 없음"
+  },
+  "selectEmoji": {
+    "message": "아이콘 선택"
+  },
+  "settingsTitle": {
+    "message": "설정"
+  },
+  "shortcutHint": {
+    "message": "키를 누르세요"
+  },
+  "shortcutUpdateError": {
+    "message": "오류 발생"
+  },
+  "shortcutUpdateSuccess": {
+    "message": "단축키 업데이트됨"
+  },
+  "shortcutsTitle": {
+    "message": "단축키"
+  },
+  "showActions": {
+    "message": "작업 표시"
+  },
+  "showTabCounts": {
+    "message": "탭 수 표시"
+  },
+  "showAllTabs": {
+    "message": "모두 보기"
+  },
+  "showLogs": {
+    "message": "기록 보기"
+  },
+  "sidebarToggle": {
+    "message": "사이드바 열기:"
+  },
+  "supportBoosty": {
+    "message": "Boosty 후원"
+  },
+  "supportKofi": {
+    "message": "Ko-fi 후원"
+  },
+  "supportPatreon": {
+    "message": "Patreon 후원"
+  },
+  "switchToDarkTheme": {
+    "message": "다크 테마"
+  },
+  "switchToLightTheme": {
+    "message": "라이트 테마"
+  },
+  "tabsClosed": {
+    "message": "탭 닫힘"
+  },
+  "toggleTheme": {
+    "message": "테마 변경"
+  },
+  "tourFinish": {
+    "message": "시작"
+  },
+  "tourNext": {
+    "message": "다음"
+  },
+  "tourPrev": {
+    "message": "이전"
+  },
+  "tourSkip": {
+    "message": "건너뛰기"
+  },
+  "tourStep1Text": {
+    "message": "작업별로 탭을 분리하세요. 브라우저를 깔끔하게 유지하세요"
+  },
+  "tourStep1Title": {
+    "message": "작업 공간"
+  },
+  "tourStep2Text": {
+    "message": "한 번의 클릭으로 작업 공간을 전환하세요. 탭은 자동으로 저장됩니다"
+  },
+  "tourStep2Title": {
+    "message": "전환"
+  },
+  "tourStep3Text": {
+    "message": "우클릭으로 탭 이동. '+'로 작업 공간 생성"
+  },
+  "tourStep3Title": {
+    "message": "관리"
+  },
+  "undoAction": {
+    "message": "실행 취소?"
+  },
+  "undoFailed": {
+    "message": "실패"
+  },
+  "workspaceDefaultName": {
+    "message": "워크스페이스"
+  },
+  "workspaceSwitching": {
+    "message": "워크스페이스:"
+  },
+  "shortcutOpenWorkspace": {
+    "message": "워크스페이스 $1 열기:"
+  },
+  "cmdOpenSidebar": {
+    "message": "사이드바 열기"
+  },
+  "cmdOpenWorkspace1": {
+    "message": "워크스페이스 1 열기"
+  },
+  "cmdOpenWorkspace2": {
+    "message": "워크스페이스 2 열기"
+  },
+  "cmdOpenWorkspace3": {
+    "message": "워크스페이스 3 열기"
+  },
+  "cmdOpenWorkspace4": {
+    "message": "워크스페이스 4 열기"
+  },
+  "cmdOpenWorkspace5": {
+    "message": "워크스페이스 5 열기"
+  },
+  "cmdOpenWorkspace6": {
+    "message": "워크스페이스 6 열기"
+  },
+  "cmdOpenWorkspace7": {
+    "message": "워크스페이스 7 열기"
+  },
+  "cmdOpenWorkspace8": {
+    "message": "워크스페이스 8 열기"
+  },
+  "cmdOpenWorkspace9": {
+    "message": "워크스페이스 9 열기"
+  },
+  "yes": {
+    "message": "예"
+  },
+  "autoBackupTitle": {
+    "message": "자동 백업"
+  },
+  "autoBackupDesc": {
+    "message": "자동 백업을 구성합니다."
+  },
+  "backupOnStartupLabel": {
+    "message": "시작 시 백업"
+  },
+  "autoBackupFrequencyLabel": {
+    "message": "빈도:"
+  },
+  "autoBackupDisabled": {
+    "message": "비활성화됨"
+  },
+  "autoBackup5m": {
+    "message": "5분"
+  },
+  "autoBackup15m": {
+    "message": "15분"
+  },
+  "autoBackup30m": {
+    "message": "30분"
+  },
+  "autoBackup1h": {
+    "message": "1시간"
+  },
+  "autoBackup3h": {
+    "message": "3시간"
+  },
+  "autoBackup6h": {
+    "message": "6시간"
+  },
+  "autoBackup8h": {
+    "message": "8시간"
+  },
+  "autoBackup12h": {
+    "message": "12시간"
+  },
+  "autoBackup1d": {
+    "message": "1일"
+  },
+  "autoBackup3d": {
+    "message": "3일"
+  },
+  "autoBackup1w": {
+    "message": "1주"
+  },
+  "importSourceTitle": {
+    "message": "가져오기 소스"
+  },
+  "importSourceDesc": {
+    "message": "어디에서 가져오시겠습니까?"
+  },
+  "importFromFile": {
+    "message": "파일에서 가져오기"
+  },
+  "importFromAutoBackups": {
+    "message": "자동 백업에서 가져오기"
+  },
+  "selectBackupTitle": {
+    "message": "백업 선택"
+  },
+  "restoreBtn": {
+    "message": "복원"
+  },
+  "noBackupsFound": {
+    "message": "백업 없음"
+  },
+  "downloadBackup": {
+    "message": "다운로드"
+  },
+  "deleteBackup": {
+    "message": "삭제"
+  },
+  "clearAllBackups": {
+    "message": "모두 지우기"
+  },
+  "maxBackupsLabel": {
+    "message": "최대 자동 백업 수:"
+  },
+  "backupSizeKB": {
+    "message": "KB"
+  },
+  "createBackupNow": {
+    "message": "지금 백업 만들기",
+    "description": "createBackupNow"
+  },
+  "clearBackupsConfirm": {
+    "message": "모든 자동 백업을 삭제하시겠습니까?",
+    "description": "clearBackupsConfirm"
+  },
+  "wsCount": {
+    "message": "작업 공간",
+    "description": "wsCount"
+  },
+  "tabsCount": {
+    "message": "탭",
+    "description": "tabsCount"
+  },
+  "currentBackups": {
+    "message": "현재 백업",
+    "description": "currentBackups"
+  },
+  "totalSize": {
+    "message": "전체 크기",
+    "description": "totalSize"
+  },
+  "nextBackup": {
+    "message": "다음 백업:",
+    "description": "nextBackup"
+  },
+  "oldestBackup": {
+    "message": "가장 오래된:",
+    "description": "oldestBackup"
+  },
+  "na": {
+    "message": "없음",
+    "description": "na"
+  },
+  "disabled": {
+    "message": "비활성화됨",
+    "description": "disabled"
+  },
+  "maxStorageLabel": {
+    "message": "저장 용량 제한 (MB):",
+    "description": "maxStorageLabel"
+  },
+  "creatingBackup": {
+    "message": "백업 생성 중...",
+    "description": "creatingBackup"
+  },
+  "restoringTabs": {
+    "message": "탭 복원 중...",
+    "description": "restoringTabs"
+  },
+  "ok": {
+    "message": "확인"
+  },
+  "pleaseWaitRestoring": {
+    "message": "잠시만 기다려주세요..."
+  },
+  "importWarningTitle": {
+    "message": "경고"
+  },
+  "statusSaved": {
+    "message": "언어가 업데이트되었습니다. 다시 로드 중..."
+  },
+  "resetCloseTabsBtn": {
+    "message": "탭 재설정 및 닫기",
+    "description": "Button to reset workspaces and close all tabs"
+  },
+  "areYouSureReset": {
+    "message": "모든 작업공간을 재설정하시겠습니까? 귀하의 탭은 유지됩니다.",
+    "description": "Confirmation message before resetting workspaces"
+  },
+  "areYouSureResetClose": {
+    "message": "모든 작업공간을 재설정하고 모든 탭을 닫으시겠습니까?",
+    "description": "Confirmation message before resetting and closing tabs"
+  },
+  "safeModeAllTabs": {
+    "message": "안전 모드: 모든 탭"
+  },
+  "crashRecovery": {
+    "message": "창이 닫힌 후 탭이 복원됨"
+  },
+  "syncTitle": {
+    "message": "Firefox Sync"
+  },
+  "syncDesc": {
+    "message": "작업 공간과 탭은 기기 간에 자동으로 동기화됩니다. 따로 조작할 필요가 없습니다."
+  },
+  "syncToggleLabel": {
+    "message": "작업 공간과 탭 동기화"
+  },
+  "syncHelperText": {
+    "message": "각 기기에서 같은 Mozilla 계정에 로그인하고 부가 기능 동기화가 켜져 있는지 확인하세요. 바로 동기화하려면 오른쪽 위의 Firefox 계정 메뉴 → 동기화 → 지금 동기화를 선택하세요."
+  },
+  "syncDesktopOnlyNote": {
+    "message": "부가 기능 동기화는 데스크톱용 Firefox에서 사용할 수 있습니다."
+  },
+  "syncStatusOn": {
+    "message": "동기화 켜짐"
+  },
+  "syncStatusOff": {
+    "message": "동기화 꺼짐"
+  },
+  "syncStatusSyncing": {
+    "message": "동기화 중..."
+  },
+  "syncNever": {
+    "message": "없음"
+  },
+  "syncQuotaLabel": {
+    "message": "용량:"
+  },
+  "syncQuotaValue": {
+    "message": "$2 KB 중 $1 KB"
+  },
+  "syncEnabledToast": {
+    "message": "동기화를 켰습니다"
+  },
+  "syncDisabledToast": {
+    "message": "동기화를 껐습니다"
+  },
+  "syncDisableConfirm": {
+    "message": "동기화를 끌까요? 작업 공간은 이 기기에 그대로 남습니다."
+  },
+  "syncSuccess": {
+    "message": "동기화 완료"
+  },
+  "syncFailed": {
+    "message": "동기화 실패"
+  },
+  "syncErrorQuota": {
+    "message": "압축된 데이터가 Firefox Sync의 100 KB 한도를 초과합니다. 탭을 줄이거나 JSON으로 내보내세요."
+  },
+  "syncErrorNotSignedIn": {
+    "message": "Firefox 계정에 로그인하고 Firefox Sync 설정에서 '부가 기능'을 켜세요."
+  },
+  "syncErrorGeneric": {
+    "message": "동기화할 수 없습니다. 나중에 다시 시도하세요."
+  },
+  "syncConflictTitle": {
+    "message": "동기화 충돌"
+  },
+  "syncConflictDesc": {
+    "message": "이 기기의 데이터가 동기화된 사본과 다릅니다. 무엇을 유지할지 선택하세요:"
+  },
+  "syncLocalSummary": {
+    "message": "이 기기: 작업 공간 $1개, 탭 $2개"
+  },
+  "syncRemoteSummary": {
+    "message": "동기화된 사본: 작업 공간 $1개, 탭 $2개"
+  },
+  "syncUseRemote": {
+    "message": "동기화된 사본 사용"
+  },
+  "syncUseRemoteDesc": {
+    "message": "이 기기의 작업 공간과 탭을 대체합니다"
+  },
+  "syncUseLocal": {
+    "message": "이 기기를 원본으로 사용"
+  },
+  "syncUseLocalDesc": {
+    "message": "이 기기를 업로드하고 동기화 복사본을 덮어씁니다"
+  },
+  "syncMerge": {
+    "message": "둘 다 병합"
+  },
+  "syncMergeDesc": {
+    "message": "여기 열린 탭을 유지하고 복사본의 작업 공간과 탭을 추가합니다. 같은 이름은 하나의 작업 공간으로 합쳐집니다."
+  },
+  "syncApplying": {
+    "message": "동기화된 데이터 적용 중..."
+  },
+  "syncApplyWarning": {
+    "message": "탭을 복원하는 동안 브라우저에서 아무 작업도 하지 마세요."
+  },
+  "logSyncApplied": {
+    "message": "동기화 적용됨"
+  },
+  "logDetailsSyncApplied": {
+    "message": "동기화에서 작업 공간 $1개, 탭 $2개"
+  },
+  "syncJoinHint": {
+    "message": "새 기기에서는 확장 기능에서 Sync를 켜세요."
+  },
+  "syncJoinTitle": {
+    "message": "Firefox Sync 참가"
+  },
+  "syncJoinDesc": {
+    "message": "동기화 복사본이 이미 있습니다. 이 기기에서 한 번만 선택하세요. 이후에는 자동으로 동기화되며 추가 안내가 없습니다."
+  },
+  "syncPrefTheme": {
+    "message": "테마 동기화"
+  },
+  "syncPrefLanguage": {
+    "message": "인터페이스 언어 동기화"
+  },
+  "syncPrefSidebar": {
+    "message": "사이드바 동기화"
+  },
+  "syncPrefLogs": {
+    "message": "작업 기록 동기화"
+  },
+  "syncInfoStatus": {
+    "message": "상태"
+  },
+  "syncWaitingFirefox": {
+    "message": "Sync용으로 저장됨. Firefox가 다른 기기로 전송합니다(대개 몇 분, 또는 Firefox의 «지금 동기화»)."
+  },
+  "syncNotJoinedHint": {
+    "message": "이 기기는 아직 Sync 원에 없습니다. «지금 동기화»를 눌러 참가하거나 첫 복사본을 만드세요."
+  },
+  "syncDevicesTitle": {
+    "message": "동기화 중인 기기"
+  },
+  "syncDevicesEmpty": {
+    "message": "등록된 기기가 아직 없습니다."
+  },
+  "syncThisDevice": {
+    "message": "이 기기"
+  },
+  "syncDeviceSynced": {
+    "message": "동기화됨"
+  },
+  "syncDevicePendingLeave": {
+    "message": "연결 해제 중: 기기가 온라인이 되기를 기다리는 중"
+  },
+  "syncDevicePendingJoin": {
+    "message": "참가 중"
+  },
+  "syncDeviceLeft": {
+    "message": "동기화 안 됨"
+  },
+  "syncLeaveDevice": {
+    "message": "연결 해제"
+  },
+  "syncLeaveConfirm": {
+    "message": "이 기기의 나가기를 요청할까요? 기기가 다시 온라인되면 Sync가 꺼집니다."
+  },
+  "syncForceRemove": {
+    "message": "지금 제거"
+  },
+  "syncForceRemoveConfirm": {
+    "message": "기다리지 않고 “$1”을(를) 목록에서 제거할까요? 기기를 잃어버렸거나 초기화했거나 더 이상 사용하지 않을 때 사용하세요. 아무것도 삭제되지 않습니다. 나중에 다시 온라인이 되면 그 기기의 동기화는 자동으로 꺼집니다. 다시 연결하려면 해당 기기의 Workspaces 설정에서 “작업 공간과 탭 동기화”을(를) 켜세요."
+  },
+  "syncForgetDevice": {
+    "message": "목록에서 제거"
+  },
+  "syncForgetConfirm": {
+    "message": "“$1”을(를) 이 목록에서 제거할까요? 해당 기기의 동기화는 이미 꺼져 있으며 아무것도 삭제되지 않습니다. 그 기기에서 동기화를 다시 켜면 여기에 다시 표시됩니다."
+  },
+  "syncBannerJoin": {
+    "message": "이 기기는 Sync에 참가해야 합니다. 옵션을 열고 바꾸기 또는 병합을 선택하세요."
+  },
+  "syncOpenOptions": {
+    "message": "옵션 열기"
+  },
+  "syncPrefUi": {
+    "message": "UI 설정 동기화"
+  },
+  "syncLiveReceived": {
+    "message": "변경 사항 받는 중…"
+  },
+  "syncToastQueued": {
+    "message": "보냈습니다 — Firefox 전송 대기 중"
+  },
+  "syncToastPulled": {
+    "message": "변경 사항을 받았습니다"
+  },
+  "syncLeaveConfirmSelf": {
+    "message": "이 기기에서 동기화를 끌까요? 작업 공간과 탭은 여기에 남고, 다른 기기는 계속 동기화됩니다. 다시 동기화하려면 이 페이지에서 “작업 공간과 탭 동기화”을(를) 켜세요."
+  },
+  "syncLeaveConfirmOther": {
+    "message": "“$1”의 동기화 연결을 해제할까요? 아무것도 삭제되지 않습니다. 해당 기기에서 다음에 인터넷에 연결된 상태로 Firefox가 실행되면 동기화가 꺼지며, 그 기기의 작업 공간과 탭은 그대로 남습니다. 다시 연결하려면 해당 기기의 Workspaces 설정에서 “작업 공간과 탭 동기화”을(를) 켜세요."
+  },
+  "syncDevicesHint": {
+    "message": "기기 연결을 해제하면 그 기기의 동기화만 꺼집니다. 아무것도 삭제되지 않으며 다른 기기는 계속 동기화됩니다. 기기를 다시 연결하려면 해당 기기의 Workspaces 설정에서 “작업 공간과 탭 동기화”을(를) 켜세요."
+  },
+  "syncApplyingTitle": {
+    "message": "동기화: 탭을 여는 중…"
+  },
+  "syncApplyPromptTitle": {
+    "message": "첫 동기화"
+  },
+  "syncApplyPromptDesc": {
+    "message": "이 Firefox 계정에 이미 작업 공간과 탭이 있습니다. 지금 이 기기에 동기화할까요? 탭이 많으면 몇 분이 걸릴 수 있습니다. 한 번 확인하면 이후 동기화는 묻지 않고 자동으로 진행됩니다."
+  },
+  "syncApplyCounts": {
+    "message": "열 탭: $1 · 닫을 탭: $2"
+  },
+  "syncApplyYes": {
+    "message": "지금 동기화"
+  },
+  "syncApplyLater": {
+    "message": "나중에"
+  },
+  "syncApplyDisable": {
+    "message": "동기화 끄기"
+  },
+  "syncApplySnoozed": {
+    "message": "미뤄 두었습니다. 10분 후 첫 동기화를 다시 묻습니다."
+  },
+  "syncBannerApply": {
+    "message": "첫 동기화 대기 중: 옵션에서 수락, 나중에, 또는 Sync 끄기를 선택하세요."
+  },
+  "syncRunawayError": {
+    "message": "동기화를 중단했습니다: 같은 탭이 반복해서 열렸습니다. 데이터를 확인한 뒤 설정에서 동기화를 다시 켜세요."
+  },
+  "syncBreathColorLabel": {
+    "message": "동기화 숨결 색"
+  },
+  "syncBreathColorHint": {
+    "message": "동기화로 탭이 열리거나 닫힐 때만 빛납니다."
+  },
+  "syncBreathOrange": {
+    "message": "주황"
+  },
+  "syncBreathAmber": {
+    "message": "호박"
+  },
+  "syncBreathMint": {
+    "message": "민트"
+  },
+  "syncBreathSky": {
+    "message": "하늘"
+  },
+  "syncBreathRose": {
+    "message": "장미"
+  },
+  "syncToastTitle": {
+    "message": "동기화됨"
+  },
+  "syncToastQuietTitle": {
+    "message": "동기화"
+  },
+  "syncToastQuiet": {
+    "message": "이미 최신입니다"
+  },
+  "syncToastChanged": {
+    "message": "작업 공간이 업데이트됨"
+  },
+  "syncToastCounts": {
+    "message": "열림 +$1 · 닫힘 −$2"
+  },
+  "syncToastWorking": {
+    "message": "동기화 중…"
+  },
+  "syncToastWorkingHint": {
+    "message": "탭을 업데이트하는 중 — 잠시만 기다려 주세요"
+  },
+  "syncToastDismissHint": {
+    "message": "클릭하여 닫기"
+  },
+  "syncBreathEnabled": {
+    "message": "동기화 조명"
+  },
+  "syncRawSize": {
+    "message": "압축 전"
+  },
+  "syncPackedSize": {
+    "message": "저장된 데이터"
+  },
+  "syncCompression": {
+    "message": "크기 감소율"
+  },
+  "syncStorageRecords": {
+    "message": "$1개 탭 · $2개 작업 공간 · 삭제 기록 $3개"
+  },
+  "syncStorageWaiting": {
+    "message": "Firefox가 데이터를 전송하는 동안 탭 및 삭제 수를 확인할 수 없습니다"
+  },
+  "syncLastPrepared": {
+    "message": "마지막 로컬 복사본 준비"
+  },
+  "syncProgressOpening": {
+    "message": "탭 여는 중"
+  },
+  "syncProgressClosing": {
+    "message": "탭 닫는 중"
+  },
+  "syncProgressFinishing": {
+    "message": "탭 변경 마무리 중"
+  },
+  "syncProgressComplete": {
+    "message": "탭 변경 완료"
+  },
+  "syncProgressFailed": {
+    "message": "일부 탭 변경을 적용하지 못했습니다"
+  },
+  "syncProgressCounts": {
+    "message": "$2개 중 $1개 완료 · $3개 남음"
+  },
+  "syncDeviceAdded": {
+    "message": "동기화에 추가됨"
+  },
+  "syncDeviceLastUpdate": {
+    "message": "이 기기에서 받은 마지막 업데이트"
+  },
+  "moveTabGroup": {
+    "message": "탭 그룹을 작업 공간으로 이동"
+  },
+  "reviewBannerTitle": {
+    "message": "Workspaces이(가) 마음에 드시나요?"
+  },
+  "reviewBannerDesc": {
+    "message": "Firefox Add-ons에 리뷰를 남겨 주세요. 확장 프로그램 성장에 큰 도움이 됩니다."
+  },
+  "reviewBannerButton": {
+    "message": "리뷰 작성"
+  },
+  "moveTabsShortcutLabel": {
+    "message": "탭을 작업 공간으로 이동:"
+  },
+  "moveTabsShortcutHint": {
+    "message": "선택한 탭 또는 현재 탭을 해당 작업 공간으로 이동합니다."
+  },
+  "moveTabsFollowTarget": {
+    "message": "이동 후 대상 작업 공간으로 전환"
+  },
+  "cmdMoveToWorkspace1": {
+    "message": "탭을 작업 공간 1(으)로 이동"
+  },
+  "cmdMoveToWorkspace2": {
+    "message": "탭을 작업 공간 2(으)로 이동"
+  },
+  "cmdMoveToWorkspace3": {
+    "message": "탭을 작업 공간 3(으)로 이동"
+  },
+  "cmdMoveToWorkspace4": {
+    "message": "탭을 작업 공간 4(으)로 이동"
+  },
+  "cmdMoveToWorkspace5": {
+    "message": "탭을 작업 공간 5(으)로 이동"
+  },
+  "cmdMoveToWorkspace6": {
+    "message": "탭을 작업 공간 6(으)로 이동"
+  },
+  "cmdMoveToWorkspace7": {
+    "message": "탭을 작업 공간 7(으)로 이동"
+  },
+  "cmdMoveToWorkspace8": {
+    "message": "탭을 작업 공간 8(으)로 이동"
+  },
+  "cmdMoveToWorkspace9": {
+    "message": "탭을 작업 공간 9(으)로 이동"
+  }
 }

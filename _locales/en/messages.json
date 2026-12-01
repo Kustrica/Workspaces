@@ -1,903 +1,958 @@
 {
-    "iconPickerIcons": { "message": "Icons" },
-    "iconPickerLogos": { "message": "Logos" },
-    "workspaceTabVisibility": { "message": "Tab Visibility" },
-    "sharedTabGroups": { "message": "Show tab groups in all workspaces" },
-    "sharedPinnedTabs": { "message": "Show pinned tabs in all workspaces" },
-    "iconPickerAll": {
-        "message": "All"
-    },
-    "iconPickerMore": {
-        "message": "Show more"
-    },
-    "iconPickerLicenses": {
-        "message": "Icon licenses"
-    },
-    "actionRedone": {
-        "message": "Action Redone"
-    },
-    "actionUndone": {
-        "message": "Action Undone"
-    },
-    "addWorkspace": {
-        "message": "Add Workspace"
-    },
-    "allTabs": {
-        "message": "All Tabs"
-    },
-    "cancel": {
-        "message": "Cancel"
-    },
-    "clearLogs": {
-        "message": "Clear Logs"
-    },
-    "clearLogsConfirm": {
-        "message": "Clear all history?"
-    },
-    "clearStorageBtn": {
-        "message": "Clear Storage"
-    },
-    "clearStorageConfirm": {
-        "message": "Are you sure? This will reset settings. All tabs will be moved to a single workspace, none will be closed"
-    },
-    "clearStorageSuccess": {
-        "message": "Reset"
-    },
-    "closeTabsOnly": {
-        "message": "Close Tabs"
-    },
-    "confirmMoveDelete": {
-        "message": "Confirm Move & Delete"
-    },
-    "copied": {
-        "message": "Copied"
-    },
-    "copyUrls": {
-        "message": "Copy all URLs to clipboard"
-    },
-    "create": {
-        "message": "Create"
-    },
-    "createDefaultsBtn": {
-        "message": "Create Default Workspaces"
-    },
-    "customIcons": {
-        "message": "Custom Icons"
-    },
-    "dangerZone": {
-        "message": "Danger Zone"
-    },
-    "dangerZoneWarning": {
-        "message": "Warning: These actions are destructive"
-    },
-    "dataManagementDesc": {
-        "message": "Backup and restore workspaces and tabs"
-    },
-    "dataManagementTitle": {
-        "message": "Data Management"
-    },
-    "defaultWsCooking": {
-        "message": "Cooking"
-    },
-    "defaultWsMain": {
-        "message": "Main"
-    },
-    "defaultWsMusic": {
-        "message": "Music"
-    },
-    "defaultWsStudy": {
-        "message": "Study"
-    },
-    "defaultWsWork": {
-        "message": "Work"
-    },
-    "deleteConfirm": {
-        "message": "Delete workspace \"$NAME$\" AND CLOSE all its tabs?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteMoveConfirm": {
-        "message": "Move tabs to another workspace and delete \"$NAME$\"?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteWs": {
-        "message": "Delete workspace"
-    },
-    "emptyStateText": {
-        "message": "No workspaces created"
-    },
-    "exportBtn": {
-        "message": "Export Data"
-    },
-    "exportSuccess": {
-        "message": "Export successful"
-    },
-    "extName": {
-        "message": "Workspaces"
-    },
-    "extensionDescription": {
-        "message": "Organize tabs into workspaces"
-    },
-    "extensionName": {
-        "message": "Workspaces"
-    },
-    "hideActions": {
-        "message": "Hide Actions"
-    },
-    "icon": {
-        "message": "Icon"
-    },
-    "importBtn": {
-        "message": "Import Data"
-    },
-    "importConfirm": {
-        "message": "This will overwrite current workspaces. Continue?"
-    },
-    "importMerge": {
-        "message": "Add to current"
-    },
-    "importNoTabs": {
-        "message": "Workspaces Only (No Tabs)"
-    },
-    "importOptionsDesc": {
-        "message": "Choose how to import data:"
-    },
-    "importOptionsTitle": {
-        "message": "Import Options"
-    },
-    "importReplace": {
-        "message": "Replace (Overwrite Tabs)"
-    },
-    "importSuccess": {
-        "message": "Import successful"
-    },
-    "importWarning": {
-        "message": "Please do not perform any actions in the browser during tab restoration to avoid issues."
-    },
-    "justDelete": {
-        "message": "Delete & Close Tabs"
-    },
-    "logCreated": {
-        "message": "Workspace Created"
-    },
-    "logDeleted": {
-        "message": "Workspace Deleted"
-    },
-    "logDetailsCreated": {
-        "message": "\"$1\""
-    },
-    "logDetailsDeleted": {
-        "message": "\"$1\""
-    },
-    "logDetailsMoved": {
-        "message": "$1 tabs: \"$2\" to \"$3\""
-    },
-    "logDetailsRenamed": {
-        "message": "\"$1\" to \"$2\""
-    },
-    "logDetailsReset": {
-        "message": "All workspaces reset"
-    },
-    "logMoved": {
-        "message": "Tabs Moved"
-    },
-    "logRenamed": {
-        "message": "Workspace Renamed"
-    },
-    "logsTitle": {
-        "message": "History Logs"
-    },
-    "manageWsDesc": {
-        "message": "Choose an action for workspace \"$NAME$\":",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "manageWsTitle": {
-        "message": "Manage Workspace"
-    },
-    "moveAll": {
-        "message": "Move all tabs"
-    },
-    "moveAllTitle": {
-        "message": "Move all tabs to:"
-    },
-    "moveAndDelete": {
-        "message": "Move Tabs & Delete"
-    },
-    "moveTab": {
-        "message": "Move Tab to Workspace"
-    },
-    "moveTabs": {
-        "message": "Move $COUNT$ Tabs to Workspace",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "movedTabs": {
-        "message": "Moved $COUNT$ tabs to $TARGET$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            },
-            "target": {
-                "content": "$2"
-            }
-        }
-    },
-    "name": {
-        "message": "Name"
-    },
-    "no": {
-        "message": "No"
-    },
-    "noLogs": {
-        "message": "No logs available"
-    },
-    "noOtherWorkspaces": {
-        "message": "No other workspaces available"
-    },
-    "onboardingSkip": {
-        "message": "Skip"
-    },
-    "onboardingText": {
-        "message": "Let's export all your tabs and workspaces for safety"
-    },
-    "onboardingTitle": {
-        "message": "Safety"
-    },
-    "redoAction": {
-        "message": "Redo this action?"
-    },
-    "renameWs": {
-        "message": "Rename"
-    },
-    "resetConfirmBtn": {
-        "message": "Reset workspace"
-    },
-    "resetConfirmText": {
-        "message": "Reset all workspaces, your current tabs will remain."
-    },
-    "resetConfirmTitle": {
-        "message": "Reset all workspaces?"
-    },
-    "resetDefault": {
-        "message": "Reset"
-    },
-    "resetWorkspaces": {
-        "message": "Reset Workspaces"
-    },
-    "searchEmoji": {
-        "message": "Search emoji..."
-    },
-    "noEmojiFound": {
-        "message": "No matching emoji"
-    },
-    "selectEmoji": {
-        "message": "Choose icon"
-    },
-    "settingsTitle": {
-        "message": "Settings"
-    },
-    "shortcutHint": {
-        "message": "Click input and press keys to set new shortcut"
-    },
-    "shortcutUpdateError": {
-        "message": "Failed to update shortcut. Try another combination"
-    },
-    "shortcutUpdateSuccess": {
-        "message": "Shortcut updated"
-    },
-    "shortcutsTitle": {
-        "message": "Keyboard Shortcuts"
-    },
-    "showActions": {
-        "message": "Show Actions"
-    },
-    "showTabCounts": {
-        "message": "Show Tab Counts"
-    },
-    "showAllTabs": {
-        "message": "Show All Tabs"
-    },
-    "showLogs": {
-        "message": "Show Logs"
-    },
-    "sidebarToggle": {
-        "message": "Open sidebar:"
-    },
-    "supportBoosty": {
-        "message": "Support on Boosty"
-    },
-    "supportKofi": {
-        "message": "Support on Ko-fi"
-    },
-    "supportPatreon": {
-        "message": "Support on Patreon"
-    },
-    "switchToDarkTheme": {
-        "message": "Switch to Dark Theme"
-    },
-    "switchToLightTheme": {
-        "message": "Switch to Light Theme"
-    },
-    "tabsClosed": {
-        "message": "Tabs closed"
-    },
-    "toggleTheme": {
-        "message": "Toggle Theme"
-    },
-    "tourFinish": {
-        "message": "Get Started"
-    },
-    "tourNext": {
-        "message": "Next"
-    },
-    "tourPrev": {
-        "message": "Back"
-    },
-    "tourSkip": {
-        "message": "Skip"
-    },
-    "tourStep1Text": {
-        "message": "Separate tabs by tasks. Keep your browser organized"
-    },
-    "tourStep1Title": {
-        "message": "Workspaces"
-    },
-    "tourStep2Text": {
-        "message": "Switch between workspaces in one click. Tabs are saved automatically"
-    },
-    "tourStep2Title": {
-        "message": "Switching"
-    },
-    "tourStep3Text": {
-        "message": "Right-click tabs to move them. Click '+' to create new workspaces"
-    },
-    "tourStep3Title": {
-        "message": "Manage Tabs"
-    },
-    "undoAction": {
-        "message": "Undo this action?"
-    },
-    "undoFailed": {
-        "message": "Undo failed"
-    },
-    "workspaceDefaultName": {
-        "message": "Workspace"
-    },
-    "workspaceSwitching": {
-        "message": "Workspaces:"
-    },
-    "shortcutOpenWorkspace": {
-        "message": "Open workspace $1:"
-    },
-    "cmdOpenSidebar": {
-        "message": "Open sidebar"
-    },
-    "cmdOpenWorkspace1": {
-        "message": "Open workspace 1"
-    },
-    "cmdOpenWorkspace2": {
-        "message": "Open workspace 2"
-    },
-    "cmdOpenWorkspace3": {
-        "message": "Open workspace 3"
-    },
-    "cmdOpenWorkspace4": {
-        "message": "Open workspace 4"
-    },
-    "cmdOpenWorkspace5": {
-        "message": "Open workspace 5"
-    },
-    "cmdOpenWorkspace6": {
-        "message": "Open workspace 6"
-    },
-    "cmdOpenWorkspace7": {
-        "message": "Open workspace 7"
-    },
-    "cmdOpenWorkspace8": {
-        "message": "Open workspace 8"
-    },
-    "cmdOpenWorkspace9": {
-        "message": "Open workspace 9"
-    },
-    "yes": {
-        "message": "Yes"
-    },
-    "autoBackupTitle": {
-        "message": "Auto-Backups"
-    },
-    "autoBackupDesc": {
-        "message": "Configure automatic backups."
-    },
-    "backupOnStartupLabel": {
-        "message": "Backup on startup"
-    },
-    "autoBackupFrequencyLabel": {
-        "message": "Frequency:"
-    },
-    "autoBackupDisabled": {
-        "message": "Disabled"
-    },
-    "autoBackup5m": {
-        "message": "5 minutes"
-    },
-    "autoBackup15m": {
-        "message": "15 minutes"
-    },
-    "autoBackup30m": {
-        "message": "30 minutes"
-    },
-    "autoBackup1h": {
-        "message": "1 hour"
-    },
-    "autoBackup3h": {
-        "message": "3 hours"
-    },
-    "autoBackup6h": {
-        "message": "6 hours"
-    },
-    "autoBackup8h": {
-        "message": "8 hours"
-    },
-    "autoBackup12h": {
-        "message": "12 hours"
-    },
-    "autoBackup1d": {
-        "message": "1 day"
-    },
-    "autoBackup3d": {
-        "message": "3 days"
-    },
-    "autoBackup1w": {
-        "message": "1 week"
-    },
-    "importSourceTitle": {
-        "message": "Select Import Source"
-    },
-    "importSourceDesc": {
-        "message": "Where to import from?"
-    },
-    "importFromFile": {
-        "message": "Import from File"
-    },
-    "importFromAutoBackups": {
-        "message": "Import from Auto-Backups"
-    },
-    "selectBackupTitle": {
-        "message": "Select Auto-Backup"
-    },
-    "restoreBtn": {
-        "message": "Restore"
-    },
-    "noBackupsFound": {
-        "message": "No backups found"
-    },
-    "downloadBackup": {
-        "message": "Download"
-    },
-    "deleteBackup": {
-        "message": "Delete"
-    },
-    "clearAllBackups": {
-        "message": "Clear All"
-    },
-    "maxBackupsLabel": {
-        "message": "Max Auto-Backups:"
-    },
-    "backupSizeKB": {
-        "message": "KB"
-    },
-    "createBackupNow": {
-        "message": "Create Backup Now",
-        "description": "createBackupNow"
-    },
-    "clearBackupsConfirm": {
-        "message": "Are you sure you want to delete all auto-backups?",
-        "description": "clearBackupsConfirm"
-    },
-    "wsCount": {
-        "message": "Workspaces",
-        "description": "wsCount"
-    },
-    "tabsCount": {
-        "message": "Tabs",
-        "description": "tabsCount"
-    },
-    "currentBackups": {
-        "message": "Current Backups",
-        "description": "currentBackups"
-    },
-    "totalSize": {
-        "message": "Total Size",
-        "description": "totalSize"
-    },
-    "nextBackup": {
-        "message": "Next Backup:",
-        "description": "nextBackup"
-    },
-    "oldestBackup": {
-        "message": "Oldest Backup:",
-        "description": "oldestBackup"
-    },
-    "na": {
-        "message": "N/A",
-        "description": "na"
-    },
-    "disabled": {
-        "message": "Disabled",
-        "description": "disabled"
-    },
-    "maxStorageLabel": {
-        "message": "Max Storage Limit (MB):",
-        "description": "maxStorageLabel"
-    },
-    "creatingBackup": {
-        "message": "Creating backup...",
-        "description": "creatingBackup"
-    },
-    "restoringTabs": {
-        "message": "Restoring Tabs...",
-        "description": "restoringTabs"
-    },
-    "ok": {
-        "message": "OK"
-    },
-    "pleaseWaitRestoring": {
-        "message": "Please wait, this might take a moment..."
-    },
-    "importWarningTitle": {
-        "message": "Warning"
-    },
-    "statusSaved": {
-        "message": "Language updated. Reloading..."
-    },
-    "resetCloseTabsBtn": {
-        "message": "Reset & Close Tabs",
-        "description": "Button to reset workspaces and close all tabs"
-    },
-    "areYouSureReset": {
-        "message": "Are you sure you want to reset all workspaces? Your tabs will be kept.",
-        "description": "Confirmation message before resetting workspaces"
-    },
-    "areYouSureResetClose": {
-        "message": "Are you sure you want to reset all workspaces AND close all tabs?",
-        "description": "Confirmation message before resetting and closing tabs"
-    },
-    "safeModeAllTabs": {
-        "message": "Safety fallback: All Tabs"
-    },
-    "crashRecovery": {
-        "message": "Tabs restored after window close"
-    },
-    "syncTitle": {
-        "message": "Firefox Sync"
-    },
-    "syncDesc": {
-        "message": "Workspaces and tabs sync automatically across your devices. No manual action is needed."
-    },
-    "syncToggleLabel": {
-        "message": "Sync workspaces and tabs"
-    },
-    "syncHelperText": {
-        "message": "Sign into the same Mozilla account on each device and check that Add-ons sync is enabled. To sync now, open the Firefox account menu at the top right → Sync → Sync Now."
-    },
-    "syncDesktopOnlyNote": {
-        "message": "Add-on sync is available on Firefox for desktop."
-    },
-    "syncStatusOn": {
-        "message": "Sync on"
-    },
-    "syncStatusOff": {
-        "message": "Sync off"
-    },
-    "syncStatusSyncing": {
-        "message": "Syncing..."
-    },
-    "syncNever": {
-        "message": "Never"
-    },
-    "syncQuotaLabel": {
-        "message": "Quota:"
-    },
-    "syncQuotaValue": {
-        "message": "$1 KB of $2 KB"
-    },
-    "syncEnabledToast": {
-        "message": "Sync enabled"
-    },
-    "syncDisabledToast": {
-        "message": "Sync disabled"
-    },
-    "syncDisableConfirm": {
-        "message": "Turn off sync? Your workspaces stay on this device."
-    },
-    "syncSuccess": {
-        "message": "Sync complete"
-    },
-    "syncFailed": {
-        "message": "Sync failed"
-    },
-    "syncErrorQuota": {
-        "message": "The compressed data exceeds the 100 KB Firefox Sync limit. Reduce the synced tabs or use JSON export."
-    },
-    "syncErrorNotSignedIn": {
-        "message": "Sign in to your Firefox Account and enable Add-ons in Firefox Sync settings."
-    },
-    "syncErrorGeneric": {
-        "message": "Could not sync. Please try again later."
-    },
-    "syncConflictTitle": {
-        "message": "Sync Conflict"
-    },
-    "syncConflictDesc": {
-        "message": "The data on this device differs from the synced copy. Choose what to keep:"
-    },
-    "syncLocalSummary": {
-        "message": "This device: $1 workspaces, $2 tabs"
-    },
-    "syncRemoteSummary": {
-        "message": "Synced copy: $1 workspaces, $2 tabs"
-    },
-    "syncUseRemote": {
-        "message": "Use synced copy"
-    },
-    "syncUseRemoteDesc": {
-        "message": "Replace workspaces and tabs on this device"
-    },
-    "syncUseLocal": {
-        "message": "Use this device as source"
-    },
-    "syncUseLocalDesc": {
-        "message": "Upload this device and overwrite the synced copy"
-    },
-    "syncMerge": {
-        "message": "Merge both"
-    },
-    "syncMergeDesc": {
-        "message": "Keep open tabs here and add workspaces and tabs from the synced copy. Same names merge into one workspace."
-    },
-    "syncApplying": {
-        "message": "Applying synced data..."
-    },
-    "syncApplyWarning": {
-        "message": "Please do not perform any actions in the browser while tabs are being restored."
-    },
-    "logSyncApplied": {
-        "message": "Sync Applied"
-    },
-    "logDetailsSyncApplied": {
-        "message": "$1 workspaces, $2 tabs from sync"
-    },
-    "syncJoinHint": {
-        "message": "On a new device, turn Sync on in the extension."
-    },
-    "syncJoinTitle": {
-        "message": "Join Firefox Sync"
-    },
-    "syncJoinDesc": {
-        "message": "A synced copy already exists. Choose once on this device. After this, sync runs automatically with no more prompts."
-    },
-    "syncPrefTheme": {
-        "message": "Sync theme"
-    },
-    "syncPrefLanguage": {
-        "message": "Sync interface language"
-    },
-    "syncPrefSidebar": {
-        "message": "Sync sidebar"
-    },
-    "syncPrefLogs": {
-        "message": "Sync action history"
-    },
-    "syncInfoStatus": {
-        "message": "Status"
-    },
-    "syncWaitingFirefox": {
-        "message": "Saved for Sync. Firefox transfers to other devices (often a few minutes, or use Sync Now in Firefox)."
-    },
-    "syncNotJoinedHint": {
-        "message": "This device is not in the sync circle yet. Press Sync Now to join or create the first copy."
-    },
-    "syncDevicesTitle": {
-        "message": "Devices in sync"
-    },
-    "syncDevicesEmpty": {
-        "message": "No devices are registered yet."
-    },
-    "syncThisDevice": {
-        "message": "this device"
-    },
-    "syncDeviceSynced": {
-        "message": "Synced"
-    },
-    "syncDevicePendingLeave": {
-        "message": "Disconnecting: waiting for the device to come online"
-    },
-    "syncDevicePendingJoin": {
-        "message": "Joining"
-    },
-    "syncDeviceLeft": {
-        "message": "Not syncing"
-    },
-    "syncLeaveDevice": {
-        "message": "Disconnect"
-    },
-    "syncLeaveConfirm": {
-        "message": "Request leave for this device? It turns Sync off after it next comes online."
-    },
-    "syncForceRemove": {
-        "message": "Remove now"
-    },
-    "syncForceRemoveConfirm": {
-        "message": "Remove “$1” from the list without waiting for it? Use this if the device is lost, reset or no longer used. Nothing is deleted. If it ever comes online again, sync turns off there automatically. To sync it again, turn on “Sync workspaces and tabs” in Workspaces settings on that device."
-    },
-    "syncForgetDevice": {
-        "message": "Remove from list"
-    },
-    "syncForgetConfirm": {
-        "message": "Remove “$1” from this list? Sync is already off on that device, and nothing is deleted. If sync is turned on there again, the device will reappear here."
-    },
-    "syncBannerJoin": {
-        "message": "This device needs to join Sync. Open Options to choose Replace or Merge."
-    },
-    "syncOpenOptions": {
-        "message": "Open Options"
-    },
-    "syncPrefUi": {
-        "message": "Sync UI settings"
-    },
-    "syncLiveReceived": {
-        "message": "Receiving changes…"
-    },
-    "syncToastQueued": {
-        "message": "Sent — waiting for Firefox"
-    },
-    "syncToastPulled": {
-        "message": "Changes received"
-    },
-    "syncLeaveConfirmSelf": {
-        "message": "Turn off sync on this device? Your workspaces and tabs stay here, and your other devices keep syncing. To sync again, turn on “Sync workspaces and tabs” on this page."
-    },
-    "syncLeaveConfirmOther": {
-        "message": "Disconnect “$1” from sync? Nothing is deleted. Sync turns off on that device the next time Firefox runs there with internet access; its workspaces and tabs stay on it. To sync it again, turn on “Sync workspaces and tabs” in Workspaces settings on that device."
-    },
-    "syncDevicesHint": {
-        "message": "Disconnecting a device only turns sync off on that device: nothing is deleted, and the other devices keep syncing. To sync a device again, turn on “Sync workspaces and tabs” in Workspaces settings on that device."
-    },
-    "syncApplyingTitle": {
-        "message": "Sync: opening tabs…"
-    },
-    "syncApplyPromptTitle": {
-        "message": "First sync"
-    },
-    "syncApplyPromptDesc": {
-        "message": "This Firefox Account already has workspaces and tabs. Sync them to this device now? With many tabs this can take a few minutes. After you confirm once, later syncs run automatically without asking."
-    },
-    "syncApplyCounts": {
-        "message": "Tabs to open: $1 · Tabs to close: $2"
-    },
-    "syncApplyYes": {
-        "message": "Sync now"
-    },
-    "syncApplyLater": {
-        "message": "Later"
-    },
-    "syncApplyDisable": {
-        "message": "Turn off sync"
-    },
-    "syncApplySnoozed": {
-        "message": "Postponed. We will ask again in 10 minutes about the first sync."
-    },
-    "syncBannerApply": {
-        "message": "First sync is waiting: open Options to bring this device into sync, postpone, or turn sync off."
-    },
-    "syncRunawayError": {
-        "message": "Sync stopped: the same tabs were being opened over and over. Check your data, then turn sync on again in the settings."
-    },
-    "syncBreathColorLabel": {
-        "message": "Sync breath color"
-    },
-    "syncBreathColorHint": {
-        "message": "Glow only when sync opens or closes tabs."
-    },
-    "syncBreathOrange": {
-        "message": "Orange"
-    },
-    "syncBreathAmber": {
-        "message": "Amber"
-    },
-    "syncBreathMint": {
-        "message": "Mint"
-    },
-    "syncBreathSky": {
-        "message": "Sky"
-    },
-    "syncBreathRose": {
-        "message": "Rose"
-    },
-    "syncToastTitle": {
-        "message": "Synced"
-    },
-    "syncToastQuietTitle": {
-        "message": "Sync"
-    },
-    "syncToastQuiet": {
-        "message": "Already up to date"
-    },
-    "syncToastChanged": {
-        "message": "Workspaces updated"
-    },
-    "syncToastCounts": {
-        "message": "Opened +$1 · Closed −$2"
-    },
-    "syncToastWorking": {
-        "message": "Syncing…"
-    },
-    "syncToastWorkingHint": {
-        "message": "Tabs are updating — please wait"
-    },
-    "syncToastDismissHint": {
-        "message": "Click to dismiss"
-    },
-    "syncBreathEnabled": {
-        "message": "Sync breathing light"
-    },
-    "syncRawSize": {
-        "message": "Before compression"
-    },
-    "syncPackedSize": {
-        "message": "Stored payload"
-    },
-    "syncCompression": {
-        "message": "Size reduction"
-    },
-    "syncStorageRecords": {
-        "message": "$1 tabs · $2 workspaces · $3 deletion records"
-    },
-    "syncStorageWaiting": {
-        "message": "Tab and deletion counts are unavailable while Firefox is delivering the payload"
-    },
-    "syncLastPrepared": {
-        "message": "Last copy prepared locally"
-    },
-    "syncProgressOpening": {
-        "message": "Opening tabs"
-    },
-    "syncProgressClosing": {
-        "message": "Closing tabs"
-    },
-    "syncProgressFinishing": {
-        "message": "Finishing tab changes"
-    },
-    "syncProgressComplete": {
-        "message": "Tab changes complete"
-    },
-    "syncProgressFailed": {
-        "message": "Some tab changes could not be applied"
-    },
-    "syncProgressCounts": {
-        "message": "$1 of $2 complete · $3 remaining"
-    },
-    "syncDeviceAdded": {
-        "message": "Added to sync"
-    },
-    "syncDeviceLastUpdate": {
-        "message": "Last update received from this device"
-    },
-    "moveTabGroup": {
-        "message": "Move tab group to workspace"
+  "iconPickerIcons": {
+    "message": "Icons"
+  },
+  "iconPickerLogos": {
+    "message": "Logos"
+  },
+  "workspaceTabVisibility": {
+    "message": "Tab Visibility"
+  },
+  "sharedTabGroups": {
+    "message": "Show tab groups in all workspaces"
+  },
+  "sharedPinnedTabs": {
+    "message": "Show pinned tabs in all workspaces"
+  },
+  "iconPickerAll": {
+    "message": "All"
+  },
+  "iconPickerMore": {
+    "message": "Show more"
+  },
+  "iconPickerLicenses": {
+    "message": "Icon licenses"
+  },
+  "actionRedone": {
+    "message": "Action Redone"
+  },
+  "actionUndone": {
+    "message": "Action Undone"
+  },
+  "addWorkspace": {
+    "message": "Add Workspace"
+  },
+  "allTabs": {
+    "message": "All Tabs"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "clearLogs": {
+    "message": "Clear Logs"
+  },
+  "clearLogsConfirm": {
+    "message": "Clear all history?"
+  },
+  "clearStorageBtn": {
+    "message": "Clear Storage"
+  },
+  "clearStorageConfirm": {
+    "message": "Are you sure? This will reset settings. All tabs will be moved to a single workspace, none will be closed"
+  },
+  "clearStorageSuccess": {
+    "message": "Reset"
+  },
+  "closeTabsOnly": {
+    "message": "Close Tabs"
+  },
+  "confirmMoveDelete": {
+    "message": "Confirm Move & Delete"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyUrls": {
+    "message": "Copy all URLs to clipboard"
+  },
+  "create": {
+    "message": "Create"
+  },
+  "createDefaultsBtn": {
+    "message": "Create Default Workspaces"
+  },
+  "customIcons": {
+    "message": "Custom Icons"
+  },
+  "dangerZone": {
+    "message": "Danger Zone"
+  },
+  "dangerZoneWarning": {
+    "message": "Warning: These actions are destructive"
+  },
+  "dataManagementDesc": {
+    "message": "Backup and restore workspaces and tabs"
+  },
+  "dataManagementTitle": {
+    "message": "Data Management"
+  },
+  "defaultWsCooking": {
+    "message": "Cooking"
+  },
+  "defaultWsMain": {
+    "message": "Main"
+  },
+  "defaultWsMusic": {
+    "message": "Music"
+  },
+  "defaultWsStudy": {
+    "message": "Study"
+  },
+  "defaultWsWork": {
+    "message": "Work"
+  },
+  "deleteConfirm": {
+    "message": "Delete workspace \"$NAME$\" AND CLOSE all its tabs?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
     }
+  },
+  "deleteMoveConfirm": {
+    "message": "Move tabs to another workspace and delete \"$NAME$\"?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteWs": {
+    "message": "Delete workspace"
+  },
+  "emptyStateText": {
+    "message": "No workspaces created"
+  },
+  "exportBtn": {
+    "message": "Export Data"
+  },
+  "exportSuccess": {
+    "message": "Export successful"
+  },
+  "extName": {
+    "message": "Workspaces"
+  },
+  "extensionDescription": {
+    "message": "Organize tabs into workspaces"
+  },
+  "extensionName": {
+    "message": "Workspaces"
+  },
+  "hideActions": {
+    "message": "Hide Actions"
+  },
+  "icon": {
+    "message": "Icon"
+  },
+  "importBtn": {
+    "message": "Import Data"
+  },
+  "importConfirm": {
+    "message": "This will overwrite current workspaces. Continue?"
+  },
+  "importMerge": {
+    "message": "Add to current"
+  },
+  "importNoTabs": {
+    "message": "Workspaces Only (No Tabs)"
+  },
+  "importOptionsDesc": {
+    "message": "Choose how to import data:"
+  },
+  "importOptionsTitle": {
+    "message": "Import Options"
+  },
+  "importReplace": {
+    "message": "Replace (Overwrite Tabs)"
+  },
+  "importSuccess": {
+    "message": "Import successful"
+  },
+  "importWarning": {
+    "message": "Please do not perform any actions in the browser during tab restoration to avoid issues."
+  },
+  "justDelete": {
+    "message": "Delete & Close Tabs"
+  },
+  "logCreated": {
+    "message": "Workspace Created"
+  },
+  "logDeleted": {
+    "message": "Workspace Deleted"
+  },
+  "logDetailsCreated": {
+    "message": "\"$1\""
+  },
+  "logDetailsDeleted": {
+    "message": "\"$1\""
+  },
+  "logDetailsMoved": {
+    "message": "$1 tabs: \"$2\" to \"$3\""
+  },
+  "logDetailsRenamed": {
+    "message": "\"$1\" to \"$2\""
+  },
+  "logDetailsReset": {
+    "message": "All workspaces reset"
+  },
+  "logMoved": {
+    "message": "Tabs Moved"
+  },
+  "logRenamed": {
+    "message": "Workspace Renamed"
+  },
+  "logsTitle": {
+    "message": "History Logs"
+  },
+  "manageWsDesc": {
+    "message": "Choose an action for workspace \"$NAME$\":",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageWsTitle": {
+    "message": "Manage Workspace"
+  },
+  "moveAll": {
+    "message": "Move all tabs"
+  },
+  "moveAllTitle": {
+    "message": "Move all tabs to:"
+  },
+  "moveAndDelete": {
+    "message": "Move Tabs & Delete"
+  },
+  "moveTab": {
+    "message": "Move Tab to Workspace"
+  },
+  "moveTabs": {
+    "message": "Move $COUNT$ Tabs to Workspace",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "movedTabs": {
+    "message": "Moved $COUNT$ tabs to $TARGET$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "name": {
+    "message": "Name"
+  },
+  "no": {
+    "message": "No"
+  },
+  "noLogs": {
+    "message": "No logs available"
+  },
+  "noOtherWorkspaces": {
+    "message": "No other workspaces available"
+  },
+  "onboardingSkip": {
+    "message": "Skip"
+  },
+  "onboardingText": {
+    "message": "Let's export all your tabs and workspaces for safety"
+  },
+  "onboardingTitle": {
+    "message": "Safety"
+  },
+  "redoAction": {
+    "message": "Redo this action?"
+  },
+  "renameWs": {
+    "message": "Rename"
+  },
+  "resetConfirmBtn": {
+    "message": "Reset workspace"
+  },
+  "resetConfirmText": {
+    "message": "Reset all workspaces, your current tabs will remain."
+  },
+  "resetConfirmTitle": {
+    "message": "Reset all workspaces?"
+  },
+  "resetDefault": {
+    "message": "Reset"
+  },
+  "resetWorkspaces": {
+    "message": "Reset Workspaces"
+  },
+  "searchEmoji": {
+    "message": "Search emoji..."
+  },
+  "noEmojiFound": {
+    "message": "No matching emoji"
+  },
+  "selectEmoji": {
+    "message": "Choose icon"
+  },
+  "settingsTitle": {
+    "message": "Settings"
+  },
+  "shortcutHint": {
+    "message": "Click input and press keys to set new shortcut"
+  },
+  "shortcutUpdateError": {
+    "message": "Failed to update shortcut. Try another combination"
+  },
+  "shortcutUpdateSuccess": {
+    "message": "Shortcut updated"
+  },
+  "shortcutsTitle": {
+    "message": "Keyboard Shortcuts"
+  },
+  "showActions": {
+    "message": "Show Actions"
+  },
+  "showTabCounts": {
+    "message": "Show Tab Counts"
+  },
+  "showAllTabs": {
+    "message": "Show All Tabs"
+  },
+  "showLogs": {
+    "message": "Show Logs"
+  },
+  "sidebarToggle": {
+    "message": "Open sidebar:"
+  },
+  "supportBoosty": {
+    "message": "Support on Boosty"
+  },
+  "supportKofi": {
+    "message": "Support on Ko-fi"
+  },
+  "supportPatreon": {
+    "message": "Support on Patreon"
+  },
+  "switchToDarkTheme": {
+    "message": "Switch to Dark Theme"
+  },
+  "switchToLightTheme": {
+    "message": "Switch to Light Theme"
+  },
+  "tabsClosed": {
+    "message": "Tabs closed"
+  },
+  "toggleTheme": {
+    "message": "Toggle Theme"
+  },
+  "tourFinish": {
+    "message": "Get Started"
+  },
+  "tourNext": {
+    "message": "Next"
+  },
+  "tourPrev": {
+    "message": "Back"
+  },
+  "tourSkip": {
+    "message": "Skip"
+  },
+  "tourStep1Text": {
+    "message": "Separate tabs by tasks. Keep your browser organized"
+  },
+  "tourStep1Title": {
+    "message": "Workspaces"
+  },
+  "tourStep2Text": {
+    "message": "Switch between workspaces in one click. Tabs are saved automatically"
+  },
+  "tourStep2Title": {
+    "message": "Switching"
+  },
+  "tourStep3Text": {
+    "message": "Right-click tabs to move them. Click '+' to create new workspaces"
+  },
+  "tourStep3Title": {
+    "message": "Manage Tabs"
+  },
+  "undoAction": {
+    "message": "Undo this action?"
+  },
+  "undoFailed": {
+    "message": "Undo failed"
+  },
+  "workspaceDefaultName": {
+    "message": "Workspace"
+  },
+  "workspaceSwitching": {
+    "message": "Workspaces:"
+  },
+  "shortcutOpenWorkspace": {
+    "message": "Open workspace $1:"
+  },
+  "cmdOpenSidebar": {
+    "message": "Open sidebar"
+  },
+  "cmdOpenWorkspace1": {
+    "message": "Open workspace 1"
+  },
+  "cmdOpenWorkspace2": {
+    "message": "Open workspace 2"
+  },
+  "cmdOpenWorkspace3": {
+    "message": "Open workspace 3"
+  },
+  "cmdOpenWorkspace4": {
+    "message": "Open workspace 4"
+  },
+  "cmdOpenWorkspace5": {
+    "message": "Open workspace 5"
+  },
+  "cmdOpenWorkspace6": {
+    "message": "Open workspace 6"
+  },
+  "cmdOpenWorkspace7": {
+    "message": "Open workspace 7"
+  },
+  "cmdOpenWorkspace8": {
+    "message": "Open workspace 8"
+  },
+  "cmdOpenWorkspace9": {
+    "message": "Open workspace 9"
+  },
+  "yes": {
+    "message": "Yes"
+  },
+  "autoBackupTitle": {
+    "message": "Auto-Backups"
+  },
+  "autoBackupDesc": {
+    "message": "Configure automatic backups."
+  },
+  "backupOnStartupLabel": {
+    "message": "Backup on startup"
+  },
+  "autoBackupFrequencyLabel": {
+    "message": "Frequency:"
+  },
+  "autoBackupDisabled": {
+    "message": "Disabled"
+  },
+  "autoBackup5m": {
+    "message": "5 minutes"
+  },
+  "autoBackup15m": {
+    "message": "15 minutes"
+  },
+  "autoBackup30m": {
+    "message": "30 minutes"
+  },
+  "autoBackup1h": {
+    "message": "1 hour"
+  },
+  "autoBackup3h": {
+    "message": "3 hours"
+  },
+  "autoBackup6h": {
+    "message": "6 hours"
+  },
+  "autoBackup8h": {
+    "message": "8 hours"
+  },
+  "autoBackup12h": {
+    "message": "12 hours"
+  },
+  "autoBackup1d": {
+    "message": "1 day"
+  },
+  "autoBackup3d": {
+    "message": "3 days"
+  },
+  "autoBackup1w": {
+    "message": "1 week"
+  },
+  "importSourceTitle": {
+    "message": "Select Import Source"
+  },
+  "importSourceDesc": {
+    "message": "Where to import from?"
+  },
+  "importFromFile": {
+    "message": "Import from File"
+  },
+  "importFromAutoBackups": {
+    "message": "Import from Auto-Backups"
+  },
+  "selectBackupTitle": {
+    "message": "Select Auto-Backup"
+  },
+  "restoreBtn": {
+    "message": "Restore"
+  },
+  "noBackupsFound": {
+    "message": "No backups found"
+  },
+  "downloadBackup": {
+    "message": "Download"
+  },
+  "deleteBackup": {
+    "message": "Delete"
+  },
+  "clearAllBackups": {
+    "message": "Clear All"
+  },
+  "maxBackupsLabel": {
+    "message": "Max Auto-Backups:"
+  },
+  "backupSizeKB": {
+    "message": "KB"
+  },
+  "createBackupNow": {
+    "message": "Create Backup Now",
+    "description": "createBackupNow"
+  },
+  "clearBackupsConfirm": {
+    "message": "Are you sure you want to delete all auto-backups?",
+    "description": "clearBackupsConfirm"
+  },
+  "wsCount": {
+    "message": "Workspaces",
+    "description": "wsCount"
+  },
+  "tabsCount": {
+    "message": "Tabs",
+    "description": "tabsCount"
+  },
+  "currentBackups": {
+    "message": "Current Backups",
+    "description": "currentBackups"
+  },
+  "totalSize": {
+    "message": "Total Size",
+    "description": "totalSize"
+  },
+  "nextBackup": {
+    "message": "Next Backup:",
+    "description": "nextBackup"
+  },
+  "oldestBackup": {
+    "message": "Oldest Backup:",
+    "description": "oldestBackup"
+  },
+  "na": {
+    "message": "N/A",
+    "description": "na"
+  },
+  "disabled": {
+    "message": "Disabled",
+    "description": "disabled"
+  },
+  "maxStorageLabel": {
+    "message": "Max Storage Limit (MB):",
+    "description": "maxStorageLabel"
+  },
+  "creatingBackup": {
+    "message": "Creating backup...",
+    "description": "creatingBackup"
+  },
+  "restoringTabs": {
+    "message": "Restoring Tabs...",
+    "description": "restoringTabs"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "pleaseWaitRestoring": {
+    "message": "Please wait, this might take a moment..."
+  },
+  "importWarningTitle": {
+    "message": "Warning"
+  },
+  "statusSaved": {
+    "message": "Language updated. Reloading..."
+  },
+  "resetCloseTabsBtn": {
+    "message": "Reset & Close Tabs",
+    "description": "Button to reset workspaces and close all tabs"
+  },
+  "areYouSureReset": {
+    "message": "Are you sure you want to reset all workspaces? Your tabs will be kept.",
+    "description": "Confirmation message before resetting workspaces"
+  },
+  "areYouSureResetClose": {
+    "message": "Are you sure you want to reset all workspaces AND close all tabs?",
+    "description": "Confirmation message before resetting and closing tabs"
+  },
+  "safeModeAllTabs": {
+    "message": "Safety fallback: All Tabs"
+  },
+  "crashRecovery": {
+    "message": "Tabs restored after window close"
+  },
+  "syncTitle": {
+    "message": "Firefox Sync"
+  },
+  "syncDesc": {
+    "message": "Workspaces and tabs sync automatically across your devices. No manual action is needed."
+  },
+  "syncToggleLabel": {
+    "message": "Sync workspaces and tabs"
+  },
+  "syncHelperText": {
+    "message": "Sign into the same Mozilla account on each device and check that Add-ons sync is enabled. To sync now, open the Firefox account menu at the top right → Sync → Sync Now."
+  },
+  "syncDesktopOnlyNote": {
+    "message": "Add-on sync is available on Firefox for desktop."
+  },
+  "syncStatusOn": {
+    "message": "Sync on"
+  },
+  "syncStatusOff": {
+    "message": "Sync off"
+  },
+  "syncStatusSyncing": {
+    "message": "Syncing..."
+  },
+  "syncNever": {
+    "message": "Never"
+  },
+  "syncQuotaLabel": {
+    "message": "Quota:"
+  },
+  "syncQuotaValue": {
+    "message": "$1 KB of $2 KB"
+  },
+  "syncEnabledToast": {
+    "message": "Sync enabled"
+  },
+  "syncDisabledToast": {
+    "message": "Sync disabled"
+  },
+  "syncDisableConfirm": {
+    "message": "Turn off sync? Your workspaces stay on this device."
+  },
+  "syncSuccess": {
+    "message": "Sync complete"
+  },
+  "syncFailed": {
+    "message": "Sync failed"
+  },
+  "syncErrorQuota": {
+    "message": "The compressed data exceeds the 100 KB Firefox Sync limit. Reduce the synced tabs or use JSON export."
+  },
+  "syncErrorNotSignedIn": {
+    "message": "Sign in to your Firefox Account and enable Add-ons in Firefox Sync settings."
+  },
+  "syncErrorGeneric": {
+    "message": "Could not sync. Please try again later."
+  },
+  "syncConflictTitle": {
+    "message": "Sync Conflict"
+  },
+  "syncConflictDesc": {
+    "message": "The data on this device differs from the synced copy. Choose what to keep:"
+  },
+  "syncLocalSummary": {
+    "message": "This device: $1 workspaces, $2 tabs"
+  },
+  "syncRemoteSummary": {
+    "message": "Synced copy: $1 workspaces, $2 tabs"
+  },
+  "syncUseRemote": {
+    "message": "Use synced copy"
+  },
+  "syncUseRemoteDesc": {
+    "message": "Replace workspaces and tabs on this device"
+  },
+  "syncUseLocal": {
+    "message": "Use this device as source"
+  },
+  "syncUseLocalDesc": {
+    "message": "Upload this device and overwrite the synced copy"
+  },
+  "syncMerge": {
+    "message": "Merge both"
+  },
+  "syncMergeDesc": {
+    "message": "Keep open tabs here and add workspaces and tabs from the synced copy. Same names merge into one workspace."
+  },
+  "syncApplying": {
+    "message": "Applying synced data..."
+  },
+  "syncApplyWarning": {
+    "message": "Please do not perform any actions in the browser while tabs are being restored."
+  },
+  "logSyncApplied": {
+    "message": "Sync Applied"
+  },
+  "logDetailsSyncApplied": {
+    "message": "$1 workspaces, $2 tabs from sync"
+  },
+  "syncJoinHint": {
+    "message": "On a new device, turn Sync on in the extension."
+  },
+  "syncJoinTitle": {
+    "message": "Join Firefox Sync"
+  },
+  "syncJoinDesc": {
+    "message": "A synced copy already exists. Choose once on this device. After this, sync runs automatically with no more prompts."
+  },
+  "syncPrefTheme": {
+    "message": "Sync theme"
+  },
+  "syncPrefLanguage": {
+    "message": "Sync interface language"
+  },
+  "syncPrefSidebar": {
+    "message": "Sync sidebar"
+  },
+  "syncPrefLogs": {
+    "message": "Sync action history"
+  },
+  "syncInfoStatus": {
+    "message": "Status"
+  },
+  "syncWaitingFirefox": {
+    "message": "Saved for Sync. Firefox transfers to other devices (often a few minutes, or use Sync Now in Firefox)."
+  },
+  "syncNotJoinedHint": {
+    "message": "This device is not in the sync circle yet. Press Sync Now to join or create the first copy."
+  },
+  "syncDevicesTitle": {
+    "message": "Devices in sync"
+  },
+  "syncDevicesEmpty": {
+    "message": "No devices are registered yet."
+  },
+  "syncThisDevice": {
+    "message": "this device"
+  },
+  "syncDeviceSynced": {
+    "message": "Synced"
+  },
+  "syncDevicePendingLeave": {
+    "message": "Disconnecting: waiting for the device to come online"
+  },
+  "syncDevicePendingJoin": {
+    "message": "Joining"
+  },
+  "syncDeviceLeft": {
+    "message": "Not syncing"
+  },
+  "syncLeaveDevice": {
+    "message": "Disconnect"
+  },
+  "syncLeaveConfirm": {
+    "message": "Request leave for this device? It turns Sync off after it next comes online."
+  },
+  "syncForceRemove": {
+    "message": "Remove now"
+  },
+  "syncForceRemoveConfirm": {
+    "message": "Remove “$1” from the list without waiting for it? Use this if the device is lost, reset or no longer used. Nothing is deleted. If it ever comes online again, sync turns off there automatically. To sync it again, turn on “Sync workspaces and tabs” in Workspaces settings on that device."
+  },
+  "syncForgetDevice": {
+    "message": "Remove from list"
+  },
+  "syncForgetConfirm": {
+    "message": "Remove “$1” from this list? Sync is already off on that device, and nothing is deleted. If sync is turned on there again, the device will reappear here."
+  },
+  "syncBannerJoin": {
+    "message": "This device needs to join Sync. Open Options to choose Replace or Merge."
+  },
+  "syncOpenOptions": {
+    "message": "Open Options"
+  },
+  "syncPrefUi": {
+    "message": "Sync UI settings"
+  },
+  "syncLiveReceived": {
+    "message": "Receiving changes…"
+  },
+  "syncToastQueued": {
+    "message": "Sent — waiting for Firefox"
+  },
+  "syncToastPulled": {
+    "message": "Changes received"
+  },
+  "syncLeaveConfirmSelf": {
+    "message": "Turn off sync on this device? Your workspaces and tabs stay here, and your other devices keep syncing. To sync again, turn on “Sync workspaces and tabs” on this page."
+  },
+  "syncLeaveConfirmOther": {
+    "message": "Disconnect “$1” from sync? Nothing is deleted. Sync turns off on that device the next time Firefox runs there with internet access; its workspaces and tabs stay on it. To sync it again, turn on “Sync workspaces and tabs” in Workspaces settings on that device."
+  },
+  "syncDevicesHint": {
+    "message": "Disconnecting a device only turns sync off on that device: nothing is deleted, and the other devices keep syncing. To sync a device again, turn on “Sync workspaces and tabs” in Workspaces settings on that device."
+  },
+  "syncApplyingTitle": {
+    "message": "Sync: opening tabs…"
+  },
+  "syncApplyPromptTitle": {
+    "message": "First sync"
+  },
+  "syncApplyPromptDesc": {
+    "message": "This Firefox Account already has workspaces and tabs. Sync them to this device now? With many tabs this can take a few minutes. After you confirm once, later syncs run automatically without asking."
+  },
+  "syncApplyCounts": {
+    "message": "Tabs to open: $1 · Tabs to close: $2"
+  },
+  "syncApplyYes": {
+    "message": "Sync now"
+  },
+  "syncApplyLater": {
+    "message": "Later"
+  },
+  "syncApplyDisable": {
+    "message": "Turn off sync"
+  },
+  "syncApplySnoozed": {
+    "message": "Postponed. We will ask again in 10 minutes about the first sync."
+  },
+  "syncBannerApply": {
+    "message": "First sync is waiting: open Options to bring this device into sync, postpone, or turn sync off."
+  },
+  "syncRunawayError": {
+    "message": "Sync stopped: the same tabs were being opened over and over. Check your data, then turn sync on again in the settings."
+  },
+  "syncBreathColorLabel": {
+    "message": "Sync breath color"
+  },
+  "syncBreathColorHint": {
+    "message": "Glow only when sync opens or closes tabs."
+  },
+  "syncBreathOrange": {
+    "message": "Orange"
+  },
+  "syncBreathAmber": {
+    "message": "Amber"
+  },
+  "syncBreathMint": {
+    "message": "Mint"
+  },
+  "syncBreathSky": {
+    "message": "Sky"
+  },
+  "syncBreathRose": {
+    "message": "Rose"
+  },
+  "syncToastTitle": {
+    "message": "Synced"
+  },
+  "syncToastQuietTitle": {
+    "message": "Sync"
+  },
+  "syncToastQuiet": {
+    "message": "Already up to date"
+  },
+  "syncToastChanged": {
+    "message": "Workspaces updated"
+  },
+  "syncToastCounts": {
+    "message": "Opened +$1 · Closed −$2"
+  },
+  "syncToastWorking": {
+    "message": "Syncing…"
+  },
+  "syncToastWorkingHint": {
+    "message": "Tabs are updating — please wait"
+  },
+  "syncToastDismissHint": {
+    "message": "Click to dismiss"
+  },
+  "syncBreathEnabled": {
+    "message": "Sync breathing light"
+  },
+  "syncRawSize": {
+    "message": "Before compression"
+  },
+  "syncPackedSize": {
+    "message": "Stored payload"
+  },
+  "syncCompression": {
+    "message": "Size reduction"
+  },
+  "syncStorageRecords": {
+    "message": "$1 tabs · $2 workspaces · $3 deletion records"
+  },
+  "syncStorageWaiting": {
+    "message": "Tab and deletion counts are unavailable while Firefox is delivering the payload"
+  },
+  "syncLastPrepared": {
+    "message": "Last copy prepared locally"
+  },
+  "syncProgressOpening": {
+    "message": "Opening tabs"
+  },
+  "syncProgressClosing": {
+    "message": "Closing tabs"
+  },
+  "syncProgressFinishing": {
+    "message": "Finishing tab changes"
+  },
+  "syncProgressComplete": {
+    "message": "Tab changes complete"
+  },
+  "syncProgressFailed": {
+    "message": "Some tab changes could not be applied"
+  },
+  "syncProgressCounts": {
+    "message": "$1 of $2 complete · $3 remaining"
+  },
+  "syncDeviceAdded": {
+    "message": "Added to sync"
+  },
+  "syncDeviceLastUpdate": {
+    "message": "Last update received from this device"
+  },
+  "moveTabGroup": {
+    "message": "Move tab group to workspace"
+  },
+  "reviewBannerTitle": {
+    "message": "Enjoying Workspaces?"
+  },
+  "reviewBannerDesc": {
+    "message": "Please leave a review on Firefox Add-ons. It really helps the extension grow."
+  },
+  "reviewBannerButton": {
+    "message": "Leave a review"
+  },
+  "moveTabsShortcutLabel": {
+    "message": "Move tabs to workspace:"
+  },
+  "moveTabsShortcutHint": {
+    "message": "Moves selected tabs (or the active tab) to that workspace."
+  },
+  "moveTabsFollowTarget": {
+    "message": "Switch to target workspace after moving"
+  },
+  "cmdMoveToWorkspace1": {
+    "message": "Move tab(s) to Workspace 1"
+  },
+  "cmdMoveToWorkspace2": {
+    "message": "Move tab(s) to Workspace 2"
+  },
+  "cmdMoveToWorkspace3": {
+    "message": "Move tab(s) to Workspace 3"
+  },
+  "cmdMoveToWorkspace4": {
+    "message": "Move tab(s) to Workspace 4"
+  },
+  "cmdMoveToWorkspace5": {
+    "message": "Move tab(s) to Workspace 5"
+  },
+  "cmdMoveToWorkspace6": {
+    "message": "Move tab(s) to Workspace 6"
+  },
+  "cmdMoveToWorkspace7": {
+    "message": "Move tab(s) to Workspace 7"
+  },
+  "cmdMoveToWorkspace8": {
+    "message": "Move tab(s) to Workspace 8"
+  },
+  "cmdMoveToWorkspace9": {
+    "message": "Move tab(s) to Workspace 9"
+  }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+1.19.27
+- Added keyboard shortcuts (Alt+Shift+1..9 by default) to move the active tab or selected tabs to a workspace, with customizable modifiers in Settings.
+- Added an option to switch to the target workspace after moving tabs (off by default).
+- Added a localized Firefox Add-ons review banner in Settings.
+
 1.19.26
 - Added a Tab Visibility section with separate options to show pinned tabs and tab groups across workspaces.
 - Simplified the inline icon picker and added close buttons for the picker and new workspace form.

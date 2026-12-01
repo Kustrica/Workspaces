@@ -1,903 +1,958 @@
 {
-    "iconPickerIcons": { "message": "Значки" },
-    "iconPickerLogos": { "message": "Логотипи" },
-    "workspaceTabVisibility": { "message": "Видимість вкладок" },
-    "sharedTabGroups": { "message": "Показувати групи вкладок у всіх просторах" },
-    "sharedPinnedTabs": { "message": "Показувати закріплені вкладки в усіх робочих просторах" },
-    "iconPickerAll": {
-        "message": "Усі"
-    },
-    "iconPickerMore": {
-        "message": "Показати більше"
-    },
-    "iconPickerLicenses": {
-        "message": "Ліцензії значків"
-    },
-    "actionRedone": {
-        "message": "Повернуто"
-    },
-    "actionUndone": {
-        "message": "Скасовано"
-    },
-    "addWorkspace": {
-        "message": "Додати простір"
-    },
-    "allTabs": {
-        "message": "Всі вкладки"
-    },
-    "cancel": {
-        "message": "Скасувати"
-    },
-    "clearLogs": {
-        "message": "Очистити"
-    },
-    "clearLogsConfirm": {
-        "message": "Очистити історію?"
-    },
-    "clearStorageBtn": {
-        "message": "Очистити дані"
-    },
-    "clearStorageConfirm": {
-        "message": "Ви впевнені? Це скине налаштування. Всі вкладки будуть переміщені в одне вікно, жодна не буде закрита"
-    },
-    "clearStorageSuccess": {
-        "message": "Скинуто"
-    },
-    "closeTabsOnly": {
-        "message": "Закрити вкладки"
-    },
-    "confirmMoveDelete": {
-        "message": "Перемістити і видалити"
-    },
-    "copied": {
-        "message": "Скопійовано"
-    },
-    "copyUrls": {
-        "message": "Копіювати посилання"
-    },
-    "create": {
-        "message": "Створити"
-    },
-    "createDefaultsBtn": {
-        "message": "Створити стандартні"
-    },
-    "customIcons": {
-        "message": "Власні іконки"
-    },
-    "dangerZone": {
-        "message": "Небезпечна зона"
-    },
-    "dangerZoneWarning": {
-        "message": "Увага: Незворотно"
-    },
-    "dataManagementDesc": {
-        "message": "Резервне копіювання та відновлення просторів і вкладок"
-    },
-    "dataManagementTitle": {
-        "message": "Управління даними"
-    },
-    "defaultWsCooking": {
-        "message": "Готування"
-    },
-    "defaultWsMain": {
-        "message": "Основне"
-    },
-    "defaultWsMusic": {
-        "message": "Музика"
-    },
-    "defaultWsStudy": {
-        "message": "Навчання"
-    },
-    "defaultWsWork": {
-        "message": "Робота"
-    },
-    "deleteConfirm": {
-        "message": "Видалити простір \"$NAME$\" і ЗАКРИТИ вкладки?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteMoveConfirm": {
-        "message": "Перемістити вкладки і видалити \"$NAME$\"?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteWs": {
-        "message": "Видалити"
-    },
-    "emptyStateText": {
-        "message": "Немає просторів"
-    },
-    "exportBtn": {
-        "message": "Експорт"
-    },
-    "exportSuccess": {
-        "message": "Успішно"
-    },
-    "extName": {
-        "message": "Workspaces"
-    },
-    "extensionDescription": {
-        "message": "Організація вкладок по просторах"
-    },
-    "extensionName": {
-        "message": "Workspaces"
-    },
-    "hideActions": {
-        "message": "Приховати дії"
-    },
-    "icon": {
-        "message": "Іконка"
-    },
-    "importBtn": {
-        "message": "Імпорт"
-    },
-    "importConfirm": {
-        "message": "Замінити поточні простори?"
-    },
-    "importMerge": {
-        "message": "Додати до поточних"
-    },
-    "importNoTabs": {
-        "message": "Тільки простори"
-    },
-    "importOptionsDesc": {
-        "message": "Метод імпорту:"
-    },
-    "importOptionsTitle": {
-        "message": "Імпорт"
-    },
-    "importReplace": {
-        "message": "Замінити"
-    },
-    "importSuccess": {
-        "message": "Успішно"
-    },
-    "importWarning": {
-        "message": "Будь ласка, не виконуйте жодних дій у браузері під час відновлення вкладок, щоб уникнути неполадок."
-    },
-    "justDelete": {
-        "message": "Видалити і закрити"
-    },
-    "logCreated": {
-        "message": "Створено"
-    },
-    "logDeleted": {
-        "message": "Видалено"
-    },
-    "logDetailsCreated": {
-        "message": "\"$1\""
-    },
-    "logDetailsDeleted": {
-        "message": "\"$1\""
-    },
-    "logDetailsMoved": {
-        "message": "$1 з \"$2\" в \"$3\""
-    },
-    "logDetailsRenamed": {
-        "message": "\"$1\" в \"$2\""
-    },
-    "logDetailsReset": {
-        "message": "Скидання"
-    },
-    "logMoved": {
-        "message": "Переміщено"
-    },
-    "logRenamed": {
-        "message": "Перейменовано"
-    },
-    "logsTitle": {
-        "message": "Історія"
-    },
-    "manageWsDesc": {
-        "message": "Дія для \"$NAME$\":",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "manageWsTitle": {
-        "message": "Керування"
-    },
-    "moveAll": {
-        "message": "Перемістити все"
-    },
-    "moveAllTitle": {
-        "message": "Перемістити все в:"
-    },
-    "moveAndDelete": {
-        "message": "Перемістити і видалити"
-    },
-    "moveTab": {
-        "message": "Перемістити вкладку в"
-    },
-    "moveTabs": {
-        "message": "Перемістити $COUNT$ вкладки в",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "movedTabs": {
-        "message": "Переміщено $COUNT$ вкладок в $TARGET$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            },
-            "target": {
-                "content": "$2"
-            }
-        }
-    },
-    "name": {
-        "message": "Назва"
-    },
-    "no": {
-        "message": "Ні"
-    },
-    "noLogs": {
-        "message": "Немає записів"
-    },
-    "noOtherWorkspaces": {
-        "message": "Немає інших просторів"
-    },
-    "onboardingSkip": {
-        "message": "Пропустити"
-    },
-    "onboardingText": {
-        "message": "Давайте експортуємо всі ваші вкладки та робочі простори для безпеки"
-    },
-    "onboardingTitle": {
-        "message": "Безпека"
-    },
-    "redoAction": {
-        "message": "Повернути?"
-    },
-    "renameWs": {
-        "message": "Перейменувати"
-    },
-    "resetConfirmBtn": {
-        "message": "Скинути простір"
-    },
-    "resetConfirmText": {
-        "message": "Скинути всі простори, ваші поточні вкладки залишаться."
-    },
-    "resetConfirmTitle": {
-        "message": "Скинути всі простори?"
-    },
-    "resetDefault": {
-        "message": "Скидання"
-    },
-    "resetWorkspaces": {
-        "message": "Скинути простори"
-    },
-    "searchEmoji": {
-        "message": "Пошук емодзі..."
-    },
-    "noEmojiFound": {
-        "message": "Нічого не знайдено"
-    },
-    "selectEmoji": {
-        "message": "Вибрати значок"
-    },
-    "settingsTitle": {
-        "message": "Налаштування"
-    },
-    "shortcutHint": {
-        "message": "Натисніть клавіші"
-    },
-    "shortcutUpdateError": {
-        "message": "Помилка"
-    },
-    "shortcutUpdateSuccess": {
-        "message": "Оновлено"
-    },
-    "shortcutsTitle": {
-        "message": "Гарячі клавіші"
-    },
-    "showActions": {
-        "message": "Показати дії"
-    },
-    "showTabCounts": {
-        "message": "Показати кількість вкладок"
-    },
-    "showAllTabs": {
-        "message": "Показати всі"
-    },
-    "showLogs": {
-        "message": "Історія"
-    },
-    "sidebarToggle": {
-        "message": "Відкрити бічну панель:"
-    },
-    "supportBoosty": {
-        "message": "Підтримати на Boosty"
-    },
-    "supportKofi": {
-        "message": "Підтримати на Ko-fi"
-    },
-    "supportPatreon": {
-        "message": "Підтримати на Patreon"
-    },
-    "switchToDarkTheme": {
-        "message": "Темна тема"
-    },
-    "switchToLightTheme": {
-        "message": "Світла тема"
-    },
-    "tabsClosed": {
-        "message": "Закрито"
-    },
-    "toggleTheme": {
-        "message": "Тема"
-    },
-    "tourFinish": {
-        "message": "Почати"
-    },
-    "tourNext": {
-        "message": "Далі"
-    },
-    "tourPrev": {
-        "message": "Назад"
-    },
-    "tourSkip": {
-        "message": "Пропустити"
-    },
-    "tourStep1Text": {
-        "message": "Розділяйте вкладки за завданнями. Тримайте браузер в порядку"
-    },
-    "tourStep1Title": {
-        "message": "Робочі простори"
-    },
-    "tourStep2Text": {
-        "message": "Перемикайтеся між просторами в один клік. Вкладки зберігаються автоматично"
-    },
-    "tourStep2Title": {
-        "message": "Перемикання"
-    },
-    "tourStep3Text": {
-        "message": "ПКМ на вкладці для переміщення. Натисніть '+', щоб створити простір"
-    },
-    "tourStep3Title": {
-        "message": "Управління"
-    },
-    "undoAction": {
-        "message": "Скасувати?"
-    },
-    "undoFailed": {
-        "message": "Помилка"
-    },
-    "workspaceDefaultName": {
-        "message": "Простір"
-    },
-    "workspaceSwitching": {
-        "message": "Простори:"
-    },
-    "shortcutOpenWorkspace": {
-        "message": "Відкрити простір $1:"
-    },
-    "cmdOpenSidebar": {
-        "message": "Відкрити бічну панель"
-    },
-    "cmdOpenWorkspace1": {
-        "message": "Відкрити простір 1"
-    },
-    "cmdOpenWorkspace2": {
-        "message": "Відкрити простір 2"
-    },
-    "cmdOpenWorkspace3": {
-        "message": "Відкрити простір 3"
-    },
-    "cmdOpenWorkspace4": {
-        "message": "Відкрити простір 4"
-    },
-    "cmdOpenWorkspace5": {
-        "message": "Відкрити простір 5"
-    },
-    "cmdOpenWorkspace6": {
-        "message": "Відкрити простір 6"
-    },
-    "cmdOpenWorkspace7": {
-        "message": "Відкрити простір 7"
-    },
-    "cmdOpenWorkspace8": {
-        "message": "Відкрити простір 8"
-    },
-    "cmdOpenWorkspace9": {
-        "message": "Відкрити простір 9"
-    },
-    "yes": {
-        "message": "Так"
-    },
-    "autoBackupTitle": {
-        "message": "Авто-Бэкапи"
-    },
-    "autoBackupDesc": {
-        "message": "Налаштуйте автоматичні резервні копії."
-    },
-    "backupOnStartupLabel": {
-        "message": "Бэкап при запуску"
-    },
-    "autoBackupFrequencyLabel": {
-        "message": "Частота:"
-    },
-    "autoBackupDisabled": {
-        "message": "Вимкнено"
-    },
-    "autoBackup5m": {
-        "message": "5 хвилин"
-    },
-    "autoBackup15m": {
-        "message": "15 хвилин"
-    },
-    "autoBackup30m": {
-        "message": "30 хвилин"
-    },
-    "autoBackup1h": {
-        "message": "1 година"
-    },
-    "autoBackup3h": {
-        "message": "3 години"
-    },
-    "autoBackup6h": {
-        "message": "6 годин"
-    },
-    "autoBackup8h": {
-        "message": "8 годин"
-    },
-    "autoBackup12h": {
-        "message": "12 годин"
-    },
-    "autoBackup1d": {
-        "message": "1 день"
-    },
-    "autoBackup3d": {
-        "message": "3 дні"
-    },
-    "autoBackup1w": {
-        "message": "1 тиждень"
-    },
-    "importSourceTitle": {
-        "message": "Виберіть джерело"
-    },
-    "importSourceDesc": {
-        "message": "Звідки імпортувати?"
-    },
-    "importFromFile": {
-        "message": "Імпорт з файлу"
-    },
-    "importFromAutoBackups": {
-        "message": "Імпорт з Авто-Бэкапів"
-    },
-    "selectBackupTitle": {
-        "message": "Виберіть Авто-Бэкап"
-    },
-    "restoreBtn": {
-        "message": "Відновити"
-    },
-    "noBackupsFound": {
-        "message": "Бэкапи не знайдені"
-    },
-    "downloadBackup": {
-        "message": "Завантажити"
-    },
-    "deleteBackup": {
-        "message": "Видалити"
-    },
-    "clearAllBackups": {
-        "message": "Очистити все"
-    },
-    "maxBackupsLabel": {
-        "message": "Макс. авто-бекапів:"
-    },
-    "backupSizeKB": {
-        "message": "КБ"
-    },
-    "createBackupNow": {
-        "message": "Створити бекап зараз",
-        "description": "createBackupNow"
-    },
-    "clearBackupsConfirm": {
-        "message": "Ви впевнені, що хочете видалити всі авто-бекапи?",
-        "description": "clearBackupsConfirm"
-    },
-    "wsCount": {
-        "message": "Просторів",
-        "description": "wsCount"
-    },
-    "tabsCount": {
-        "message": "Вкладок",
-        "description": "tabsCount"
-    },
-    "currentBackups": {
-        "message": "Поточних бекапів",
-        "description": "currentBackups"
-    },
-    "totalSize": {
-        "message": "Загальний розмір",
-        "description": "totalSize"
-    },
-    "nextBackup": {
-        "message": "Наст. бекап:",
-        "description": "nextBackup"
-    },
-    "oldestBackup": {
-        "message": "Найстаріший:",
-        "description": "oldestBackup"
-    },
-    "na": {
-        "message": "Немає",
-        "description": "na"
-    },
-    "disabled": {
-        "message": "Вимкнено",
-        "description": "disabled"
-    },
-    "maxStorageLabel": {
-        "message": "Ліміт пам'яті (МБ):",
-        "description": "maxStorageLabel"
-    },
-    "creatingBackup": {
-        "message": "Створення бекапу...",
-        "description": "creatingBackup"
-    },
-    "restoringTabs": {
-        "message": "Відновлення вкладок...",
-        "description": "restoringTabs"
-    },
-    "ok": {
-        "message": "ОК"
-    },
-    "pleaseWaitRestoring": {
-        "message": "Будь ласка, зачекайте, це може зайняти деякий час..."
-    },
-    "importWarningTitle": {
-        "message": "Увага"
-    },
-    "statusSaved": {
-        "message": "Мову оновлено. Перезавантаження..."
-    },
-    "resetCloseTabsBtn": {
-        "message": "Скинути та закрити вкладки",
-        "description": "Button to reset workspaces and close all tabs"
-    },
-    "areYouSureReset": {
-        "message": "Ви впевнені, що бажаєте скинути всі робочі області? Ваші вкладки будуть збережені.",
-        "description": "Confirmation message before resetting workspaces"
-    },
-    "areYouSureResetClose": {
-        "message": "Ви впевнені, що бажаєте скинути всі робочі області І закрити всі вкладки?",
-        "description": "Confirmation message before resetting and closing tabs"
-    },
-    "safeModeAllTabs": {
-        "message": "Аварійний режим: Усі вкладки"
-    },
-    "crashRecovery": {
-        "message": "Вкладки відновлено після закриття вікна"
-    },
-    "syncTitle": {
-        "message": "Синхронізація Firefox"
-    },
-    "syncDesc": {
-        "message": "Простори та вкладки синхронізуються між вашими пристроями автоматично. Нічого робити не потрібно."
-    },
-    "syncToggleLabel": {
-        "message": "Синхронізувати простори та вкладки"
-    },
-    "syncHelperText": {
-        "message": "На кожному пристрої увійдіть в один обліковий запис Mozilla та перевірте, що синхронізацію додатків увімкнено. Щоб синхронізувати зараз, відкрийте меню облікового запису Firefox угорі праворуч → Синхронізація → Синхронізувати зараз."
-    },
-    "syncDesktopOnlyNote": {
-        "message": "Синхронізація додатків працює у Firefox для комп'ютера."
-    },
-    "syncStatusOn": {
-        "message": "Синхронізація увімкнена"
-    },
-    "syncStatusOff": {
-        "message": "Синхронізація вимкнена"
-    },
-    "syncStatusSyncing": {
-        "message": "Синхронізація..."
-    },
-    "syncNever": {
-        "message": "Ніколи"
-    },
-    "syncQuotaLabel": {
-        "message": "Обсяг:"
-    },
-    "syncQuotaValue": {
-        "message": "$1 КБ з $2 КБ"
-    },
-    "syncEnabledToast": {
-        "message": "Синхронізація увімкнена"
-    },
-    "syncDisabledToast": {
-        "message": "Синхронізація вимкнена"
-    },
-    "syncDisableConfirm": {
-        "message": "Вимкнути синхронізацію? Ваші простори залишаться на цьому пристрої."
-    },
-    "syncSuccess": {
-        "message": "Синхронізацію завершено"
-    },
-    "syncFailed": {
-        "message": "Не вдалося синхронізувати"
-    },
-    "syncErrorQuota": {
-        "message": "Стиснені дані перевищують ліміт Firefox Sync у 100 КБ. Зменште кількість вкладок або скористайтеся експортом у JSON."
-    },
-    "syncErrorNotSignedIn": {
-        "message": "Увійдіть в акаунт Firefox і увімкніть «Додатки» в налаштуваннях синхронізації Firefox."
-    },
-    "syncErrorGeneric": {
-        "message": "Синхронізація не вдалася. Спробуйте пізніше."
-    },
-    "syncConflictTitle": {
-        "message": "Конфлікт синхронізації"
-    },
-    "syncConflictDesc": {
-        "message": "Дані на цьому пристрої відрізняються від синхронізованої копії. Виберіть, що залишити:"
-    },
-    "syncLocalSummary": {
-        "message": "Цей пристрій: просторів — $1, вкладок — $2"
-    },
-    "syncRemoteSummary": {
-        "message": "Копія в синхронізації: просторів — $1, вкладок — $2"
-    },
-    "syncUseRemote": {
-        "message": "Взяти копію із синхронізації"
-    },
-    "syncUseRemoteDesc": {
-        "message": "Замінити простори та вкладки на цьому пристрої"
-    },
-    "syncUseLocal": {
-        "message": "Узяти цей пристрій як джерело"
-    },
-    "syncUseLocalDesc": {
-        "message": "Завантажити цей пристрій і перезаписати копію в синхронізації"
-    },
-    "syncMerge": {
-        "message": "Об'єднати"
-    },
-    "syncMergeDesc": {
-        "message": "Залишити відкриті вкладки тут і додати простори та вкладки з копії. Однакові назви об’єднуються в один простір."
-    },
-    "syncApplying": {
-        "message": "Застосування синхронізованих даних..."
-    },
-    "syncApplyWarning": {
-        "message": "Будь ласка, не виконуйте дій у браузері під час відновлення вкладок."
-    },
-    "logSyncApplied": {
-        "message": "Синхронізацію застосовано"
-    },
-    "logDetailsSyncApplied": {
-        "message": "$1 просторів, $2 вкладок із синхронізації"
-    },
-    "syncJoinHint": {
-        "message": "На новому пристрої увімкніть синхронізацію в розширенні."
-    },
-    "syncJoinTitle": {
-        "message": "Підключення до синхронізації"
-    },
-    "syncJoinDesc": {
-        "message": "В обліковому записі вже є копія. Оберіть один раз на цьому пристрої. Далі синхронізація йде автоматично без вікон."
-    },
-    "syncPrefTheme": {
-        "message": "Синхронізувати тему"
-    },
-    "syncPrefLanguage": {
-        "message": "Синхронізувати мову інтерфейсу"
-    },
-    "syncPrefSidebar": {
-        "message": "Синхронізувати бічну панель"
-    },
-    "syncPrefLogs": {
-        "message": "Синхронізувати історію дій"
-    },
-    "syncInfoStatus": {
-        "message": "Стан"
-    },
-    "syncWaitingFirefox": {
-        "message": "Збережено для Sync. Firefox передасть на інші пристрої (часто кілька хвилин, або «Синхронізувати» в меню Firefox)."
-    },
-    "syncNotJoinedHint": {
-        "message": "Цей пристрій ще не в колі синхронізації. Натисніть «Синхронізувати», щоб увійти або створити першу копію."
-    },
-    "syncDevicesTitle": {
-        "message": "Пристрої в синхронізації"
-    },
-    "syncDevicesEmpty": {
-        "message": "Пристрої ще не зареєстровані."
-    },
-    "syncThisDevice": {
-        "message": "цей пристрій"
-    },
-    "syncDeviceSynced": {
-        "message": "Синхронізовано"
-    },
-    "syncDevicePendingLeave": {
-        "message": "Відключається: чекаємо, доки пристрій вийде в мережу"
-    },
-    "syncDevicePendingJoin": {
-        "message": "Підключення"
-    },
-    "syncDeviceLeft": {
-        "message": "Не синхронізується"
-    },
-    "syncLeaveDevice": {
-        "message": "Відключити"
-    },
-    "syncLeaveConfirm": {
-        "message": "Запросити вихід цього пристрою? Синхронізація вимкнеться, коли пристрій знову вийде в мережу."
-    },
-    "syncForceRemove": {
-        "message": "Прибрати зараз"
-    },
-    "syncForceRemoveConfirm": {
-        "message": "Прибрати «$1» зі списку, не чекаючи на нього? Використовуйте, якщо пристрій втрачено, перевстановлено або він більше не використовується. Нічого не видаляється. Якщо він колись знову вийде в мережу, синхронізація там вимкнеться автоматично. Щоб підключити його знову, увімкніть «Синхронізувати простори та вкладки» у налаштуваннях Workspaces на тому пристрої."
-    },
-    "syncForgetDevice": {
-        "message": "Прибрати зі списку"
-    },
-    "syncForgetConfirm": {
-        "message": "Прибрати «$1» зі списку? Синхронізацію на тому пристрої вже вимкнено, нічого не видаляється. Якщо знову увімкнути її там, пристрій знову з'явиться тут."
-    },
-    "syncBannerJoin": {
-        "message": "Цьому пристрою потрібно підключитися до Sync. Відкрийте налаштування й оберіть Замінити або Об’єднати."
-    },
-    "syncOpenOptions": {
-        "message": "Відкрити налаштування"
-    },
-    "syncPrefUi": {
-        "message": "Синхронізувати налаштування інтерфейсу"
-    },
-    "syncLiveReceived": {
-        "message": "Отримуємо зміни…"
-    },
-    "syncToastQueued": {
-        "message": "Надіслано — чекаємо Firefox"
-    },
-    "syncToastPulled": {
-        "message": "Зміни отримано"
-    },
-    "syncLeaveConfirmSelf": {
-        "message": "Вимкнути синхронізацію на цьому пристрої? Простори та вкладки залишаться тут, а інші пристрої продовжать синхронізуватися. Щоб знову синхронізувати, увімкніть «Синхронізувати простори та вкладки» на цій сторінці."
-    },
-    "syncLeaveConfirmOther": {
-        "message": "Відключити «$1» від синхронізації? Нічого не видаляється. Синхронізація вимкнеться на тому пристрої, коли там наступного разу запуститься Firefox з інтернетом; його простори та вкладки залишаться на ньому. Щоб підключити його знову, увімкніть «Синхронізувати простори та вкладки» у налаштуваннях Workspaces на тому пристрої."
-    },
-    "syncDevicesHint": {
-        "message": "Відключення пристрою лише вимикає синхронізацію на ньому: нічого не видаляється, інші пристрої продовжують синхронізуватися. Щоб підключити пристрій знову, увімкніть «Синхронізувати простори та вкладки» у налаштуваннях Workspaces на ньому."
-    },
-    "syncApplyingTitle": {
-        "message": "Синхронізація: відкриваємо вкладки…"
-    },
-    "syncApplyPromptTitle": {
-        "message": "Перша синхронізація"
-    },
-    "syncApplyPromptDesc": {
-        "message": "У цьому обліковому записі Firefox уже є простори та вкладки. Синхронізувати їх на цей пристрій зараз? За великої кількості вкладок це може зайняти кілька хвилин. Після одного підтвердження далі синхронізація йде сама, без запитань."
-    },
-    "syncApplyCounts": {
-        "message": "Відкриється вкладок: $1 · Закриється: $2"
-    },
-    "syncApplyYes": {
-        "message": "Синхронізувати"
-    },
-    "syncApplyLater": {
-        "message": "Пізніше"
-    },
-    "syncApplyDisable": {
-        "message": "Вимкнути синхронізацію"
-    },
-    "syncApplySnoozed": {
-        "message": "Відкладено. Запитаємо знову через 10 хвилин про першу синхронізацію."
-    },
-    "syncBannerApply": {
-        "message": "Чекає перша синхронізація: відкрийте налаштування, щоб прийняти дані, відкласти або вимкнути синхронізацію."
-    },
-    "syncRunawayError": {
-        "message": "Синхронізацію зупинено: ті самі вкладки відкривалися повторно. Перевірте дані та увімкніть синхронізацію знову в налаштуваннях."
-    },
-    "syncBreathColorLabel": {
-        "message": "Колір дихання синхронізації"
-    },
-    "syncBreathColorHint": {
-        "message": "Світіння лише під час відкриття або закриття вкладок після синхронізації."
-    },
-    "syncBreathOrange": {
-        "message": "Помаранчевий"
-    },
-    "syncBreathAmber": {
-        "message": "Бурштиновий"
-    },
-    "syncBreathMint": {
-        "message": "М’ятний"
-    },
-    "syncBreathSky": {
-        "message": "Небесний"
-    },
-    "syncBreathRose": {
-        "message": "Рожевий"
-    },
-    "syncToastTitle": {
-        "message": "Синхронізовано"
-    },
-    "syncToastQuietTitle": {
-        "message": "Синхронізація"
-    },
-    "syncToastQuiet": {
-        "message": "Уже актуально"
-    },
-    "syncToastChanged": {
-        "message": "Простори оновлено"
-    },
-    "syncToastCounts": {
-        "message": "Відкрито +$1 · Закрито −$2"
-    },
-    "syncToastWorking": {
-        "message": "Синхронізація…"
-    },
-    "syncToastWorkingHint": {
-        "message": "Оновлюються вкладки — зачекайте"
-    },
-    "syncToastDismissHint": {
-        "message": "Натисніть, щоб сховати"
-    },
-    "syncBreathEnabled": {
-        "message": "Дихання синхронізації"
-    },
-    "syncRawSize": {
-        "message": "До стиснення"
-    },
-    "syncPackedSize": {
-        "message": "Після стиснення"
-    },
-    "syncCompression": {
-        "message": "Зменшення розміру"
-    },
-    "syncStorageRecords": {
-        "message": "$1 вкладок · $2 просторів · $3 записів про видалення"
-    },
-    "syncStorageWaiting": {
-        "message": "Кількість вкладок і видалень недоступна, поки Firefox передає дані"
-    },
-    "syncLastPrepared": {
-        "message": "Остання підготовка копії"
-    },
-    "syncProgressOpening": {
-        "message": "Відкриваю вкладки"
-    },
-    "syncProgressClosing": {
-        "message": "Закриваю вкладки"
-    },
-    "syncProgressFinishing": {
-        "message": "Завершую зміни вкладок"
-    },
-    "syncProgressComplete": {
-        "message": "Зміни вкладок завершено"
-    },
-    "syncProgressFailed": {
-        "message": "Не вдалося застосувати деякі зміни вкладок"
-    },
-    "syncProgressCounts": {
-        "message": "Виконано $1 із $2 · залишилося $3"
-    },
-    "syncDeviceAdded": {
-        "message": "Додано до синхронізації"
-    },
-    "syncDeviceLastUpdate": {
-        "message": "Останнє оновлення з цього пристрою"
-    },
-    "moveTabGroup": {
-        "message": "Перемістити групу вкладок у простір"
+  "iconPickerIcons": {
+    "message": "Значки"
+  },
+  "iconPickerLogos": {
+    "message": "Логотипи"
+  },
+  "workspaceTabVisibility": {
+    "message": "Видимість вкладок"
+  },
+  "sharedTabGroups": {
+    "message": "Показувати групи вкладок у всіх просторах"
+  },
+  "sharedPinnedTabs": {
+    "message": "Показувати закріплені вкладки в усіх робочих просторах"
+  },
+  "iconPickerAll": {
+    "message": "Усі"
+  },
+  "iconPickerMore": {
+    "message": "Показати більше"
+  },
+  "iconPickerLicenses": {
+    "message": "Ліцензії значків"
+  },
+  "actionRedone": {
+    "message": "Повернуто"
+  },
+  "actionUndone": {
+    "message": "Скасовано"
+  },
+  "addWorkspace": {
+    "message": "Додати простір"
+  },
+  "allTabs": {
+    "message": "Всі вкладки"
+  },
+  "cancel": {
+    "message": "Скасувати"
+  },
+  "clearLogs": {
+    "message": "Очистити"
+  },
+  "clearLogsConfirm": {
+    "message": "Очистити історію?"
+  },
+  "clearStorageBtn": {
+    "message": "Очистити дані"
+  },
+  "clearStorageConfirm": {
+    "message": "Ви впевнені? Це скине налаштування. Всі вкладки будуть переміщені в одне вікно, жодна не буде закрита"
+  },
+  "clearStorageSuccess": {
+    "message": "Скинуто"
+  },
+  "closeTabsOnly": {
+    "message": "Закрити вкладки"
+  },
+  "confirmMoveDelete": {
+    "message": "Перемістити і видалити"
+  },
+  "copied": {
+    "message": "Скопійовано"
+  },
+  "copyUrls": {
+    "message": "Копіювати посилання"
+  },
+  "create": {
+    "message": "Створити"
+  },
+  "createDefaultsBtn": {
+    "message": "Створити стандартні"
+  },
+  "customIcons": {
+    "message": "Власні іконки"
+  },
+  "dangerZone": {
+    "message": "Небезпечна зона"
+  },
+  "dangerZoneWarning": {
+    "message": "Увага: Незворотно"
+  },
+  "dataManagementDesc": {
+    "message": "Резервне копіювання та відновлення просторів і вкладок"
+  },
+  "dataManagementTitle": {
+    "message": "Управління даними"
+  },
+  "defaultWsCooking": {
+    "message": "Готування"
+  },
+  "defaultWsMain": {
+    "message": "Основне"
+  },
+  "defaultWsMusic": {
+    "message": "Музика"
+  },
+  "defaultWsStudy": {
+    "message": "Навчання"
+  },
+  "defaultWsWork": {
+    "message": "Робота"
+  },
+  "deleteConfirm": {
+    "message": "Видалити простір \"$NAME$\" і ЗАКРИТИ вкладки?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
     }
+  },
+  "deleteMoveConfirm": {
+    "message": "Перемістити вкладки і видалити \"$NAME$\"?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteWs": {
+    "message": "Видалити"
+  },
+  "emptyStateText": {
+    "message": "Немає просторів"
+  },
+  "exportBtn": {
+    "message": "Експорт"
+  },
+  "exportSuccess": {
+    "message": "Успішно"
+  },
+  "extName": {
+    "message": "Workspaces"
+  },
+  "extensionDescription": {
+    "message": "Організація вкладок по просторах"
+  },
+  "extensionName": {
+    "message": "Workspaces"
+  },
+  "hideActions": {
+    "message": "Приховати дії"
+  },
+  "icon": {
+    "message": "Іконка"
+  },
+  "importBtn": {
+    "message": "Імпорт"
+  },
+  "importConfirm": {
+    "message": "Замінити поточні простори?"
+  },
+  "importMerge": {
+    "message": "Додати до поточних"
+  },
+  "importNoTabs": {
+    "message": "Тільки простори"
+  },
+  "importOptionsDesc": {
+    "message": "Метод імпорту:"
+  },
+  "importOptionsTitle": {
+    "message": "Імпорт"
+  },
+  "importReplace": {
+    "message": "Замінити"
+  },
+  "importSuccess": {
+    "message": "Успішно"
+  },
+  "importWarning": {
+    "message": "Будь ласка, не виконуйте жодних дій у браузері під час відновлення вкладок, щоб уникнути неполадок."
+  },
+  "justDelete": {
+    "message": "Видалити і закрити"
+  },
+  "logCreated": {
+    "message": "Створено"
+  },
+  "logDeleted": {
+    "message": "Видалено"
+  },
+  "logDetailsCreated": {
+    "message": "\"$1\""
+  },
+  "logDetailsDeleted": {
+    "message": "\"$1\""
+  },
+  "logDetailsMoved": {
+    "message": "$1 з \"$2\" в \"$3\""
+  },
+  "logDetailsRenamed": {
+    "message": "\"$1\" в \"$2\""
+  },
+  "logDetailsReset": {
+    "message": "Скидання"
+  },
+  "logMoved": {
+    "message": "Переміщено"
+  },
+  "logRenamed": {
+    "message": "Перейменовано"
+  },
+  "logsTitle": {
+    "message": "Історія"
+  },
+  "manageWsDesc": {
+    "message": "Дія для \"$NAME$\":",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageWsTitle": {
+    "message": "Керування"
+  },
+  "moveAll": {
+    "message": "Перемістити все"
+  },
+  "moveAllTitle": {
+    "message": "Перемістити все в:"
+  },
+  "moveAndDelete": {
+    "message": "Перемістити і видалити"
+  },
+  "moveTab": {
+    "message": "Перемістити вкладку в"
+  },
+  "moveTabs": {
+    "message": "Перемістити $COUNT$ вкладки в",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "movedTabs": {
+    "message": "Переміщено $COUNT$ вкладок в $TARGET$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "name": {
+    "message": "Назва"
+  },
+  "no": {
+    "message": "Ні"
+  },
+  "noLogs": {
+    "message": "Немає записів"
+  },
+  "noOtherWorkspaces": {
+    "message": "Немає інших просторів"
+  },
+  "onboardingSkip": {
+    "message": "Пропустити"
+  },
+  "onboardingText": {
+    "message": "Давайте експортуємо всі ваші вкладки та робочі простори для безпеки"
+  },
+  "onboardingTitle": {
+    "message": "Безпека"
+  },
+  "redoAction": {
+    "message": "Повернути?"
+  },
+  "renameWs": {
+    "message": "Перейменувати"
+  },
+  "resetConfirmBtn": {
+    "message": "Скинути простір"
+  },
+  "resetConfirmText": {
+    "message": "Скинути всі простори, ваші поточні вкладки залишаться."
+  },
+  "resetConfirmTitle": {
+    "message": "Скинути всі простори?"
+  },
+  "resetDefault": {
+    "message": "Скидання"
+  },
+  "resetWorkspaces": {
+    "message": "Скинути простори"
+  },
+  "searchEmoji": {
+    "message": "Пошук емодзі..."
+  },
+  "noEmojiFound": {
+    "message": "Нічого не знайдено"
+  },
+  "selectEmoji": {
+    "message": "Вибрати значок"
+  },
+  "settingsTitle": {
+    "message": "Налаштування"
+  },
+  "shortcutHint": {
+    "message": "Натисніть клавіші"
+  },
+  "shortcutUpdateError": {
+    "message": "Помилка"
+  },
+  "shortcutUpdateSuccess": {
+    "message": "Оновлено"
+  },
+  "shortcutsTitle": {
+    "message": "Гарячі клавіші"
+  },
+  "showActions": {
+    "message": "Показати дії"
+  },
+  "showTabCounts": {
+    "message": "Показати кількість вкладок"
+  },
+  "showAllTabs": {
+    "message": "Показати всі"
+  },
+  "showLogs": {
+    "message": "Історія"
+  },
+  "sidebarToggle": {
+    "message": "Відкрити бічну панель:"
+  },
+  "supportBoosty": {
+    "message": "Підтримати на Boosty"
+  },
+  "supportKofi": {
+    "message": "Підтримати на Ko-fi"
+  },
+  "supportPatreon": {
+    "message": "Підтримати на Patreon"
+  },
+  "switchToDarkTheme": {
+    "message": "Темна тема"
+  },
+  "switchToLightTheme": {
+    "message": "Світла тема"
+  },
+  "tabsClosed": {
+    "message": "Закрито"
+  },
+  "toggleTheme": {
+    "message": "Тема"
+  },
+  "tourFinish": {
+    "message": "Почати"
+  },
+  "tourNext": {
+    "message": "Далі"
+  },
+  "tourPrev": {
+    "message": "Назад"
+  },
+  "tourSkip": {
+    "message": "Пропустити"
+  },
+  "tourStep1Text": {
+    "message": "Розділяйте вкладки за завданнями. Тримайте браузер в порядку"
+  },
+  "tourStep1Title": {
+    "message": "Робочі простори"
+  },
+  "tourStep2Text": {
+    "message": "Перемикайтеся між просторами в один клік. Вкладки зберігаються автоматично"
+  },
+  "tourStep2Title": {
+    "message": "Перемикання"
+  },
+  "tourStep3Text": {
+    "message": "ПКМ на вкладці для переміщення. Натисніть '+', щоб створити простір"
+  },
+  "tourStep3Title": {
+    "message": "Управління"
+  },
+  "undoAction": {
+    "message": "Скасувати?"
+  },
+  "undoFailed": {
+    "message": "Помилка"
+  },
+  "workspaceDefaultName": {
+    "message": "Простір"
+  },
+  "workspaceSwitching": {
+    "message": "Простори:"
+  },
+  "shortcutOpenWorkspace": {
+    "message": "Відкрити простір $1:"
+  },
+  "cmdOpenSidebar": {
+    "message": "Відкрити бічну панель"
+  },
+  "cmdOpenWorkspace1": {
+    "message": "Відкрити простір 1"
+  },
+  "cmdOpenWorkspace2": {
+    "message": "Відкрити простір 2"
+  },
+  "cmdOpenWorkspace3": {
+    "message": "Відкрити простір 3"
+  },
+  "cmdOpenWorkspace4": {
+    "message": "Відкрити простір 4"
+  },
+  "cmdOpenWorkspace5": {
+    "message": "Відкрити простір 5"
+  },
+  "cmdOpenWorkspace6": {
+    "message": "Відкрити простір 6"
+  },
+  "cmdOpenWorkspace7": {
+    "message": "Відкрити простір 7"
+  },
+  "cmdOpenWorkspace8": {
+    "message": "Відкрити простір 8"
+  },
+  "cmdOpenWorkspace9": {
+    "message": "Відкрити простір 9"
+  },
+  "yes": {
+    "message": "Так"
+  },
+  "autoBackupTitle": {
+    "message": "Авто-Бэкапи"
+  },
+  "autoBackupDesc": {
+    "message": "Налаштуйте автоматичні резервні копії."
+  },
+  "backupOnStartupLabel": {
+    "message": "Бэкап при запуску"
+  },
+  "autoBackupFrequencyLabel": {
+    "message": "Частота:"
+  },
+  "autoBackupDisabled": {
+    "message": "Вимкнено"
+  },
+  "autoBackup5m": {
+    "message": "5 хвилин"
+  },
+  "autoBackup15m": {
+    "message": "15 хвилин"
+  },
+  "autoBackup30m": {
+    "message": "30 хвилин"
+  },
+  "autoBackup1h": {
+    "message": "1 година"
+  },
+  "autoBackup3h": {
+    "message": "3 години"
+  },
+  "autoBackup6h": {
+    "message": "6 годин"
+  },
+  "autoBackup8h": {
+    "message": "8 годин"
+  },
+  "autoBackup12h": {
+    "message": "12 годин"
+  },
+  "autoBackup1d": {
+    "message": "1 день"
+  },
+  "autoBackup3d": {
+    "message": "3 дні"
+  },
+  "autoBackup1w": {
+    "message": "1 тиждень"
+  },
+  "importSourceTitle": {
+    "message": "Виберіть джерело"
+  },
+  "importSourceDesc": {
+    "message": "Звідки імпортувати?"
+  },
+  "importFromFile": {
+    "message": "Імпорт з файлу"
+  },
+  "importFromAutoBackups": {
+    "message": "Імпорт з Авто-Бэкапів"
+  },
+  "selectBackupTitle": {
+    "message": "Виберіть Авто-Бэкап"
+  },
+  "restoreBtn": {
+    "message": "Відновити"
+  },
+  "noBackupsFound": {
+    "message": "Бэкапи не знайдені"
+  },
+  "downloadBackup": {
+    "message": "Завантажити"
+  },
+  "deleteBackup": {
+    "message": "Видалити"
+  },
+  "clearAllBackups": {
+    "message": "Очистити все"
+  },
+  "maxBackupsLabel": {
+    "message": "Макс. авто-бекапів:"
+  },
+  "backupSizeKB": {
+    "message": "КБ"
+  },
+  "createBackupNow": {
+    "message": "Створити бекап зараз",
+    "description": "createBackupNow"
+  },
+  "clearBackupsConfirm": {
+    "message": "Ви впевнені, що хочете видалити всі авто-бекапи?",
+    "description": "clearBackupsConfirm"
+  },
+  "wsCount": {
+    "message": "Просторів",
+    "description": "wsCount"
+  },
+  "tabsCount": {
+    "message": "Вкладок",
+    "description": "tabsCount"
+  },
+  "currentBackups": {
+    "message": "Поточних бекапів",
+    "description": "currentBackups"
+  },
+  "totalSize": {
+    "message": "Загальний розмір",
+    "description": "totalSize"
+  },
+  "nextBackup": {
+    "message": "Наст. бекап:",
+    "description": "nextBackup"
+  },
+  "oldestBackup": {
+    "message": "Найстаріший:",
+    "description": "oldestBackup"
+  },
+  "na": {
+    "message": "Немає",
+    "description": "na"
+  },
+  "disabled": {
+    "message": "Вимкнено",
+    "description": "disabled"
+  },
+  "maxStorageLabel": {
+    "message": "Ліміт пам'яті (МБ):",
+    "description": "maxStorageLabel"
+  },
+  "creatingBackup": {
+    "message": "Створення бекапу...",
+    "description": "creatingBackup"
+  },
+  "restoringTabs": {
+    "message": "Відновлення вкладок...",
+    "description": "restoringTabs"
+  },
+  "ok": {
+    "message": "ОК"
+  },
+  "pleaseWaitRestoring": {
+    "message": "Будь ласка, зачекайте, це може зайняти деякий час..."
+  },
+  "importWarningTitle": {
+    "message": "Увага"
+  },
+  "statusSaved": {
+    "message": "Мову оновлено. Перезавантаження..."
+  },
+  "resetCloseTabsBtn": {
+    "message": "Скинути та закрити вкладки",
+    "description": "Button to reset workspaces and close all tabs"
+  },
+  "areYouSureReset": {
+    "message": "Ви впевнені, що бажаєте скинути всі робочі області? Ваші вкладки будуть збережені.",
+    "description": "Confirmation message before resetting workspaces"
+  },
+  "areYouSureResetClose": {
+    "message": "Ви впевнені, що бажаєте скинути всі робочі області І закрити всі вкладки?",
+    "description": "Confirmation message before resetting and closing tabs"
+  },
+  "safeModeAllTabs": {
+    "message": "Аварійний режим: Усі вкладки"
+  },
+  "crashRecovery": {
+    "message": "Вкладки відновлено після закриття вікна"
+  },
+  "syncTitle": {
+    "message": "Синхронізація Firefox"
+  },
+  "syncDesc": {
+    "message": "Простори та вкладки синхронізуються між вашими пристроями автоматично. Нічого робити не потрібно."
+  },
+  "syncToggleLabel": {
+    "message": "Синхронізувати простори та вкладки"
+  },
+  "syncHelperText": {
+    "message": "На кожному пристрої увійдіть в один обліковий запис Mozilla та перевірте, що синхронізацію додатків увімкнено. Щоб синхронізувати зараз, відкрийте меню облікового запису Firefox угорі праворуч → Синхронізація → Синхронізувати зараз."
+  },
+  "syncDesktopOnlyNote": {
+    "message": "Синхронізація додатків працює у Firefox для комп'ютера."
+  },
+  "syncStatusOn": {
+    "message": "Синхронізація увімкнена"
+  },
+  "syncStatusOff": {
+    "message": "Синхронізація вимкнена"
+  },
+  "syncStatusSyncing": {
+    "message": "Синхронізація..."
+  },
+  "syncNever": {
+    "message": "Ніколи"
+  },
+  "syncQuotaLabel": {
+    "message": "Обсяг:"
+  },
+  "syncQuotaValue": {
+    "message": "$1 КБ з $2 КБ"
+  },
+  "syncEnabledToast": {
+    "message": "Синхронізація увімкнена"
+  },
+  "syncDisabledToast": {
+    "message": "Синхронізація вимкнена"
+  },
+  "syncDisableConfirm": {
+    "message": "Вимкнути синхронізацію? Ваші простори залишаться на цьому пристрої."
+  },
+  "syncSuccess": {
+    "message": "Синхронізацію завершено"
+  },
+  "syncFailed": {
+    "message": "Не вдалося синхронізувати"
+  },
+  "syncErrorQuota": {
+    "message": "Стиснені дані перевищують ліміт Firefox Sync у 100 КБ. Зменште кількість вкладок або скористайтеся експортом у JSON."
+  },
+  "syncErrorNotSignedIn": {
+    "message": "Увійдіть в акаунт Firefox і увімкніть «Додатки» в налаштуваннях синхронізації Firefox."
+  },
+  "syncErrorGeneric": {
+    "message": "Синхронізація не вдалася. Спробуйте пізніше."
+  },
+  "syncConflictTitle": {
+    "message": "Конфлікт синхронізації"
+  },
+  "syncConflictDesc": {
+    "message": "Дані на цьому пристрої відрізняються від синхронізованої копії. Виберіть, що залишити:"
+  },
+  "syncLocalSummary": {
+    "message": "Цей пристрій: просторів — $1, вкладок — $2"
+  },
+  "syncRemoteSummary": {
+    "message": "Копія в синхронізації: просторів — $1, вкладок — $2"
+  },
+  "syncUseRemote": {
+    "message": "Взяти копію із синхронізації"
+  },
+  "syncUseRemoteDesc": {
+    "message": "Замінити простори та вкладки на цьому пристрої"
+  },
+  "syncUseLocal": {
+    "message": "Узяти цей пристрій як джерело"
+  },
+  "syncUseLocalDesc": {
+    "message": "Завантажити цей пристрій і перезаписати копію в синхронізації"
+  },
+  "syncMerge": {
+    "message": "Об'єднати"
+  },
+  "syncMergeDesc": {
+    "message": "Залишити відкриті вкладки тут і додати простори та вкладки з копії. Однакові назви об’єднуються в один простір."
+  },
+  "syncApplying": {
+    "message": "Застосування синхронізованих даних..."
+  },
+  "syncApplyWarning": {
+    "message": "Будь ласка, не виконуйте дій у браузері під час відновлення вкладок."
+  },
+  "logSyncApplied": {
+    "message": "Синхронізацію застосовано"
+  },
+  "logDetailsSyncApplied": {
+    "message": "$1 просторів, $2 вкладок із синхронізації"
+  },
+  "syncJoinHint": {
+    "message": "На новому пристрої увімкніть синхронізацію в розширенні."
+  },
+  "syncJoinTitle": {
+    "message": "Підключення до синхронізації"
+  },
+  "syncJoinDesc": {
+    "message": "В обліковому записі вже є копія. Оберіть один раз на цьому пристрої. Далі синхронізація йде автоматично без вікон."
+  },
+  "syncPrefTheme": {
+    "message": "Синхронізувати тему"
+  },
+  "syncPrefLanguage": {
+    "message": "Синхронізувати мову інтерфейсу"
+  },
+  "syncPrefSidebar": {
+    "message": "Синхронізувати бічну панель"
+  },
+  "syncPrefLogs": {
+    "message": "Синхронізувати історію дій"
+  },
+  "syncInfoStatus": {
+    "message": "Стан"
+  },
+  "syncWaitingFirefox": {
+    "message": "Збережено для Sync. Firefox передасть на інші пристрої (часто кілька хвилин, або «Синхронізувати» в меню Firefox)."
+  },
+  "syncNotJoinedHint": {
+    "message": "Цей пристрій ще не в колі синхронізації. Натисніть «Синхронізувати», щоб увійти або створити першу копію."
+  },
+  "syncDevicesTitle": {
+    "message": "Пристрої в синхронізації"
+  },
+  "syncDevicesEmpty": {
+    "message": "Пристрої ще не зареєстровані."
+  },
+  "syncThisDevice": {
+    "message": "цей пристрій"
+  },
+  "syncDeviceSynced": {
+    "message": "Синхронізовано"
+  },
+  "syncDevicePendingLeave": {
+    "message": "Відключається: чекаємо, доки пристрій вийде в мережу"
+  },
+  "syncDevicePendingJoin": {
+    "message": "Підключення"
+  },
+  "syncDeviceLeft": {
+    "message": "Не синхронізується"
+  },
+  "syncLeaveDevice": {
+    "message": "Відключити"
+  },
+  "syncLeaveConfirm": {
+    "message": "Запросити вихід цього пристрою? Синхронізація вимкнеться, коли пристрій знову вийде в мережу."
+  },
+  "syncForceRemove": {
+    "message": "Прибрати зараз"
+  },
+  "syncForceRemoveConfirm": {
+    "message": "Прибрати «$1» зі списку, не чекаючи на нього? Використовуйте, якщо пристрій втрачено, перевстановлено або він більше не використовується. Нічого не видаляється. Якщо він колись знову вийде в мережу, синхронізація там вимкнеться автоматично. Щоб підключити його знову, увімкніть «Синхронізувати простори та вкладки» у налаштуваннях Workspaces на тому пристрої."
+  },
+  "syncForgetDevice": {
+    "message": "Прибрати зі списку"
+  },
+  "syncForgetConfirm": {
+    "message": "Прибрати «$1» зі списку? Синхронізацію на тому пристрої вже вимкнено, нічого не видаляється. Якщо знову увімкнути її там, пристрій знову з'явиться тут."
+  },
+  "syncBannerJoin": {
+    "message": "Цьому пристрою потрібно підключитися до Sync. Відкрийте налаштування й оберіть Замінити або Об’єднати."
+  },
+  "syncOpenOptions": {
+    "message": "Відкрити налаштування"
+  },
+  "syncPrefUi": {
+    "message": "Синхронізувати налаштування інтерфейсу"
+  },
+  "syncLiveReceived": {
+    "message": "Отримуємо зміни…"
+  },
+  "syncToastQueued": {
+    "message": "Надіслано — чекаємо Firefox"
+  },
+  "syncToastPulled": {
+    "message": "Зміни отримано"
+  },
+  "syncLeaveConfirmSelf": {
+    "message": "Вимкнути синхронізацію на цьому пристрої? Простори та вкладки залишаться тут, а інші пристрої продовжать синхронізуватися. Щоб знову синхронізувати, увімкніть «Синхронізувати простори та вкладки» на цій сторінці."
+  },
+  "syncLeaveConfirmOther": {
+    "message": "Відключити «$1» від синхронізації? Нічого не видаляється. Синхронізація вимкнеться на тому пристрої, коли там наступного разу запуститься Firefox з інтернетом; його простори та вкладки залишаться на ньому. Щоб підключити його знову, увімкніть «Синхронізувати простори та вкладки» у налаштуваннях Workspaces на тому пристрої."
+  },
+  "syncDevicesHint": {
+    "message": "Відключення пристрою лише вимикає синхронізацію на ньому: нічого не видаляється, інші пристрої продовжують синхронізуватися. Щоб підключити пристрій знову, увімкніть «Синхронізувати простори та вкладки» у налаштуваннях Workspaces на ньому."
+  },
+  "syncApplyingTitle": {
+    "message": "Синхронізація: відкриваємо вкладки…"
+  },
+  "syncApplyPromptTitle": {
+    "message": "Перша синхронізація"
+  },
+  "syncApplyPromptDesc": {
+    "message": "У цьому обліковому записі Firefox уже є простори та вкладки. Синхронізувати їх на цей пристрій зараз? За великої кількості вкладок це може зайняти кілька хвилин. Після одного підтвердження далі синхронізація йде сама, без запитань."
+  },
+  "syncApplyCounts": {
+    "message": "Відкриється вкладок: $1 · Закриється: $2"
+  },
+  "syncApplyYes": {
+    "message": "Синхронізувати"
+  },
+  "syncApplyLater": {
+    "message": "Пізніше"
+  },
+  "syncApplyDisable": {
+    "message": "Вимкнути синхронізацію"
+  },
+  "syncApplySnoozed": {
+    "message": "Відкладено. Запитаємо знову через 10 хвилин про першу синхронізацію."
+  },
+  "syncBannerApply": {
+    "message": "Чекає перша синхронізація: відкрийте налаштування, щоб прийняти дані, відкласти або вимкнути синхронізацію."
+  },
+  "syncRunawayError": {
+    "message": "Синхронізацію зупинено: ті самі вкладки відкривалися повторно. Перевірте дані та увімкніть синхронізацію знову в налаштуваннях."
+  },
+  "syncBreathColorLabel": {
+    "message": "Колір дихання синхронізації"
+  },
+  "syncBreathColorHint": {
+    "message": "Світіння лише під час відкриття або закриття вкладок після синхронізації."
+  },
+  "syncBreathOrange": {
+    "message": "Помаранчевий"
+  },
+  "syncBreathAmber": {
+    "message": "Бурштиновий"
+  },
+  "syncBreathMint": {
+    "message": "М’ятний"
+  },
+  "syncBreathSky": {
+    "message": "Небесний"
+  },
+  "syncBreathRose": {
+    "message": "Рожевий"
+  },
+  "syncToastTitle": {
+    "message": "Синхронізовано"
+  },
+  "syncToastQuietTitle": {
+    "message": "Синхронізація"
+  },
+  "syncToastQuiet": {
+    "message": "Уже актуально"
+  },
+  "syncToastChanged": {
+    "message": "Простори оновлено"
+  },
+  "syncToastCounts": {
+    "message": "Відкрито +$1 · Закрито −$2"
+  },
+  "syncToastWorking": {
+    "message": "Синхронізація…"
+  },
+  "syncToastWorkingHint": {
+    "message": "Оновлюються вкладки — зачекайте"
+  },
+  "syncToastDismissHint": {
+    "message": "Натисніть, щоб сховати"
+  },
+  "syncBreathEnabled": {
+    "message": "Дихання синхронізації"
+  },
+  "syncRawSize": {
+    "message": "До стиснення"
+  },
+  "syncPackedSize": {
+    "message": "Після стиснення"
+  },
+  "syncCompression": {
+    "message": "Зменшення розміру"
+  },
+  "syncStorageRecords": {
+    "message": "$1 вкладок · $2 просторів · $3 записів про видалення"
+  },
+  "syncStorageWaiting": {
+    "message": "Кількість вкладок і видалень недоступна, поки Firefox передає дані"
+  },
+  "syncLastPrepared": {
+    "message": "Остання підготовка копії"
+  },
+  "syncProgressOpening": {
+    "message": "Відкриваю вкладки"
+  },
+  "syncProgressClosing": {
+    "message": "Закриваю вкладки"
+  },
+  "syncProgressFinishing": {
+    "message": "Завершую зміни вкладок"
+  },
+  "syncProgressComplete": {
+    "message": "Зміни вкладок завершено"
+  },
+  "syncProgressFailed": {
+    "message": "Не вдалося застосувати деякі зміни вкладок"
+  },
+  "syncProgressCounts": {
+    "message": "Виконано $1 із $2 · залишилося $3"
+  },
+  "syncDeviceAdded": {
+    "message": "Додано до синхронізації"
+  },
+  "syncDeviceLastUpdate": {
+    "message": "Останнє оновлення з цього пристрою"
+  },
+  "moveTabGroup": {
+    "message": "Перемістити групу вкладок у простір"
+  },
+  "reviewBannerTitle": {
+    "message": "Подобається Workspaces?"
+  },
+  "reviewBannerDesc": {
+    "message": "Будь ласка, залиште відгук на Firefox Add-ons. Це дуже допомагає розвитку розширення."
+  },
+  "reviewBannerButton": {
+    "message": "Залишити відгук"
+  },
+  "moveTabsShortcutLabel": {
+    "message": "Надіслати вкладки в простір:"
+  },
+  "moveTabsShortcutHint": {
+    "message": "Переміщує виділені вкладки або поточну в потрібний простір."
+  },
+  "moveTabsFollowTarget": {
+    "message": "Переходити в цільовий простір після переміщення"
+  },
+  "cmdMoveToWorkspace1": {
+    "message": "Перемістити вкладки в простір 1"
+  },
+  "cmdMoveToWorkspace2": {
+    "message": "Перемістити вкладки в простір 2"
+  },
+  "cmdMoveToWorkspace3": {
+    "message": "Перемістити вкладки в простір 3"
+  },
+  "cmdMoveToWorkspace4": {
+    "message": "Перемістити вкладки в простір 4"
+  },
+  "cmdMoveToWorkspace5": {
+    "message": "Перемістити вкладки в простір 5"
+  },
+  "cmdMoveToWorkspace6": {
+    "message": "Перемістити вкладки в простір 6"
+  },
+  "cmdMoveToWorkspace7": {
+    "message": "Перемістити вкладки в простір 7"
+  },
+  "cmdMoveToWorkspace8": {
+    "message": "Перемістити вкладки в простір 8"
+  },
+  "cmdMoveToWorkspace9": {
+    "message": "Перемістити вкладки в простір 9"
+  }
 }

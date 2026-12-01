@@ -1,903 +1,958 @@
 {
-    "iconPickerIcons": { "message": "أيقونات" },
-    "iconPickerLogos": { "message": "شعارات" },
-    "workspaceTabVisibility": { "message": "ظهور علامات التبويب" },
-    "sharedTabGroups": { "message": "عرض مجموعات علامات التبويب في جميع مساحات العمل" },
-    "sharedPinnedTabs": { "message": "عرض علامات التبويب المثبتة في جميع مساحات العمل" },
-    "iconPickerAll": {
-        "message": "الكل"
-    },
-    "iconPickerMore": {
-        "message": "عرض المزيد"
-    },
-    "iconPickerLicenses": {
-        "message": "تراخيص الأيقونات"
-    },
-    "actionRedone": {
-        "message": "تمت الإعادة"
-    },
-    "actionUndone": {
-        "message": "تم التراجع"
-    },
-    "addWorkspace": {
-        "message": "إضافة مساحة"
-    },
-    "allTabs": {
-        "message": "كل علامات التبويب"
-    },
-    "cancel": {
-        "message": "إلغاء"
-    },
-    "clearLogs": {
-        "message": "مسح"
-    },
-    "clearLogsConfirm": {
-        "message": "مسح السجل؟"
-    },
-    "clearStorageBtn": {
-        "message": "مسح البيانات"
-    },
-    "clearStorageConfirm": {
-        "message": "هل أنت متأكد؟ سيؤدي هذا إلى إعادة تعيين الإعدادات. سيتم نقل جميع علامات التبويب إلى مساحة عمل واحدة، ولن يتم إغلاق أي منها"
-    },
-    "clearStorageSuccess": {
-        "message": "تم إعادة التعيين"
-    },
-    "closeTabsOnly": {
-        "message": "إغلاق علامات التبويب"
-    },
-    "confirmMoveDelete": {
-        "message": "نقل وحذف"
-    },
-    "copied": {
-        "message": "تم النسخ"
-    },
-    "copyUrls": {
-        "message": "نسخ الروابط"
-    },
-    "create": {
-        "message": "إنشاء"
-    },
-    "createDefaultsBtn": {
-        "message": "إنشاء افتراضي"
-    },
-    "customIcons": {
-        "message": "أيقونات مخصصة"
-    },
-    "dangerZone": {
-        "message": "منطقة الخطر"
-    },
-    "dangerZoneWarning": {
-        "message": "تحذير: لا يمكن التراجع"
-    },
-    "dataManagementDesc": {
-        "message": "نسخ احتياطي واستعادة مساحات العمل وعلامات التبويب"
-    },
-    "dataManagementTitle": {
-        "message": "إدارة البيانات"
-    },
-    "defaultWsCooking": {
-        "message": "طبخ"
-    },
-    "defaultWsMain": {
-        "message": "رئيسي"
-    },
-    "defaultWsMusic": {
-        "message": "موسيقى"
-    },
-    "defaultWsStudy": {
-        "message": "دراسة"
-    },
-    "defaultWsWork": {
-        "message": "عمل"
-    },
-    "deleteConfirm": {
-        "message": "حذف \"$NAME$\" وإغلاق علامات التبويب؟",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteMoveConfirm": {
-        "message": "نقل علامات التبويب وحذف \"$NAME$\"؟",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteWs": {
-        "message": "حذف"
-    },
-    "emptyStateText": {
-        "message": "لا توجد مساحات"
-    },
-    "exportBtn": {
-        "message": "تصدير"
-    },
-    "exportSuccess": {
-        "message": "تم التصدير"
-    },
-    "extName": {
-        "message": "Workspaces"
-    },
-    "extensionDescription": {
-        "message": "تنظيم علامات التبويب في مساحات عمل"
-    },
-    "extensionName": {
-        "message": "Workspaces"
-    },
-    "hideActions": {
-        "message": "إخفاء"
-    },
-    "icon": {
-        "message": "الأيقونة"
-    },
-    "importBtn": {
-        "message": "استيراد"
-    },
-    "importConfirm": {
-        "message": "سيتم استبدال المساحات الحالية. متابعة؟"
-    },
-    "importMerge": {
-        "message": "إضافة إلى الحالي"
-    },
-    "importNoTabs": {
-        "message": "المساحات فقط"
-    },
-    "importOptionsDesc": {
-        "message": "الطريقة:"
-    },
-    "importOptionsTitle": {
-        "message": "خيارات الاستيراد"
-    },
-    "importReplace": {
-        "message": "استبدال"
-    },
-    "importSuccess": {
-        "message": "تم الاستيراد"
-    },
-    "importWarning": {
-        "message": "يرجى عدم إجراء أي عمليات في المتصفح أثناء استعادة علامات التبويب لتجنب حدوث مشكلات."
-    },
-    "justDelete": {
-        "message": "حذف وإغلاق"
-    },
-    "logCreated": {
-        "message": "تم الإنشاء"
-    },
-    "logDeleted": {
-        "message": "تم الحذف"
-    },
-    "logDetailsCreated": {
-        "message": "\"$1\""
-    },
-    "logDetailsDeleted": {
-        "message": "\"$1\""
-    },
-    "logDetailsMoved": {
-        "message": "$1 من \"$2\" إلى \"$3\""
-    },
-    "logDetailsRenamed": {
-        "message": "\"$1\" إلى \"$2\""
-    },
-    "logDetailsReset": {
-        "message": "تمت إعادة التعيين"
-    },
-    "logMoved": {
-        "message": "تم النقل"
-    },
-    "logRenamed": {
-        "message": "تمت إعادة التسمية"
-    },
-    "logsTitle": {
-        "message": "السجل"
-    },
-    "manageWsDesc": {
-        "message": "إجراء لـ \"$NAME$\":",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "manageWsTitle": {
-        "message": "إدارة"
-    },
-    "moveAll": {
-        "message": "نقل الكل"
-    },
-    "moveAllTitle": {
-        "message": "نقل الكل إلى:"
-    },
-    "moveAndDelete": {
-        "message": "نقل وحذف"
-    },
-    "moveTab": {
-        "message": "نقل إلى"
-    },
-    "moveTabs": {
-        "message": "نقل $COUNT$ علامة تبويب إلى",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "movedTabs": {
-        "message": "تم نقل $COUNT$ إلى $TARGET$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            },
-            "target": {
-                "content": "$2"
-            }
-        }
-    },
-    "name": {
-        "message": "الاسم"
-    },
-    "no": {
-        "message": "لا"
-    },
-    "noLogs": {
-        "message": "لا يوجد سجل"
-    },
-    "noOtherWorkspaces": {
-        "message": "لا مساحات أخرى"
-    },
-    "onboardingSkip": {
-        "message": "تخطي"
-    },
-    "onboardingText": {
-        "message": "دعنا نصدر جميع علامات التبويب ومساحات العمل الخاصة بك للأمان"
-    },
-    "onboardingTitle": {
-        "message": "الأمان"
-    },
-    "redoAction": {
-        "message": "إعادة؟"
-    },
-    "renameWs": {
-        "message": "إعادة تسمية"
-    },
-    "resetConfirmBtn": {
-        "message": "إعادة تعيين مساحة العمل"
-    },
-    "resetConfirmText": {
-        "message": "إعادة تعيين جميع مساحات العمل، ستبقى علامات التبويب الحالية."
-    },
-    "resetConfirmTitle": {
-        "message": "إعادة تعيين جميع مساحات العمل؟"
-    },
-    "resetDefault": {
-        "message": "إعادة تعيين"
-    },
-    "resetWorkspaces": {
-        "message": "إعادة تعيين المساحات"
-    },
-    "searchEmoji": {
-        "message": "البحث عن إيموجي..."
-    },
-    "noEmojiFound": {
-        "message": "لا يوجد إيموجي مطابق"
-    },
-    "selectEmoji": {
-        "message": "اختر أيقونة"
-    },
-    "settingsTitle": {
-        "message": "الإعدادات"
-    },
-    "shortcutHint": {
-        "message": "اضغط المفاتيح"
-    },
-    "shortcutUpdateError": {
-        "message": "خطأ"
-    },
-    "shortcutUpdateSuccess": {
-        "message": "تم التحديث"
-    },
-    "shortcutsTitle": {
-        "message": "الاختصارات"
-    },
-    "showActions": {
-        "message": "إظهار الإجراءات"
-    },
-    "showTabCounts": {
-        "message": "إظهار أعداد علامات التبويب"
-    },
-    "showAllTabs": {
-        "message": "إظهار الكل"
-    },
-    "showLogs": {
-        "message": "إظهار السجل"
-    },
-    "sidebarToggle": {
-        "message": "فتح الشريط الجانبي:"
-    },
-    "supportBoosty": {
-        "message": "دعم على Boosty"
-    },
-    "supportKofi": {
-        "message": "دعم على Ko-fi"
-    },
-    "supportPatreon": {
-        "message": "دعم على Patreon"
-    },
-    "switchToDarkTheme": {
-        "message": "داكن"
-    },
-    "switchToLightTheme": {
-        "message": "فاتح"
-    },
-    "tabsClosed": {
-        "message": "تم الإغلاق"
-    },
-    "toggleTheme": {
-        "message": "تبديل السمة"
-    },
-    "tourFinish": {
-        "message": "بدء"
-    },
-    "tourNext": {
-        "message": "التالي"
-    },
-    "tourPrev": {
-        "message": "السابق"
-    },
-    "tourSkip": {
-        "message": "تخطي"
-    },
-    "tourStep1Text": {
-        "message": "افصل علامات التبويب حسب المهام. حافظ على تنظيم متصفحك"
-    },
-    "tourStep1Title": {
-        "message": "مساحات العمل"
-    },
-    "tourStep2Text": {
-        "message": "قم بالتبديل بين مساحات العمل بنقرة واحدة. يتم حفظ علامات التبويب تلقائيًا"
-    },
-    "tourStep2Title": {
-        "message": "التبديل"
-    },
-    "tourStep3Text": {
-        "message": "انقر بزر الماوس الأيمن للنقل. انقر فوق '+' لإنشاء مساحة"
-    },
-    "tourStep3Title": {
-        "message": "إدارة"
-    },
-    "undoAction": {
-        "message": "تراجع؟"
-    },
-    "undoFailed": {
-        "message": "فشل"
-    },
-    "workspaceDefaultName": {
-        "message": "مساحة عمل"
-    },
-    "workspaceSwitching": {
-        "message": "مساحات العمل:"
-    },
-    "shortcutOpenWorkspace": {
-        "message": "فتح مساحة العمل $1:"
-    },
-    "cmdOpenSidebar": {
-        "message": "فتح الشريط الجانبي"
-    },
-    "cmdOpenWorkspace1": {
-        "message": "فتح مساحة العمل 1"
-    },
-    "cmdOpenWorkspace2": {
-        "message": "فتح مساحة العمل 2"
-    },
-    "cmdOpenWorkspace3": {
-        "message": "فتح مساحة العمل 3"
-    },
-    "cmdOpenWorkspace4": {
-        "message": "فتح مساحة العمل 4"
-    },
-    "cmdOpenWorkspace5": {
-        "message": "فتح مساحة العمل 5"
-    },
-    "cmdOpenWorkspace6": {
-        "message": "فتح مساحة العمل 6"
-    },
-    "cmdOpenWorkspace7": {
-        "message": "فتح مساحة العمل 7"
-    },
-    "cmdOpenWorkspace8": {
-        "message": "فتح مساحة العمل 8"
-    },
-    "cmdOpenWorkspace9": {
-        "message": "فتح مساحة العمل 9"
-    },
-    "yes": {
-        "message": "نعم"
-    },
-    "autoBackupTitle": {
-        "message": "النسخ الاحتياطي التلقائي"
-    },
-    "autoBackupDesc": {
-        "message": "تكوين النسخ الاحتياطي."
-    },
-    "backupOnStartupLabel": {
-        "message": "النسخ عند بدء التشغيل"
-    },
-    "autoBackupFrequencyLabel": {
-        "message": "التكرار:"
-    },
-    "autoBackupDisabled": {
-        "message": "معطل"
-    },
-    "autoBackup5m": {
-        "message": "5 دقائق"
-    },
-    "autoBackup15m": {
-        "message": "15 دقيقة"
-    },
-    "autoBackup30m": {
-        "message": "30 دقيقة"
-    },
-    "autoBackup1h": {
-        "message": "ساعة واحدة"
-    },
-    "autoBackup3h": {
-        "message": "3 ساعات"
-    },
-    "autoBackup6h": {
-        "message": "6 ساعات"
-    },
-    "autoBackup8h": {
-        "message": "8 ساعات"
-    },
-    "autoBackup12h": {
-        "message": "12 ساعة"
-    },
-    "autoBackup1d": {
-        "message": "يوم واحد"
-    },
-    "autoBackup3d": {
-        "message": "3 أيام"
-    },
-    "autoBackup1w": {
-        "message": "أسبوع واحد"
-    },
-    "importSourceTitle": {
-        "message": "حدد المصدر"
-    },
-    "importSourceDesc": {
-        "message": "من أين تستورد؟"
-    },
-    "importFromFile": {
-        "message": "استيراد من ملف"
-    },
-    "importFromAutoBackups": {
-        "message": "استيراد من النسخ الاحتياطي"
-    },
-    "selectBackupTitle": {
-        "message": "اختر نسخة احتياطية"
-    },
-    "restoreBtn": {
-        "message": "استعادة"
-    },
-    "noBackupsFound": {
-        "message": "لا توجد نسخ"
-    },
-    "downloadBackup": {
-        "message": "تنزيل"
-    },
-    "deleteBackup": {
-        "message": "حذف"
-    },
-    "clearAllBackups": {
-        "message": "مسح الكل"
-    },
-    "maxBackupsLabel": {
-        "message": "الحد الأقصى للنسخ الاحتياطية التلقائية:"
-    },
-    "backupSizeKB": {
-        "message": "KB"
-    },
-    "createBackupNow": {
-        "message": "إنشاء نسخة احتياطية الآن",
-        "description": "createBackupNow"
-    },
-    "clearBackupsConfirm": {
-        "message": "هل أنت متأكد أنك تريد حذف جميع النسخ الاحتياطية التلقائية؟",
-        "description": "clearBackupsConfirm"
-    },
-    "wsCount": {
-        "message": "مساحات العمل",
-        "description": "wsCount"
-    },
-    "tabsCount": {
-        "message": "علامات التبويب",
-        "description": "tabsCount"
-    },
-    "currentBackups": {
-        "message": "النسخ الاحتياطية الحالية",
-        "description": "currentBackups"
-    },
-    "totalSize": {
-        "message": "الحجم الإجمالي",
-        "description": "totalSize"
-    },
-    "nextBackup": {
-        "message": "النسخ الاحتياطي التالي:",
-        "description": "nextBackup"
-    },
-    "oldestBackup": {
-        "message": "الأقدم:",
-        "description": "oldestBackup"
-    },
-    "na": {
-        "message": "غير متوفر",
-        "description": "na"
-    },
-    "disabled": {
-        "message": "معطل",
-        "description": "disabled"
-    },
-    "maxStorageLabel": {
-        "message": "حد التخزين (MB):",
-        "description": "maxStorageLabel"
-    },
-    "creatingBackup": {
-        "message": "جاري إنشاء نسخة احتياطية...",
-        "description": "creatingBackup"
-    },
-    "restoringTabs": {
-        "message": "جاري استعادة علامات التبويب...",
-        "description": "restoringTabs"
-    },
-    "ok": {
-        "message": "موافق"
-    },
-    "pleaseWaitRestoring": {
-        "message": "يرجى الانتظار، قد يستغرق هذا لحظة..."
-    },
-    "importWarningTitle": {
-        "message": "تحذير"
-    },
-    "statusSaved": {
-        "message": "تم تحديث اللغة. جاري إعادة التحميل..."
-    },
-    "resetCloseTabsBtn": {
-        "message": "إعادة تعيين وإغلاق علامات التبويب",
-        "description": "Button to reset workspaces and close all tabs"
-    },
-    "areYouSureReset": {
-        "message": "هل أنت متأكد أنك تريد إعادة تعيين كافة مساحات العمل؟ سيتم الاحتفاظ بعلامات التبويب الخاصة بك.",
-        "description": "Confirmation message before resetting workspaces"
-    },
-    "areYouSureResetClose": {
-        "message": "هل أنت متأكد أنك تريد إعادة تعيين كافة مساحات العمل وإغلاق كافة علامات التبويب؟",
-        "description": "Confirmation message before resetting and closing tabs"
-    },
-    "safeModeAllTabs": {
-        "message": "وضع الأمان: كل التبويبات"
-    },
-    "crashRecovery": {
-        "message": "تمت استعادة التبويبات بعد إغلاق النافذة"
-    },
-    "syncTitle": {
-        "message": "Firefox Sync"
-    },
-    "syncDesc": {
-        "message": "تتم مزامنة مساحات العمل والألسنة بين أجهزتك تلقائيًا. لا يلزم إجراء يدوي."
-    },
-    "syncToggleLabel": {
-        "message": "مزامنة مساحات العمل والتبويبات"
-    },
-    "syncHelperText": {
-        "message": "سجّل الدخول إلى حساب Mozilla نفسه على كل جهاز وتأكد من تفعيل مزامنة الإضافات. للمزامنة الآن، افتح قائمة حساب Firefox في أعلى اليمين ← المزامنة ← زامن الآن."
-    },
-    "syncDesktopOnlyNote": {
-        "message": "مزامنة الإضافات متاحة في Firefox لأجهزة الكمبيوتر."
-    },
-    "syncStatusOn": {
-        "message": "المزامنة مفعّلة"
-    },
-    "syncStatusOff": {
-        "message": "المزامنة معطّلة"
-    },
-    "syncStatusSyncing": {
-        "message": "جارٍ المزامنة..."
-    },
-    "syncNever": {
-        "message": "أبدًا"
-    },
-    "syncQuotaLabel": {
-        "message": "الحصة:"
-    },
-    "syncQuotaValue": {
-        "message": "$1 ك.ب من $2 ك.ب"
-    },
-    "syncEnabledToast": {
-        "message": "تم تفعيل المزامنة"
-    },
-    "syncDisabledToast": {
-        "message": "تم تعطيل المزامنة"
-    },
-    "syncDisableConfirm": {
-        "message": "هل تريد إيقاف المزامنة؟ ستبقى مساحات العمل على هذا الجهاز."
-    },
-    "syncSuccess": {
-        "message": "تمت المزامنة"
-    },
-    "syncFailed": {
-        "message": "فشلت المزامنة"
-    },
-    "syncErrorQuota": {
-        "message": "تتجاوز البيانات المضغوطة حد Firefox Sync البالغ 100 كيلوبايت. قلّل علامات التبويب أو صدّر إلى JSON."
-    },
-    "syncErrorNotSignedIn": {
-        "message": "سجّل الدخول إلى حساب Firefox وفعّل «الإضافات» في إعدادات مزامنة Firefox."
-    },
-    "syncErrorGeneric": {
-        "message": "تعذّرت المزامنة. حاول مرة أخرى لاحقًا."
-    },
-    "syncConflictTitle": {
-        "message": "تعارض في المزامنة"
-    },
-    "syncConflictDesc": {
-        "message": "تختلف بيانات هذا الجهاز عن النسخة المتزامنة. اختر ما تريد الاحتفاظ به:"
-    },
-    "syncLocalSummary": {
-        "message": "هذا الجهاز: $1 مساحة عمل، $2 تبويب"
-    },
-    "syncRemoteSummary": {
-        "message": "النسخة المتزامنة: $1 مساحة عمل، $2 تبويب"
-    },
-    "syncUseRemote": {
-        "message": "استخدام النسخة المتزامنة"
-    },
-    "syncUseRemoteDesc": {
-        "message": "استبدال مساحات العمل والتبويبات على هذا الجهاز"
-    },
-    "syncUseLocal": {
-        "message": "استخدم هذا الجهاز كمصدر"
-    },
-    "syncUseLocalDesc": {
-        "message": "ارفع هذا الجهاز واستبدل النسخة المتزامنة"
-    },
-    "syncMerge": {
-        "message": "دمج الاثنين"
-    },
-    "syncMergeDesc": {
-        "message": "أبقِ علامات التبويب المفتوحة هنا وأضف مساحات العمل وعلامات التبويب من النسخة. الأسماء المتطابقة تُدمج في مساحة واحدة."
-    },
-    "syncApplying": {
-        "message": "جارٍ تطبيق البيانات المتزامنة..."
-    },
-    "syncApplyWarning": {
-        "message": "يُرجى عدم تنفيذ أي إجراءات في المتصفح أثناء استعادة التبويبات."
-    },
-    "logSyncApplied": {
-        "message": "تم تطبيق المزامنة"
-    },
-    "logDetailsSyncApplied": {
-        "message": "$1 مساحة عمل، $2 تبويب من المزامنة"
-    },
-    "syncJoinHint": {
-        "message": "على جهاز جديد، فعّل Sync في الإضافة."
-    },
-    "syncJoinTitle": {
-        "message": "الانضمام إلى Firefox Sync"
-    },
-    "syncJoinDesc": {
-        "message": "توجد بالفعل نسخة متزامنة. اختر مرة واحدة على هذا الجهاز. بعد ذلك تعمل المزامنة تلقائيًا دون مطالبات."
-    },
-    "syncPrefTheme": {
-        "message": "مزامنة السمة"
-    },
-    "syncPrefLanguage": {
-        "message": "مزامنة لغة الواجهة"
-    },
-    "syncPrefSidebar": {
-        "message": "مزامنة الشريط الجانبي"
-    },
-    "syncPrefLogs": {
-        "message": "مزامنة سجل الإجراءات"
-    },
-    "syncInfoStatus": {
-        "message": "الحالة"
-    },
-    "syncWaitingFirefox": {
-        "message": "حُفظ لـ Sync. ينقل Firefox إلى الأجهزة الأخرى (غالبًا دقائق قليلة، أو «مزامنة الآن» في Firefox)."
-    },
-    "syncNotJoinedHint": {
-        "message": "هذا الجهاز ليس في دائرة Sync بعد. اضغط «مزامنة الآن» للانضمام أو إنشاء أول نسخة."
-    },
-    "syncDevicesTitle": {
-        "message": "الأجهزة في المزامنة"
-    },
-    "syncDevicesEmpty": {
-        "message": "لم يتم تسجيل أي أجهزة بعد."
-    },
-    "syncThisDevice": {
-        "message": "هذا الجهاز"
-    },
-    "syncDeviceSynced": {
-        "message": "متزامن"
-    },
-    "syncDevicePendingLeave": {
-        "message": "جارٍ الفصل: بانتظار اتصال الجهاز بالإنترنت"
-    },
-    "syncDevicePendingJoin": {
-        "message": "جارٍ الانضمام"
-    },
-    "syncDeviceLeft": {
-        "message": "غير متزامن"
-    },
-    "syncLeaveDevice": {
-        "message": "فصل"
-    },
-    "syncLeaveConfirm": {
-        "message": "طلب مغادرة هذا الجهاز؟ تُطفأ المزامنة عند عودته للاتصال."
-    },
-    "syncForceRemove": {
-        "message": "إزالة الآن"
-    },
-    "syncForceRemoveConfirm": {
-        "message": "هل تريد إزالة «$1» من القائمة دون انتظاره؟ استخدم هذا إذا فُقد الجهاز أو أُعيد ضبطه أو لم يعد مستخدمًا. لن يُحذف أي شيء. إذا اتصل بالإنترنت مجددًا، ستتوقف المزامنة عليه تلقائيًا. لإعادة توصيله، فعّل «مزامنة مساحات العمل والتبويبات» في إعدادات Workspaces على ذلك الجهاز."
-    },
-    "syncForgetDevice": {
-        "message": "إزالة من القائمة"
-    },
-    "syncForgetConfirm": {
-        "message": "هل تريد إزالة «$1» من هذه القائمة؟ المزامنة متوقفة بالفعل على ذلك الجهاز، ولن يُحذف أي شيء. إذا شُغّلت المزامنة عليه مجددًا، سيظهر هنا من جديد."
-    },
-    "syncBannerJoin": {
-        "message": "يحتاج هذا الجهاز إلى الانضمام إلى Sync. افتح الخيارات واختر استبدال أو دمج."
-    },
-    "syncOpenOptions": {
-        "message": "فتح الخيارات"
-    },
-    "syncPrefUi": {
-        "message": "مزامنة إعدادات الواجهة"
-    },
-    "syncLiveReceived": {
-        "message": "جارٍ استلام التغييرات…"
-    },
-    "syncToastQueued": {
-        "message": "تم الإرسال — في انتظار Firefox"
-    },
-    "syncToastPulled": {
-        "message": "تم استلام التغييرات"
-    },
-    "syncLeaveConfirmSelf": {
-        "message": "هل تريد إيقاف المزامنة على هذا الجهاز؟ تبقى مساحات العمل والتبويبات هنا، وتستمر أجهزتك الأخرى في المزامنة. للمزامنة مجددًا، فعّل «مزامنة مساحات العمل والتبويبات» في هذه الصفحة."
-    },
-    "syncLeaveConfirmOther": {
-        "message": "هل تريد فصل «$1» عن المزامنة؟ لن يُحذف أي شيء. ستتوقف المزامنة على ذلك الجهاز في المرة القادمة التي يعمل فيها Firefox عليه مع اتصال بالإنترنت، وتبقى مساحات عمله وتبويباته عليه. لإعادة توصيله، فعّل «مزامنة مساحات العمل والتبويبات» في إعدادات Workspaces على ذلك الجهاز."
-    },
-    "syncDevicesHint": {
-        "message": "فصل جهاز يوقف المزامنة عليه فقط: لا يُحذف أي شيء، وتستمر الأجهزة الأخرى في المزامنة. لإعادة توصيل جهاز، فعّل «مزامنة مساحات العمل والتبويبات» في إعدادات Workspaces على ذلك الجهاز."
-    },
-    "syncApplyingTitle": {
-        "message": "المزامنة: جارٍ فتح التبويبات…"
-    },
-    "syncApplyPromptTitle": {
-        "message": "المزامنة الأولى"
-    },
-    "syncApplyPromptDesc": {
-        "message": "حساب Firefox هذا يحتوي بالفعل على مساحات عمل وعلامات تبويب. مزامنتها إلى هذا الجهاز الآن؟ مع الكثير من علامات التبويب قد يستغرق ذلك بضع دقائق. بعد التأكيد مرة واحدة، تعمل المزامنات التالية تلقائيًا دون سؤال."
-    },
-    "syncApplyCounts": {
-        "message": "تبويبات ستُفتح: $1 · وستُغلق: $2"
-    },
-    "syncApplyYes": {
-        "message": "زامن الآن"
-    },
-    "syncApplyLater": {
-        "message": "لاحقًا"
-    },
-    "syncApplyDisable": {
-        "message": "إيقاف المزامنة"
-    },
-    "syncApplySnoozed": {
-        "message": "تم التأجيل. سنسأل مجددًا خلال 10 دقائق عن المزامنة الأولى."
-    },
-    "syncBannerApply": {
-        "message": "المزامنة الأولى بانتظارك: افتح الخيارات للقبول أو التأجيل أو إيقاف Sync."
-    },
-    "syncRunawayError": {
-        "message": "تم إيقاف المزامنة: كانت التبويبات نفسها تُفتح بشكل متكرر. تحقّق من بياناتك ثم أعد تشغيل المزامنة من الإعدادات."
-    },
-    "syncBreathColorLabel": {
-        "message": "لون تنفّس المزامنة"
-    },
-    "syncBreathColorHint": {
-        "message": "يضيء فقط عندما تفتح المزامنة علامات تبويب أو تغلقها."
-    },
-    "syncBreathOrange": {
-        "message": "برتقالي"
-    },
-    "syncBreathAmber": {
-        "message": "كهرماني"
-    },
-    "syncBreathMint": {
-        "message": "نعناعي"
-    },
-    "syncBreathSky": {
-        "message": "سماوي"
-    },
-    "syncBreathRose": {
-        "message": "وردي"
-    },
-    "syncToastTitle": {
-        "message": "تمت المزامنة"
-    },
-    "syncToastQuietTitle": {
-        "message": "المزامنة"
-    },
-    "syncToastQuiet": {
-        "message": "محدّث بالفعل"
-    },
-    "syncToastChanged": {
-        "message": "تم تحديث المساحات"
-    },
-    "syncToastCounts": {
-        "message": "فُتح +$1 · أُغلق −$2"
-    },
-    "syncToastWorking": {
-        "message": "جارٍ المزامنة…"
-    },
-    "syncToastWorkingHint": {
-        "message": "جارٍ تحديث علامات التبويب — يرجى الانتظار"
-    },
-    "syncToastDismissHint": {
-        "message": "انقر للإغلاق"
-    },
-    "syncBreathEnabled": {
-        "message": "ضوء المزامنة"
-    },
-    "syncRawSize": {
-        "message": "قبل الضغط"
-    },
-    "syncPackedSize": {
-        "message": "البيانات المخزنة"
-    },
-    "syncCompression": {
-        "message": "تقليل الحجم"
-    },
-    "syncStorageRecords": {
-        "message": "$1 علامات تبويب · $2 مساحات عمل · $3 سجلات حذف"
-    },
-    "syncStorageWaiting": {
-        "message": "تعذّر عرض أعداد علامات التبويب والحذف أثناء نقل Firefox للبيانات"
-    },
-    "syncLastPrepared": {
-        "message": "آخر إعداد للنسخة محليًا"
-    },
-    "syncProgressOpening": {
-        "message": "فتح علامات التبويب"
-    },
-    "syncProgressClosing": {
-        "message": "إغلاق علامات التبويب"
-    },
-    "syncProgressFinishing": {
-        "message": "إنهاء تغييرات علامات التبويب"
-    },
-    "syncProgressComplete": {
-        "message": "اكتملت تغييرات علامات التبويب"
-    },
-    "syncProgressFailed": {
-        "message": "تعذّر تطبيق بعض تغييرات علامات التبويب"
-    },
-    "syncProgressCounts": {
-        "message": "$1 من $2 مكتمل · المتبقي $3"
-    },
-    "syncDeviceAdded": {
-        "message": "أضيف إلى المزامنة"
-    },
-    "syncDeviceLastUpdate": {
-        "message": "آخر تحديث مستلم من هذا الجهاز"
-    },
-    "moveTabGroup": {
-        "message": "نقل مجموعة علامات التبويب إلى مساحة العمل"
+  "iconPickerIcons": {
+    "message": "أيقونات"
+  },
+  "iconPickerLogos": {
+    "message": "شعارات"
+  },
+  "workspaceTabVisibility": {
+    "message": "ظهور علامات التبويب"
+  },
+  "sharedTabGroups": {
+    "message": "عرض مجموعات علامات التبويب في جميع مساحات العمل"
+  },
+  "sharedPinnedTabs": {
+    "message": "عرض علامات التبويب المثبتة في جميع مساحات العمل"
+  },
+  "iconPickerAll": {
+    "message": "الكل"
+  },
+  "iconPickerMore": {
+    "message": "عرض المزيد"
+  },
+  "iconPickerLicenses": {
+    "message": "تراخيص الأيقونات"
+  },
+  "actionRedone": {
+    "message": "تمت الإعادة"
+  },
+  "actionUndone": {
+    "message": "تم التراجع"
+  },
+  "addWorkspace": {
+    "message": "إضافة مساحة"
+  },
+  "allTabs": {
+    "message": "كل علامات التبويب"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "clearLogs": {
+    "message": "مسح"
+  },
+  "clearLogsConfirm": {
+    "message": "مسح السجل؟"
+  },
+  "clearStorageBtn": {
+    "message": "مسح البيانات"
+  },
+  "clearStorageConfirm": {
+    "message": "هل أنت متأكد؟ سيؤدي هذا إلى إعادة تعيين الإعدادات. سيتم نقل جميع علامات التبويب إلى مساحة عمل واحدة، ولن يتم إغلاق أي منها"
+  },
+  "clearStorageSuccess": {
+    "message": "تم إعادة التعيين"
+  },
+  "closeTabsOnly": {
+    "message": "إغلاق علامات التبويب"
+  },
+  "confirmMoveDelete": {
+    "message": "نقل وحذف"
+  },
+  "copied": {
+    "message": "تم النسخ"
+  },
+  "copyUrls": {
+    "message": "نسخ الروابط"
+  },
+  "create": {
+    "message": "إنشاء"
+  },
+  "createDefaultsBtn": {
+    "message": "إنشاء افتراضي"
+  },
+  "customIcons": {
+    "message": "أيقونات مخصصة"
+  },
+  "dangerZone": {
+    "message": "منطقة الخطر"
+  },
+  "dangerZoneWarning": {
+    "message": "تحذير: لا يمكن التراجع"
+  },
+  "dataManagementDesc": {
+    "message": "نسخ احتياطي واستعادة مساحات العمل وعلامات التبويب"
+  },
+  "dataManagementTitle": {
+    "message": "إدارة البيانات"
+  },
+  "defaultWsCooking": {
+    "message": "طبخ"
+  },
+  "defaultWsMain": {
+    "message": "رئيسي"
+  },
+  "defaultWsMusic": {
+    "message": "موسيقى"
+  },
+  "defaultWsStudy": {
+    "message": "دراسة"
+  },
+  "defaultWsWork": {
+    "message": "عمل"
+  },
+  "deleteConfirm": {
+    "message": "حذف \"$NAME$\" وإغلاق علامات التبويب؟",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
     }
+  },
+  "deleteMoveConfirm": {
+    "message": "نقل علامات التبويب وحذف \"$NAME$\"؟",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteWs": {
+    "message": "حذف"
+  },
+  "emptyStateText": {
+    "message": "لا توجد مساحات"
+  },
+  "exportBtn": {
+    "message": "تصدير"
+  },
+  "exportSuccess": {
+    "message": "تم التصدير"
+  },
+  "extName": {
+    "message": "Workspaces"
+  },
+  "extensionDescription": {
+    "message": "تنظيم علامات التبويب في مساحات عمل"
+  },
+  "extensionName": {
+    "message": "Workspaces"
+  },
+  "hideActions": {
+    "message": "إخفاء"
+  },
+  "icon": {
+    "message": "الأيقونة"
+  },
+  "importBtn": {
+    "message": "استيراد"
+  },
+  "importConfirm": {
+    "message": "سيتم استبدال المساحات الحالية. متابعة؟"
+  },
+  "importMerge": {
+    "message": "إضافة إلى الحالي"
+  },
+  "importNoTabs": {
+    "message": "المساحات فقط"
+  },
+  "importOptionsDesc": {
+    "message": "الطريقة:"
+  },
+  "importOptionsTitle": {
+    "message": "خيارات الاستيراد"
+  },
+  "importReplace": {
+    "message": "استبدال"
+  },
+  "importSuccess": {
+    "message": "تم الاستيراد"
+  },
+  "importWarning": {
+    "message": "يرجى عدم إجراء أي عمليات في المتصفح أثناء استعادة علامات التبويب لتجنب حدوث مشكلات."
+  },
+  "justDelete": {
+    "message": "حذف وإغلاق"
+  },
+  "logCreated": {
+    "message": "تم الإنشاء"
+  },
+  "logDeleted": {
+    "message": "تم الحذف"
+  },
+  "logDetailsCreated": {
+    "message": "\"$1\""
+  },
+  "logDetailsDeleted": {
+    "message": "\"$1\""
+  },
+  "logDetailsMoved": {
+    "message": "$1 من \"$2\" إلى \"$3\""
+  },
+  "logDetailsRenamed": {
+    "message": "\"$1\" إلى \"$2\""
+  },
+  "logDetailsReset": {
+    "message": "تمت إعادة التعيين"
+  },
+  "logMoved": {
+    "message": "تم النقل"
+  },
+  "logRenamed": {
+    "message": "تمت إعادة التسمية"
+  },
+  "logsTitle": {
+    "message": "السجل"
+  },
+  "manageWsDesc": {
+    "message": "إجراء لـ \"$NAME$\":",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageWsTitle": {
+    "message": "إدارة"
+  },
+  "moveAll": {
+    "message": "نقل الكل"
+  },
+  "moveAllTitle": {
+    "message": "نقل الكل إلى:"
+  },
+  "moveAndDelete": {
+    "message": "نقل وحذف"
+  },
+  "moveTab": {
+    "message": "نقل إلى"
+  },
+  "moveTabs": {
+    "message": "نقل $COUNT$ علامة تبويب إلى",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "movedTabs": {
+    "message": "تم نقل $COUNT$ إلى $TARGET$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "name": {
+    "message": "الاسم"
+  },
+  "no": {
+    "message": "لا"
+  },
+  "noLogs": {
+    "message": "لا يوجد سجل"
+  },
+  "noOtherWorkspaces": {
+    "message": "لا مساحات أخرى"
+  },
+  "onboardingSkip": {
+    "message": "تخطي"
+  },
+  "onboardingText": {
+    "message": "دعنا نصدر جميع علامات التبويب ومساحات العمل الخاصة بك للأمان"
+  },
+  "onboardingTitle": {
+    "message": "الأمان"
+  },
+  "redoAction": {
+    "message": "إعادة؟"
+  },
+  "renameWs": {
+    "message": "إعادة تسمية"
+  },
+  "resetConfirmBtn": {
+    "message": "إعادة تعيين مساحة العمل"
+  },
+  "resetConfirmText": {
+    "message": "إعادة تعيين جميع مساحات العمل، ستبقى علامات التبويب الحالية."
+  },
+  "resetConfirmTitle": {
+    "message": "إعادة تعيين جميع مساحات العمل؟"
+  },
+  "resetDefault": {
+    "message": "إعادة تعيين"
+  },
+  "resetWorkspaces": {
+    "message": "إعادة تعيين المساحات"
+  },
+  "searchEmoji": {
+    "message": "البحث عن إيموجي..."
+  },
+  "noEmojiFound": {
+    "message": "لا يوجد إيموجي مطابق"
+  },
+  "selectEmoji": {
+    "message": "اختر أيقونة"
+  },
+  "settingsTitle": {
+    "message": "الإعدادات"
+  },
+  "shortcutHint": {
+    "message": "اضغط المفاتيح"
+  },
+  "shortcutUpdateError": {
+    "message": "خطأ"
+  },
+  "shortcutUpdateSuccess": {
+    "message": "تم التحديث"
+  },
+  "shortcutsTitle": {
+    "message": "الاختصارات"
+  },
+  "showActions": {
+    "message": "إظهار الإجراءات"
+  },
+  "showTabCounts": {
+    "message": "إظهار أعداد علامات التبويب"
+  },
+  "showAllTabs": {
+    "message": "إظهار الكل"
+  },
+  "showLogs": {
+    "message": "إظهار السجل"
+  },
+  "sidebarToggle": {
+    "message": "فتح الشريط الجانبي:"
+  },
+  "supportBoosty": {
+    "message": "دعم على Boosty"
+  },
+  "supportKofi": {
+    "message": "دعم على Ko-fi"
+  },
+  "supportPatreon": {
+    "message": "دعم على Patreon"
+  },
+  "switchToDarkTheme": {
+    "message": "داكن"
+  },
+  "switchToLightTheme": {
+    "message": "فاتح"
+  },
+  "tabsClosed": {
+    "message": "تم الإغلاق"
+  },
+  "toggleTheme": {
+    "message": "تبديل السمة"
+  },
+  "tourFinish": {
+    "message": "بدء"
+  },
+  "tourNext": {
+    "message": "التالي"
+  },
+  "tourPrev": {
+    "message": "السابق"
+  },
+  "tourSkip": {
+    "message": "تخطي"
+  },
+  "tourStep1Text": {
+    "message": "افصل علامات التبويب حسب المهام. حافظ على تنظيم متصفحك"
+  },
+  "tourStep1Title": {
+    "message": "مساحات العمل"
+  },
+  "tourStep2Text": {
+    "message": "قم بالتبديل بين مساحات العمل بنقرة واحدة. يتم حفظ علامات التبويب تلقائيًا"
+  },
+  "tourStep2Title": {
+    "message": "التبديل"
+  },
+  "tourStep3Text": {
+    "message": "انقر بزر الماوس الأيمن للنقل. انقر فوق '+' لإنشاء مساحة"
+  },
+  "tourStep3Title": {
+    "message": "إدارة"
+  },
+  "undoAction": {
+    "message": "تراجع؟"
+  },
+  "undoFailed": {
+    "message": "فشل"
+  },
+  "workspaceDefaultName": {
+    "message": "مساحة عمل"
+  },
+  "workspaceSwitching": {
+    "message": "مساحات العمل:"
+  },
+  "shortcutOpenWorkspace": {
+    "message": "فتح مساحة العمل $1:"
+  },
+  "cmdOpenSidebar": {
+    "message": "فتح الشريط الجانبي"
+  },
+  "cmdOpenWorkspace1": {
+    "message": "فتح مساحة العمل 1"
+  },
+  "cmdOpenWorkspace2": {
+    "message": "فتح مساحة العمل 2"
+  },
+  "cmdOpenWorkspace3": {
+    "message": "فتح مساحة العمل 3"
+  },
+  "cmdOpenWorkspace4": {
+    "message": "فتح مساحة العمل 4"
+  },
+  "cmdOpenWorkspace5": {
+    "message": "فتح مساحة العمل 5"
+  },
+  "cmdOpenWorkspace6": {
+    "message": "فتح مساحة العمل 6"
+  },
+  "cmdOpenWorkspace7": {
+    "message": "فتح مساحة العمل 7"
+  },
+  "cmdOpenWorkspace8": {
+    "message": "فتح مساحة العمل 8"
+  },
+  "cmdOpenWorkspace9": {
+    "message": "فتح مساحة العمل 9"
+  },
+  "yes": {
+    "message": "نعم"
+  },
+  "autoBackupTitle": {
+    "message": "النسخ الاحتياطي التلقائي"
+  },
+  "autoBackupDesc": {
+    "message": "تكوين النسخ الاحتياطي."
+  },
+  "backupOnStartupLabel": {
+    "message": "النسخ عند بدء التشغيل"
+  },
+  "autoBackupFrequencyLabel": {
+    "message": "التكرار:"
+  },
+  "autoBackupDisabled": {
+    "message": "معطل"
+  },
+  "autoBackup5m": {
+    "message": "5 دقائق"
+  },
+  "autoBackup15m": {
+    "message": "15 دقيقة"
+  },
+  "autoBackup30m": {
+    "message": "30 دقيقة"
+  },
+  "autoBackup1h": {
+    "message": "ساعة واحدة"
+  },
+  "autoBackup3h": {
+    "message": "3 ساعات"
+  },
+  "autoBackup6h": {
+    "message": "6 ساعات"
+  },
+  "autoBackup8h": {
+    "message": "8 ساعات"
+  },
+  "autoBackup12h": {
+    "message": "12 ساعة"
+  },
+  "autoBackup1d": {
+    "message": "يوم واحد"
+  },
+  "autoBackup3d": {
+    "message": "3 أيام"
+  },
+  "autoBackup1w": {
+    "message": "أسبوع واحد"
+  },
+  "importSourceTitle": {
+    "message": "حدد المصدر"
+  },
+  "importSourceDesc": {
+    "message": "من أين تستورد؟"
+  },
+  "importFromFile": {
+    "message": "استيراد من ملف"
+  },
+  "importFromAutoBackups": {
+    "message": "استيراد من النسخ الاحتياطي"
+  },
+  "selectBackupTitle": {
+    "message": "اختر نسخة احتياطية"
+  },
+  "restoreBtn": {
+    "message": "استعادة"
+  },
+  "noBackupsFound": {
+    "message": "لا توجد نسخ"
+  },
+  "downloadBackup": {
+    "message": "تنزيل"
+  },
+  "deleteBackup": {
+    "message": "حذف"
+  },
+  "clearAllBackups": {
+    "message": "مسح الكل"
+  },
+  "maxBackupsLabel": {
+    "message": "الحد الأقصى للنسخ الاحتياطية التلقائية:"
+  },
+  "backupSizeKB": {
+    "message": "KB"
+  },
+  "createBackupNow": {
+    "message": "إنشاء نسخة احتياطية الآن",
+    "description": "createBackupNow"
+  },
+  "clearBackupsConfirm": {
+    "message": "هل أنت متأكد أنك تريد حذف جميع النسخ الاحتياطية التلقائية؟",
+    "description": "clearBackupsConfirm"
+  },
+  "wsCount": {
+    "message": "مساحات العمل",
+    "description": "wsCount"
+  },
+  "tabsCount": {
+    "message": "علامات التبويب",
+    "description": "tabsCount"
+  },
+  "currentBackups": {
+    "message": "النسخ الاحتياطية الحالية",
+    "description": "currentBackups"
+  },
+  "totalSize": {
+    "message": "الحجم الإجمالي",
+    "description": "totalSize"
+  },
+  "nextBackup": {
+    "message": "النسخ الاحتياطي التالي:",
+    "description": "nextBackup"
+  },
+  "oldestBackup": {
+    "message": "الأقدم:",
+    "description": "oldestBackup"
+  },
+  "na": {
+    "message": "غير متوفر",
+    "description": "na"
+  },
+  "disabled": {
+    "message": "معطل",
+    "description": "disabled"
+  },
+  "maxStorageLabel": {
+    "message": "حد التخزين (MB):",
+    "description": "maxStorageLabel"
+  },
+  "creatingBackup": {
+    "message": "جاري إنشاء نسخة احتياطية...",
+    "description": "creatingBackup"
+  },
+  "restoringTabs": {
+    "message": "جاري استعادة علامات التبويب...",
+    "description": "restoringTabs"
+  },
+  "ok": {
+    "message": "موافق"
+  },
+  "pleaseWaitRestoring": {
+    "message": "يرجى الانتظار، قد يستغرق هذا لحظة..."
+  },
+  "importWarningTitle": {
+    "message": "تحذير"
+  },
+  "statusSaved": {
+    "message": "تم تحديث اللغة. جاري إعادة التحميل..."
+  },
+  "resetCloseTabsBtn": {
+    "message": "إعادة تعيين وإغلاق علامات التبويب",
+    "description": "Button to reset workspaces and close all tabs"
+  },
+  "areYouSureReset": {
+    "message": "هل أنت متأكد أنك تريد إعادة تعيين كافة مساحات العمل؟ سيتم الاحتفاظ بعلامات التبويب الخاصة بك.",
+    "description": "Confirmation message before resetting workspaces"
+  },
+  "areYouSureResetClose": {
+    "message": "هل أنت متأكد أنك تريد إعادة تعيين كافة مساحات العمل وإغلاق كافة علامات التبويب؟",
+    "description": "Confirmation message before resetting and closing tabs"
+  },
+  "safeModeAllTabs": {
+    "message": "وضع الأمان: كل التبويبات"
+  },
+  "crashRecovery": {
+    "message": "تمت استعادة التبويبات بعد إغلاق النافذة"
+  },
+  "syncTitle": {
+    "message": "Firefox Sync"
+  },
+  "syncDesc": {
+    "message": "تتم مزامنة مساحات العمل والألسنة بين أجهزتك تلقائيًا. لا يلزم إجراء يدوي."
+  },
+  "syncToggleLabel": {
+    "message": "مزامنة مساحات العمل والتبويبات"
+  },
+  "syncHelperText": {
+    "message": "سجّل الدخول إلى حساب Mozilla نفسه على كل جهاز وتأكد من تفعيل مزامنة الإضافات. للمزامنة الآن، افتح قائمة حساب Firefox في أعلى اليمين ← المزامنة ← زامن الآن."
+  },
+  "syncDesktopOnlyNote": {
+    "message": "مزامنة الإضافات متاحة في Firefox لأجهزة الكمبيوتر."
+  },
+  "syncStatusOn": {
+    "message": "المزامنة مفعّلة"
+  },
+  "syncStatusOff": {
+    "message": "المزامنة معطّلة"
+  },
+  "syncStatusSyncing": {
+    "message": "جارٍ المزامنة..."
+  },
+  "syncNever": {
+    "message": "أبدًا"
+  },
+  "syncQuotaLabel": {
+    "message": "الحصة:"
+  },
+  "syncQuotaValue": {
+    "message": "$1 ك.ب من $2 ك.ب"
+  },
+  "syncEnabledToast": {
+    "message": "تم تفعيل المزامنة"
+  },
+  "syncDisabledToast": {
+    "message": "تم تعطيل المزامنة"
+  },
+  "syncDisableConfirm": {
+    "message": "هل تريد إيقاف المزامنة؟ ستبقى مساحات العمل على هذا الجهاز."
+  },
+  "syncSuccess": {
+    "message": "تمت المزامنة"
+  },
+  "syncFailed": {
+    "message": "فشلت المزامنة"
+  },
+  "syncErrorQuota": {
+    "message": "تتجاوز البيانات المضغوطة حد Firefox Sync البالغ 100 كيلوبايت. قلّل علامات التبويب أو صدّر إلى JSON."
+  },
+  "syncErrorNotSignedIn": {
+    "message": "سجّل الدخول إلى حساب Firefox وفعّل «الإضافات» في إعدادات مزامنة Firefox."
+  },
+  "syncErrorGeneric": {
+    "message": "تعذّرت المزامنة. حاول مرة أخرى لاحقًا."
+  },
+  "syncConflictTitle": {
+    "message": "تعارض في المزامنة"
+  },
+  "syncConflictDesc": {
+    "message": "تختلف بيانات هذا الجهاز عن النسخة المتزامنة. اختر ما تريد الاحتفاظ به:"
+  },
+  "syncLocalSummary": {
+    "message": "هذا الجهاز: $1 مساحة عمل، $2 تبويب"
+  },
+  "syncRemoteSummary": {
+    "message": "النسخة المتزامنة: $1 مساحة عمل، $2 تبويب"
+  },
+  "syncUseRemote": {
+    "message": "استخدام النسخة المتزامنة"
+  },
+  "syncUseRemoteDesc": {
+    "message": "استبدال مساحات العمل والتبويبات على هذا الجهاز"
+  },
+  "syncUseLocal": {
+    "message": "استخدم هذا الجهاز كمصدر"
+  },
+  "syncUseLocalDesc": {
+    "message": "ارفع هذا الجهاز واستبدل النسخة المتزامنة"
+  },
+  "syncMerge": {
+    "message": "دمج الاثنين"
+  },
+  "syncMergeDesc": {
+    "message": "أبقِ علامات التبويب المفتوحة هنا وأضف مساحات العمل وعلامات التبويب من النسخة. الأسماء المتطابقة تُدمج في مساحة واحدة."
+  },
+  "syncApplying": {
+    "message": "جارٍ تطبيق البيانات المتزامنة..."
+  },
+  "syncApplyWarning": {
+    "message": "يُرجى عدم تنفيذ أي إجراءات في المتصفح أثناء استعادة التبويبات."
+  },
+  "logSyncApplied": {
+    "message": "تم تطبيق المزامنة"
+  },
+  "logDetailsSyncApplied": {
+    "message": "$1 مساحة عمل، $2 تبويب من المزامنة"
+  },
+  "syncJoinHint": {
+    "message": "على جهاز جديد، فعّل Sync في الإضافة."
+  },
+  "syncJoinTitle": {
+    "message": "الانضمام إلى Firefox Sync"
+  },
+  "syncJoinDesc": {
+    "message": "توجد بالفعل نسخة متزامنة. اختر مرة واحدة على هذا الجهاز. بعد ذلك تعمل المزامنة تلقائيًا دون مطالبات."
+  },
+  "syncPrefTheme": {
+    "message": "مزامنة السمة"
+  },
+  "syncPrefLanguage": {
+    "message": "مزامنة لغة الواجهة"
+  },
+  "syncPrefSidebar": {
+    "message": "مزامنة الشريط الجانبي"
+  },
+  "syncPrefLogs": {
+    "message": "مزامنة سجل الإجراءات"
+  },
+  "syncInfoStatus": {
+    "message": "الحالة"
+  },
+  "syncWaitingFirefox": {
+    "message": "حُفظ لـ Sync. ينقل Firefox إلى الأجهزة الأخرى (غالبًا دقائق قليلة، أو «مزامنة الآن» في Firefox)."
+  },
+  "syncNotJoinedHint": {
+    "message": "هذا الجهاز ليس في دائرة Sync بعد. اضغط «مزامنة الآن» للانضمام أو إنشاء أول نسخة."
+  },
+  "syncDevicesTitle": {
+    "message": "الأجهزة في المزامنة"
+  },
+  "syncDevicesEmpty": {
+    "message": "لم يتم تسجيل أي أجهزة بعد."
+  },
+  "syncThisDevice": {
+    "message": "هذا الجهاز"
+  },
+  "syncDeviceSynced": {
+    "message": "متزامن"
+  },
+  "syncDevicePendingLeave": {
+    "message": "جارٍ الفصل: بانتظار اتصال الجهاز بالإنترنت"
+  },
+  "syncDevicePendingJoin": {
+    "message": "جارٍ الانضمام"
+  },
+  "syncDeviceLeft": {
+    "message": "غير متزامن"
+  },
+  "syncLeaveDevice": {
+    "message": "فصل"
+  },
+  "syncLeaveConfirm": {
+    "message": "طلب مغادرة هذا الجهاز؟ تُطفأ المزامنة عند عودته للاتصال."
+  },
+  "syncForceRemove": {
+    "message": "إزالة الآن"
+  },
+  "syncForceRemoveConfirm": {
+    "message": "هل تريد إزالة «$1» من القائمة دون انتظاره؟ استخدم هذا إذا فُقد الجهاز أو أُعيد ضبطه أو لم يعد مستخدمًا. لن يُحذف أي شيء. إذا اتصل بالإنترنت مجددًا، ستتوقف المزامنة عليه تلقائيًا. لإعادة توصيله، فعّل «مزامنة مساحات العمل والتبويبات» في إعدادات Workspaces على ذلك الجهاز."
+  },
+  "syncForgetDevice": {
+    "message": "إزالة من القائمة"
+  },
+  "syncForgetConfirm": {
+    "message": "هل تريد إزالة «$1» من هذه القائمة؟ المزامنة متوقفة بالفعل على ذلك الجهاز، ولن يُحذف أي شيء. إذا شُغّلت المزامنة عليه مجددًا، سيظهر هنا من جديد."
+  },
+  "syncBannerJoin": {
+    "message": "يحتاج هذا الجهاز إلى الانضمام إلى Sync. افتح الخيارات واختر استبدال أو دمج."
+  },
+  "syncOpenOptions": {
+    "message": "فتح الخيارات"
+  },
+  "syncPrefUi": {
+    "message": "مزامنة إعدادات الواجهة"
+  },
+  "syncLiveReceived": {
+    "message": "جارٍ استلام التغييرات…"
+  },
+  "syncToastQueued": {
+    "message": "تم الإرسال — في انتظار Firefox"
+  },
+  "syncToastPulled": {
+    "message": "تم استلام التغييرات"
+  },
+  "syncLeaveConfirmSelf": {
+    "message": "هل تريد إيقاف المزامنة على هذا الجهاز؟ تبقى مساحات العمل والتبويبات هنا، وتستمر أجهزتك الأخرى في المزامنة. للمزامنة مجددًا، فعّل «مزامنة مساحات العمل والتبويبات» في هذه الصفحة."
+  },
+  "syncLeaveConfirmOther": {
+    "message": "هل تريد فصل «$1» عن المزامنة؟ لن يُحذف أي شيء. ستتوقف المزامنة على ذلك الجهاز في المرة القادمة التي يعمل فيها Firefox عليه مع اتصال بالإنترنت، وتبقى مساحات عمله وتبويباته عليه. لإعادة توصيله، فعّل «مزامنة مساحات العمل والتبويبات» في إعدادات Workspaces على ذلك الجهاز."
+  },
+  "syncDevicesHint": {
+    "message": "فصل جهاز يوقف المزامنة عليه فقط: لا يُحذف أي شيء، وتستمر الأجهزة الأخرى في المزامنة. لإعادة توصيل جهاز، فعّل «مزامنة مساحات العمل والتبويبات» في إعدادات Workspaces على ذلك الجهاز."
+  },
+  "syncApplyingTitle": {
+    "message": "المزامنة: جارٍ فتح التبويبات…"
+  },
+  "syncApplyPromptTitle": {
+    "message": "المزامنة الأولى"
+  },
+  "syncApplyPromptDesc": {
+    "message": "حساب Firefox هذا يحتوي بالفعل على مساحات عمل وعلامات تبويب. مزامنتها إلى هذا الجهاز الآن؟ مع الكثير من علامات التبويب قد يستغرق ذلك بضع دقائق. بعد التأكيد مرة واحدة، تعمل المزامنات التالية تلقائيًا دون سؤال."
+  },
+  "syncApplyCounts": {
+    "message": "تبويبات ستُفتح: $1 · وستُغلق: $2"
+  },
+  "syncApplyYes": {
+    "message": "زامن الآن"
+  },
+  "syncApplyLater": {
+    "message": "لاحقًا"
+  },
+  "syncApplyDisable": {
+    "message": "إيقاف المزامنة"
+  },
+  "syncApplySnoozed": {
+    "message": "تم التأجيل. سنسأل مجددًا خلال 10 دقائق عن المزامنة الأولى."
+  },
+  "syncBannerApply": {
+    "message": "المزامنة الأولى بانتظارك: افتح الخيارات للقبول أو التأجيل أو إيقاف Sync."
+  },
+  "syncRunawayError": {
+    "message": "تم إيقاف المزامنة: كانت التبويبات نفسها تُفتح بشكل متكرر. تحقّق من بياناتك ثم أعد تشغيل المزامنة من الإعدادات."
+  },
+  "syncBreathColorLabel": {
+    "message": "لون تنفّس المزامنة"
+  },
+  "syncBreathColorHint": {
+    "message": "يضيء فقط عندما تفتح المزامنة علامات تبويب أو تغلقها."
+  },
+  "syncBreathOrange": {
+    "message": "برتقالي"
+  },
+  "syncBreathAmber": {
+    "message": "كهرماني"
+  },
+  "syncBreathMint": {
+    "message": "نعناعي"
+  },
+  "syncBreathSky": {
+    "message": "سماوي"
+  },
+  "syncBreathRose": {
+    "message": "وردي"
+  },
+  "syncToastTitle": {
+    "message": "تمت المزامنة"
+  },
+  "syncToastQuietTitle": {
+    "message": "المزامنة"
+  },
+  "syncToastQuiet": {
+    "message": "محدّث بالفعل"
+  },
+  "syncToastChanged": {
+    "message": "تم تحديث المساحات"
+  },
+  "syncToastCounts": {
+    "message": "فُتح +$1 · أُغلق −$2"
+  },
+  "syncToastWorking": {
+    "message": "جارٍ المزامنة…"
+  },
+  "syncToastWorkingHint": {
+    "message": "جارٍ تحديث علامات التبويب — يرجى الانتظار"
+  },
+  "syncToastDismissHint": {
+    "message": "انقر للإغلاق"
+  },
+  "syncBreathEnabled": {
+    "message": "ضوء المزامنة"
+  },
+  "syncRawSize": {
+    "message": "قبل الضغط"
+  },
+  "syncPackedSize": {
+    "message": "البيانات المخزنة"
+  },
+  "syncCompression": {
+    "message": "تقليل الحجم"
+  },
+  "syncStorageRecords": {
+    "message": "$1 علامات تبويب · $2 مساحات عمل · $3 سجلات حذف"
+  },
+  "syncStorageWaiting": {
+    "message": "تعذّر عرض أعداد علامات التبويب والحذف أثناء نقل Firefox للبيانات"
+  },
+  "syncLastPrepared": {
+    "message": "آخر إعداد للنسخة محليًا"
+  },
+  "syncProgressOpening": {
+    "message": "فتح علامات التبويب"
+  },
+  "syncProgressClosing": {
+    "message": "إغلاق علامات التبويب"
+  },
+  "syncProgressFinishing": {
+    "message": "إنهاء تغييرات علامات التبويب"
+  },
+  "syncProgressComplete": {
+    "message": "اكتملت تغييرات علامات التبويب"
+  },
+  "syncProgressFailed": {
+    "message": "تعذّر تطبيق بعض تغييرات علامات التبويب"
+  },
+  "syncProgressCounts": {
+    "message": "$1 من $2 مكتمل · المتبقي $3"
+  },
+  "syncDeviceAdded": {
+    "message": "أضيف إلى المزامنة"
+  },
+  "syncDeviceLastUpdate": {
+    "message": "آخر تحديث مستلم من هذا الجهاز"
+  },
+  "moveTabGroup": {
+    "message": "نقل مجموعة علامات التبويب إلى مساحة العمل"
+  },
+  "reviewBannerTitle": {
+    "message": "هل يعجبك Workspaces؟"
+  },
+  "reviewBannerDesc": {
+    "message": "يرجى ترك تقييم على Firefox Add-ons. هذا يساعد الإضافة كثيراً على النمو."
+  },
+  "reviewBannerButton": {
+    "message": "كتابة تقييم"
+  },
+  "moveTabsShortcutLabel": {
+    "message": "نقل التبويبات إلى مساحة:"
+  },
+  "moveTabsShortcutHint": {
+    "message": "ينقل التبويبات المحددة أو التبويب الحالي إلى المساحة المختارة."
+  },
+  "moveTabsFollowTarget": {
+    "message": "الانتقال إلى المساحة المستهدفة بعد النقل"
+  },
+  "cmdMoveToWorkspace1": {
+    "message": "نقل التبويبات إلى المساحة 1"
+  },
+  "cmdMoveToWorkspace2": {
+    "message": "نقل التبويبات إلى المساحة 2"
+  },
+  "cmdMoveToWorkspace3": {
+    "message": "نقل التبويبات إلى المساحة 3"
+  },
+  "cmdMoveToWorkspace4": {
+    "message": "نقل التبويبات إلى المساحة 4"
+  },
+  "cmdMoveToWorkspace5": {
+    "message": "نقل التبويبات إلى المساحة 5"
+  },
+  "cmdMoveToWorkspace6": {
+    "message": "نقل التبويبات إلى المساحة 6"
+  },
+  "cmdMoveToWorkspace7": {
+    "message": "نقل التبويبات إلى المساحة 7"
+  },
+  "cmdMoveToWorkspace8": {
+    "message": "نقل التبويبات إلى المساحة 8"
+  },
+  "cmdMoveToWorkspace9": {
+    "message": "نقل التبويبات إلى المساحة 9"
+  }
 }

@@ -1,903 +1,958 @@
 {
-    "iconPickerIcons": { "message": "Biểu tượng" },
-    "iconPickerLogos": { "message": "Logo" },
-    "workspaceTabVisibility": { "message": "Hiển thị thẻ" },
-    "sharedTabGroups": { "message": "Hiển thị nhóm thẻ trong mọi không gian làm việc" },
-    "sharedPinnedTabs": { "message": "Hiển thị thẻ đã ghim trong tất cả không gian làm việc" },
-    "iconPickerAll": {
-        "message": "Tất cả"
-    },
-    "iconPickerMore": {
-        "message": "Hiện thêm"
-    },
-    "iconPickerLicenses": {
-        "message": "Giấy phép biểu tượng"
-    },
-    "actionRedone": {
-        "message": "Đã làm lại"
-    },
-    "actionUndone": {
-        "message": "Đã hoàn tác"
-    },
-    "addWorkspace": {
-        "message": "Thêm không gian"
-    },
-    "allTabs": {
-        "message": "Tất cả tab"
-    },
-    "cancel": {
-        "message": "Hủy"
-    },
-    "clearLogs": {
-        "message": "Xóa"
-    },
-    "clearLogsConfirm": {
-        "message": "Xóa tất cả?"
-    },
-    "clearStorageBtn": {
-        "message": "Xóa dữ liệu"
-    },
-    "clearStorageConfirm": {
-        "message": "Bạn có chắc không? Điều này sẽ đặt lại cài đặt. Tất cả các tab sẽ được chuyển đến một không gian làm việc, không có tab nào bị đóng"
-    },
-    "clearStorageSuccess": {
-        "message": "Đã đặt lại"
-    },
-    "closeTabsOnly": {
-        "message": "Đóng Tab"
-    },
-    "confirmMoveDelete": {
-        "message": "Chuyển & Xóa"
-    },
-    "copied": {
-        "message": "Đã sao chép"
-    },
-    "copyUrls": {
-        "message": "Sao chép URL"
-    },
-    "create": {
-        "message": "Tạo"
-    },
-    "createDefaultsBtn": {
-        "message": "Tạo mặc định"
-    },
-    "customIcons": {
-        "message": "Biểu tượng tùy chỉnh"
-    },
-    "dangerZone": {
-        "message": "Vùng nguy hiểm"
-    },
-    "dangerZoneWarning": {
-        "message": "Cảnh báo: Không thể hoàn tác"
-    },
-    "dataManagementDesc": {
-        "message": "Sao lưu và khôi phục không gian làm việc và thẻ"
-    },
-    "dataManagementTitle": {
-        "message": "Quản lý dữ liệu"
-    },
-    "defaultWsCooking": {
-        "message": "Nấu ăn"
-    },
-    "defaultWsMain": {
-        "message": "Chính"
-    },
-    "defaultWsMusic": {
-        "message": "Âm nhạc"
-    },
-    "defaultWsStudy": {
-        "message": "Học tập"
-    },
-    "defaultWsWork": {
-        "message": "Công việc"
-    },
-    "deleteConfirm": {
-        "message": "Xóa \"$NAME$\" và ĐÓNG các tab?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteMoveConfirm": {
-        "message": "Chuyển tab và xóa \"$NAME$\"?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteWs": {
-        "message": "Xóa"
-    },
-    "emptyStateText": {
-        "message": "Chưa có không gian"
-    },
-    "exportBtn": {
-        "message": "Xuất"
-    },
-    "exportSuccess": {
-        "message": "Đã xuất"
-    },
-    "extName": {
-        "message": "Workspaces"
-    },
-    "extensionDescription": {
-        "message": "Quản lý các tab trong không gian làm việc"
-    },
-    "extensionName": {
-        "message": "Workspaces"
-    },
-    "hideActions": {
-        "message": "Ẩn hành động"
-    },
-    "icon": {
-        "message": "Biểu tượng"
-    },
-    "importBtn": {
-        "message": "Nhập"
-    },
-    "importConfirm": {
-        "message": "Sẽ ghi đè không gian hiện tại. Tiếp tục?"
-    },
-    "importMerge": {
-        "message": "Thêm vào hiện tại"
-    },
-    "importNoTabs": {
-        "message": "Chỉ không gian"
-    },
-    "importOptionsDesc": {
-        "message": "Phương thức:"
-    },
-    "importOptionsTitle": {
-        "message": "Tùy chọn nhập"
-    },
-    "importReplace": {
-        "message": "Thay thế"
-    },
-    "importSuccess": {
-        "message": "Đã nhập"
-    },
-    "importWarning": {
-        "message": "Vui lòng không thực hiện bất kỳ hành động nào trong trình duyệt trong quá trình khôi phục tab để tránh sự cố."
-    },
-    "justDelete": {
-        "message": "Xóa & Đóng"
-    },
-    "logCreated": {
-        "message": "Đã tạo"
-    },
-    "logDeleted": {
-        "message": "Đã xóa"
-    },
-    "logDetailsCreated": {
-        "message": "\"$1\""
-    },
-    "logDetailsDeleted": {
-        "message": "\"$1\""
-    },
-    "logDetailsMoved": {
-        "message": "$1 từ \"$2\" đến \"$3\""
-    },
-    "logDetailsRenamed": {
-        "message": "\"$1\" thành \"$2\""
-    },
-    "logDetailsReset": {
-        "message": "Đã đặt lại"
-    },
-    "logMoved": {
-        "message": "Đã chuyển"
-    },
-    "logRenamed": {
-        "message": "Đã đổi tên"
-    },
-    "logsTitle": {
-        "message": "Lịch sử"
-    },
-    "manageWsDesc": {
-        "message": "Hành động cho \"$NAME$\":",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "manageWsTitle": {
-        "message": "Quản lý"
-    },
-    "moveAll": {
-        "message": "Chuyển tất cả"
-    },
-    "moveAllTitle": {
-        "message": "Chuyển tất cả đến:"
-    },
-    "moveAndDelete": {
-        "message": "Chuyển & Xóa"
-    },
-    "moveTab": {
-        "message": "Chuyển tab đến"
-    },
-    "moveTabs": {
-        "message": "Chuyển $COUNT$ tab đến",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "movedTabs": {
-        "message": "Đã chuyển $COUNT$ tab đến $TARGET$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            },
-            "target": {
-                "content": "$2"
-            }
-        }
-    },
-    "name": {
-        "message": "Tên"
-    },
-    "no": {
-        "message": "Không"
-    },
-    "noLogs": {
-        "message": "Không có lịch sử"
-    },
-    "noOtherWorkspaces": {
-        "message": "Không có không gian khác"
-    },
-    "onboardingSkip": {
-        "message": "Bỏ qua"
-    },
-    "onboardingText": {
-        "message": "Hãy xuất tất cả các tab và không gian làm việc của bạn để an toàn"
-    },
-    "onboardingTitle": {
-        "message": "Bảo mật"
-    },
-    "redoAction": {
-        "message": "Làm lại?"
-    },
-    "renameWs": {
-        "message": "Đổi tên"
-    },
-    "resetConfirmBtn": {
-        "message": "Đặt lại không gian"
-    },
-    "resetConfirmText": {
-        "message": "Đặt lại tất cả không gian làm việc, các tab hiện tại của bạn sẽ được giữ lại."
-    },
-    "resetConfirmTitle": {
-        "message": "Đặt lại tất cả không gian làm việc?"
-    },
-    "resetDefault": {
-        "message": "Đặt lại"
-    },
-    "resetWorkspaces": {
-        "message": "Đặt lại không gian"
-    },
-    "searchEmoji": {
-        "message": "Tìm emoji..."
-    },
-    "noEmojiFound": {
-        "message": "Không có emoji phù hợp"
-    },
-    "selectEmoji": {
-        "message": "Chọn biểu tượng"
-    },
-    "settingsTitle": {
-        "message": "Cài đặt"
-    },
-    "shortcutHint": {
-        "message": "Nhấn phím"
-    },
-    "shortcutUpdateError": {
-        "message": "Lỗi"
-    },
-    "shortcutUpdateSuccess": {
-        "message": "Đã cập nhật"
-    },
-    "shortcutsTitle": {
-        "message": "Phím tắt"
-    },
-    "showActions": {
-        "message": "Hiện hành động"
-    },
-    "showTabCounts": {
-        "message": "Hiển thị số lượng tab"
-    },
-    "showAllTabs": {
-        "message": "Hiện tất cả"
-    },
-    "showLogs": {
-        "message": "Xem lịch sử"
-    },
-    "sidebarToggle": {
-        "message": "Mở thanh bên:"
-    },
-    "supportBoosty": {
-        "message": "Ủng hộ trên Boosty"
-    },
-    "supportKofi": {
-        "message": "Ủng hộ trên Ko-fi"
-    },
-    "supportPatreon": {
-        "message": "Ủng hộ trên Patreon"
-    },
-    "switchToDarkTheme": {
-        "message": "Giao diện tối"
-    },
-    "switchToLightTheme": {
-        "message": "Giao diện sáng"
-    },
-    "tabsClosed": {
-        "message": "Đã đóng"
-    },
-    "toggleTheme": {
-        "message": "Đổi giao diện"
-    },
-    "tourFinish": {
-        "message": "Bắt đầu"
-    },
-    "tourNext": {
-        "message": "Tiếp"
-    },
-    "tourPrev": {
-        "message": "Trước"
-    },
-    "tourSkip": {
-        "message": "Bỏ qua"
-    },
-    "tourStep1Text": {
-        "message": "Tách các tab theo tác vụ. Giữ trình duyệt của bạn ngăn nắp"
-    },
-    "tourStep1Title": {
-        "message": "Không gian làm việc"
-    },
-    "tourStep2Text": {
-        "message": "Chuyển đổi giữa các không gian làm việc bằng một cú nhấp chuột. Các tab được lưu tự động"
-    },
-    "tourStep2Title": {
-        "message": "Chuyển đổi"
-    },
-    "tourStep3Text": {
-        "message": "Nhấp chuột phải để di chuyển. Nhấp '+' để tạo không gian"
-    },
-    "tourStep3Title": {
-        "message": "Quản lý"
-    },
-    "undoAction": {
-        "message": "Hoàn tác?"
-    },
-    "undoFailed": {
-        "message": "Thất bại"
-    },
-    "workspaceDefaultName": {
-        "message": "Không gian"
-    },
-    "workspaceSwitching": {
-        "message": "Không gian:"
-    },
-    "shortcutOpenWorkspace": {
-        "message": "Mở không gian $1:"
-    },
-    "cmdOpenSidebar": {
-        "message": "Mở thanh bên"
-    },
-    "cmdOpenWorkspace1": {
-        "message": "Mở không gian 1"
-    },
-    "cmdOpenWorkspace2": {
-        "message": "Mở không gian 2"
-    },
-    "cmdOpenWorkspace3": {
-        "message": "Mở không gian 3"
-    },
-    "cmdOpenWorkspace4": {
-        "message": "Mở không gian 4"
-    },
-    "cmdOpenWorkspace5": {
-        "message": "Mở không gian 5"
-    },
-    "cmdOpenWorkspace6": {
-        "message": "Mở không gian 6"
-    },
-    "cmdOpenWorkspace7": {
-        "message": "Mở không gian 7"
-    },
-    "cmdOpenWorkspace8": {
-        "message": "Mở không gian 8"
-    },
-    "cmdOpenWorkspace9": {
-        "message": "Mở không gian 9"
-    },
-    "yes": {
-        "message": "Có"
-    },
-    "autoBackupTitle": {
-        "message": "Sao lưu tự động"
-    },
-    "autoBackupDesc": {
-        "message": "Cấu hình sao lưu tự động."
-    },
-    "backupOnStartupLabel": {
-        "message": "Sao lưu khi khởi động"
-    },
-    "autoBackupFrequencyLabel": {
-        "message": "Tần suất:"
-    },
-    "autoBackupDisabled": {
-        "message": "Vô hiệu hóa"
-    },
-    "autoBackup5m": {
-        "message": "5 phút"
-    },
-    "autoBackup15m": {
-        "message": "15 phút"
-    },
-    "autoBackup30m": {
-        "message": "30 phút"
-    },
-    "autoBackup1h": {
-        "message": "1 giờ"
-    },
-    "autoBackup3h": {
-        "message": "3 giờ"
-    },
-    "autoBackup6h": {
-        "message": "6 giờ"
-    },
-    "autoBackup8h": {
-        "message": "8 giờ"
-    },
-    "autoBackup12h": {
-        "message": "12 giờ"
-    },
-    "autoBackup1d": {
-        "message": "1 ngày"
-    },
-    "autoBackup3d": {
-        "message": "3 ngày"
-    },
-    "autoBackup1w": {
-        "message": "1 tuần"
-    },
-    "importSourceTitle": {
-        "message": "Chọn nguồn"
-    },
-    "importSourceDesc": {
-        "message": "Nhập từ đâu?"
-    },
-    "importFromFile": {
-        "message": "Nhập từ tập tin"
-    },
-    "importFromAutoBackups": {
-        "message": "Từ sao lưu tự động"
-    },
-    "selectBackupTitle": {
-        "message": "Chọn bản sao lưu"
-    },
-    "restoreBtn": {
-        "message": "Khôi phục"
-    },
-    "noBackupsFound": {
-        "message": "Không có sao lưu"
-    },
-    "downloadBackup": {
-        "message": "Tải xuống"
-    },
-    "deleteBackup": {
-        "message": "Xóa"
-    },
-    "clearAllBackups": {
-        "message": "Xóa tất cả"
-    },
-    "maxBackupsLabel": {
-        "message": "Bản sao lưu tự động tối đa:"
-    },
-    "backupSizeKB": {
-        "message": "KB"
-    },
-    "createBackupNow": {
-        "message": "Tạo bản sao lưu ngay",
-        "description": "createBackupNow"
-    },
-    "clearBackupsConfirm": {
-        "message": "Bạn có chắc chắn muốn xóa tất cả các bản sao lưu tự động không?",
-        "description": "clearBackupsConfirm"
-    },
-    "wsCount": {
-        "message": "Không gian",
-        "description": "wsCount"
-    },
-    "tabsCount": {
-        "message": "Tab",
-        "description": "tabsCount"
-    },
-    "currentBackups": {
-        "message": "Bản sao lưu hiện tại",
-        "description": "currentBackups"
-    },
-    "totalSize": {
-        "message": "Tổng kích thước",
-        "description": "totalSize"
-    },
-    "nextBackup": {
-        "message": "Bản sao lưu tiếp:",
-        "description": "nextBackup"
-    },
-    "oldestBackup": {
-        "message": "Cũ nhất:",
-        "description": "oldestBackup"
-    },
-    "na": {
-        "message": "N/A",
-        "description": "na"
-    },
-    "disabled": {
-        "message": "Đã tắt",
-        "description": "disabled"
-    },
-    "maxStorageLabel": {
-        "message": "Giới hạn lưu trữ (MB):",
-        "description": "maxStorageLabel"
-    },
-    "creatingBackup": {
-        "message": "Đang tạo bản sao lưu...",
-        "description": "creatingBackup"
-    },
-    "restoringTabs": {
-        "message": "Đang khôi phục tab...",
-        "description": "restoringTabs"
-    },
-    "ok": {
-        "message": "OK"
-    },
-    "pleaseWaitRestoring": {
-        "message": "Vui lòng đợi, quá trình này có thể mất một lúc..."
-    },
-    "importWarningTitle": {
-        "message": "Cảnh báo"
-    },
-    "statusSaved": {
-        "message": "Đã cập nhật ngôn ngữ. Đang tải lại..."
-    },
-    "resetCloseTabsBtn": {
-        "message": "Đặt lại và đóng tab",
-        "description": "Button to reset workspaces and close all tabs"
-    },
-    "areYouSureReset": {
-        "message": "Bạn có chắc chắn muốn đặt lại tất cả không gian làm việc không? Các tab của bạn sẽ được giữ.",
-        "description": "Confirmation message before resetting workspaces"
-    },
-    "areYouSureResetClose": {
-        "message": "Bạn có chắc chắn muốn đặt lại tất cả không gian làm việc VÀ đóng tất cả các tab không?",
-        "description": "Confirmation message before resetting and closing tabs"
-    },
-    "safeModeAllTabs": {
-        "message": "Chế độ an toàn: Tất cả các tab"
-    },
-    "crashRecovery": {
-        "message": "Đã khôi phục tab sau khi cửa sổ đóng"
-    },
-    "syncTitle": {
-        "message": "Firefox Sync"
-    },
-    "syncDesc": {
-        "message": "Không gian làm việc và các thẻ được tự động đồng bộ giữa các thiết bị của bạn. Bạn không cần thao tác gì."
-    },
-    "syncToggleLabel": {
-        "message": "Đồng bộ không gian làm việc và thẻ"
-    },
-    "syncHelperText": {
-        "message": "Đăng nhập cùng một tài khoản Mozilla trên mỗi thiết bị và kiểm tra rằng tính năng đồng bộ tiện ích đã bật. Để đồng bộ ngay, mở trình đơn tài khoản Firefox ở góc trên bên phải → Đồng bộ → Đồng bộ ngay."
-    },
-    "syncDesktopOnlyNote": {
-        "message": "Đồng bộ tiện ích khả dụng trên Firefox cho máy tính."
-    },
-    "syncStatusOn": {
-        "message": "Đồng bộ đang bật"
-    },
-    "syncStatusOff": {
-        "message": "Đồng bộ đang tắt"
-    },
-    "syncStatusSyncing": {
-        "message": "Đang đồng bộ..."
-    },
-    "syncNever": {
-        "message": "Chưa bao giờ"
-    },
-    "syncQuotaLabel": {
-        "message": "Hạn mức:"
-    },
-    "syncQuotaValue": {
-        "message": "$1 KB trên $2 KB"
-    },
-    "syncEnabledToast": {
-        "message": "Đã bật đồng bộ"
-    },
-    "syncDisabledToast": {
-        "message": "Đã tắt đồng bộ"
-    },
-    "syncDisableConfirm": {
-        "message": "Tắt đồng bộ? Các không gian làm việc của bạn vẫn ở trên thiết bị này."
-    },
-    "syncSuccess": {
-        "message": "Đồng bộ hoàn tất"
-    },
-    "syncFailed": {
-        "message": "Đồng bộ thất bại"
-    },
-    "syncErrorQuota": {
-        "message": "Dữ liệu nén vượt giới hạn 100 KB của Firefox Sync. Giảm số thẻ hoặc xuất JSON."
-    },
-    "syncErrorNotSignedIn": {
-        "message": "Hãy đăng nhập tài khoản Firefox và bật «Tiện ích» trong cài đặt Firefox Sync."
-    },
-    "syncErrorGeneric": {
-        "message": "Không thể đồng bộ. Vui lòng thử lại sau."
-    },
-    "syncConflictTitle": {
-        "message": "Xung đột đồng bộ"
-    },
-    "syncConflictDesc": {
-        "message": "Dữ liệu trên thiết bị này khác với bản đã đồng bộ. Hãy chọn nội dung muốn giữ:"
-    },
-    "syncLocalSummary": {
-        "message": "Thiết bị này: $1 không gian, $2 thẻ"
-    },
-    "syncRemoteSummary": {
-        "message": "Bản đã đồng bộ: $1 không gian, $2 thẻ"
-    },
-    "syncUseRemote": {
-        "message": "Dùng bản đã đồng bộ"
-    },
-    "syncUseRemoteDesc": {
-        "message": "Thay thế không gian làm việc và thẻ trên thiết bị này"
-    },
-    "syncUseLocal": {
-        "message": "Dùng thiết bị này làm nguồn"
-    },
-    "syncUseLocalDesc": {
-        "message": "Tải lên thiết bị này và ghi đè bản sao đã đồng bộ"
-    },
-    "syncMerge": {
-        "message": "Hợp nhất cả hai"
-    },
-    "syncMergeDesc": {
-        "message": "Giữ các thẻ đang mở ở đây và thêm không gian cùng thẻ từ bản sao. Cùng tên gộp thành một không gian."
-    },
-    "syncApplying": {
-        "message": "Đang áp dụng dữ liệu đã đồng bộ..."
-    },
-    "syncApplyWarning": {
-        "message": "Vui lòng không thực hiện thao tác nào trong trình duyệt khi các thẻ đang được phục hồi."
-    },
-    "logSyncApplied": {
-        "message": "Đã áp dụng đồng bộ"
-    },
-    "logDetailsSyncApplied": {
-        "message": "$1 không gian, $2 thẻ từ đồng bộ"
-    },
-    "syncJoinHint": {
-        "message": "Trên thiết bị mới, bật Sync trong tiện ích."
-    },
-    "syncJoinTitle": {
-        "message": "Tham gia Firefox Sync"
-    },
-    "syncJoinDesc": {
-        "message": "Đã có bản sao đồng bộ. Chọn một lần trên thiết bị này. Sau đó Sync chạy tự động không còn hộp thoại."
-    },
-    "syncPrefTheme": {
-        "message": "Đồng bộ giao diện"
-    },
-    "syncPrefLanguage": {
-        "message": "Đồng bộ ngôn ngữ giao diện"
-    },
-    "syncPrefSidebar": {
-        "message": "Đồng bộ thanh bên"
-    },
-    "syncPrefLogs": {
-        "message": "Đồng bộ lịch sử thao tác"
-    },
-    "syncInfoStatus": {
-        "message": "Trạng thái"
-    },
-    "syncWaitingFirefox": {
-        "message": "Đã lưu cho Sync. Firefox chuyển sang thiết bị khác (thường vài phút, hoặc «Đồng bộ ngay» trong Firefox)."
-    },
-    "syncNotJoinedHint": {
-        "message": "Thiết bị này chưa trong vòng Sync. Nhấn «Đồng bộ ngay» để tham gia hoặc tạo bản sao đầu tiên."
-    },
-    "syncDevicesTitle": {
-        "message": "Thiết bị đang đồng bộ"
-    },
-    "syncDevicesEmpty": {
-        "message": "Chưa có thiết bị nào được đăng ký."
-    },
-    "syncThisDevice": {
-        "message": "thiết bị này"
-    },
-    "syncDeviceSynced": {
-        "message": "Đã đồng bộ"
-    },
-    "syncDevicePendingLeave": {
-        "message": "Đang ngắt kết nối: chờ thiết bị trực tuyến"
-    },
-    "syncDevicePendingJoin": {
-        "message": "Đang tham gia"
-    },
-    "syncDeviceLeft": {
-        "message": "Không đồng bộ"
-    },
-    "syncLeaveDevice": {
-        "message": "Ngắt kết nối"
-    },
-    "syncLeaveConfirm": {
-        "message": "Yêu cầu rời thiết bị này? Sync sẽ tắt khi thiết bị online lại."
-    },
-    "syncForceRemove": {
-        "message": "Xóa ngay"
-    },
-    "syncForceRemoveConfirm": {
-        "message": "Xóa “$1” khỏi danh sách mà không chờ? Dùng khi thiết bị bị mất, đã cài lại hoặc không còn dùng nữa. Không có gì bị xóa trên thiết bị. Nếu nó trực tuyến trở lại, đồng bộ ở đó sẽ tự tắt. Để kết nối lại, hãy bật “Đồng bộ không gian làm việc và thẻ” trong cài đặt Workspaces trên thiết bị đó."
-    },
-    "syncForgetDevice": {
-        "message": "Xóa khỏi danh sách"
-    },
-    "syncForgetConfirm": {
-        "message": "Xóa “$1” khỏi danh sách này? Đồng bộ trên thiết bị đó đã tắt và không có gì bị xóa. Nếu bật lại đồng bộ ở đó, thiết bị sẽ xuất hiện lại ở đây."
-    },
-    "syncBannerJoin": {
-        "message": "Thiết bị này cần tham gia Sync. Mở Tùy chọn và chọn Thay thế hoặc Gộp."
-    },
-    "syncOpenOptions": {
-        "message": "Mở Tùy chọn"
-    },
-    "syncPrefUi": {
-        "message": "Đồng bộ cài đặt giao diện"
-    },
-    "syncLiveReceived": {
-        "message": "Đang nhận thay đổi…"
-    },
-    "syncToastQueued": {
-        "message": "Đã gửi — đang chờ Firefox"
-    },
-    "syncToastPulled": {
-        "message": "Đã nhận thay đổi"
-    },
-    "syncLeaveConfirmSelf": {
-        "message": "Tắt đồng bộ trên thiết bị này? Không gian làm việc và thẻ vẫn ở đây, các thiết bị khác vẫn tiếp tục đồng bộ. Để đồng bộ lại, hãy bật “Đồng bộ không gian làm việc và thẻ” trên trang này."
-    },
-    "syncLeaveConfirmOther": {
-        "message": "Ngắt “$1” khỏi đồng bộ? Không có gì bị xóa. Đồng bộ trên thiết bị đó sẽ tắt vào lần tới Firefox chạy ở đó khi có internet; không gian làm việc và thẻ của nó vẫn ở lại. Để kết nối lại, hãy bật “Đồng bộ không gian làm việc và thẻ” trong cài đặt Workspaces trên thiết bị đó."
-    },
-    "syncDevicesHint": {
-        "message": "Ngắt kết nối một thiết bị chỉ tắt đồng bộ trên thiết bị đó: không có gì bị xóa và các thiết bị khác vẫn tiếp tục đồng bộ. Để kết nối lại một thiết bị, hãy bật “Đồng bộ không gian làm việc và thẻ” trong cài đặt Workspaces trên thiết bị đó."
-    },
-    "syncApplyingTitle": {
-        "message": "Đồng bộ: đang mở thẻ…"
-    },
-    "syncApplyPromptTitle": {
-        "message": "Đồng bộ lần đầu"
-    },
-    "syncApplyPromptDesc": {
-        "message": "Tài khoản Firefox này đã có không gian và thẻ. Đồng bộ sang thiết bị này ngay? Nhiều thẻ có thể mất vài phút. Sau khi xác nhận một lần, các lần đồng bộ sau chạy tự động không hỏi lại."
-    },
-    "syncApplyCounts": {
-        "message": "Thẻ sẽ mở: $1 · Sẽ đóng: $2"
-    },
-    "syncApplyYes": {
-        "message": "Đồng bộ ngay"
-    },
-    "syncApplyLater": {
-        "message": "Để sau"
-    },
-    "syncApplyDisable": {
-        "message": "Tắt đồng bộ"
-    },
-    "syncApplySnoozed": {
-        "message": "Đã trì hoãn. Sẽ hỏi lại sau 10 phút về đồng bộ lần đầu."
-    },
-    "syncBannerApply": {
-        "message": "Đồng bộ lần đầu đang chờ: mở Tùy chọn để chấp nhận, trì hoãn hoặc tắt Sync."
-    },
-    "syncRunawayError": {
-        "message": "Đã dừng đồng bộ: cùng những thẻ đó bị mở lặp lại. Hãy kiểm tra dữ liệu rồi bật lại đồng bộ trong phần cài đặt."
-    },
-    "syncBreathColorLabel": {
-        "message": "Màu hơi thở Sync"
-    },
-    "syncBreathColorHint": {
-        "message": "Chỉ phát sáng khi đồng bộ mở hoặc đóng thẻ."
-    },
-    "syncBreathOrange": {
-        "message": "Cam"
-    },
-    "syncBreathAmber": {
-        "message": "Hổ phách"
-    },
-    "syncBreathMint": {
-        "message": "Bạc hà"
-    },
-    "syncBreathSky": {
-        "message": "Trời"
-    },
-    "syncBreathRose": {
-        "message": "Hồng"
-    },
-    "syncToastTitle": {
-        "message": "Đã đồng bộ"
-    },
-    "syncToastQuietTitle": {
-        "message": "Sync"
-    },
-    "syncToastQuiet": {
-        "message": "Đã cập nhật rồi"
-    },
-    "syncToastChanged": {
-        "message": "Không gian đã cập nhật"
-    },
-    "syncToastCounts": {
-        "message": "Mở +$1 · Đóng −$2"
-    },
-    "syncToastWorking": {
-        "message": "Đang đồng bộ…"
-    },
-    "syncToastWorkingHint": {
-        "message": "Đang cập nhật thẻ — vui lòng chờ"
-    },
-    "syncToastDismissHint": {
-        "message": "Nhấn để đóng"
-    },
-    "syncBreathEnabled": {
-        "message": "Ánh sáng đồng bộ"
-    },
-    "syncRawSize": {
-        "message": "Trước khi nén"
-    },
-    "syncPackedSize": {
-        "message": "Dữ liệu đã lưu"
-    },
-    "syncCompression": {
-        "message": "Mức giảm kích thước"
-    },
-    "syncStorageRecords": {
-        "message": "$1 thẻ · $2 không gian · $3 bản ghi xóa"
-    },
-    "syncStorageWaiting": {
-        "message": "Không thể đếm thẻ và bản ghi xóa khi Firefox đang truyền dữ liệu"
-    },
-    "syncLastPrepared": {
-        "message": "Lần chuẩn bị bản sao gần nhất"
-    },
-    "syncProgressOpening": {
-        "message": "Đang mở thẻ"
-    },
-    "syncProgressClosing": {
-        "message": "Đang đóng thẻ"
-    },
-    "syncProgressFinishing": {
-        "message": "Đang hoàn tất thay đổi thẻ"
-    },
-    "syncProgressComplete": {
-        "message": "Đã hoàn tất thay đổi thẻ"
-    },
-    "syncProgressFailed": {
-        "message": "Không thể áp dụng một số thay đổi thẻ"
-    },
-    "syncProgressCounts": {
-        "message": "$1 trên $2 đã xong · còn $3"
-    },
-    "syncDeviceAdded": {
-        "message": "Đã thêm vào đồng bộ hóa"
-    },
-    "syncDeviceLastUpdate": {
-        "message": "Lần cập nhật gần nhất nhận từ thiết bị này"
-    },
-    "moveTabGroup": {
-        "message": "Chuyển nhóm thẻ sang không gian làm việc"
+  "iconPickerIcons": {
+    "message": "Biểu tượng"
+  },
+  "iconPickerLogos": {
+    "message": "Logo"
+  },
+  "workspaceTabVisibility": {
+    "message": "Hiển thị thẻ"
+  },
+  "sharedTabGroups": {
+    "message": "Hiển thị nhóm thẻ trong mọi không gian làm việc"
+  },
+  "sharedPinnedTabs": {
+    "message": "Hiển thị thẻ đã ghim trong tất cả không gian làm việc"
+  },
+  "iconPickerAll": {
+    "message": "Tất cả"
+  },
+  "iconPickerMore": {
+    "message": "Hiện thêm"
+  },
+  "iconPickerLicenses": {
+    "message": "Giấy phép biểu tượng"
+  },
+  "actionRedone": {
+    "message": "Đã làm lại"
+  },
+  "actionUndone": {
+    "message": "Đã hoàn tác"
+  },
+  "addWorkspace": {
+    "message": "Thêm không gian"
+  },
+  "allTabs": {
+    "message": "Tất cả tab"
+  },
+  "cancel": {
+    "message": "Hủy"
+  },
+  "clearLogs": {
+    "message": "Xóa"
+  },
+  "clearLogsConfirm": {
+    "message": "Xóa tất cả?"
+  },
+  "clearStorageBtn": {
+    "message": "Xóa dữ liệu"
+  },
+  "clearStorageConfirm": {
+    "message": "Bạn có chắc không? Điều này sẽ đặt lại cài đặt. Tất cả các tab sẽ được chuyển đến một không gian làm việc, không có tab nào bị đóng"
+  },
+  "clearStorageSuccess": {
+    "message": "Đã đặt lại"
+  },
+  "closeTabsOnly": {
+    "message": "Đóng Tab"
+  },
+  "confirmMoveDelete": {
+    "message": "Chuyển & Xóa"
+  },
+  "copied": {
+    "message": "Đã sao chép"
+  },
+  "copyUrls": {
+    "message": "Sao chép URL"
+  },
+  "create": {
+    "message": "Tạo"
+  },
+  "createDefaultsBtn": {
+    "message": "Tạo mặc định"
+  },
+  "customIcons": {
+    "message": "Biểu tượng tùy chỉnh"
+  },
+  "dangerZone": {
+    "message": "Vùng nguy hiểm"
+  },
+  "dangerZoneWarning": {
+    "message": "Cảnh báo: Không thể hoàn tác"
+  },
+  "dataManagementDesc": {
+    "message": "Sao lưu và khôi phục không gian làm việc và thẻ"
+  },
+  "dataManagementTitle": {
+    "message": "Quản lý dữ liệu"
+  },
+  "defaultWsCooking": {
+    "message": "Nấu ăn"
+  },
+  "defaultWsMain": {
+    "message": "Chính"
+  },
+  "defaultWsMusic": {
+    "message": "Âm nhạc"
+  },
+  "defaultWsStudy": {
+    "message": "Học tập"
+  },
+  "defaultWsWork": {
+    "message": "Công việc"
+  },
+  "deleteConfirm": {
+    "message": "Xóa \"$NAME$\" và ĐÓNG các tab?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
     }
+  },
+  "deleteMoveConfirm": {
+    "message": "Chuyển tab và xóa \"$NAME$\"?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteWs": {
+    "message": "Xóa"
+  },
+  "emptyStateText": {
+    "message": "Chưa có không gian"
+  },
+  "exportBtn": {
+    "message": "Xuất"
+  },
+  "exportSuccess": {
+    "message": "Đã xuất"
+  },
+  "extName": {
+    "message": "Workspaces"
+  },
+  "extensionDescription": {
+    "message": "Quản lý các tab trong không gian làm việc"
+  },
+  "extensionName": {
+    "message": "Workspaces"
+  },
+  "hideActions": {
+    "message": "Ẩn hành động"
+  },
+  "icon": {
+    "message": "Biểu tượng"
+  },
+  "importBtn": {
+    "message": "Nhập"
+  },
+  "importConfirm": {
+    "message": "Sẽ ghi đè không gian hiện tại. Tiếp tục?"
+  },
+  "importMerge": {
+    "message": "Thêm vào hiện tại"
+  },
+  "importNoTabs": {
+    "message": "Chỉ không gian"
+  },
+  "importOptionsDesc": {
+    "message": "Phương thức:"
+  },
+  "importOptionsTitle": {
+    "message": "Tùy chọn nhập"
+  },
+  "importReplace": {
+    "message": "Thay thế"
+  },
+  "importSuccess": {
+    "message": "Đã nhập"
+  },
+  "importWarning": {
+    "message": "Vui lòng không thực hiện bất kỳ hành động nào trong trình duyệt trong quá trình khôi phục tab để tránh sự cố."
+  },
+  "justDelete": {
+    "message": "Xóa & Đóng"
+  },
+  "logCreated": {
+    "message": "Đã tạo"
+  },
+  "logDeleted": {
+    "message": "Đã xóa"
+  },
+  "logDetailsCreated": {
+    "message": "\"$1\""
+  },
+  "logDetailsDeleted": {
+    "message": "\"$1\""
+  },
+  "logDetailsMoved": {
+    "message": "$1 từ \"$2\" đến \"$3\""
+  },
+  "logDetailsRenamed": {
+    "message": "\"$1\" thành \"$2\""
+  },
+  "logDetailsReset": {
+    "message": "Đã đặt lại"
+  },
+  "logMoved": {
+    "message": "Đã chuyển"
+  },
+  "logRenamed": {
+    "message": "Đã đổi tên"
+  },
+  "logsTitle": {
+    "message": "Lịch sử"
+  },
+  "manageWsDesc": {
+    "message": "Hành động cho \"$NAME$\":",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageWsTitle": {
+    "message": "Quản lý"
+  },
+  "moveAll": {
+    "message": "Chuyển tất cả"
+  },
+  "moveAllTitle": {
+    "message": "Chuyển tất cả đến:"
+  },
+  "moveAndDelete": {
+    "message": "Chuyển & Xóa"
+  },
+  "moveTab": {
+    "message": "Chuyển tab đến"
+  },
+  "moveTabs": {
+    "message": "Chuyển $COUNT$ tab đến",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "movedTabs": {
+    "message": "Đã chuyển $COUNT$ tab đến $TARGET$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "name": {
+    "message": "Tên"
+  },
+  "no": {
+    "message": "Không"
+  },
+  "noLogs": {
+    "message": "Không có lịch sử"
+  },
+  "noOtherWorkspaces": {
+    "message": "Không có không gian khác"
+  },
+  "onboardingSkip": {
+    "message": "Bỏ qua"
+  },
+  "onboardingText": {
+    "message": "Hãy xuất tất cả các tab và không gian làm việc của bạn để an toàn"
+  },
+  "onboardingTitle": {
+    "message": "Bảo mật"
+  },
+  "redoAction": {
+    "message": "Làm lại?"
+  },
+  "renameWs": {
+    "message": "Đổi tên"
+  },
+  "resetConfirmBtn": {
+    "message": "Đặt lại không gian"
+  },
+  "resetConfirmText": {
+    "message": "Đặt lại tất cả không gian làm việc, các tab hiện tại của bạn sẽ được giữ lại."
+  },
+  "resetConfirmTitle": {
+    "message": "Đặt lại tất cả không gian làm việc?"
+  },
+  "resetDefault": {
+    "message": "Đặt lại"
+  },
+  "resetWorkspaces": {
+    "message": "Đặt lại không gian"
+  },
+  "searchEmoji": {
+    "message": "Tìm emoji..."
+  },
+  "noEmojiFound": {
+    "message": "Không có emoji phù hợp"
+  },
+  "selectEmoji": {
+    "message": "Chọn biểu tượng"
+  },
+  "settingsTitle": {
+    "message": "Cài đặt"
+  },
+  "shortcutHint": {
+    "message": "Nhấn phím"
+  },
+  "shortcutUpdateError": {
+    "message": "Lỗi"
+  },
+  "shortcutUpdateSuccess": {
+    "message": "Đã cập nhật"
+  },
+  "shortcutsTitle": {
+    "message": "Phím tắt"
+  },
+  "showActions": {
+    "message": "Hiện hành động"
+  },
+  "showTabCounts": {
+    "message": "Hiển thị số lượng tab"
+  },
+  "showAllTabs": {
+    "message": "Hiện tất cả"
+  },
+  "showLogs": {
+    "message": "Xem lịch sử"
+  },
+  "sidebarToggle": {
+    "message": "Mở thanh bên:"
+  },
+  "supportBoosty": {
+    "message": "Ủng hộ trên Boosty"
+  },
+  "supportKofi": {
+    "message": "Ủng hộ trên Ko-fi"
+  },
+  "supportPatreon": {
+    "message": "Ủng hộ trên Patreon"
+  },
+  "switchToDarkTheme": {
+    "message": "Giao diện tối"
+  },
+  "switchToLightTheme": {
+    "message": "Giao diện sáng"
+  },
+  "tabsClosed": {
+    "message": "Đã đóng"
+  },
+  "toggleTheme": {
+    "message": "Đổi giao diện"
+  },
+  "tourFinish": {
+    "message": "Bắt đầu"
+  },
+  "tourNext": {
+    "message": "Tiếp"
+  },
+  "tourPrev": {
+    "message": "Trước"
+  },
+  "tourSkip": {
+    "message": "Bỏ qua"
+  },
+  "tourStep1Text": {
+    "message": "Tách các tab theo tác vụ. Giữ trình duyệt của bạn ngăn nắp"
+  },
+  "tourStep1Title": {
+    "message": "Không gian làm việc"
+  },
+  "tourStep2Text": {
+    "message": "Chuyển đổi giữa các không gian làm việc bằng một cú nhấp chuột. Các tab được lưu tự động"
+  },
+  "tourStep2Title": {
+    "message": "Chuyển đổi"
+  },
+  "tourStep3Text": {
+    "message": "Nhấp chuột phải để di chuyển. Nhấp '+' để tạo không gian"
+  },
+  "tourStep3Title": {
+    "message": "Quản lý"
+  },
+  "undoAction": {
+    "message": "Hoàn tác?"
+  },
+  "undoFailed": {
+    "message": "Thất bại"
+  },
+  "workspaceDefaultName": {
+    "message": "Không gian"
+  },
+  "workspaceSwitching": {
+    "message": "Không gian:"
+  },
+  "shortcutOpenWorkspace": {
+    "message": "Mở không gian $1:"
+  },
+  "cmdOpenSidebar": {
+    "message": "Mở thanh bên"
+  },
+  "cmdOpenWorkspace1": {
+    "message": "Mở không gian 1"
+  },
+  "cmdOpenWorkspace2": {
+    "message": "Mở không gian 2"
+  },
+  "cmdOpenWorkspace3": {
+    "message": "Mở không gian 3"
+  },
+  "cmdOpenWorkspace4": {
+    "message": "Mở không gian 4"
+  },
+  "cmdOpenWorkspace5": {
+    "message": "Mở không gian 5"
+  },
+  "cmdOpenWorkspace6": {
+    "message": "Mở không gian 6"
+  },
+  "cmdOpenWorkspace7": {
+    "message": "Mở không gian 7"
+  },
+  "cmdOpenWorkspace8": {
+    "message": "Mở không gian 8"
+  },
+  "cmdOpenWorkspace9": {
+    "message": "Mở không gian 9"
+  },
+  "yes": {
+    "message": "Có"
+  },
+  "autoBackupTitle": {
+    "message": "Sao lưu tự động"
+  },
+  "autoBackupDesc": {
+    "message": "Cấu hình sao lưu tự động."
+  },
+  "backupOnStartupLabel": {
+    "message": "Sao lưu khi khởi động"
+  },
+  "autoBackupFrequencyLabel": {
+    "message": "Tần suất:"
+  },
+  "autoBackupDisabled": {
+    "message": "Vô hiệu hóa"
+  },
+  "autoBackup5m": {
+    "message": "5 phút"
+  },
+  "autoBackup15m": {
+    "message": "15 phút"
+  },
+  "autoBackup30m": {
+    "message": "30 phút"
+  },
+  "autoBackup1h": {
+    "message": "1 giờ"
+  },
+  "autoBackup3h": {
+    "message": "3 giờ"
+  },
+  "autoBackup6h": {
+    "message": "6 giờ"
+  },
+  "autoBackup8h": {
+    "message": "8 giờ"
+  },
+  "autoBackup12h": {
+    "message": "12 giờ"
+  },
+  "autoBackup1d": {
+    "message": "1 ngày"
+  },
+  "autoBackup3d": {
+    "message": "3 ngày"
+  },
+  "autoBackup1w": {
+    "message": "1 tuần"
+  },
+  "importSourceTitle": {
+    "message": "Chọn nguồn"
+  },
+  "importSourceDesc": {
+    "message": "Nhập từ đâu?"
+  },
+  "importFromFile": {
+    "message": "Nhập từ tập tin"
+  },
+  "importFromAutoBackups": {
+    "message": "Từ sao lưu tự động"
+  },
+  "selectBackupTitle": {
+    "message": "Chọn bản sao lưu"
+  },
+  "restoreBtn": {
+    "message": "Khôi phục"
+  },
+  "noBackupsFound": {
+    "message": "Không có sao lưu"
+  },
+  "downloadBackup": {
+    "message": "Tải xuống"
+  },
+  "deleteBackup": {
+    "message": "Xóa"
+  },
+  "clearAllBackups": {
+    "message": "Xóa tất cả"
+  },
+  "maxBackupsLabel": {
+    "message": "Bản sao lưu tự động tối đa:"
+  },
+  "backupSizeKB": {
+    "message": "KB"
+  },
+  "createBackupNow": {
+    "message": "Tạo bản sao lưu ngay",
+    "description": "createBackupNow"
+  },
+  "clearBackupsConfirm": {
+    "message": "Bạn có chắc chắn muốn xóa tất cả các bản sao lưu tự động không?",
+    "description": "clearBackupsConfirm"
+  },
+  "wsCount": {
+    "message": "Không gian",
+    "description": "wsCount"
+  },
+  "tabsCount": {
+    "message": "Tab",
+    "description": "tabsCount"
+  },
+  "currentBackups": {
+    "message": "Bản sao lưu hiện tại",
+    "description": "currentBackups"
+  },
+  "totalSize": {
+    "message": "Tổng kích thước",
+    "description": "totalSize"
+  },
+  "nextBackup": {
+    "message": "Bản sao lưu tiếp:",
+    "description": "nextBackup"
+  },
+  "oldestBackup": {
+    "message": "Cũ nhất:",
+    "description": "oldestBackup"
+  },
+  "na": {
+    "message": "N/A",
+    "description": "na"
+  },
+  "disabled": {
+    "message": "Đã tắt",
+    "description": "disabled"
+  },
+  "maxStorageLabel": {
+    "message": "Giới hạn lưu trữ (MB):",
+    "description": "maxStorageLabel"
+  },
+  "creatingBackup": {
+    "message": "Đang tạo bản sao lưu...",
+    "description": "creatingBackup"
+  },
+  "restoringTabs": {
+    "message": "Đang khôi phục tab...",
+    "description": "restoringTabs"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "pleaseWaitRestoring": {
+    "message": "Vui lòng đợi, quá trình này có thể mất một lúc..."
+  },
+  "importWarningTitle": {
+    "message": "Cảnh báo"
+  },
+  "statusSaved": {
+    "message": "Đã cập nhật ngôn ngữ. Đang tải lại..."
+  },
+  "resetCloseTabsBtn": {
+    "message": "Đặt lại và đóng tab",
+    "description": "Button to reset workspaces and close all tabs"
+  },
+  "areYouSureReset": {
+    "message": "Bạn có chắc chắn muốn đặt lại tất cả không gian làm việc không? Các tab của bạn sẽ được giữ.",
+    "description": "Confirmation message before resetting workspaces"
+  },
+  "areYouSureResetClose": {
+    "message": "Bạn có chắc chắn muốn đặt lại tất cả không gian làm việc VÀ đóng tất cả các tab không?",
+    "description": "Confirmation message before resetting and closing tabs"
+  },
+  "safeModeAllTabs": {
+    "message": "Chế độ an toàn: Tất cả các tab"
+  },
+  "crashRecovery": {
+    "message": "Đã khôi phục tab sau khi cửa sổ đóng"
+  },
+  "syncTitle": {
+    "message": "Firefox Sync"
+  },
+  "syncDesc": {
+    "message": "Không gian làm việc và các thẻ được tự động đồng bộ giữa các thiết bị của bạn. Bạn không cần thao tác gì."
+  },
+  "syncToggleLabel": {
+    "message": "Đồng bộ không gian làm việc và thẻ"
+  },
+  "syncHelperText": {
+    "message": "Đăng nhập cùng một tài khoản Mozilla trên mỗi thiết bị và kiểm tra rằng tính năng đồng bộ tiện ích đã bật. Để đồng bộ ngay, mở trình đơn tài khoản Firefox ở góc trên bên phải → Đồng bộ → Đồng bộ ngay."
+  },
+  "syncDesktopOnlyNote": {
+    "message": "Đồng bộ tiện ích khả dụng trên Firefox cho máy tính."
+  },
+  "syncStatusOn": {
+    "message": "Đồng bộ đang bật"
+  },
+  "syncStatusOff": {
+    "message": "Đồng bộ đang tắt"
+  },
+  "syncStatusSyncing": {
+    "message": "Đang đồng bộ..."
+  },
+  "syncNever": {
+    "message": "Chưa bao giờ"
+  },
+  "syncQuotaLabel": {
+    "message": "Hạn mức:"
+  },
+  "syncQuotaValue": {
+    "message": "$1 KB trên $2 KB"
+  },
+  "syncEnabledToast": {
+    "message": "Đã bật đồng bộ"
+  },
+  "syncDisabledToast": {
+    "message": "Đã tắt đồng bộ"
+  },
+  "syncDisableConfirm": {
+    "message": "Tắt đồng bộ? Các không gian làm việc của bạn vẫn ở trên thiết bị này."
+  },
+  "syncSuccess": {
+    "message": "Đồng bộ hoàn tất"
+  },
+  "syncFailed": {
+    "message": "Đồng bộ thất bại"
+  },
+  "syncErrorQuota": {
+    "message": "Dữ liệu nén vượt giới hạn 100 KB của Firefox Sync. Giảm số thẻ hoặc xuất JSON."
+  },
+  "syncErrorNotSignedIn": {
+    "message": "Hãy đăng nhập tài khoản Firefox và bật «Tiện ích» trong cài đặt Firefox Sync."
+  },
+  "syncErrorGeneric": {
+    "message": "Không thể đồng bộ. Vui lòng thử lại sau."
+  },
+  "syncConflictTitle": {
+    "message": "Xung đột đồng bộ"
+  },
+  "syncConflictDesc": {
+    "message": "Dữ liệu trên thiết bị này khác với bản đã đồng bộ. Hãy chọn nội dung muốn giữ:"
+  },
+  "syncLocalSummary": {
+    "message": "Thiết bị này: $1 không gian, $2 thẻ"
+  },
+  "syncRemoteSummary": {
+    "message": "Bản đã đồng bộ: $1 không gian, $2 thẻ"
+  },
+  "syncUseRemote": {
+    "message": "Dùng bản đã đồng bộ"
+  },
+  "syncUseRemoteDesc": {
+    "message": "Thay thế không gian làm việc và thẻ trên thiết bị này"
+  },
+  "syncUseLocal": {
+    "message": "Dùng thiết bị này làm nguồn"
+  },
+  "syncUseLocalDesc": {
+    "message": "Tải lên thiết bị này và ghi đè bản sao đã đồng bộ"
+  },
+  "syncMerge": {
+    "message": "Hợp nhất cả hai"
+  },
+  "syncMergeDesc": {
+    "message": "Giữ các thẻ đang mở ở đây và thêm không gian cùng thẻ từ bản sao. Cùng tên gộp thành một không gian."
+  },
+  "syncApplying": {
+    "message": "Đang áp dụng dữ liệu đã đồng bộ..."
+  },
+  "syncApplyWarning": {
+    "message": "Vui lòng không thực hiện thao tác nào trong trình duyệt khi các thẻ đang được phục hồi."
+  },
+  "logSyncApplied": {
+    "message": "Đã áp dụng đồng bộ"
+  },
+  "logDetailsSyncApplied": {
+    "message": "$1 không gian, $2 thẻ từ đồng bộ"
+  },
+  "syncJoinHint": {
+    "message": "Trên thiết bị mới, bật Sync trong tiện ích."
+  },
+  "syncJoinTitle": {
+    "message": "Tham gia Firefox Sync"
+  },
+  "syncJoinDesc": {
+    "message": "Đã có bản sao đồng bộ. Chọn một lần trên thiết bị này. Sau đó Sync chạy tự động không còn hộp thoại."
+  },
+  "syncPrefTheme": {
+    "message": "Đồng bộ giao diện"
+  },
+  "syncPrefLanguage": {
+    "message": "Đồng bộ ngôn ngữ giao diện"
+  },
+  "syncPrefSidebar": {
+    "message": "Đồng bộ thanh bên"
+  },
+  "syncPrefLogs": {
+    "message": "Đồng bộ lịch sử thao tác"
+  },
+  "syncInfoStatus": {
+    "message": "Trạng thái"
+  },
+  "syncWaitingFirefox": {
+    "message": "Đã lưu cho Sync. Firefox chuyển sang thiết bị khác (thường vài phút, hoặc «Đồng bộ ngay» trong Firefox)."
+  },
+  "syncNotJoinedHint": {
+    "message": "Thiết bị này chưa trong vòng Sync. Nhấn «Đồng bộ ngay» để tham gia hoặc tạo bản sao đầu tiên."
+  },
+  "syncDevicesTitle": {
+    "message": "Thiết bị đang đồng bộ"
+  },
+  "syncDevicesEmpty": {
+    "message": "Chưa có thiết bị nào được đăng ký."
+  },
+  "syncThisDevice": {
+    "message": "thiết bị này"
+  },
+  "syncDeviceSynced": {
+    "message": "Đã đồng bộ"
+  },
+  "syncDevicePendingLeave": {
+    "message": "Đang ngắt kết nối: chờ thiết bị trực tuyến"
+  },
+  "syncDevicePendingJoin": {
+    "message": "Đang tham gia"
+  },
+  "syncDeviceLeft": {
+    "message": "Không đồng bộ"
+  },
+  "syncLeaveDevice": {
+    "message": "Ngắt kết nối"
+  },
+  "syncLeaveConfirm": {
+    "message": "Yêu cầu rời thiết bị này? Sync sẽ tắt khi thiết bị online lại."
+  },
+  "syncForceRemove": {
+    "message": "Xóa ngay"
+  },
+  "syncForceRemoveConfirm": {
+    "message": "Xóa “$1” khỏi danh sách mà không chờ? Dùng khi thiết bị bị mất, đã cài lại hoặc không còn dùng nữa. Không có gì bị xóa trên thiết bị. Nếu nó trực tuyến trở lại, đồng bộ ở đó sẽ tự tắt. Để kết nối lại, hãy bật “Đồng bộ không gian làm việc và thẻ” trong cài đặt Workspaces trên thiết bị đó."
+  },
+  "syncForgetDevice": {
+    "message": "Xóa khỏi danh sách"
+  },
+  "syncForgetConfirm": {
+    "message": "Xóa “$1” khỏi danh sách này? Đồng bộ trên thiết bị đó đã tắt và không có gì bị xóa. Nếu bật lại đồng bộ ở đó, thiết bị sẽ xuất hiện lại ở đây."
+  },
+  "syncBannerJoin": {
+    "message": "Thiết bị này cần tham gia Sync. Mở Tùy chọn và chọn Thay thế hoặc Gộp."
+  },
+  "syncOpenOptions": {
+    "message": "Mở Tùy chọn"
+  },
+  "syncPrefUi": {
+    "message": "Đồng bộ cài đặt giao diện"
+  },
+  "syncLiveReceived": {
+    "message": "Đang nhận thay đổi…"
+  },
+  "syncToastQueued": {
+    "message": "Đã gửi — đang chờ Firefox"
+  },
+  "syncToastPulled": {
+    "message": "Đã nhận thay đổi"
+  },
+  "syncLeaveConfirmSelf": {
+    "message": "Tắt đồng bộ trên thiết bị này? Không gian làm việc và thẻ vẫn ở đây, các thiết bị khác vẫn tiếp tục đồng bộ. Để đồng bộ lại, hãy bật “Đồng bộ không gian làm việc và thẻ” trên trang này."
+  },
+  "syncLeaveConfirmOther": {
+    "message": "Ngắt “$1” khỏi đồng bộ? Không có gì bị xóa. Đồng bộ trên thiết bị đó sẽ tắt vào lần tới Firefox chạy ở đó khi có internet; không gian làm việc và thẻ của nó vẫn ở lại. Để kết nối lại, hãy bật “Đồng bộ không gian làm việc và thẻ” trong cài đặt Workspaces trên thiết bị đó."
+  },
+  "syncDevicesHint": {
+    "message": "Ngắt kết nối một thiết bị chỉ tắt đồng bộ trên thiết bị đó: không có gì bị xóa và các thiết bị khác vẫn tiếp tục đồng bộ. Để kết nối lại một thiết bị, hãy bật “Đồng bộ không gian làm việc và thẻ” trong cài đặt Workspaces trên thiết bị đó."
+  },
+  "syncApplyingTitle": {
+    "message": "Đồng bộ: đang mở thẻ…"
+  },
+  "syncApplyPromptTitle": {
+    "message": "Đồng bộ lần đầu"
+  },
+  "syncApplyPromptDesc": {
+    "message": "Tài khoản Firefox này đã có không gian và thẻ. Đồng bộ sang thiết bị này ngay? Nhiều thẻ có thể mất vài phút. Sau khi xác nhận một lần, các lần đồng bộ sau chạy tự động không hỏi lại."
+  },
+  "syncApplyCounts": {
+    "message": "Thẻ sẽ mở: $1 · Sẽ đóng: $2"
+  },
+  "syncApplyYes": {
+    "message": "Đồng bộ ngay"
+  },
+  "syncApplyLater": {
+    "message": "Để sau"
+  },
+  "syncApplyDisable": {
+    "message": "Tắt đồng bộ"
+  },
+  "syncApplySnoozed": {
+    "message": "Đã trì hoãn. Sẽ hỏi lại sau 10 phút về đồng bộ lần đầu."
+  },
+  "syncBannerApply": {
+    "message": "Đồng bộ lần đầu đang chờ: mở Tùy chọn để chấp nhận, trì hoãn hoặc tắt Sync."
+  },
+  "syncRunawayError": {
+    "message": "Đã dừng đồng bộ: cùng những thẻ đó bị mở lặp lại. Hãy kiểm tra dữ liệu rồi bật lại đồng bộ trong phần cài đặt."
+  },
+  "syncBreathColorLabel": {
+    "message": "Màu hơi thở Sync"
+  },
+  "syncBreathColorHint": {
+    "message": "Chỉ phát sáng khi đồng bộ mở hoặc đóng thẻ."
+  },
+  "syncBreathOrange": {
+    "message": "Cam"
+  },
+  "syncBreathAmber": {
+    "message": "Hổ phách"
+  },
+  "syncBreathMint": {
+    "message": "Bạc hà"
+  },
+  "syncBreathSky": {
+    "message": "Trời"
+  },
+  "syncBreathRose": {
+    "message": "Hồng"
+  },
+  "syncToastTitle": {
+    "message": "Đã đồng bộ"
+  },
+  "syncToastQuietTitle": {
+    "message": "Sync"
+  },
+  "syncToastQuiet": {
+    "message": "Đã cập nhật rồi"
+  },
+  "syncToastChanged": {
+    "message": "Không gian đã cập nhật"
+  },
+  "syncToastCounts": {
+    "message": "Mở +$1 · Đóng −$2"
+  },
+  "syncToastWorking": {
+    "message": "Đang đồng bộ…"
+  },
+  "syncToastWorkingHint": {
+    "message": "Đang cập nhật thẻ — vui lòng chờ"
+  },
+  "syncToastDismissHint": {
+    "message": "Nhấn để đóng"
+  },
+  "syncBreathEnabled": {
+    "message": "Ánh sáng đồng bộ"
+  },
+  "syncRawSize": {
+    "message": "Trước khi nén"
+  },
+  "syncPackedSize": {
+    "message": "Dữ liệu đã lưu"
+  },
+  "syncCompression": {
+    "message": "Mức giảm kích thước"
+  },
+  "syncStorageRecords": {
+    "message": "$1 thẻ · $2 không gian · $3 bản ghi xóa"
+  },
+  "syncStorageWaiting": {
+    "message": "Không thể đếm thẻ và bản ghi xóa khi Firefox đang truyền dữ liệu"
+  },
+  "syncLastPrepared": {
+    "message": "Lần chuẩn bị bản sao gần nhất"
+  },
+  "syncProgressOpening": {
+    "message": "Đang mở thẻ"
+  },
+  "syncProgressClosing": {
+    "message": "Đang đóng thẻ"
+  },
+  "syncProgressFinishing": {
+    "message": "Đang hoàn tất thay đổi thẻ"
+  },
+  "syncProgressComplete": {
+    "message": "Đã hoàn tất thay đổi thẻ"
+  },
+  "syncProgressFailed": {
+    "message": "Không thể áp dụng một số thay đổi thẻ"
+  },
+  "syncProgressCounts": {
+    "message": "$1 trên $2 đã xong · còn $3"
+  },
+  "syncDeviceAdded": {
+    "message": "Đã thêm vào đồng bộ hóa"
+  },
+  "syncDeviceLastUpdate": {
+    "message": "Lần cập nhật gần nhất nhận từ thiết bị này"
+  },
+  "moveTabGroup": {
+    "message": "Chuyển nhóm thẻ sang không gian làm việc"
+  },
+  "reviewBannerTitle": {
+    "message": "Bạn thích Workspaces?"
+  },
+  "reviewBannerDesc": {
+    "message": "Hãy để lại đánh giá trên Firefox Add-ons. Điều đó giúp tiện ích phát triển rất nhiều."
+  },
+  "reviewBannerButton": {
+    "message": "Viết đánh giá"
+  },
+  "moveTabsShortcutLabel": {
+    "message": "Chuyển tab sang không gian:"
+  },
+  "moveTabsShortcutHint": {
+    "message": "Chuyển các tab đã chọn hoặc tab hiện tại sang không gian đó."
+  },
+  "moveTabsFollowTarget": {
+    "message": "Chuyển sang không gian đích sau khi di chuyển"
+  },
+  "cmdMoveToWorkspace1": {
+    "message": "Chuyển tab sang Không gian 1"
+  },
+  "cmdMoveToWorkspace2": {
+    "message": "Chuyển tab sang Không gian 2"
+  },
+  "cmdMoveToWorkspace3": {
+    "message": "Chuyển tab sang Không gian 3"
+  },
+  "cmdMoveToWorkspace4": {
+    "message": "Chuyển tab sang Không gian 4"
+  },
+  "cmdMoveToWorkspace5": {
+    "message": "Chuyển tab sang Không gian 5"
+  },
+  "cmdMoveToWorkspace6": {
+    "message": "Chuyển tab sang Không gian 6"
+  },
+  "cmdMoveToWorkspace7": {
+    "message": "Chuyển tab sang Không gian 7"
+  },
+  "cmdMoveToWorkspace8": {
+    "message": "Chuyển tab sang Không gian 8"
+  },
+  "cmdMoveToWorkspace9": {
+    "message": "Chuyển tab sang Không gian 9"
+  }
 }

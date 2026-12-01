@@ -1,903 +1,958 @@
 {
-    "iconPickerIcons": { "message": "Иконки" },
-    "iconPickerLogos": { "message": "Логотипы" },
-    "workspaceTabVisibility": { "message": "Видимость вкладок" },
-    "sharedTabGroups": { "message": "Показывать группы вкладок во всех пространствах" },
-    "sharedPinnedTabs": { "message": "Показывать закреплённые вкладки во всех пространствах" },
-    "iconPickerAll": {
-        "message": "Все"
-    },
-    "iconPickerMore": {
-        "message": "Показать ещё"
-    },
-    "iconPickerLicenses": {
-        "message": "Лицензии значков"
-    },
-    "actionRedone": {
-        "message": "Возвращено"
-    },
-    "actionUndone": {
-        "message": "Отменено"
-    },
-    "addWorkspace": {
-        "message": "Добавить пространство"
-    },
-    "allTabs": {
-        "message": "Все вкладки"
-    },
-    "cancel": {
-        "message": "Отмена"
-    },
-    "clearLogs": {
-        "message": "Очистить"
-    },
-    "clearLogsConfirm": {
-        "message": "Очистить историю?"
-    },
-    "clearStorageBtn": {
-        "message": "Сброс данных"
-    },
-    "clearStorageConfirm": {
-        "message": "Вы уверены? Это сбросит настройки. Все вкладки будут перемещены в одно окно, ни одна не будет закрыта"
-    },
-    "clearStorageSuccess": {
-        "message": "Сброшено"
-    },
-    "closeTabsOnly": {
-        "message": "Закрыть вкладки"
-    },
-    "confirmMoveDelete": {
-        "message": "Переместить и удалить"
-    },
-    "copied": {
-        "message": "Скопировано"
-    },
-    "copyUrls": {
-        "message": "Копировать ссылки"
-    },
-    "create": {
-        "message": "Создать"
-    },
-    "createDefaultsBtn": {
-        "message": "Создать стандартные"
-    },
-    "customIcons": {
-        "message": "Свои иконки"
-    },
-    "dangerZone": {
-        "message": "Опасная зона"
-    },
-    "dangerZoneWarning": {
-        "message": "Внимание: Необратимо"
-    },
-    "dataManagementDesc": {
-        "message": "Резервное копирование и восстановление пространаств и вкладок"
-    },
-    "dataManagementTitle": {
-        "message": "Управление данными"
-    },
-    "defaultWsCooking": {
-        "message": "Готовка"
-    },
-    "defaultWsMain": {
-        "message": "Основное"
-    },
-    "defaultWsMusic": {
-        "message": "Музыка"
-    },
-    "defaultWsStudy": {
-        "message": "Учеба"
-    },
-    "defaultWsWork": {
-        "message": "Работа"
-    },
-    "deleteConfirm": {
-        "message": "Удалить пространство \"$NAME$\" И ЗАКРЫТЬ все его вкладки?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteMoveConfirm": {
-        "message": "Переместить вкладки в другое и удалить \"$NAME$\"?",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "deleteWs": {
-        "message": "Удалить пространство"
-    },
-    "emptyStateText": {
-        "message": "Нет пространств"
-    },
-    "exportBtn": {
-        "message": "Экспорт"
-    },
-    "exportSuccess": {
-        "message": "Успешно"
-    },
-    "extName": {
-        "message": "Workspaces"
-    },
-    "extensionDescription": {
-        "message": "Организация вкладок по пространствам"
-    },
-    "extensionName": {
-        "message": "Workspaces"
-    },
-    "hideActions": {
-        "message": "Скрыть действия"
-    },
-    "icon": {
-        "message": "Иконка"
-    },
-    "importBtn": {
-        "message": "Импорт"
-    },
-    "importConfirm": {
-        "message": "Заменить текущие пространства?"
-    },
-    "importMerge": {
-        "message": "Добавить к текущим"
-    },
-    "importNoTabs": {
-        "message": "Только пространства"
-    },
-    "importOptionsDesc": {
-        "message": "Метод импорта:"
-    },
-    "importOptionsTitle": {
-        "message": "Импорт"
-    },
-    "importReplace": {
-        "message": "Заменить текущие вкладки"
-    },
-    "importSuccess": {
-        "message": "Успешно"
-    },
-    "importWarning": {
-        "message": "Пожалуйста, не выполняйте никаких действий в браузере во время восстановления вкладок во избежание неполадок."
-    },
-    "justDelete": {
-        "message": "Удалить и закрыть"
-    },
-    "logCreated": {
-        "message": "Создано"
-    },
-    "logDeleted": {
-        "message": "Удалено"
-    },
-    "logDetailsCreated": {
-        "message": "\"$1\""
-    },
-    "logDetailsDeleted": {
-        "message": "\"$1\""
-    },
-    "logDetailsMoved": {
-        "message": "$1 из \"$2\" в \"$3\""
-    },
-    "logDetailsRenamed": {
-        "message": "\"$1\" в \"$2\""
-    },
-    "logDetailsReset": {
-        "message": "Сброс"
-    },
-    "logMoved": {
-        "message": "Перемещено"
-    },
-    "logRenamed": {
-        "message": "Переименовано"
-    },
-    "logsTitle": {
-        "message": "История"
-    },
-    "manageWsDesc": {
-        "message": "Выберите действие для \"$NAME$\":",
-        "placeholders": {
-            "name": {
-                "content": "$1"
-            }
-        }
-    },
-    "manageWsTitle": {
-        "message": "Управление пространством"
-    },
-    "moveAll": {
-        "message": "Переместить всё"
-    },
-    "moveAllTitle": {
-        "message": "Переместить всё в:"
-    },
-    "moveAndDelete": {
-        "message": "Переместить и удалить"
-    },
-    "moveTab": {
-        "message": "Переместить вкладку в"
-    },
-    "moveTabs": {
-        "message": "Переместить $COUNT$ вкладки в",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            }
-        }
-    },
-    "movedTabs": {
-        "message": "Перемещено $COUNT$ вкладок в $TARGET$",
-        "placeholders": {
-            "count": {
-                "content": "$1"
-            },
-            "target": {
-                "content": "$2"
-            }
-        }
-    },
-    "name": {
-        "message": "Название"
-    },
-    "no": {
-        "message": "Нет"
-    },
-    "noLogs": {
-        "message": "Нет записей"
-    },
-    "noOtherWorkspaces": {
-        "message": "Нет других пространств"
-    },
-    "onboardingSkip": {
-        "message": "Пропустить"
-    },
-    "onboardingText": {
-        "message": "Давайте экспортируем все ваши вкладки и рабочие пространства для безопасности"
-    },
-    "onboardingTitle": {
-        "message": "Безопасность"
-    },
-    "redoAction": {
-        "message": "Вернуть?"
-    },
-    "renameWs": {
-        "message": "Переименовать"
-    },
-    "resetConfirmBtn": {
-        "message": "Сбросить пространство"
-    },
-    "resetConfirmText": {
-        "message": "Сбросить все пространства, ваши текущие вкладки останутся."
-    },
-    "resetConfirmTitle": {
-        "message": "Сбросить все пространства?"
-    },
-    "resetDefault": {
-        "message": "Сброс"
-    },
-    "resetWorkspaces": {
-        "message": "Сбросить пространства"
-    },
-    "searchEmoji": {
-        "message": "Поиск эмодзи..."
-    },
-    "noEmojiFound": {
-        "message": "Ничего не найдено"
-    },
-    "selectEmoji": {
-        "message": "Выбрать иконку"
-    },
-    "settingsTitle": {
-        "message": "Настройки"
-    },
-    "shortcutHint": {
-        "message": "Нажмите клавиши"
-    },
-    "shortcutUpdateError": {
-        "message": "Ошибка обновления"
-    },
-    "shortcutUpdateSuccess": {
-        "message": "Шорткат обновлен"
-    },
-    "shortcutsTitle": {
-        "message": "Горячие клавиши"
-    },
-    "showActions": {
-        "message": "Показать действия"
-    },
-    "showTabCounts": {
-        "message": "Показать количество вкладок"
-    },
-    "showAllTabs": {
-        "message": "Показать все"
-    },
-    "showLogs": {
-        "message": "История"
-    },
-    "sidebarToggle": {
-        "message": "Открыть сайдбар:"
-    },
-    "supportBoosty": {
-        "message": "Поддержать на Boosty"
-    },
-    "supportKofi": {
-        "message": "Поддержать на Ko-fi"
-    },
-    "supportPatreon": {
-        "message": "Поддержать на Patreon"
-    },
-    "switchToDarkTheme": {
-        "message": "Темная тема"
-    },
-    "switchToLightTheme": {
-        "message": "Светлая тема"
-    },
-    "tabsClosed": {
-        "message": "Вкладки закрыты"
-    },
-    "toggleTheme": {
-        "message": "Тема"
-    },
-    "tourFinish": {
-        "message": "Начать"
-    },
-    "tourNext": {
-        "message": "Далее"
-    },
-    "tourPrev": {
-        "message": "Назад"
-    },
-    "tourSkip": {
-        "message": "Пропустить"
-    },
-    "tourStep1Text": {
-        "message": "Разделяйте вкладки по задачам. Держите браузер в порядке"
-    },
-    "tourStep1Title": {
-        "message": "Рабочие пространства"
-    },
-    "tourStep2Text": {
-        "message": "Переключайтесь между пространствами в один клик. Вкладки сохраняются автоматически"
-    },
-    "tourStep2Title": {
-        "message": "Переключение"
-    },
-    "tourStep3Text": {
-        "message": "Нажмите правой кнопкой на вкладку для перемещения. Используйте '+', чтобы создать пространство"
-    },
-    "tourStep3Title": {
-        "message": "Управление"
-    },
-    "undoAction": {
-        "message": "Отменить?"
-    },
-    "undoFailed": {
-        "message": "Ошибка"
-    },
-    "workspaceDefaultName": {
-        "message": "Пространство"
-    },
-    "workspaceSwitching": {
-        "message": "Пространства:"
-    },
-    "shortcutOpenWorkspace": {
-        "message": "Открыть пространство $1:"
-    },
-    "cmdOpenSidebar": {
-        "message": "Открыть сайдбар"
-    },
-    "cmdOpenWorkspace1": {
-        "message": "Открыть пространство 1"
-    },
-    "cmdOpenWorkspace2": {
-        "message": "Открыть пространство 2"
-    },
-    "cmdOpenWorkspace3": {
-        "message": "Открыть пространство 3"
-    },
-    "cmdOpenWorkspace4": {
-        "message": "Открыть пространство 4"
-    },
-    "cmdOpenWorkspace5": {
-        "message": "Открыть пространство 5"
-    },
-    "cmdOpenWorkspace6": {
-        "message": "Открыть пространство 6"
-    },
-    "cmdOpenWorkspace7": {
-        "message": "Открыть пространство 7"
-    },
-    "cmdOpenWorkspace8": {
-        "message": "Открыть пространство 8"
-    },
-    "cmdOpenWorkspace9": {
-        "message": "Открыть пространство 9"
-    },
-    "yes": {
-        "message": "Да"
-    },
-    "autoBackupTitle": {
-        "message": "Авто-Бэкапы"
-    },
-    "autoBackupDesc": {
-        "message": "Настройте автоматические резервные копии."
-    },
-    "backupOnStartupLabel": {
-        "message": "Бэкап при запуске"
-    },
-    "autoBackupFrequencyLabel": {
-        "message": "Частота:"
-    },
-    "autoBackupDisabled": {
-        "message": "Выключено"
-    },
-    "autoBackup5m": {
-        "message": "5 минут"
-    },
-    "autoBackup15m": {
-        "message": "15 минут"
-    },
-    "autoBackup30m": {
-        "message": "30 минут"
-    },
-    "autoBackup1h": {
-        "message": "1 час"
-    },
-    "autoBackup3h": {
-        "message": "3 часа"
-    },
-    "autoBackup6h": {
-        "message": "6 часов"
-    },
-    "autoBackup8h": {
-        "message": "8 часов"
-    },
-    "autoBackup12h": {
-        "message": "12 часов"
-    },
-    "autoBackup1d": {
-        "message": "1 день"
-    },
-    "autoBackup3d": {
-        "message": "3 дня"
-    },
-    "autoBackup1w": {
-        "message": "1 неделя"
-    },
-    "importSourceTitle": {
-        "message": "Выберите источник"
-    },
-    "importSourceDesc": {
-        "message": "Откуда вы хотите импортировать данные?"
-    },
-    "importFromFile": {
-        "message": "Импорт из файла (.json)"
-    },
-    "importFromAutoBackups": {
-        "message": "Импорт из Авто-Бэкапов"
-    },
-    "selectBackupTitle": {
-        "message": "Выберите Авто-Бэкап"
-    },
-    "restoreBtn": {
-        "message": "Восстановить"
-    },
-    "noBackupsFound": {
-        "message": "Бэкапы не найдены"
-    },
-    "downloadBackup": {
-        "message": "Скачать"
-    },
-    "deleteBackup": {
-        "message": "Удалить"
-    },
-    "clearAllBackups": {
-        "message": "Очистить все"
-    },
-    "maxBackupsLabel": {
-        "message": "Макс. авто-бэкапов:"
-    },
-    "backupSizeKB": {
-        "message": "КБ"
-    },
-    "createBackupNow": {
-        "message": "Создать бэкап сейчас",
-        "description": "createBackupNow"
-    },
-    "clearBackupsConfirm": {
-        "message": "Вы уверены, что хотите удалить все авто-бэкапы?",
-        "description": "clearBackupsConfirm"
-    },
-    "wsCount": {
-        "message": "Пространств",
-        "description": "wsCount"
-    },
-    "tabsCount": {
-        "message": "Вкладок",
-        "description": "tabsCount"
-    },
-    "currentBackups": {
-        "message": "Текущих бэкапов",
-        "description": "currentBackups"
-    },
-    "totalSize": {
-        "message": "Общий размер",
-        "description": "totalSize"
-    },
-    "nextBackup": {
-        "message": "След. бэкап:",
-        "description": "nextBackup"
-    },
-    "oldestBackup": {
-        "message": "Самый старый:",
-        "description": "oldestBackup"
-    },
-    "na": {
-        "message": "Нет",
-        "description": "na"
-    },
-    "disabled": {
-        "message": "Выключено",
-        "description": "disabled"
-    },
-    "maxStorageLabel": {
-        "message": "Лимит памяти (МБ):",
-        "description": "maxStorageLabel"
-    },
-    "creatingBackup": {
-        "message": "Создание бэкапа...",
-        "description": "creatingBackup"
-    },
-    "restoringTabs": {
-        "message": "Восстановление вкладок...",
-        "description": "restoringTabs"
-    },
-    "ok": {
-        "message": "ОК"
-    },
-    "pleaseWaitRestoring": {
-        "message": "Пожалуйста, подождите, это может занять некоторое время..."
-    },
-    "importWarningTitle": {
-        "message": "Внимание"
-    },
-    "statusSaved": {
-        "message": "Язык обновлен. Перезагрузка..."
-    },
-    "resetCloseTabsBtn": {
-        "message": "Сбросить и закрыть вкладки",
-        "description": "Button to reset workspaces and close all tabs"
-    },
-    "areYouSureReset": {
-        "message": "Вы уверены, что хотите сбросить все рабочие области? Ваши вкладки будут сохранены.",
-        "description": "Confirmation message before resetting workspaces"
-    },
-    "areYouSureResetClose": {
-        "message": "Вы уверены, что хотите сбросить все рабочие области И закрыть все вкладки?",
-        "description": "Confirmation message before resetting and closing tabs"
-    },
-    "safeModeAllTabs": {
-        "message": "Аварийный режим: Все вкладки"
-    },
-    "crashRecovery": {
-        "message": "Вкладки восстановлены после закрытия окна"
-    },
-    "syncTitle": {
-        "message": "Синхронизация Firefox"
-    },
-    "syncDesc": {
-        "message": "Пространства и вкладки синхронизируются между вашими устройствами автоматически. Ничего делать не нужно."
-    },
-    "syncToggleLabel": {
-        "message": "Синхронизировать пространства и вкладки"
-    },
-    "syncHelperText": {
-        "message": "На каждом устройстве войдите в один аккаунт Mozilla и проверьте, что включена синхронизация дополнений. Чтобы синхронизировать прямо сейчас, откройте меню аккаунта Firefox справа сверху → Синхронизация → Синхронизировать сейчас."
-    },
-    "syncDesktopOnlyNote": {
-        "message": "Синхронизация дополнений работает в Firefox для компьютера."
-    },
-    "syncStatusOn": {
-        "message": "Синхронизация включена"
-    },
-    "syncStatusOff": {
-        "message": "Синхронизация отключена"
-    },
-    "syncStatusSyncing": {
-        "message": "Синхронизация..."
-    },
-    "syncNever": {
-        "message": "Никогда"
-    },
-    "syncQuotaLabel": {
-        "message": "Объём:"
-    },
-    "syncQuotaValue": {
-        "message": "$1 КБ из $2 КБ"
-    },
-    "syncEnabledToast": {
-        "message": "Синхронизация включена"
-    },
-    "syncDisabledToast": {
-        "message": "Синхронизация отключена"
-    },
-    "syncDisableConfirm": {
-        "message": "Отключить синхронизацию? Ваши пространства останутся на этом устройстве."
-    },
-    "syncSuccess": {
-        "message": "Синхронизация завершена"
-    },
-    "syncFailed": {
-        "message": "Не удалось синхронизировать"
-    },
-    "syncErrorQuota": {
-        "message": "Сжатые данные превышают лимит Firefox Sync в 100 КБ. Уменьшите число синхронизируемых вкладок или используйте экспорт в JSON."
-    },
-    "syncErrorNotSignedIn": {
-        "message": "Войдите в аккаунт Firefox и включите «Дополнения» в настройках синхронизации Firefox."
-    },
-    "syncErrorGeneric": {
-        "message": "Синхронизация не удалась. Попробуйте позже."
-    },
-    "syncConflictTitle": {
-        "message": "Конфликт синхронизации"
-    },
-    "syncConflictDesc": {
-        "message": "Данные на этом устройстве отличаются от синхронизированной копии. Выберите, что оставить:"
-    },
-    "syncLocalSummary": {
-        "message": "Это устройство: пространств — $1, вкладок — $2"
-    },
-    "syncRemoteSummary": {
-        "message": "Копия в синхронизации: пространств — $1, вкладок — $2"
-    },
-    "syncUseRemote": {
-        "message": "Взять копию из синхронизации"
-    },
-    "syncUseRemoteDesc": {
-        "message": "Заменить пространства и вкладки на этом устройстве"
-    },
-    "syncUseLocal": {
-        "message": "Взять это устройство как источник"
-    },
-    "syncUseLocalDesc": {
-        "message": "Загрузить это устройство и перезаписать копию в синхронизации"
-    },
-    "syncMerge": {
-        "message": "Объединить"
-    },
-    "syncMergeDesc": {
-        "message": "Оставить открытые вкладки здесь и добавить пространства и вкладки из копии. Одинаковые имена объединяются в одно пространство."
-    },
-    "syncApplying": {
-        "message": "Применение синхронизированных данных..."
-    },
-    "syncApplyWarning": {
-        "message": "Пожалуйста, не выполняйте действий в браузере во время восстановления вкладок."
-    },
-    "logSyncApplied": {
-        "message": "Синхронизация применена"
-    },
-    "logDetailsSyncApplied": {
-        "message": "$1 пространств, $2 вкладок из синхронизации"
-    },
-    "syncJoinHint": {
-        "message": "На новом устройстве включите синхронизацию в расширении."
-    },
-    "syncJoinTitle": {
-        "message": "Подключение к синхронизации"
-    },
-    "syncJoinDesc": {
-        "message": "В аккаунте уже есть копия. Выберите один раз на этом устройстве. Дальше синхронизация идёт автоматически без окон."
-    },
-    "syncPrefTheme": {
-        "message": "Синхронизировать тему"
-    },
-    "syncPrefLanguage": {
-        "message": "Синхронизировать язык интерфейса"
-    },
-    "syncPrefSidebar": {
-        "message": "Синхронизировать сайдбар"
-    },
-    "syncPrefLogs": {
-        "message": "Синхронизировать историю действий"
-    },
-    "syncInfoStatus": {
-        "message": "Состояние"
-    },
-    "syncWaitingFirefox": {
-        "message": "Сохранено для Sync. Firefox передаст на другие устройства (часто несколько минут, или «Синхронизировать» в меню Firefox)."
-    },
-    "syncNotJoinedHint": {
-        "message": "Это устройство ещё не в круге синхронизации. Нажмите «Синхронизировать», чтобы войти или создать первую копию."
-    },
-    "syncDevicesTitle": {
-        "message": "Устройства в синхронизации"
-    },
-    "syncDevicesEmpty": {
-        "message": "Устройства пока не зарегистрированы."
-    },
-    "syncThisDevice": {
-        "message": "это устройство"
-    },
-    "syncDeviceSynced": {
-        "message": "Синхронизировано"
-    },
-    "syncDevicePendingLeave": {
-        "message": "Отключается: ждём, когда устройство выйдет в сеть"
-    },
-    "syncDevicePendingJoin": {
-        "message": "Подключение"
-    },
-    "syncDeviceLeft": {
-        "message": "Не синхронизируется"
-    },
-    "syncLeaveDevice": {
-        "message": "Отключить"
-    },
-    "syncLeaveConfirm": {
-        "message": "Запросить выход этого устройства? Синхронизация выключится, когда устройство снова выйдет в сеть."
-    },
-    "syncForceRemove": {
-        "message": "Убрать сейчас"
-    },
-    "syncForceRemoveConfirm": {
-        "message": "Убрать «$1» из списка, не дожидаясь его? Используйте, если устройство потеряно, переустановлено или больше не используется. Ничего не удаляется. Если оно когда-нибудь снова выйдет в сеть, синхронизация там выключится автоматически. Чтобы подключить его снова, включите «Синхронизировать пространства и вкладки» в настройках Workspaces на том устройстве."
-    },
-    "syncForgetDevice": {
-        "message": "Убрать из списка"
-    },
-    "syncForgetConfirm": {
-        "message": "Убрать «$1» из списка? Синхронизация на том устройстве уже выключена, ничего не удаляется. Если снова включить её там, устройство опять появится здесь."
-    },
-    "syncBannerJoin": {
-        "message": "Этому устройству нужно подключиться к Sync. Откройте настройки и выберите Заменить или Объединить."
-    },
-    "syncOpenOptions": {
-        "message": "Открыть настройки"
-    },
-    "syncPrefUi": {
-        "message": "Синхронизировать настройки интерфейса"
-    },
-    "syncLiveReceived": {
-        "message": "Получаем изменения…"
-    },
-    "syncToastQueued": {
-        "message": "Отправлено — ждём Firefox"
-    },
-    "syncToastPulled": {
-        "message": "Изменения получены"
-    },
-    "syncLeaveConfirmSelf": {
-        "message": "Отключить синхронизацию на этом устройстве? Пространства и вкладки останутся здесь, а остальные устройства продолжат синхронизироваться. Чтобы снова синхронизировать, включите «Синхронизировать пространства и вкладки» на этой странице."
-    },
-    "syncLeaveConfirmOther": {
-        "message": "Отключить «$1» от синхронизации? Ничего не удаляется. Синхронизация выключится на том устройстве, когда там в следующий раз запустится Firefox с интернетом; его пространства и вкладки останутся на нём. Чтобы подключить его снова, включите «Синхронизировать пространства и вкладки» в настройках Workspaces на том устройстве."
-    },
-    "syncDevicesHint": {
-        "message": "Отключение устройства только выключает синхронизацию на нём: ничего не удаляется, остальные устройства продолжают синхронизироваться. Чтобы подключить устройство снова, включите «Синхронизировать пространства и вкладки» в настройках Workspaces на нём."
-    },
-    "syncApplyingTitle": {
-        "message": "Синхронизация: открываем вкладки…"
-    },
-    "syncApplyPromptTitle": {
-        "message": "Первая синхронизация"
-    },
-    "syncApplyPromptDesc": {
-        "message": "В этом аккаунте Firefox уже есть пространства и вкладки. Синхронизировать их на это устройство сейчас? При большом числе вкладок это может занять несколько минут. После одного подтверждения дальше синхронизация идёт сама, без вопросов."
-    },
-    "syncApplyCounts": {
-        "message": "Откроется вкладок: $1 · Закроется: $2"
-    },
-    "syncApplyYes": {
-        "message": "Синхронизировать"
-    },
-    "syncApplyLater": {
-        "message": "Позже"
-    },
-    "syncApplyDisable": {
-        "message": "Выключить синхронизацию"
-    },
-    "syncApplySnoozed": {
-        "message": "Отложено. Спросим снова через 10 минут про первую синхронизацию."
-    },
-    "syncBannerApply": {
-        "message": "Ждёт первая синхронизация: откройте настройки, чтобы принять данные, отложить или выключить синхронизацию."
-    },
-    "syncRunawayError": {
-        "message": "Синхронизация остановлена: одни и те же вкладки открывались повторно. Проверьте данные и включите синхронизацию снова в настройках."
-    },
-    "syncBreathColorLabel": {
-        "message": "Цвет дыхания синхронизации"
-    },
-    "syncBreathColorHint": {
-        "message": "Свечение только при открытии или закрытии вкладок после синхронизации."
-    },
-    "syncBreathOrange": {
-        "message": "Оранжевый"
-    },
-    "syncBreathAmber": {
-        "message": "Янтарный"
-    },
-    "syncBreathMint": {
-        "message": "Мятный"
-    },
-    "syncBreathSky": {
-        "message": "Небесный"
-    },
-    "syncBreathRose": {
-        "message": "Розовый"
-    },
-    "syncToastTitle": {
-        "message": "Синхронизировано"
-    },
-    "syncToastQuietTitle": {
-        "message": "Синхронизация"
-    },
-    "syncToastQuiet": {
-        "message": "Уже актуально"
-    },
-    "syncToastChanged": {
-        "message": "Пространства обновлены"
-    },
-    "syncToastCounts": {
-        "message": "Открыто +$1 · Закрыто −$2"
-    },
-    "syncToastWorking": {
-        "message": "Синхронизация…"
-    },
-    "syncToastWorkingHint": {
-        "message": "Обновляются вкладки — подождите"
-    },
-    "syncToastDismissHint": {
-        "message": "Нажмите, чтобы скрыть"
-    },
-    "syncBreathEnabled": {
-        "message": "Дыхание синхронизации"
-    },
-    "syncRawSize": {
-        "message": "До сжатия"
-    },
-    "syncPackedSize": {
-        "message": "После сжатия"
-    },
-    "syncCompression": {
-        "message": "Уменьшение размера"
-    },
-    "syncStorageRecords": {
-        "message": "$1 вкладок · $2 пространств · $3 записей об удалении"
-    },
-    "syncStorageWaiting": {
-        "message": "Число вкладок и удалений недоступно, пока Firefox передаёт данные"
-    },
-    "syncLastPrepared": {
-        "message": "Последняя подготовка копии"
-    },
-    "syncProgressOpening": {
-        "message": "Открываю вкладки"
-    },
-    "syncProgressClosing": {
-        "message": "Закрываю вкладки"
-    },
-    "syncProgressFinishing": {
-        "message": "Завершаю изменения вкладок"
-    },
-    "syncProgressComplete": {
-        "message": "Изменения вкладок завершены"
-    },
-    "syncProgressFailed": {
-        "message": "Не удалось применить некоторые изменения вкладок"
-    },
-    "syncProgressCounts": {
-        "message": "Готово $1 из $2 · осталось $3"
-    },
-    "syncDeviceAdded": {
-        "message": "Добавлено в синхронизацию"
-    },
-    "syncDeviceLastUpdate": {
-        "message": "Последнее обновление с этого устройства"
-    },
-    "moveTabGroup": {
-        "message": "Переместить группу вкладок в пространство"
+  "iconPickerIcons": {
+    "message": "Иконки"
+  },
+  "iconPickerLogos": {
+    "message": "Логотипы"
+  },
+  "workspaceTabVisibility": {
+    "message": "Видимость вкладок"
+  },
+  "sharedTabGroups": {
+    "message": "Показывать группы вкладок во всех пространствах"
+  },
+  "sharedPinnedTabs": {
+    "message": "Показывать закреплённые вкладки во всех пространствах"
+  },
+  "iconPickerAll": {
+    "message": "Все"
+  },
+  "iconPickerMore": {
+    "message": "Показать ещё"
+  },
+  "iconPickerLicenses": {
+    "message": "Лицензии значков"
+  },
+  "actionRedone": {
+    "message": "Возвращено"
+  },
+  "actionUndone": {
+    "message": "Отменено"
+  },
+  "addWorkspace": {
+    "message": "Добавить пространство"
+  },
+  "allTabs": {
+    "message": "Все вкладки"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "clearLogs": {
+    "message": "Очистить"
+  },
+  "clearLogsConfirm": {
+    "message": "Очистить историю?"
+  },
+  "clearStorageBtn": {
+    "message": "Сброс данных"
+  },
+  "clearStorageConfirm": {
+    "message": "Вы уверены? Это сбросит настройки. Все вкладки будут перемещены в одно окно, ни одна не будет закрыта"
+  },
+  "clearStorageSuccess": {
+    "message": "Сброшено"
+  },
+  "closeTabsOnly": {
+    "message": "Закрыть вкладки"
+  },
+  "confirmMoveDelete": {
+    "message": "Переместить и удалить"
+  },
+  "copied": {
+    "message": "Скопировано"
+  },
+  "copyUrls": {
+    "message": "Копировать ссылки"
+  },
+  "create": {
+    "message": "Создать"
+  },
+  "createDefaultsBtn": {
+    "message": "Создать стандартные"
+  },
+  "customIcons": {
+    "message": "Свои иконки"
+  },
+  "dangerZone": {
+    "message": "Опасная зона"
+  },
+  "dangerZoneWarning": {
+    "message": "Внимание: Необратимо"
+  },
+  "dataManagementDesc": {
+    "message": "Резервное копирование и восстановление пространаств и вкладок"
+  },
+  "dataManagementTitle": {
+    "message": "Управление данными"
+  },
+  "defaultWsCooking": {
+    "message": "Готовка"
+  },
+  "defaultWsMain": {
+    "message": "Основное"
+  },
+  "defaultWsMusic": {
+    "message": "Музыка"
+  },
+  "defaultWsStudy": {
+    "message": "Учеба"
+  },
+  "defaultWsWork": {
+    "message": "Работа"
+  },
+  "deleteConfirm": {
+    "message": "Удалить пространство \"$NAME$\" И ЗАКРЫТЬ все его вкладки?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
     }
+  },
+  "deleteMoveConfirm": {
+    "message": "Переместить вкладки в другое и удалить \"$NAME$\"?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteWs": {
+    "message": "Удалить пространство"
+  },
+  "emptyStateText": {
+    "message": "Нет пространств"
+  },
+  "exportBtn": {
+    "message": "Экспорт"
+  },
+  "exportSuccess": {
+    "message": "Успешно"
+  },
+  "extName": {
+    "message": "Workspaces"
+  },
+  "extensionDescription": {
+    "message": "Организация вкладок по пространствам"
+  },
+  "extensionName": {
+    "message": "Workspaces"
+  },
+  "hideActions": {
+    "message": "Скрыть действия"
+  },
+  "icon": {
+    "message": "Иконка"
+  },
+  "importBtn": {
+    "message": "Импорт"
+  },
+  "importConfirm": {
+    "message": "Заменить текущие пространства?"
+  },
+  "importMerge": {
+    "message": "Добавить к текущим"
+  },
+  "importNoTabs": {
+    "message": "Только пространства"
+  },
+  "importOptionsDesc": {
+    "message": "Метод импорта:"
+  },
+  "importOptionsTitle": {
+    "message": "Импорт"
+  },
+  "importReplace": {
+    "message": "Заменить текущие вкладки"
+  },
+  "importSuccess": {
+    "message": "Успешно"
+  },
+  "importWarning": {
+    "message": "Пожалуйста, не выполняйте никаких действий в браузере во время восстановления вкладок во избежание неполадок."
+  },
+  "justDelete": {
+    "message": "Удалить и закрыть"
+  },
+  "logCreated": {
+    "message": "Создано"
+  },
+  "logDeleted": {
+    "message": "Удалено"
+  },
+  "logDetailsCreated": {
+    "message": "\"$1\""
+  },
+  "logDetailsDeleted": {
+    "message": "\"$1\""
+  },
+  "logDetailsMoved": {
+    "message": "$1 из \"$2\" в \"$3\""
+  },
+  "logDetailsRenamed": {
+    "message": "\"$1\" в \"$2\""
+  },
+  "logDetailsReset": {
+    "message": "Сброс"
+  },
+  "logMoved": {
+    "message": "Перемещено"
+  },
+  "logRenamed": {
+    "message": "Переименовано"
+  },
+  "logsTitle": {
+    "message": "История"
+  },
+  "manageWsDesc": {
+    "message": "Выберите действие для \"$NAME$\":",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageWsTitle": {
+    "message": "Управление пространством"
+  },
+  "moveAll": {
+    "message": "Переместить всё"
+  },
+  "moveAllTitle": {
+    "message": "Переместить всё в:"
+  },
+  "moveAndDelete": {
+    "message": "Переместить и удалить"
+  },
+  "moveTab": {
+    "message": "Переместить вкладку в"
+  },
+  "moveTabs": {
+    "message": "Переместить $COUNT$ вкладки в",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "movedTabs": {
+    "message": "Перемещено $COUNT$ вкладок в $TARGET$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "name": {
+    "message": "Название"
+  },
+  "no": {
+    "message": "Нет"
+  },
+  "noLogs": {
+    "message": "Нет записей"
+  },
+  "noOtherWorkspaces": {
+    "message": "Нет других пространств"
+  },
+  "onboardingSkip": {
+    "message": "Пропустить"
+  },
+  "onboardingText": {
+    "message": "Давайте экспортируем все ваши вкладки и рабочие пространства для безопасности"
+  },
+  "onboardingTitle": {
+    "message": "Безопасность"
+  },
+  "redoAction": {
+    "message": "Вернуть?"
+  },
+  "renameWs": {
+    "message": "Переименовать"
+  },
+  "resetConfirmBtn": {
+    "message": "Сбросить пространство"
+  },
+  "resetConfirmText": {
+    "message": "Сбросить все пространства, ваши текущие вкладки останутся."
+  },
+  "resetConfirmTitle": {
+    "message": "Сбросить все пространства?"
+  },
+  "resetDefault": {
+    "message": "Сброс"
+  },
+  "resetWorkspaces": {
+    "message": "Сбросить пространства"
+  },
+  "searchEmoji": {
+    "message": "Поиск эмодзи..."
+  },
+  "noEmojiFound": {
+    "message": "Ничего не найдено"
+  },
+  "selectEmoji": {
+    "message": "Выбрать иконку"
+  },
+  "settingsTitle": {
+    "message": "Настройки"
+  },
+  "shortcutHint": {
+    "message": "Нажмите клавиши"
+  },
+  "shortcutUpdateError": {
+    "message": "Ошибка обновления"
+  },
+  "shortcutUpdateSuccess": {
+    "message": "Шорткат обновлен"
+  },
+  "shortcutsTitle": {
+    "message": "Горячие клавиши"
+  },
+  "showActions": {
+    "message": "Показать действия"
+  },
+  "showTabCounts": {
+    "message": "Показать количество вкладок"
+  },
+  "showAllTabs": {
+    "message": "Показать все"
+  },
+  "showLogs": {
+    "message": "История"
+  },
+  "sidebarToggle": {
+    "message": "Открыть сайдбар:"
+  },
+  "supportBoosty": {
+    "message": "Поддержать на Boosty"
+  },
+  "supportKofi": {
+    "message": "Поддержать на Ko-fi"
+  },
+  "supportPatreon": {
+    "message": "Поддержать на Patreon"
+  },
+  "switchToDarkTheme": {
+    "message": "Темная тема"
+  },
+  "switchToLightTheme": {
+    "message": "Светлая тема"
+  },
+  "tabsClosed": {
+    "message": "Вкладки закрыты"
+  },
+  "toggleTheme": {
+    "message": "Тема"
+  },
+  "tourFinish": {
+    "message": "Начать"
+  },
+  "tourNext": {
+    "message": "Далее"
+  },
+  "tourPrev": {
+    "message": "Назад"
+  },
+  "tourSkip": {
+    "message": "Пропустить"
+  },
+  "tourStep1Text": {
+    "message": "Разделяйте вкладки по задачам. Держите браузер в порядке"
+  },
+  "tourStep1Title": {
+    "message": "Рабочие пространства"
+  },
+  "tourStep2Text": {
+    "message": "Переключайтесь между пространствами в один клик. Вкладки сохраняются автоматически"
+  },
+  "tourStep2Title": {
+    "message": "Переключение"
+  },
+  "tourStep3Text": {
+    "message": "Нажмите правой кнопкой на вкладку для перемещения. Используйте '+', чтобы создать пространство"
+  },
+  "tourStep3Title": {
+    "message": "Управление"
+  },
+  "undoAction": {
+    "message": "Отменить?"
+  },
+  "undoFailed": {
+    "message": "Ошибка"
+  },
+  "workspaceDefaultName": {
+    "message": "Пространство"
+  },
+  "workspaceSwitching": {
+    "message": "Пространства:"
+  },
+  "shortcutOpenWorkspace": {
+    "message": "Открыть пространство $1:"
+  },
+  "cmdOpenSidebar": {
+    "message": "Открыть сайдбар"
+  },
+  "cmdOpenWorkspace1": {
+    "message": "Открыть пространство 1"
+  },
+  "cmdOpenWorkspace2": {
+    "message": "Открыть пространство 2"
+  },
+  "cmdOpenWorkspace3": {
+    "message": "Открыть пространство 3"
+  },
+  "cmdOpenWorkspace4": {
+    "message": "Открыть пространство 4"
+  },
+  "cmdOpenWorkspace5": {
+    "message": "Открыть пространство 5"
+  },
+  "cmdOpenWorkspace6": {
+    "message": "Открыть пространство 6"
+  },
+  "cmdOpenWorkspace7": {
+    "message": "Открыть пространство 7"
+  },
+  "cmdOpenWorkspace8": {
+    "message": "Открыть пространство 8"
+  },
+  "cmdOpenWorkspace9": {
+    "message": "Открыть пространство 9"
+  },
+  "yes": {
+    "message": "Да"
+  },
+  "autoBackupTitle": {
+    "message": "Авто-Бэкапы"
+  },
+  "autoBackupDesc": {
+    "message": "Настройте автоматические резервные копии."
+  },
+  "backupOnStartupLabel": {
+    "message": "Бэкап при запуске"
+  },
+  "autoBackupFrequencyLabel": {
+    "message": "Частота:"
+  },
+  "autoBackupDisabled": {
+    "message": "Выключено"
+  },
+  "autoBackup5m": {
+    "message": "5 минут"
+  },
+  "autoBackup15m": {
+    "message": "15 минут"
+  },
+  "autoBackup30m": {
+    "message": "30 минут"
+  },
+  "autoBackup1h": {
+    "message": "1 час"
+  },
+  "autoBackup3h": {
+    "message": "3 часа"
+  },
+  "autoBackup6h": {
+    "message": "6 часов"
+  },
+  "autoBackup8h": {
+    "message": "8 часов"
+  },
+  "autoBackup12h": {
+    "message": "12 часов"
+  },
+  "autoBackup1d": {
+    "message": "1 день"
+  },
+  "autoBackup3d": {
+    "message": "3 дня"
+  },
+  "autoBackup1w": {
+    "message": "1 неделя"
+  },
+  "importSourceTitle": {
+    "message": "Выберите источник"
+  },
+  "importSourceDesc": {
+    "message": "Откуда вы хотите импортировать данные?"
+  },
+  "importFromFile": {
+    "message": "Импорт из файла (.json)"
+  },
+  "importFromAutoBackups": {
+    "message": "Импорт из Авто-Бэкапов"
+  },
+  "selectBackupTitle": {
+    "message": "Выберите Авто-Бэкап"
+  },
+  "restoreBtn": {
+    "message": "Восстановить"
+  },
+  "noBackupsFound": {
+    "message": "Бэкапы не найдены"
+  },
+  "downloadBackup": {
+    "message": "Скачать"
+  },
+  "deleteBackup": {
+    "message": "Удалить"
+  },
+  "clearAllBackups": {
+    "message": "Очистить все"
+  },
+  "maxBackupsLabel": {
+    "message": "Макс. авто-бэкапов:"
+  },
+  "backupSizeKB": {
+    "message": "КБ"
+  },
+  "createBackupNow": {
+    "message": "Создать бэкап сейчас",
+    "description": "createBackupNow"
+  },
+  "clearBackupsConfirm": {
+    "message": "Вы уверены, что хотите удалить все авто-бэкапы?",
+    "description": "clearBackupsConfirm"
+  },
+  "wsCount": {
+    "message": "Пространств",
+    "description": "wsCount"
+  },
+  "tabsCount": {
+    "message": "Вкладок",
+    "description": "tabsCount"
+  },
+  "currentBackups": {
+    "message": "Текущих бэкапов",
+    "description": "currentBackups"
+  },
+  "totalSize": {
+    "message": "Общий размер",
+    "description": "totalSize"
+  },
+  "nextBackup": {
+    "message": "След. бэкап:",
+    "description": "nextBackup"
+  },
+  "oldestBackup": {
+    "message": "Самый старый:",
+    "description": "oldestBackup"
+  },
+  "na": {
+    "message": "Нет",
+    "description": "na"
+  },
+  "disabled": {
+    "message": "Выключено",
+    "description": "disabled"
+  },
+  "maxStorageLabel": {
+    "message": "Лимит памяти (МБ):",
+    "description": "maxStorageLabel"
+  },
+  "creatingBackup": {
+    "message": "Создание бэкапа...",
+    "description": "creatingBackup"
+  },
+  "restoringTabs": {
+    "message": "Восстановление вкладок...",
+    "description": "restoringTabs"
+  },
+  "ok": {
+    "message": "ОК"
+  },
+  "pleaseWaitRestoring": {
+    "message": "Пожалуйста, подождите, это может занять некоторое время..."
+  },
+  "importWarningTitle": {
+    "message": "Внимание"
+  },
+  "statusSaved": {
+    "message": "Язык обновлен. Перезагрузка..."
+  },
+  "resetCloseTabsBtn": {
+    "message": "Сбросить и закрыть вкладки",
+    "description": "Button to reset workspaces and close all tabs"
+  },
+  "areYouSureReset": {
+    "message": "Вы уверены, что хотите сбросить все рабочие области? Ваши вкладки будут сохранены.",
+    "description": "Confirmation message before resetting workspaces"
+  },
+  "areYouSureResetClose": {
+    "message": "Вы уверены, что хотите сбросить все рабочие области И закрыть все вкладки?",
+    "description": "Confirmation message before resetting and closing tabs"
+  },
+  "safeModeAllTabs": {
+    "message": "Аварийный режим: Все вкладки"
+  },
+  "crashRecovery": {
+    "message": "Вкладки восстановлены после закрытия окна"
+  },
+  "syncTitle": {
+    "message": "Синхронизация Firefox"
+  },
+  "syncDesc": {
+    "message": "Пространства и вкладки синхронизируются между вашими устройствами автоматически. Ничего делать не нужно."
+  },
+  "syncToggleLabel": {
+    "message": "Синхронизировать пространства и вкладки"
+  },
+  "syncHelperText": {
+    "message": "На каждом устройстве войдите в один аккаунт Mozilla и проверьте, что включена синхронизация дополнений. Чтобы синхронизировать прямо сейчас, откройте меню аккаунта Firefox справа сверху → Синхронизация → Синхронизировать сейчас."
+  },
+  "syncDesktopOnlyNote": {
+    "message": "Синхронизация дополнений работает в Firefox для компьютера."
+  },
+  "syncStatusOn": {
+    "message": "Синхронизация включена"
+  },
+  "syncStatusOff": {
+    "message": "Синхронизация отключена"
+  },
+  "syncStatusSyncing": {
+    "message": "Синхронизация..."
+  },
+  "syncNever": {
+    "message": "Никогда"
+  },
+  "syncQuotaLabel": {
+    "message": "Объём:"
+  },
+  "syncQuotaValue": {
+    "message": "$1 КБ из $2 КБ"
+  },
+  "syncEnabledToast": {
+    "message": "Синхронизация включена"
+  },
+  "syncDisabledToast": {
+    "message": "Синхронизация отключена"
+  },
+  "syncDisableConfirm": {
+    "message": "Отключить синхронизацию? Ваши пространства останутся на этом устройстве."
+  },
+  "syncSuccess": {
+    "message": "Синхронизация завершена"
+  },
+  "syncFailed": {
+    "message": "Не удалось синхронизировать"
+  },
+  "syncErrorQuota": {
+    "message": "Сжатые данные превышают лимит Firefox Sync в 100 КБ. Уменьшите число синхронизируемых вкладок или используйте экспорт в JSON."
+  },
+  "syncErrorNotSignedIn": {
+    "message": "Войдите в аккаунт Firefox и включите «Дополнения» в настройках синхронизации Firefox."
+  },
+  "syncErrorGeneric": {
+    "message": "Синхронизация не удалась. Попробуйте позже."
+  },
+  "syncConflictTitle": {
+    "message": "Конфликт синхронизации"
+  },
+  "syncConflictDesc": {
+    "message": "Данные на этом устройстве отличаются от синхронизированной копии. Выберите, что оставить:"
+  },
+  "syncLocalSummary": {
+    "message": "Это устройство: пространств — $1, вкладок — $2"
+  },
+  "syncRemoteSummary": {
+    "message": "Копия в синхронизации: пространств — $1, вкладок — $2"
+  },
+  "syncUseRemote": {
+    "message": "Взять копию из синхронизации"
+  },
+  "syncUseRemoteDesc": {
+    "message": "Заменить пространства и вкладки на этом устройстве"
+  },
+  "syncUseLocal": {
+    "message": "Взять это устройство как источник"
+  },
+  "syncUseLocalDesc": {
+    "message": "Загрузить это устройство и перезаписать копию в синхронизации"
+  },
+  "syncMerge": {
+    "message": "Объединить"
+  },
+  "syncMergeDesc": {
+    "message": "Оставить открытые вкладки здесь и добавить пространства и вкладки из копии. Одинаковые имена объединяются в одно пространство."
+  },
+  "syncApplying": {
+    "message": "Применение синхронизированных данных..."
+  },
+  "syncApplyWarning": {
+    "message": "Пожалуйста, не выполняйте действий в браузере во время восстановления вкладок."
+  },
+  "logSyncApplied": {
+    "message": "Синхронизация применена"
+  },
+  "logDetailsSyncApplied": {
+    "message": "$1 пространств, $2 вкладок из синхронизации"
+  },
+  "syncJoinHint": {
+    "message": "На новом устройстве включите синхронизацию в расширении."
+  },
+  "syncJoinTitle": {
+    "message": "Подключение к синхронизации"
+  },
+  "syncJoinDesc": {
+    "message": "В аккаунте уже есть копия. Выберите один раз на этом устройстве. Дальше синхронизация идёт автоматически без окон."
+  },
+  "syncPrefTheme": {
+    "message": "Синхронизировать тему"
+  },
+  "syncPrefLanguage": {
+    "message": "Синхронизировать язык интерфейса"
+  },
+  "syncPrefSidebar": {
+    "message": "Синхронизировать сайдбар"
+  },
+  "syncPrefLogs": {
+    "message": "Синхронизировать историю действий"
+  },
+  "syncInfoStatus": {
+    "message": "Состояние"
+  },
+  "syncWaitingFirefox": {
+    "message": "Сохранено для Sync. Firefox передаст на другие устройства (часто несколько минут, или «Синхронизировать» в меню Firefox)."
+  },
+  "syncNotJoinedHint": {
+    "message": "Это устройство ещё не в круге синхронизации. Нажмите «Синхронизировать», чтобы войти или создать первую копию."
+  },
+  "syncDevicesTitle": {
+    "message": "Устройства в синхронизации"
+  },
+  "syncDevicesEmpty": {
+    "message": "Устройства пока не зарегистрированы."
+  },
+  "syncThisDevice": {
+    "message": "это устройство"
+  },
+  "syncDeviceSynced": {
+    "message": "Синхронизировано"
+  },
+  "syncDevicePendingLeave": {
+    "message": "Отключается: ждём, когда устройство выйдет в сеть"
+  },
+  "syncDevicePendingJoin": {
+    "message": "Подключение"
+  },
+  "syncDeviceLeft": {
+    "message": "Не синхронизируется"
+  },
+  "syncLeaveDevice": {
+    "message": "Отключить"
+  },
+  "syncLeaveConfirm": {
+    "message": "Запросить выход этого устройства? Синхронизация выключится, когда устройство снова выйдет в сеть."
+  },
+  "syncForceRemove": {
+    "message": "Убрать сейчас"
+  },
+  "syncForceRemoveConfirm": {
+    "message": "Убрать «$1» из списка, не дожидаясь его? Используйте, если устройство потеряно, переустановлено или больше не используется. Ничего не удаляется. Если оно когда-нибудь снова выйдет в сеть, синхронизация там выключится автоматически. Чтобы подключить его снова, включите «Синхронизировать пространства и вкладки» в настройках Workspaces на том устройстве."
+  },
+  "syncForgetDevice": {
+    "message": "Убрать из списка"
+  },
+  "syncForgetConfirm": {
+    "message": "Убрать «$1» из списка? Синхронизация на том устройстве уже выключена, ничего не удаляется. Если снова включить её там, устройство опять появится здесь."
+  },
+  "syncBannerJoin": {
+    "message": "Этому устройству нужно подключиться к Sync. Откройте настройки и выберите Заменить или Объединить."
+  },
+  "syncOpenOptions": {
+    "message": "Открыть настройки"
+  },
+  "syncPrefUi": {
+    "message": "Синхронизировать настройки интерфейса"
+  },
+  "syncLiveReceived": {
+    "message": "Получаем изменения…"
+  },
+  "syncToastQueued": {
+    "message": "Отправлено — ждём Firefox"
+  },
+  "syncToastPulled": {
+    "message": "Изменения получены"
+  },
+  "syncLeaveConfirmSelf": {
+    "message": "Отключить синхронизацию на этом устройстве? Пространства и вкладки останутся здесь, а остальные устройства продолжат синхронизироваться. Чтобы снова синхронизировать, включите «Синхронизировать пространства и вкладки» на этой странице."
+  },
+  "syncLeaveConfirmOther": {
+    "message": "Отключить «$1» от синхронизации? Ничего не удаляется. Синхронизация выключится на том устройстве, когда там в следующий раз запустится Firefox с интернетом; его пространства и вкладки останутся на нём. Чтобы подключить его снова, включите «Синхронизировать пространства и вкладки» в настройках Workspaces на том устройстве."
+  },
+  "syncDevicesHint": {
+    "message": "Отключение устройства только выключает синхронизацию на нём: ничего не удаляется, остальные устройства продолжают синхронизироваться. Чтобы подключить устройство снова, включите «Синхронизировать пространства и вкладки» в настройках Workspaces на нём."
+  },
+  "syncApplyingTitle": {
+    "message": "Синхронизация: открываем вкладки…"
+  },
+  "syncApplyPromptTitle": {
+    "message": "Первая синхронизация"
+  },
+  "syncApplyPromptDesc": {
+    "message": "В этом аккаунте Firefox уже есть пространства и вкладки. Синхронизировать их на это устройство сейчас? При большом числе вкладок это может занять несколько минут. После одного подтверждения дальше синхронизация идёт сама, без вопросов."
+  },
+  "syncApplyCounts": {
+    "message": "Откроется вкладок: $1 · Закроется: $2"
+  },
+  "syncApplyYes": {
+    "message": "Синхронизировать"
+  },
+  "syncApplyLater": {
+    "message": "Позже"
+  },
+  "syncApplyDisable": {
+    "message": "Выключить синхронизацию"
+  },
+  "syncApplySnoozed": {
+    "message": "Отложено. Спросим снова через 10 минут про первую синхронизацию."
+  },
+  "syncBannerApply": {
+    "message": "Ждёт первая синхронизация: откройте настройки, чтобы принять данные, отложить или выключить синхронизацию."
+  },
+  "syncRunawayError": {
+    "message": "Синхронизация остановлена: одни и те же вкладки открывались повторно. Проверьте данные и включите синхронизацию снова в настройках."
+  },
+  "syncBreathColorLabel": {
+    "message": "Цвет дыхания синхронизации"
+  },
+  "syncBreathColorHint": {
+    "message": "Свечение только при открытии или закрытии вкладок после синхронизации."
+  },
+  "syncBreathOrange": {
+    "message": "Оранжевый"
+  },
+  "syncBreathAmber": {
+    "message": "Янтарный"
+  },
+  "syncBreathMint": {
+    "message": "Мятный"
+  },
+  "syncBreathSky": {
+    "message": "Небесный"
+  },
+  "syncBreathRose": {
+    "message": "Розовый"
+  },
+  "syncToastTitle": {
+    "message": "Синхронизировано"
+  },
+  "syncToastQuietTitle": {
+    "message": "Синхронизация"
+  },
+  "syncToastQuiet": {
+    "message": "Уже актуально"
+  },
+  "syncToastChanged": {
+    "message": "Пространства обновлены"
+  },
+  "syncToastCounts": {
+    "message": "Открыто +$1 · Закрыто −$2"
+  },
+  "syncToastWorking": {
+    "message": "Синхронизация…"
+  },
+  "syncToastWorkingHint": {
+    "message": "Обновляются вкладки — подождите"
+  },
+  "syncToastDismissHint": {
+    "message": "Нажмите, чтобы скрыть"
+  },
+  "syncBreathEnabled": {
+    "message": "Дыхание синхронизации"
+  },
+  "syncRawSize": {
+    "message": "До сжатия"
+  },
+  "syncPackedSize": {
+    "message": "После сжатия"
+  },
+  "syncCompression": {
+    "message": "Уменьшение размера"
+  },
+  "syncStorageRecords": {
+    "message": "$1 вкладок · $2 пространств · $3 записей об удалении"
+  },
+  "syncStorageWaiting": {
+    "message": "Число вкладок и удалений недоступно, пока Firefox передаёт данные"
+  },
+  "syncLastPrepared": {
+    "message": "Последняя подготовка копии"
+  },
+  "syncProgressOpening": {
+    "message": "Открываю вкладки"
+  },
+  "syncProgressClosing": {
+    "message": "Закрываю вкладки"
+  },
+  "syncProgressFinishing": {
+    "message": "Завершаю изменения вкладок"
+  },
+  "syncProgressComplete": {
+    "message": "Изменения вкладок завершены"
+  },
+  "syncProgressFailed": {
+    "message": "Не удалось применить некоторые изменения вкладок"
+  },
+  "syncProgressCounts": {
+    "message": "Готово $1 из $2 · осталось $3"
+  },
+  "syncDeviceAdded": {
+    "message": "Добавлено в синхронизацию"
+  },
+  "syncDeviceLastUpdate": {
+    "message": "Последнее обновление с этого устройства"
+  },
+  "moveTabGroup": {
+    "message": "Переместить группу вкладок в пространство"
+  },
+  "reviewBannerTitle": {
+    "message": "Нравится Workspaces?"
+  },
+  "reviewBannerDesc": {
+    "message": "Пожалуйста, оставьте отзыв на Firefox Add-ons. Это очень помогает развитию расширения."
+  },
+  "reviewBannerButton": {
+    "message": "Оставить отзыв"
+  },
+  "moveTabsShortcutLabel": {
+    "message": "Отправить вкладки в пространство:"
+  },
+  "moveTabsShortcutHint": {
+    "message": "Перемещает выделенные вкладки или текущую в нужное пространство."
+  },
+  "moveTabsFollowTarget": {
+    "message": "Переходить в целевое пространство после перемещения"
+  },
+  "cmdMoveToWorkspace1": {
+    "message": "Переместить вкладки в пространство 1"
+  },
+  "cmdMoveToWorkspace2": {
+    "message": "Переместить вкладки в пространство 2"
+  },
+  "cmdMoveToWorkspace3": {
+    "message": "Переместить вкладки в пространство 3"
+  },
+  "cmdMoveToWorkspace4": {
+    "message": "Переместить вкладки в пространство 4"
+  },
+  "cmdMoveToWorkspace5": {
+    "message": "Переместить вкладки в пространство 5"
+  },
+  "cmdMoveToWorkspace6": {
+    "message": "Переместить вкладки в пространство 6"
+  },
+  "cmdMoveToWorkspace7": {
+    "message": "Переместить вкладки в пространство 7"
+  },
+  "cmdMoveToWorkspace8": {
+    "message": "Переместить вкладки в пространство 8"
+  },
+  "cmdMoveToWorkspace9": {
+    "message": "Переместить вкладки в пространство 9"
+  }
 }

@@ -4,7 +4,7 @@
   "name": "__MSG_extensionName__",
   "author": "Kustrica (Telegram: @Kustrica)",
   "homepage_url": "https://t.me/kustricadev",
-  "version": "1.19.26",
+  "version": "1.19.27",
   "description": "__MSG_extensionDescription__",
   "permissions": [
     "tabs",
@@ -109,6 +109,69 @@
         "mac": "Command+Shift+9"
       },
       "description": "__MSG_cmdOpenWorkspace9__"
+    },
+    "move_to_workspace_1": {
+      "suggested_key": {
+        "default": "Alt+Shift+1",
+        "mac": "Alt+Shift+1"
+      },
+      "description": "__MSG_cmdMoveToWorkspace1__"
+    },
+    "move_to_workspace_2": {
+      "suggested_key": {
+        "default": "Alt+Shift+2",
+        "mac": "Alt+Shift+2"
+      },
+      "description": "__MSG_cmdMoveToWorkspace2__"
+    },
+    "move_to_workspace_3": {
+      "suggested_key": {
+        "default": "Alt+Shift+3",
+        "mac": "Alt+Shift+3"
+      },
+      "description": "__MSG_cmdMoveToWorkspace3__"
+    },
+    "move_to_workspace_4": {
+      "suggested_key": {
+        "default": "Alt+Shift+4",
+        "mac": "Alt+Shift+4"
+      },
+      "description": "__MSG_cmdMoveToWorkspace4__"
+    },
+    "move_to_workspace_5": {
+      "suggested_key": {
+        "default": "Alt+Shift+5",
+        "mac": "Alt+Shift+5"
+      },
+      "description": "__MSG_cmdMoveToWorkspace5__"
+    },
+    "move_to_workspace_6": {
+      "suggested_key": {
+        "default": "Alt+Shift+6",
+        "mac": "Alt+Shift+6"
+      },
+      "description": "__MSG_cmdMoveToWorkspace6__"
+    },
+    "move_to_workspace_7": {
+      "suggested_key": {
+        "default": "Alt+Shift+7",
+        "mac": "Alt+Shift+7"
+      },
+      "description": "__MSG_cmdMoveToWorkspace7__"
+    },
+    "move_to_workspace_8": {
+      "suggested_key": {
+        "default": "Alt+Shift+8",
+        "mac": "Alt+Shift+8"
+      },
+      "description": "__MSG_cmdMoveToWorkspace8__"
+    },
+    "move_to_workspace_9": {
+      "suggested_key": {
+        "default": "Alt+Shift+9",
+        "mac": "Alt+Shift+9"
+      },
+      "description": "__MSG_cmdMoveToWorkspace9__"
     }
   },
   "options_ui": {
