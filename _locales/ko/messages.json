@@ -956,25 +956,25 @@
     "message": "탭을 작업 공간 9(으)로 이동"
   },
   "restoreManualTitle": {
-    "message": "Open this tab manually"
+    "message": "이 탭을 직접 열기"
   },
   "restoreManualExplanation": {
-    "message": "Firefox did not allow the extension to open this address. The original address is saved below."
+    "message": "Firefox에서 확장 기능이 이 주소를 열도록 허용하지 않았습니다. 원래 주소가 아래에 저장되어 있습니다."
   },
   "restoreManualAddress": {
-    "message": "Saved address"
+    "message": "저장된 주소"
   },
   "restoreManualSelect": {
-    "message": "Select address"
+    "message": "주소 선택"
   },
   "restoreManualInstruction": {
-    "message": "Copy the address and paste it into the Firefox address bar."
+    "message": "주소를 복사하여 Firefox 주소 표시줄에 붙여 넣으세요."
   },
   "restoreManualMissing": {
-    "message": "The saved address is unavailable. Use the original backup file."
+    "message": "저장된 주소를 사용할 수 없습니다. 원본 백업 파일을 사용하세요."
   },
   "restoreManualWarning": {
-    "message": "Restore finished. $COUNT$ tab(s) need to be opened manually; their addresses are saved in their workspace tabs.",
+    "message": "복원이 완료되었습니다. $COUNT$개 주소를 직접 열어야 합니다. 설정을 확인하세요.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -982,18 +982,42 @@
     }
   },
   "recoveryListTitle": {
-    "message": "Tabs to open manually"
+    "message": "직접 열 탭"
   },
   "recoveryListDescription": {
-    "message": "Firefox could not open these addresses during restoration. Copy them into the address bar to open them."
+    "message": "Firefox에서 이 주소를 열 수 없습니다. 주소를 선택하여 복사하세요."
   },
   "recoveryDownload": {
-    "message": "Download addresses"
+    "message": ".md 다운로드"
   },
   "recoveryReviewed": {
     "message": "Mark as reviewed"
   },
   "recoveryIndicator": {
-    "message": "Settings — restored tabs need attention"
+    "message": "설정: 확인할 주소가 있습니다"
+  },
+  "recoveryAll": {
+    "message": "모든 주소"
+  },
+  "recoveryGrouped": {
+    "message": "작업 공간별"
+  },
+  "recoverySave": {
+    "message": "다운로드"
+  },
+  "recoveryClose": {
+    "message": "닫기"
+  },
+  "recoveryCopyWorkspace": {
+    "message": "모두 복사"
+  },
+  "recoveryCopyAddress": {
+    "message": "주소 복사"
+  },
+  "recoveryUnknownWorkspace": {
+    "message": "기타"
+  },
+  "recoveryCopyFailed": {
+    "message": "주소를 복사하지 못했습니다."
   }
 }

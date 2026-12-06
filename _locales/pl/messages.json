@@ -956,25 +956,25 @@
     "message": "Przenieś karty do przestrzeni 9"
   },
   "restoreManualTitle": {
-    "message": "Open this tab manually"
+    "message": "Otwórz tę kartę ręcznie"
   },
   "restoreManualExplanation": {
-    "message": "Firefox did not allow the extension to open this address. The original address is saved below."
+    "message": "Firefox nie pozwolił rozszerzeniu otworzyć tego adresu. Oryginalny adres zapisano poniżej."
   },
   "restoreManualAddress": {
-    "message": "Saved address"
+    "message": "Zapisany adres"
   },
   "restoreManualSelect": {
-    "message": "Select address"
+    "message": "Zaznacz adres"
   },
   "restoreManualInstruction": {
-    "message": "Copy the address and paste it into the Firefox address bar."
+    "message": "Skopiuj adres i wklej go w pasku adresu przeglądarki Firefox."
   },
   "restoreManualMissing": {
-    "message": "The saved address is unavailable. Use the original backup file."
+    "message": "Zapisany adres jest niedostępny. Użyj oryginalnego pliku kopii zapasowej."
   },
   "restoreManualWarning": {
-    "message": "Restore finished. $COUNT$ tab(s) need to be opened manually; their addresses are saved in their workspace tabs.",
+    "message": "Przywracanie zakończone. Adresy do ręcznego otwarcia: $COUNT$. Sprawdź ustawienia.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -982,18 +982,42 @@
     }
   },
   "recoveryListTitle": {
-    "message": "Tabs to open manually"
+    "message": "Karty do ręcznego otwarcia"
   },
   "recoveryListDescription": {
-    "message": "Firefox could not open these addresses during restoration. Copy them into the address bar to open them."
+    "message": "Firefox nie mógł otworzyć tych adresów. Kliknij adres, aby go skopiować."
   },
   "recoveryDownload": {
-    "message": "Download addresses"
+    "message": "Pobierz .md"
   },
   "recoveryReviewed": {
     "message": "Mark as reviewed"
   },
   "recoveryIndicator": {
-    "message": "Settings — restored tabs need attention"
+    "message": "Ustawienia: adresy do sprawdzenia"
+  },
+  "recoveryAll": {
+    "message": "Wszystkie adresy"
+  },
+  "recoveryGrouped": {
+    "message": "Według przestrzeni"
+  },
+  "recoverySave": {
+    "message": "Pobierz"
+  },
+  "recoveryClose": {
+    "message": "Zamknij"
+  },
+  "recoveryCopyWorkspace": {
+    "message": "Kopiuj wszystkie"
+  },
+  "recoveryCopyAddress": {
+    "message": "Kopiuj adres"
+  },
+  "recoveryUnknownWorkspace": {
+    "message": "Inne"
+  },
+  "recoveryCopyFailed": {
+    "message": "Nie udało się skopiować adresu."
   }
 }

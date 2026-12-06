@@ -974,7 +974,7 @@
     "message": "Сохранённый адрес недоступен. Используйте исходный файл бэкапа."
   },
   "restoreManualWarning": {
-    "message": "Восстановление завершено. Вкладок для ручного открытия: $COUNT$. Их адреса сохранены во вкладках соответствующих пространств.",
+    "message": "Восстановление завершено. Адресов для ручного открытия: $COUNT$. Откройте настройки.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -985,15 +985,39 @@
     "message": "Вкладки для ручного открытия"
   },
   "recoveryListDescription": {
-    "message": "Firefox не смог открыть эти адреса при восстановлении. Скопируйте нужный адрес в адресную строку браузера."
+    "message": "Firefox не смог открыть эти адреса. Нажмите на адрес, чтобы скопировать его."
   },
   "recoveryDownload": {
-    "message": "Скачать адреса"
+    "message": "Скачать .md"
   },
   "recoveryReviewed": {
     "message": "Отметить как просмотренное"
   },
   "recoveryIndicator": {
-    "message": "Настройки — есть вкладки для проверки"
+    "message": "Настройки: есть адреса для проверки"
+  },
+  "recoveryAll": {
+    "message": "Все адреса"
+  },
+  "recoveryGrouped": {
+    "message": "По пространствам"
+  },
+  "recoverySave": {
+    "message": "Скачать"
+  },
+  "recoveryClose": {
+    "message": "Закрыть"
+  },
+  "recoveryCopyWorkspace": {
+    "message": "Копировать все"
+  },
+  "recoveryCopyAddress": {
+    "message": "Копировать адрес"
+  },
+  "recoveryUnknownWorkspace": {
+    "message": "Другое"
+  },
+  "recoveryCopyFailed": {
+    "message": "Не удалось скопировать адрес."
   }
 }

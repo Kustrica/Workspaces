@@ -12,6 +12,7 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
     const sessions = new Map([['1:workspaceId', 'old']]);
     const removed = [];
     let nextId = 2;
+    const report = { items: [], unread: false };
     const context = vm.createContext({
         console, Map, Set, Promise, Object, Array, String, Number, Error, Math,
         workspaces: [{ id: 'old', name: 'Old' }], currentWorkspaceId: 'old', lastActiveWsId: 'old',
@@ -24,6 +25,7 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
             tabs: {
                 async create(properties) {
                     if (properties.url === 'about:newtab') throw new Error('Illegal URL: about:newtab');
+                    if (properties.url === failUrl && rejectFallback) throw new Error('browser unavailable');
                     if (properties.url === failUrl || /^(file|data|chrome|ftp):/.test(properties.url || '') || properties.url === 'about:config') throw new Error('Illegal URL');
                     if (rejectFallback && properties.url === 'about:blank' && nextId > 2) throw new Error('fallback failed');
                     const tab = { id: nextId++, windowId: properties.windowId, url: properties.url ?? 'about:newtab', status: 'loading' };
@@ -59,7 +61,7 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
         rememberTabMeta(tab) { context.tabWindowMap[tab.id] = tab.windowId; context.tabUrlCache[tab.id] = tab.url; },
         getSessionWorkspace(id) { return Promise.resolve(sessions.get(`${id}:workspaceId`) || null); },
         setSessionWorkspace(id, wsId) { sessions.set(`${id}:workspaceId`, wsId); return Promise.resolve(); },
-        async updateRecoveryReport(callback) { await callback({ items: [], unread: false }); },
+        async updateRecoveryReport(callback) { await callback(report); },
         async saveState() {}, updateContextMenus() {}, async switchWorkspace() {}, async repairWorkspaceVisibility() {},
         getLocalizedDefaults() { return [{ id: 'ws_default', name: 'Main' }]; },
         setTimeout(callback) { callback(); return 0; }
@@ -71,7 +73,7 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
         groups: failGroup ? [{ id: 'g1', workspaceId: 'new', title: 'Group', color: 'blue', collapsed: false }] : []
     };
     const result = await context.restoreData(data, 'REPLACE');
-    return { result, live, removed, map: context.tabWorkspaceMap, sessions };
+    return { result, live, removed, map: context.tabWorkspaceMap, sessions, report };
 }
 
 {
@@ -96,16 +98,23 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
 {
     const urls = ['http://localhost:3000/a?q=1', 'https://example.test/a', 'file:///C:/Documents/test%20file.pdf',
         'ftp://example.test/file', 'about:config', 'data:text/plain,hello', 'about:blank', 'about:newtab'];
-    const { result, live, sessions, map } = await runRestore({ tabs: urls.map(url => ({ url })) });
+    const { result, live, report } = await runRestore({ tabs: urls.map(url => ({ url })) });
     assert.equal(result.success, true);
     assert.equal(result.manualTabs, 4, 'blocked addresses are clearly reported');
     for (const url of [urls[0], urls[1], urls[6], urls[7]]) {
         assert.ok([...live.values()].some(tab => tab.url === url), `openable URL survives: ${url}`);
     }
-    const fallbacks = [...live.values()].filter(tab => tab.url === 'moz-extension://test/restore-unavailable.html');
-    assert.equal(fallbacks.length, 4);
-    assert.deepEqual(fallbacks.map(tab => sessions.get(`${tab.id}:workspacesRestoreUrl`)), urls.slice(2, 6));
-    assert.ok(fallbacks.every(tab => map[tab.id] === 'new'), 'fallbacks retain workspace assignment');
+    assert.ok(![...live.values()].some(tab => tab.url === 'moz-extension://test/restore-unavailable.html'), 'no placeholder tabs');
+    assert.deepEqual(report.items.map(item => item.url), urls.slice(2, 6));
+    assert.ok(report.items.every(item => item.workspaceId === 'new' && item.pending));
+}
+
+{
+    const { result, live, report, map } = await runRestore({ tabs: [{ url: 'file:///C:/only.pdf' }] });
+    assert.equal(result.success, true);
+    assert.equal(report.items.length, 1);
+    assert.equal(live.size, 1, 'a visible safety tab survives when all URLs are blocked');
+    assert.equal(Object.values(map).filter(id => id === 'new').length, 1);
 }
 
 for (const scenario of [

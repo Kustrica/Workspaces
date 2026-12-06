@@ -956,25 +956,25 @@
     "message": "Перемістити вкладки в простір 9"
   },
   "restoreManualTitle": {
-    "message": "Open this tab manually"
+    "message": "Відкрийте вкладку вручну"
   },
   "restoreManualExplanation": {
-    "message": "Firefox did not allow the extension to open this address. The original address is saved below."
+    "message": "Firefox не дозволив розширенню відкрити цю адресу. Початкову адресу збережено нижче."
   },
   "restoreManualAddress": {
-    "message": "Saved address"
+    "message": "Збережена адреса"
   },
   "restoreManualSelect": {
-    "message": "Select address"
+    "message": "Виділити адресу"
   },
   "restoreManualInstruction": {
-    "message": "Copy the address and paste it into the Firefox address bar."
+    "message": "Скопіюйте адресу та вставте її в адресний рядок Firefox."
   },
   "restoreManualMissing": {
-    "message": "The saved address is unavailable. Use the original backup file."
+    "message": "Збережена адреса недоступна. Скористайтеся початковим файлом резервної копії."
   },
   "restoreManualWarning": {
-    "message": "Restore finished. $COUNT$ tab(s) need to be opened manually; their addresses are saved in their workspace tabs.",
+    "message": "Відновлення завершено. Адрес для відкриття вручну: $COUNT$. Відкрийте налаштування.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -985,15 +985,39 @@
     "message": "Вкладки для відкриття вручну"
   },
   "recoveryListDescription": {
-    "message": "Firefox не зміг відкрити ці адреси під час відновлення. Скопіюйте потрібну адресу в адресний рядок."
+    "message": "Firefox не зміг відкрити ці адреси. Натисніть адресу, щоб скопіювати її."
   },
   "recoveryDownload": {
-    "message": "Завантажити адреси"
+    "message": "Завантажити .md"
   },
   "recoveryReviewed": {
     "message": "Позначити як переглянуте"
   },
   "recoveryIndicator": {
-    "message": "Налаштування — є вкладки для перевірки"
+    "message": "Налаштування: є адреси для перевірки"
+  },
+  "recoveryAll": {
+    "message": "Усі адреси"
+  },
+  "recoveryGrouped": {
+    "message": "За просторами"
+  },
+  "recoverySave": {
+    "message": "Завантажити"
+  },
+  "recoveryClose": {
+    "message": "Закрити"
+  },
+  "recoveryCopyWorkspace": {
+    "message": "Копіювати всі"
+  },
+  "recoveryCopyAddress": {
+    "message": "Копіювати адресу"
+  },
+  "recoveryUnknownWorkspace": {
+    "message": "Інше"
+  },
+  "recoveryCopyFailed": {
+    "message": "Не вдалося скопіювати адресу."
   }
 }

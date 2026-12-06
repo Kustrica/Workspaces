@@ -609,35 +609,63 @@ function showStatus(msg, type = 'success') {
     }, 4000);
 }
 
+let recoveryPanelOpen = null;
+async function copyRecoveryAddresses(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        showStatus(getMessage('copied'), 'success');
+    } catch (_) {
+        showStatus(getMessage('recoveryCopyFailed'), 'error');
+    }
+}
 function renderRecoveryReport(report) {
     const section = document.getElementById('recovery-report');
     const list = document.getElementById('recovery-report-list');
     const items = Array.isArray(report?.items) ? report.items : [];
-    section.hidden = items.length === 0;
+    if (recoveryPanelOpen === null || report?.unread) recoveryPanelOpen = !!report?.unread;
+    section.hidden = !items.length || !recoveryPanelOpen;
+    document.getElementById('recovery-open').hidden = !items.length;
+    document.getElementById('recovery-acknowledge').setAttribute('aria-label', getMessage('recoveryClose'));
     list.replaceChildren();
+    const groups = new Map();
     for (const item of items) {
-        const row = document.createElement('div');
-        row.className = 'recovery-item';
-        if (item.workspace) {
-            const workspace = document.createElement('div');
-            workspace.className = 'recovery-workspace';
-            workspace.textContent = item.workspace;
-            row.appendChild(workspace);
-        }
-        const address = document.createElement('code');
-        address.className = 'recovery-url';
-        address.textContent = item.url;
-        row.appendChild(address);
-        list.appendChild(row);
+        const name = item.workspace || getMessage('recoveryUnknownWorkspace');
+        const key = item.workspaceId || name;
+        if (!groups.has(key)) groups.set(key, { name, items: [] });
+        groups.get(key).items.push(item);
     }
-    document.getElementById('recovery-acknowledge').hidden = !report?.unread;
+    for (const group of groups.values()) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'recovery-group';
+        const header = document.createElement('div');
+        header.className = 'recovery-group-header';
+        const label = document.createElement('span');
+        label.className = 'recovery-workspace';
+        label.textContent = group.name;
+        const copy = document.createElement('button');
+        copy.type = 'button'; copy.className = 'recovery-copy-group';
+        copy.textContent = getMessage('recoveryCopyWorkspace');
+        copy.onclick = () => copyRecoveryAddresses(group.items.map(item => item.url).join('\n'));
+        header.append(label, copy); wrapper.appendChild(header);
+        for (const item of group.items) {
+            const address = document.createElement('button');
+            address.type = 'button'; address.className = 'recovery-url';
+            address.textContent = item.url;
+            address.title = getMessage('recoveryCopyAddress');
+            address.onclick = () => copyRecoveryAddresses(item.url);
+            wrapper.appendChild(address);
+        }
+        list.appendChild(wrapper);
+    }
     document.getElementById('recovery-download').onclick = () => {
-        const blob = new Blob([items.map(item => item.url).join('\n') + '\n'], { type: 'text/markdown;charset=utf-8' });
+        const grouped = document.getElementById('recovery-format').value === 'grouped';
+        const content = grouped
+            ? [...groups.values()].map(group => `## ${group.name.replace(/[\r\n]+/g, ' ')}\n\n${group.items.map(item => item.url).join('\n')}\n`).join('\n')
+            : items.map(item => item.url).join('\n') + '\n';
+        const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
         const objectUrl = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = objectUrl;
-        link.download = 'workspaces-unopened-addresses.md';
-        link.click();
+        link.href = objectUrl; link.download = 'workspaces-unopened-addresses.md'; link.click();
         setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
     };
 }
@@ -667,7 +695,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     localizePage();
     renderRecoveryReport(await browser.runtime.sendMessage({ action: 'GET_RECOVERY_REPORT' }));
     document.getElementById('recovery-acknowledge').onclick = async () => {
+        recoveryPanelOpen = false;
         renderRecoveryReport(await browser.runtime.sendMessage({ action: 'ACK_RECOVERY_REPORT' }));
+    };
+    document.getElementById('recovery-open').onclick = async () => {
+        const report = await browser.runtime.sendMessage({ action: 'GET_RECOVERY_REPORT' });
+        recoveryPanelOpen = true;
+        renderRecoveryReport(report);
+        document.getElementById('recovery-report').scrollIntoView({ behavior: 'smooth' });
     };
     browser.storage.onChanged.addListener((changes, area) => {
         if (area === 'local' && changes.restoreRecoveryReport) renderRecoveryReport(changes.restoreRecoveryReport.newValue);

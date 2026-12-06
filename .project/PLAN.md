@@ -174,3 +174,7 @@
 ## Phase 21: Review unavailable restored tabs
 - [x] STEP-97: Add a persistent recovery list, settings notification and Markdown export, including existing recovery tabs.
 - [x] STEP-98: Verify restore reporting, migration, notification and release packaging. Node restore, report, backup and localization checks passed; the release archive was rebuilt from 1.19.27 with updated runtime files and verified for CRC, inventory and modified contents. Firefox was not launched.
+
+## Phase 22: Recovery list usability
+- [x] STEP-99: Group and copy unavailable addresses, localize controls, preserve them in backups without opening placeholder tabs, and keep version 1.21.
+- [x] STEP-100: Verify restore, backup, translations and package; capture settings and sidebar previews. Node restore, backup, group and 19-locale checks passed; preview verified copy and close/reopen; release ZIP inventory, CRC and changed files verified. Firefox was not launched.

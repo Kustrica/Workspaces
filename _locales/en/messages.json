@@ -974,7 +974,7 @@
     "message": "The saved address is unavailable. Use the original backup file."
   },
   "restoreManualWarning": {
-    "message": "Restore finished. $COUNT$ tab(s) need to be opened manually; their addresses are saved in their workspace tabs.",
+    "message": "Restore finished. $COUNT$ address(es) need to be opened manually. See Settings.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -985,15 +985,39 @@
     "message": "Tabs to open manually"
   },
   "recoveryListDescription": {
-    "message": "Firefox could not open these addresses during restoration. Copy them into the address bar to open them."
+    "message": "Firefox could not open these addresses. Select an address to copy it."
   },
   "recoveryDownload": {
-    "message": "Download addresses"
+    "message": "Download .md"
   },
   "recoveryReviewed": {
     "message": "Mark as reviewed"
   },
   "recoveryIndicator": {
-    "message": "Settings — restored tabs need attention"
+    "message": "Settings: addresses need attention"
+  },
+  "recoveryAll": {
+    "message": "All addresses"
+  },
+  "recoveryGrouped": {
+    "message": "By workspace"
+  },
+  "recoverySave": {
+    "message": "Download"
+  },
+  "recoveryClose": {
+    "message": "Close"
+  },
+  "recoveryCopyWorkspace": {
+    "message": "Copy all"
+  },
+  "recoveryCopyAddress": {
+    "message": "Copy address"
+  },
+  "recoveryUnknownWorkspace": {
+    "message": "Other"
+  },
+  "recoveryCopyFailed": {
+    "message": "Could not copy the address."
   }
 }

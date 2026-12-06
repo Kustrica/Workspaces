@@ -956,25 +956,25 @@
     "message": "Pindahkan tab ke Ruang Kerja 9"
   },
   "restoreManualTitle": {
-    "message": "Open this tab manually"
+    "message": "Buka tab ini secara manual"
   },
   "restoreManualExplanation": {
-    "message": "Firefox did not allow the extension to open this address. The original address is saved below."
+    "message": "Firefox tidak mengizinkan ekstensi membuka alamat ini. Alamat asli tersimpan di bawah."
   },
   "restoreManualAddress": {
-    "message": "Saved address"
+    "message": "Alamat tersimpan"
   },
   "restoreManualSelect": {
-    "message": "Select address"
+    "message": "Pilih alamat"
   },
   "restoreManualInstruction": {
-    "message": "Copy the address and paste it into the Firefox address bar."
+    "message": "Salin alamat dan tempelkan ke bilah alamat Firefox."
   },
   "restoreManualMissing": {
-    "message": "The saved address is unavailable. Use the original backup file."
+    "message": "Alamat tersimpan tidak tersedia. Gunakan berkas cadangan asli."
   },
   "restoreManualWarning": {
-    "message": "Restore finished. $COUNT$ tab(s) need to be opened manually; their addresses are saved in their workspace tabs.",
+    "message": "Pemulihan selesai. $COUNT$ alamat perlu dibuka secara manual. Lihat Pengaturan.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -982,18 +982,42 @@
     }
   },
   "recoveryListTitle": {
-    "message": "Tabs to open manually"
+    "message": "Tab yang dibuka secara manual"
   },
   "recoveryListDescription": {
-    "message": "Firefox could not open these addresses during restoration. Copy them into the address bar to open them."
+    "message": "Firefox tidak dapat membuka alamat ini. Pilih alamat untuk menyalinnya."
   },
   "recoveryDownload": {
-    "message": "Download addresses"
+    "message": "Unduh .md"
   },
   "recoveryReviewed": {
     "message": "Mark as reviewed"
   },
   "recoveryIndicator": {
-    "message": "Settings — restored tabs need attention"
+    "message": "Pengaturan: alamat perlu diperiksa"
+  },
+  "recoveryAll": {
+    "message": "Semua alamat"
+  },
+  "recoveryGrouped": {
+    "message": "Per ruang kerja"
+  },
+  "recoverySave": {
+    "message": "Unduh"
+  },
+  "recoveryClose": {
+    "message": "Tutup"
+  },
+  "recoveryCopyWorkspace": {
+    "message": "Salin semua"
+  },
+  "recoveryCopyAddress": {
+    "message": "Salin alamat"
+  },
+  "recoveryUnknownWorkspace": {
+    "message": "Lainnya"
+  },
+  "recoveryCopyFailed": {
+    "message": "Alamat tidak dapat disalin."
   }
 }

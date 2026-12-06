@@ -1528,7 +1528,7 @@ async function readRecoveryReport() {
             if (typeof url !== 'string' || !url) continue;
             const wsId = tabWorkspaceMap[tab.id];
             const ws = workspaces.find(item => item.id === wsId);
-            report.items.push({ url, workspace: ws?.name || '', tabId: tab.id });
+            report.items.push({ url, workspace: ws?.name || '', workspaceId: wsId || null, tabId: tab.id });
             report.unread = true;
         }
         report.scannedLegacy = true;
@@ -1567,6 +1567,7 @@ async function restoreData(data, mode = 'REPLACE') {
     let restoredTabs = 0;
     let manualTabs = 0;
     const recoveryItems = [];
+    const recoveryBatchId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
     try {
         const targetWindow = await browser.windows.getCurrent();
@@ -1607,32 +1608,32 @@ async function restoreData(data, mode = 'REPLACE') {
                     const createProperties = { windowId: targetWindowId, active: false };
                     if (url !== 'about:newtab') createProperties.url = url;
                     let newTab;
-                    let needsManualRecovery = false;
                     try {
                         newTab = await browser.tabs.create(createProperties);
                         createdTabIds.push(newTab.id);
                     } catch (error) {
-                        // Firefox rejects privileged and local URLs. Keep their exact address
-                        // in tab session data and provide a page for manual recovery.
-                        newTab = await browser.tabs.create({ windowId: targetWindowId, url: 'about:blank', active: false });
-                        createdTabIds.push(newTab.id);
-                        await browser.sessions.setTabValue(newTab.id, 'workspacesRestoreUrl', url);
-                        newTab = await browser.tabs.update(newTab.id, { url: browser.runtime.getURL('restore-unavailable.html') });
+                        if (!/illegal url|invalid url|not allowed|access denied|not permitted|unsupported url/i.test(String(error?.message || error))) throw error;
+                        // Preserve the address and its original workspace/group without
+                        // creating an extra tab. Backup/export includes pending items.
+                        const group = groupRef ? groupMetadata.get(`${ws.id}\n${groupRef}`) : null;
+                        if (groupRef && !group) throw new Error(`Missing group metadata for ${groupRef}`);
+                        recoveryItems.push({ url, workspace: ws.name || '', workspaceId: ws.id,
+                            pending: true, group: group ? { ...group } : null, groupKey: group ? `${recoveryBatchId}:${groupRef}` : null });
                         manualTabs++;
-                        recoveryItems.push({ url, workspace: ws.name || '', tabId: newTab.id });
-                        needsManualRecovery = true;
                     }
-                    if (syncApplyInProgress && !needsManualRecovery) {
-                        tabIntendedUrl[newTab.id] = url;
-                        await persistTabSyncIdentity(newTab.id, newTab.url, newTab.status === 'complete');
-                        if (newTab.status === 'complete') settledSyncTabs.add(newTab.id);
-                    }
-                    await assignTabToWorkspace(newTab.id, ws.id);
-                    rememberTabMeta(newTab);
-                    lastTabId = newTab.id;
-                    if (groupRef) {
-                        if (!groupMap.has(groupRef)) groupMap.set(groupRef, []);
-                        groupMap.get(groupRef).push(newTab.id);
+                    if (newTab) {
+                        if (syncApplyInProgress) {
+                            tabIntendedUrl[newTab.id] = url;
+                            await persistTabSyncIdentity(newTab.id, newTab.url, newTab.status === 'complete');
+                            if (newTab.status === 'complete') settledSyncTabs.add(newTab.id);
+                        }
+                        await assignTabToWorkspace(newTab.id, ws.id);
+                        rememberTabMeta(newTab);
+                        lastTabId = newTab.id;
+                        if (groupRef) {
+                            if (!groupMap.has(groupRef)) groupMap.set(groupRef, []);
+                            groupMap.get(groupRef).push(newTab.id);
+                        }
                     }
                     restoredTabs++;
                     const progress = totalTabs > 0 ? Math.round((restoredTabs / totalTabs) * 99) : 99;
@@ -1649,10 +1650,12 @@ async function restoreData(data, mode = 'REPLACE') {
                 }
             }
         }
-        if (recoveryItems.length) {
+        if (recoveryItems.length || mode === 'REPLACE') {
             await updateRecoveryReport(async report => {
+                // A replace starts a new session, but retains older addresses for review.
+                if (mode === 'REPLACE') report.items = report.items.map(item => ({ ...item, pending: false }));
                 report.items.push(...recoveryItems);
-                report.unread = true;
+                if (recoveryItems.length) report.unread = true;
             });
         }
     } catch (error) {
@@ -1696,7 +1699,8 @@ async function restoreData(data, mode = 'REPLACE') {
         for (const id of oldTabIds) await assignTabToWorkspace(id, newDefaultId);
     }
     workspaceActiveTabMap = mode === 'REPLACE' ? newActiveTabs : { ...newActiveTabs };
-    if (mode === 'REPLACE' && totalTabs === 0) {
+    const keepSafetyTab = mode === 'REPLACE' && createdTabIds.length === 1;
+    if (keepSafetyTab) {
         await assignTabToWorkspace(safetyTab.id, workspaces[0]?.id || 'ws_default');
     }
     if (mode === 'REPLACE' && oldTabIds.length > 0) {
@@ -1725,7 +1729,7 @@ async function restoreData(data, mode = 'REPLACE') {
             isRestoringData = previous.isRestoringData;
             await saveState({ force: true });
             await browser.storage.local.set({ workspaces, currentWorkspaceId, isAllTabsMode, lastActiveWsId });
-            if (totalTabs > 0 || unremovedOldIds.length > 0) {
+            if (!keepSafetyTab || unremovedOldIds.length > 0) {
                 try { await browser.tabs.remove(safetyTab.id); } catch (_) {}
             }
             return { success: false, error: 'RESTORE_PARTIAL', message: 'Some previous tabs could not be closed; restored and remaining tabs were preserved' };
@@ -1743,7 +1747,7 @@ async function restoreData(data, mode = 'REPLACE') {
     await switchWorkspace(currentWorkspaceId, true, { windowId: targetWindowId });
     await repairWorkspaceVisibility(currentWorkspaceId, { allowActivate: true, windowId: targetWindowId });
     await new Promise(r => setTimeout(r, 300));
-    if (!(mode === 'REPLACE' && totalTabs === 0)) {
+    if (!keepSafetyTab) {
         try { await browser.tabs.remove(safetyTab.id); } catch (e) { }
     }
     if (mode !== 'NO_TABS') {
@@ -2364,6 +2368,25 @@ async function createGroupBackupSnapshot() {
     const fallback = workspaces.find(ws => ws.id === 'ws_default')?.id || workspaces[0]?.id;
     const snapshot = await WorkspacesGroupSnapshot.create(browser).capture(backupTabs, id => tabWorkspaceMap[id] || fallback);
     for (const ws of workspaces) if (!snapshot.tabs[ws.id]) snapshot.tabs[ws.id] = [];
+    const stored = await browser.storage.local.get('restoreRecoveryReport');
+    const pending = stored.restoreRecoveryReport?.items || [];
+    const groups = new Map();
+    for (const item of pending) {
+        if (!item.pending || !item.url) continue;
+        const workspaceId = snapshot.tabs[item.workspaceId] ? item.workspaceId : fallback;
+        if (!workspaceId) throw new Error('Cannot preserve restored address without a workspace');
+        const row = { url: item.url };
+        if (item.group) {
+            const groupKey = `${workspaceId}\n${item.groupKey || item.group.id}`;
+            if (!groups.has(groupKey)) {
+                const id = `recovery-${groups.size}-${Date.now()}`;
+                groups.set(groupKey, id);
+                snapshot.groups.push({ ...item.group, id, workspaceId });
+            }
+            row.groupRef = groups.get(groupKey);
+        }
+        snapshot.tabs[workspaceId].push(row);
+    }
     return { timestamp: Date.now(), formatVersion: 2, workspaces: structuredClone(workspaces), ...snapshot };
 }
 

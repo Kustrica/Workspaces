@@ -1,6 +1,9 @@
 # Changelog
 
 1.21
+- Grouped unavailable addresses by workspace with one-click copying and Markdown download options.
+- Kept unavailable addresses in future backups without opening placeholder tabs.
+- Translated the recovery interface into all supported languages.
 - Added a list of addresses Firefox could not restore, with Markdown export.
 - Added a settings indicator for addresses that need review, including existing recovery tabs.
 

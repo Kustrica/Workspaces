@@ -956,25 +956,25 @@
     "message": "Chuyển tab sang Không gian 9"
   },
   "restoreManualTitle": {
-    "message": "Open this tab manually"
+    "message": "Mở thẻ này thủ công"
   },
   "restoreManualExplanation": {
-    "message": "Firefox did not allow the extension to open this address. The original address is saved below."
+    "message": "Firefox không cho phép tiện ích mở địa chỉ này. Địa chỉ gốc được lưu bên dưới."
   },
   "restoreManualAddress": {
-    "message": "Saved address"
+    "message": "Địa chỉ đã lưu"
   },
   "restoreManualSelect": {
-    "message": "Select address"
+    "message": "Chọn địa chỉ"
   },
   "restoreManualInstruction": {
-    "message": "Copy the address and paste it into the Firefox address bar."
+    "message": "Sao chép địa chỉ và dán vào thanh địa chỉ Firefox."
   },
   "restoreManualMissing": {
-    "message": "The saved address is unavailable. Use the original backup file."
+    "message": "Không có địa chỉ đã lưu. Hãy dùng tệp sao lưu ban đầu."
   },
   "restoreManualWarning": {
-    "message": "Restore finished. $COUNT$ tab(s) need to be opened manually; their addresses are saved in their workspace tabs.",
+    "message": "Đã khôi phục. Cần mở thủ công $COUNT$ địa chỉ. Xem phần Cài đặt.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -982,18 +982,42 @@
     }
   },
   "recoveryListTitle": {
-    "message": "Tabs to open manually"
+    "message": "Thẻ cần mở thủ công"
   },
   "recoveryListDescription": {
-    "message": "Firefox could not open these addresses during restoration. Copy them into the address bar to open them."
+    "message": "Firefox không thể mở các địa chỉ này. Chọn địa chỉ để sao chép."
   },
   "recoveryDownload": {
-    "message": "Download addresses"
+    "message": "Tải .md"
   },
   "recoveryReviewed": {
     "message": "Mark as reviewed"
   },
   "recoveryIndicator": {
-    "message": "Settings — restored tabs need attention"
+    "message": "Cài đặt: có địa chỉ cần kiểm tra"
+  },
+  "recoveryAll": {
+    "message": "Tất cả địa chỉ"
+  },
+  "recoveryGrouped": {
+    "message": "Theo không gian"
+  },
+  "recoverySave": {
+    "message": "Tải xuống"
+  },
+  "recoveryClose": {
+    "message": "Đóng"
+  },
+  "recoveryCopyWorkspace": {
+    "message": "Sao chép tất cả"
+  },
+  "recoveryCopyAddress": {
+    "message": "Sao chép địa chỉ"
+  },
+  "recoveryUnknownWorkspace": {
+    "message": "Khác"
+  },
+  "recoveryCopyFailed": {
+    "message": "Không thể sao chép địa chỉ."
   }
 }

@@ -39,13 +39,22 @@
         }
         
         #recovery-report[hidden] { display: none; }
-        #recovery-report { border: 1px solid #a76c28; }
-        #recovery-report-list { max-height: 260px; overflow: auto; margin: 12px 0; }
-        .recovery-item { padding: 9px 0; border-top: 1px solid #555; }
-        .recovery-workspace { font-size: 12px; color: #aaa; }
-        .recovery-url { display: block; overflow-wrap: anywhere; user-select: text; margin-top: 4px; }
-        .recovery-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .recovery-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .recovery-heading h2 { margin: 15px 0; }
+        .recovery-close { width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center; padding: 0; border: 1px solid #555; border-radius: 6px; background: transparent; cursor: pointer; }
+        .recovery-close:hover { background: #42414d; }
+        .recovery-close img { width: 16px; height: 16px; filter: brightness(0) invert(1); }
+        #recovery-report-list { max-height: 340px; overflow-y: auto; margin: 10px 0 16px; }
+        .recovery-group { border-top: 1px solid #4b4a53; padding: 10px 0; }
+        .recovery-group-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .recovery-workspace { font-weight: 600; font-size: 14px; }
+        .recovery-copy-group { background: none; color: #ff9400; border: 0; padding: 4px; cursor: pointer; font: inherit; font-size: 12px; }
+        .recovery-copy-group:hover { text-decoration: underline; }
+        .recovery-url { display: block; width: 100%; background: none; border: 0; padding: 5px 0; color: #c9c8d0; text-align: left; font: 13px/1.4 monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+        .recovery-url:hover, .recovery-url:focus-visible { color: #ffb34d; text-decoration: underline; }
+        .recovery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
         .recovery-actions .btn { margin: 0; }
+        .recovery-actions select { background: #1c1b22; color: #fbfbfe; border: 1px solid #555; border-radius: 4px; padding: 9px; font: inherit; }
         .btn {
             background-color: #42414d;
             color: #fff;
@@ -399,12 +408,16 @@
     </div>
 
     <section class="section" id="recovery-report" hidden aria-live="polite">
-        <h2 data-i18n="recoveryListTitle">Tabs to open manually</h2>
-        <p class="info-text" data-i18n="recoveryListDescription">Firefox could not open these addresses during restoration. Copy them into the address bar to open them.</p>
+        <div class="recovery-heading">
+            <h2 data-i18n="recoveryListTitle">Tabs to open manually</h2>
+            <button type="button" class="recovery-close" id="recovery-acknowledge" data-i18n-title="recoveryClose" aria-label="Close"><img src="icons/workspace-picker/tabler/x.svg" alt=""></button>
+        </div>
+        <p class="info-text" data-i18n="recoveryListDescription">Select an address to copy it.</p>
         <div id="recovery-report-list"></div>
         <div class="recovery-actions">
-            <button type="button" class="btn" id="recovery-download" data-i18n="recoveryDownload">Download addresses</button>
-            <button type="button" class="btn" id="recovery-acknowledge" data-i18n="recoveryReviewed">Mark as reviewed</button>
+            <label for="recovery-format" data-i18n="recoveryDownload">Download .md</label>
+            <select id="recovery-format"><option value="flat" data-i18n="recoveryAll">All addresses</option><option value="grouped" data-i18n="recoveryGrouped">By workspace</option></select>
+            <button type="button" class="btn" id="recovery-download" data-i18n="recoverySave">Download</button>
         </div>
     </section>
 
@@ -464,6 +477,7 @@
         <div class="flex-row">
             <button id="export-btn" class="btn" data-i18n="exportBtn">Export Data</button>
             <button id="import-btn" class="btn" data-i18n="importBtn">Import Data</button>
+            <button id="recovery-open" class="btn" type="button" data-i18n="recoveryListTitle" hidden>Tabs to open manually</button>
         </div>
         <input type="file" id="import-file" accept=".json" style="display: none;">
     </div>

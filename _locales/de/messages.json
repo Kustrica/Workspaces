@@ -956,25 +956,25 @@
     "message": "Tabs in Arbeitsbereich 9 verschieben"
   },
   "restoreManualTitle": {
-    "message": "Open this tab manually"
+    "message": "Tab manuell öffnen"
   },
   "restoreManualExplanation": {
-    "message": "Firefox did not allow the extension to open this address. The original address is saved below."
+    "message": "Firefox hat der Erweiterung das Öffnen dieser Adresse nicht erlaubt. Die ursprüngliche Adresse steht unten."
   },
   "restoreManualAddress": {
-    "message": "Saved address"
+    "message": "Gespeicherte Adresse"
   },
   "restoreManualSelect": {
-    "message": "Select address"
+    "message": "Adresse auswählen"
   },
   "restoreManualInstruction": {
-    "message": "Copy the address and paste it into the Firefox address bar."
+    "message": "Adresse kopieren und in die Firefox-Adressleiste einfügen."
   },
   "restoreManualMissing": {
-    "message": "The saved address is unavailable. Use the original backup file."
+    "message": "Gespeicherte Adresse nicht verfügbar. Verwenden Sie die ursprüngliche Sicherungsdatei."
   },
   "restoreManualWarning": {
-    "message": "Restore finished. $COUNT$ tab(s) need to be opened manually; their addresses are saved in their workspace tabs.",
+    "message": "Wiederherstellung abgeschlossen. $COUNT$ Adresse(n) müssen manuell geöffnet werden. Siehe Einstellungen.",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -982,18 +982,42 @@
     }
   },
   "recoveryListTitle": {
-    "message": "Tabs to open manually"
+    "message": "Tabs manuell öffnen"
   },
   "recoveryListDescription": {
-    "message": "Firefox could not open these addresses during restoration. Copy them into the address bar to open them."
+    "message": "Firefox konnte diese Adressen nicht öffnen. Zum Kopieren eine Adresse anklicken."
   },
   "recoveryDownload": {
-    "message": "Download addresses"
+    "message": ".md herunterladen"
   },
   "recoveryReviewed": {
     "message": "Mark as reviewed"
   },
   "recoveryIndicator": {
-    "message": "Settings — restored tabs need attention"
+    "message": "Einstellungen: Adressen prüfen"
+  },
+  "recoveryAll": {
+    "message": "Alle Adressen"
+  },
+  "recoveryGrouped": {
+    "message": "Nach Arbeitsbereich"
+  },
+  "recoverySave": {
+    "message": "Herunterladen"
+  },
+  "recoveryClose": {
+    "message": "Schließen"
+  },
+  "recoveryCopyWorkspace": {
+    "message": "Alle kopieren"
+  },
+  "recoveryCopyAddress": {
+    "message": "Adresse kopieren"
+  },
+  "recoveryUnknownWorkspace": {
+    "message": "Sonstige"
+  },
+  "recoveryCopyFailed": {
+    "message": "Adresse konnte nicht kopiert werden."
   }
 }

@@ -17,7 +17,11 @@ const context = vm.createContext({
     browser: {
         tabs: { async query() { return tabs; } },
         runtime: { getURL(path) { return `moz-extension://test/${path}`; } },
-        sessions: { async getTabValue() { return savedUrl; } }
+        sessions: { async getTabValue() { return savedUrl; } },
+        storage: { local: { async get() { return { restoreRecoveryReport: { items: [
+            { pending: true, workspaceId: 'work', url: 'file:///pending.pdf', group: { id: 'g1', title: 'Docs', color: 'blue' } },
+            { pending: true, workspaceId: 'work', url: 'file:///pending2.pdf', group: { id: 'g1', title: 'Docs', color: 'blue' } }
+        ] } }; } } }
     },
     WorkspacesGroupSnapshot: { create() { return { async capture(input) { return { tabs: { work: input.map(tab => ({ url: tab.url })) }, groups: [] }; } }; } }
 });
@@ -25,6 +29,9 @@ vm.runInContext(source.slice(start, end), context);
 const backup = await context.createGroupBackupSnapshot();
 assert.equal(backup.tabs.work[0].url, savedUrl, 'future backups retain the original local file URL');
 assert.equal(backup.tabs.work[1].url, 'http://localhost:3000/');
+assert.equal(backup.tabs.work[2].url, 'file:///pending.pdf');
+assert.equal(backup.tabs.work[2].groupRef, backup.tabs.work[3].groupRef);
+assert.equal(backup.groups[0].title, 'Docs');
 savedUrl = null;
 await assert.rejects(() => context.createGroupBackupSnapshot(), /Missing saved restore URL/, 'missing recovery data never silently overwrites the original URL');
 console.log('restore backup preservation passed');

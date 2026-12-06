@@ -956,25 +956,25 @@
     "message": "將分頁移動到工作區 9"
   },
   "restoreManualTitle": {
-    "message": "Open this tab manually"
+    "message": "手動開啟此分頁"
   },
   "restoreManualExplanation": {
-    "message": "Firefox did not allow the extension to open this address. The original address is saved below."
+    "message": "Firefox 不允許擴充套件開啟此地址。原始地址已儲存在下方。"
   },
   "restoreManualAddress": {
-    "message": "Saved address"
+    "message": "儲存的地址"
   },
   "restoreManualSelect": {
-    "message": "Select address"
+    "message": "選取地址"
   },
   "restoreManualInstruction": {
-    "message": "Copy the address and paste it into the Firefox address bar."
+    "message": "複製地址並貼到 Firefox 網址列。"
   },
   "restoreManualMissing": {
-    "message": "The saved address is unavailable. Use the original backup file."
+    "message": "儲存的地址無法使用。請使用原始備份檔案。"
   },
   "restoreManualWarning": {
-    "message": "Restore finished. $COUNT$ tab(s) need to be opened manually; their addresses are saved in their workspace tabs.",
+    "message": "還原完成。需要手動開啟 $COUNT$ 個地址。請查看設定。",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -982,18 +982,42 @@
     }
   },
   "recoveryListTitle": {
-    "message": "Tabs to open manually"
+    "message": "需要手動開啟的分頁"
   },
   "recoveryListDescription": {
-    "message": "Firefox could not open these addresses during restoration. Copy them into the address bar to open them."
+    "message": "Firefox 無法開啟這些地址。選取地址即可複製。"
   },
   "recoveryDownload": {
-    "message": "Download addresses"
+    "message": "下載 .md"
   },
   "recoveryReviewed": {
     "message": "Mark as reviewed"
   },
   "recoveryIndicator": {
-    "message": "Settings — restored tabs need attention"
+    "message": "設定：有地址需要檢查"
+  },
+  "recoveryAll": {
+    "message": "所有地址"
+  },
+  "recoveryGrouped": {
+    "message": "依工作區"
+  },
+  "recoverySave": {
+    "message": "下載"
+  },
+  "recoveryClose": {
+    "message": "關閉"
+  },
+  "recoveryCopyWorkspace": {
+    "message": "全部複製"
+  },
+  "recoveryCopyAddress": {
+    "message": "複製地址"
+  },
+  "recoveryUnknownWorkspace": {
+    "message": "其他"
+  },
+  "recoveryCopyFailed": {
+    "message": "無法複製地址。"
   }
 }
