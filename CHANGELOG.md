@@ -1,5 +1,9 @@
 # Changelog
 
+1.19.28
+- Fixed backup restoration failing when a saved tab is Firefox’s New Tab page.
+- Fixed the restore progress overlay remaining visible after an import error.
+
 1.19.27
 - Added keyboard shortcuts (Alt+Shift+1..9 by default) to move the active tab or selected tabs to a workspace, with customizable modifiers in Settings.
 - Added an option to switch to the target workspace after moving tabs (off by default).

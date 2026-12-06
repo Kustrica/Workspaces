@@ -7,7 +7,7 @@ const start = source.indexOf('async function restoreData(');
 const end = source.indexOf('\n// Message handler', start);
 assert.ok(start >= 0 && end > start, 'restoreData is extractable');
 
-async function runRestore({ failUrl = null, failGroup = false, failOldClose = false }) {
+async function runRestore({ failUrl = null, failGroup = false, failOldClose = false, tabs = null }) {
     const live = new Map([[1, { id: 1, windowId: 10, url: 'https://existing.test/', active: true }]]);
     const sessions = new Map([['1:workspaceId', 'old']]);
     const removed = [];
@@ -23,8 +23,9 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
             windows: { async getCurrent() { return { id: 10 }; } },
             tabs: {
                 async create(properties) {
+                    if (properties.url === 'about:newtab') throw new Error('Illegal URL: about:newtab');
                     if (properties.url === failUrl) throw new Error('create failed');
-                    const tab = { id: nextId++, windowId: properties.windowId, url: properties.url, status: 'loading' };
+                    const tab = { id: nextId++, windowId: properties.windowId, url: properties.url ?? 'about:newtab', status: 'loading' };
                     live.set(tab.id, tab);
                     return tab;
                 },
@@ -63,7 +64,7 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
     vm.runInContext(source.slice(start, end), context);
     const data = {
         workspaces: [{ id: 'new', name: 'New' }],
-        tabs: { new: [{ url: 'https://restore.test/', ...(failGroup ? { groupRef: 'g1' } : {}) }] },
+        tabs: { new: tabs || [{ url: 'https://restore.test/', ...(failGroup ? { groupRef: 'g1' } : {}) }] },
         groups: failGroup ? [{ id: 'g1', workspaceId: 'new', title: 'Group', color: 'blue', collapsed: false }] : []
     };
     const result = await context.restoreData(data, 'REPLACE');
@@ -76,6 +77,17 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
     assert.ok(live.has(1), 'unclosed original survives');
     assert.ok([...live.values()].some(tab => tab.url === 'https://restore.test/'), 'restored tabs survive partial close');
     assert.ok(map[1], 'unclosed original keeps a workspace');
+}
+
+{
+    const { result, live, map } = await runRestore({ tabs: [
+        { url: 'https://before.test/' }, { url: 'about:newtab' }, 'about:newtab',
+        { url: 'https://after.test/' }
+    ] });
+    assert.equal(result.success, true, 'new-tab URLs do not abort restore');
+    assert.equal([...live.values()].filter(tab => tab.url === 'about:newtab').length, 2);
+    assert.ok([...live.values()].some(tab => tab.url === 'https://after.test/'));
+    assert.equal(Object.values(map).filter(id => id === 'new').length, 4);
 }
 
 for (const scenario of [

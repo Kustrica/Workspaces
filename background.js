@@ -1569,7 +1569,10 @@ async function restoreData(data, mode = 'REPLACE') {
                     const url = typeof tabInfo === 'string' ? tabInfo : tabInfo?.url;
                     if (typeof url !== 'string' || !url) throw new Error('Invalid tab URL in backup');
                     const groupRef = typeof tabInfo === 'object' && tabInfo ? tabInfo.groupRef : null;
-                    const newTab = await browser.tabs.create({ windowId: targetWindowId, url, active: false });
+                    // Firefox opens its new-tab page only when the URL is omitted.
+                    const createProperties = { windowId: targetWindowId, active: false };
+                    if (url !== 'about:newtab') createProperties.url = url;
+                    const newTab = await browser.tabs.create(createProperties);
                     createdTabIds.push(newTab.id);
                     if (syncApplyInProgress) {
                         tabIntendedUrl[newTab.id] = url;

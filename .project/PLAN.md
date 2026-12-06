@@ -158,3 +158,7 @@
 - [x] STEP-90: Run focused success and failure regressions and verify the package.
   - [x] STEP-90.1: Move the optimization to release 1.19.19 because 1.19.18 was already published.
   - [x] STEP-90.2: Build and verify the 1.19.19 release archive.
+
+## Phase 18: Restore backups containing Firefox new-tab pages
+- [x] STEP-91: Restore Firefox new-tab entries without passing the restricted URL, dismiss progress on import failure, and update the release notes and version.
+- [ ] STEP-92: Run focused restore regressions and verify the release archive.

@@ -363,6 +363,8 @@ function handleImportData(data) {
             }
             showStatus(getMessage("importSuccess"), 'success');
         } catch (error) {
+            const overlay = document.getElementById('restore-progress-overlay');
+            if (overlay) overlay.style.display = 'none';
             showStatus(`Import failed: ${error.message || error}`, 'error');
         }
     });
