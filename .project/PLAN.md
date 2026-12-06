@@ -162,3 +162,11 @@
 ## Phase 18: Restore backups containing Firefox new-tab pages
 - [x] STEP-91: Restore Firefox new-tab entries without passing the restricted URL, dismiss progress on import failure, and update the release notes and version.
 - [x] STEP-92: Run focused restore regressions and verify the release archive. Node checks passed; the package was rebuilt from the prior release with updated runtime files and verified for CRC and matching changes. Firefox was not launched.
+
+## Phase 19: Release version numbering
+- [x] STEP-93: Record the user’s preferred release numbering in project context.
+- [x] STEP-94: Verify the recorded sequence and unchanged manifest version.
+
+## Phase 20: Restore restricted and unusual URLs
+- [x] STEP-95: Restore supported URLs, preserve blocked URLs in recoverable workspace tabs, and update release documentation and version.
+- [x] STEP-96: Verify restore, rollback, backup preservation, locale key parity and release packaging. Node tests passed; the archive uses the 1.19.27 release as its base with changed files and new recovery resources verified by CRC and byte comparison. Firefox was not launched.

@@ -1533,6 +1533,7 @@ async function restoreData(data, mode = 'REPLACE') {
     const newActiveTabs = {};
     let totalTabs = 0;
     let restoredTabs = 0;
+    let manualTabs = 0;
 
     try {
         const targetWindow = await browser.windows.getCurrent();
@@ -1572,9 +1573,22 @@ async function restoreData(data, mode = 'REPLACE') {
                     // Firefox opens its new-tab page only when the URL is omitted.
                     const createProperties = { windowId: targetWindowId, active: false };
                     if (url !== 'about:newtab') createProperties.url = url;
-                    const newTab = await browser.tabs.create(createProperties);
-                    createdTabIds.push(newTab.id);
-                    if (syncApplyInProgress) {
+                    let newTab;
+                    let needsManualRecovery = false;
+                    try {
+                        newTab = await browser.tabs.create(createProperties);
+                        createdTabIds.push(newTab.id);
+                    } catch (error) {
+                        // Firefox rejects privileged and local URLs. Keep their exact address
+                        // in tab session data and provide a page for manual recovery.
+                        newTab = await browser.tabs.create({ windowId: targetWindowId, url: 'about:blank', active: false });
+                        createdTabIds.push(newTab.id);
+                        await browser.sessions.setTabValue(newTab.id, 'workspacesRestoreUrl', url);
+                        newTab = await browser.tabs.update(newTab.id, { url: browser.runtime.getURL('restore-unavailable.html') });
+                        manualTabs++;
+                        needsManualRecovery = true;
+                    }
+                    if (syncApplyInProgress && !needsManualRecovery) {
                         tabIntendedUrl[newTab.id] = url;
                         await persistTabSyncIdentity(newTab.id, newTab.url, newTab.status === 'complete');
                         if (newTab.status === 'complete') settledSyncTabs.add(newTab.id);
@@ -1609,7 +1623,7 @@ async function restoreData(data, mode = 'REPLACE') {
             unassignTab(id);
             await clearSessionWorkspace(id);
             if (browser.sessions?.removeTabValue) {
-                for (const key of ['syncIdentity', 'workspacesSyncTabId', 'workspacesGroupSyncRef', 'workspacesNativeGroup']) {
+                for (const key of ['syncIdentity', 'workspacesSyncTabId', 'workspacesGroupSyncRef', 'workspacesNativeGroup', 'workspacesRestoreUrl']) {
                     try { await browser.sessions.removeTabValue(id, key); } catch (_) { }
                 }
             }
@@ -1695,7 +1709,7 @@ async function restoreData(data, mode = 'REPLACE') {
     if (mode !== 'NO_TABS') {
         browser.runtime.sendMessage({ action: 'RESTORE_PROGRESS', progress: 100, restored: totalTabs, total: totalTabs }).catch(() => {});
     }
-    return { success: true };
+    return { success: true, manualTabs };
 }
 
 // Message handler
@@ -2295,8 +2309,15 @@ function normalizeBackupPeriodMinutes(freqRaw, freqIsMinutes) {
 
 async function createGroupBackupSnapshot() {
     const allTabs = await browser.tabs.query({});
+    const recoveryPage = browser.runtime.getURL('restore-unavailable.html');
+    const backupTabs = await Promise.all(allTabs.map(async tab => {
+        if (tab.url !== recoveryPage) return tab;
+        const originalUrl = await browser.sessions.getTabValue(tab.id, 'workspacesRestoreUrl');
+        if (typeof originalUrl !== 'string' || !originalUrl) throw new Error('Missing saved restore URL');
+        return { ...tab, url: originalUrl };
+    }));
     const fallback = workspaces.find(ws => ws.id === 'ws_default')?.id || workspaces[0]?.id;
-    const snapshot = await WorkspacesGroupSnapshot.create(browser).capture(allTabs, id => tabWorkspaceMap[id] || fallback);
+    const snapshot = await WorkspacesGroupSnapshot.create(browser).capture(backupTabs, id => tabWorkspaceMap[id] || fallback);
     for (const ws of workspaces) if (!snapshot.tabs[ws.id]) snapshot.tabs[ws.id] = [];
     return { timestamp: Date.now(), formatVersion: 2, workspaces: structuredClone(workspaces), ...snapshot };
 }

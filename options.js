@@ -361,7 +361,7 @@ function handleImportData(data) {
             if (!result || result.success !== true) {
                 throw new Error(result?.message || result?.error || 'Restore failed');
             }
-            showStatus(getMessage("importSuccess"), 'success');
+            showStatus(result.manualTabs ? getMessage("restoreManualWarning", [result.manualTabs]) : getMessage("importSuccess"), result.manualTabs ? 'error' : 'success');
         } catch (error) {
             const overlay = document.getElementById('restore-progress-overlay');
             if (overlay) overlay.style.display = 'none';

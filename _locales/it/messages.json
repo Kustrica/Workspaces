@@ -954,5 +954,31 @@
   },
   "cmdMoveToWorkspace9": {
     "message": "Sposta schede nello spazio 9"
+  },
+  "restoreManualTitle": {
+    "message": "Open this tab manually"
+  },
+  "restoreManualExplanation": {
+    "message": "Firefox did not allow the extension to open this address. The original address is saved below."
+  },
+  "restoreManualAddress": {
+    "message": "Saved address"
+  },
+  "restoreManualSelect": {
+    "message": "Select address"
+  },
+  "restoreManualInstruction": {
+    "message": "Copy the address and paste it into the Firefox address bar."
+  },
+  "restoreManualMissing": {
+    "message": "The saved address is unavailable. Use the original backup file."
+  },
+  "restoreManualWarning": {
+    "message": "Restore finished. $COUNT$ tab(s) need to be opened manually; their addresses are saved in their workspace tabs.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

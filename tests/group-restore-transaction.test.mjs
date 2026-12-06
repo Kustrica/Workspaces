@@ -7,7 +7,7 @@ const start = source.indexOf('async function restoreData(');
 const end = source.indexOf('\n// Message handler', start);
 assert.ok(start >= 0 && end > start, 'restoreData is extractable');
 
-async function runRestore({ failUrl = null, failGroup = false, failOldClose = false, tabs = null }) {
+async function runRestore({ failUrl = null, failGroup = false, failOldClose = false, tabs = null, rejectFallback = false }) {
     const live = new Map([[1, { id: 1, windowId: 10, url: 'https://existing.test/', active: true }]]);
     const sessions = new Map([['1:workspaceId', 'old']]);
     const removed = [];
@@ -24,11 +24,13 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
             tabs: {
                 async create(properties) {
                     if (properties.url === 'about:newtab') throw new Error('Illegal URL: about:newtab');
-                    if (properties.url === failUrl) throw new Error('create failed');
+                    if (properties.url === failUrl || /^(file|data|chrome|ftp):/.test(properties.url || '') || properties.url === 'about:config') throw new Error('Illegal URL');
+                    if (rejectFallback && properties.url === 'about:blank' && nextId > 2) throw new Error('fallback failed');
                     const tab = { id: nextId++, windowId: properties.windowId, url: properties.url ?? 'about:newtab', status: 'loading' };
                     live.set(tab.id, tab);
                     return tab;
                 },
+                async update(id, properties) { if (rejectFallback) throw new Error('fallback failed'); Object.assign(live.get(id), properties); return live.get(id); },
                 async query(query = {}) { return [...live.values()].filter(tab => query.windowId == null || tab.windowId === query.windowId); },
                 async remove(ids) {
                     if (failOldClose && (Array.isArray(ids) ? ids : [ids]).includes(1)) throw new Error('close failed');
@@ -45,7 +47,7 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
                 async setTabValue(id, key, value) { sessions.set(`${id}:${key}`, value); },
                 async removeTabValue(id, key) { sessions.delete(`${id}:${key}`); }
             },
-            runtime: { sendMessage() { return Promise.resolve(); } },
+            runtime: { getURL(path) { return `moz-extension://test/${path}`; }, sendMessage() { return Promise.resolve(); } },
             storage: { local: { async set() {} } }
         },
         async assignTabToWorkspace(id, wsId) {
@@ -90,8 +92,23 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
     assert.equal(Object.values(map).filter(id => id === 'new').length, 4);
 }
 
+{
+    const urls = ['http://localhost:3000/a?q=1', 'https://example.test/a', 'file:///C:/Documents/test%20file.pdf',
+        'ftp://example.test/file', 'about:config', 'data:text/plain,hello', 'about:blank', 'about:newtab'];
+    const { result, live, sessions, map } = await runRestore({ tabs: urls.map(url => ({ url })) });
+    assert.equal(result.success, true);
+    assert.equal(result.manualTabs, 4, 'blocked addresses are clearly reported');
+    for (const url of [urls[0], urls[1], urls[6], urls[7]]) {
+        assert.ok([...live.values()].some(tab => tab.url === url), `openable URL survives: ${url}`);
+    }
+    const fallbacks = [...live.values()].filter(tab => tab.url === 'moz-extension://test/restore-unavailable.html');
+    assert.equal(fallbacks.length, 4);
+    assert.deepEqual(fallbacks.map(tab => sessions.get(`${tab.id}:workspacesRestoreUrl`)), urls.slice(2, 6));
+    assert.ok(fallbacks.every(tab => map[tab.id] === 'new'), 'fallbacks retain workspace assignment');
+}
+
 for (const scenario of [
-    { failUrl: 'https://restore.test/' },
+    { failUrl: 'https://restore.test/', rejectFallback: true },
     { failGroup: true }
 ]) {
     const { result, live, removed, map, sessions } = await runRestore(scenario);

@@ -1,5 +1,9 @@
 # Changelog
 
+1.20
+- Fixed backup restoration stopping when Firefox blocks a saved address, including local files.
+- Preserved blocked addresses in their workspaces for manual recovery and in future backups.
+
 1.19.28
 - Fixed backup restoration failing when a saved tab is Firefox’s New Tab page.
 - Fixed the restore progress overlay remaining visible after an import error.

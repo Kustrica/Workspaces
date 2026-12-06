@@ -954,5 +954,31 @@
   },
   "cmdMoveToWorkspace9": {
     "message": "Переместить вкладки в пространство 9"
+  },
+  "restoreManualTitle": {
+    "message": "Откройте вкладку вручную"
+  },
+  "restoreManualExplanation": {
+    "message": "Firefox не разрешил расширению открыть этот адрес. Исходный адрес сохранён ниже."
+  },
+  "restoreManualAddress": {
+    "message": "Сохранённый адрес"
+  },
+  "restoreManualSelect": {
+    "message": "Выделить адрес"
+  },
+  "restoreManualInstruction": {
+    "message": "Скопируйте адрес и вставьте его в адресную строку Firefox."
+  },
+  "restoreManualMissing": {
+    "message": "Сохранённый адрес недоступен. Используйте исходный файл бэкапа."
+  },
+  "restoreManualWarning": {
+    "message": "Восстановление завершено. Вкладок для ручного открытия: $COUNT$. Их адреса сохранены во вкладках соответствующих пространств.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }
