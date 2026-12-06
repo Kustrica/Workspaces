@@ -1,6 +1,8 @@
 # Changelog
 
 1.21
+- Added recovery indicators to the Firefox toolbar and sidebar icons.
+- Restyled the recovery list with workspace icons, icon-only copy buttons, and a Markdown download menu.
 - Grouped unavailable addresses by workspace with one-click copying and Markdown download options.
 - Kept unavailable addresses in future backups without opening placeholder tabs.
 - Translated the recovery interface into all supported languages.

@@ -610,6 +610,7 @@ function showStatus(msg, type = 'success') {
 }
 
 let recoveryPanelOpen = null;
+let recoveryWorkspaces = [];
 async function copyRecoveryAddresses(text) {
     try {
         await navigator.clipboard.writeText(text);
@@ -631,7 +632,10 @@ function renderRecoveryReport(report) {
     for (const item of items) {
         const name = item.workspace || getMessage('recoveryUnknownWorkspace');
         const key = item.workspaceId || name;
-        if (!groups.has(key)) groups.set(key, { name, items: [] });
+        if (!groups.has(key)) {
+            const workspace = recoveryWorkspaces.find(ws => ws.id === item.workspaceId) || recoveryWorkspaces.find(ws => ws.name === name);
+            groups.set(key, { name, icon: workspace?.icon || item.workspaceIcon || '', items: [] });
+        }
         groups.get(key).items.push(item);
     }
     for (const group of groups.values()) {
@@ -639,26 +643,41 @@ function renderRecoveryReport(report) {
         wrapper.className = 'recovery-group';
         const header = document.createElement('div');
         header.className = 'recovery-group-header';
+        const icon = document.createElement('span');
+        icon.className = 'recovery-workspace-icon';
+        if (group.icon.startsWith('img:') && /^icons\/[\w./-]+\.(svg|png|webp|gif)$/i.test(group.icon.slice(4)) && !group.icon.includes('..')) {
+            const img = document.createElement('img');
+            img.src = group.icon.slice(4);
+            img.alt = '';
+            img.onerror = () => { icon.textContent = '📁'; };
+            icon.appendChild(img);
+        } else {
+            icon.textContent = group.icon && !group.icon.startsWith('img:') ? group.icon : '📁';
+        }
         const label = document.createElement('span');
         label.className = 'recovery-workspace';
         label.textContent = group.name;
         const copy = document.createElement('button');
         copy.type = 'button'; copy.className = 'recovery-copy-group';
-        copy.textContent = getMessage('recoveryCopyWorkspace');
+        copy.title = getMessage('recoveryCopyWorkspace');
+        copy.setAttribute('aria-label', `${getMessage('recoveryCopyWorkspace')}: ${group.name}`);
+        const copyIcon = document.createElement('img');
+        copyIcon.src = 'icons/copy-64.png'; copyIcon.alt = ''; copy.appendChild(copyIcon);
         copy.onclick = () => copyRecoveryAddresses(group.items.map(item => item.url).join('\n'));
-        header.append(label, copy); wrapper.appendChild(header);
+        header.append(icon, label, copy); wrapper.appendChild(header);
+        const addresses = document.createElement('div'); addresses.className = 'recovery-addresses';
         for (const item of group.items) {
             const address = document.createElement('button');
             address.type = 'button'; address.className = 'recovery-url';
             address.textContent = item.url;
             address.title = getMessage('recoveryCopyAddress');
             address.onclick = () => copyRecoveryAddresses(item.url);
-            wrapper.appendChild(address);
+            addresses.appendChild(address);
         }
+        wrapper.appendChild(addresses);
         list.appendChild(wrapper);
     }
-    document.getElementById('recovery-download').onclick = () => {
-        const grouped = document.getElementById('recovery-format').value === 'grouped';
+    const download = (grouped) => {
         const content = grouped
             ? [...groups.values()].map(group => `## ${group.name.replace(/[\r\n]+/g, ' ')}\n\n${group.items.map(item => item.url).join('\n')}\n`).join('\n')
             : items.map(item => item.url).join('\n') + '\n';
@@ -667,7 +686,10 @@ function renderRecoveryReport(report) {
         const link = document.createElement('a');
         link.href = objectUrl; link.download = 'workspaces-unopened-addresses.md'; link.click();
         setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        document.getElementById('recovery-menu').open = false;
     };
+    document.getElementById('recovery-download-flat').onclick = () => download(false);
+    document.getElementById('recovery-download-grouped').onclick = () => download(true);
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -693,6 +715,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
     }
     localizePage();
+    recoveryWorkspaces = (await browser.storage.local.get('workspaces')).workspaces || [];
     renderRecoveryReport(await browser.runtime.sendMessage({ action: 'GET_RECOVERY_REPORT' }));
     document.getElementById('recovery-acknowledge').onclick = async () => {
         recoveryPanelOpen = false;
@@ -705,6 +728,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('recovery-report').scrollIntoView({ behavior: 'smooth' });
     };
     browser.storage.onChanged.addListener((changes, area) => {
+        if (area === 'local' && changes.workspaces) recoveryWorkspaces = changes.workspaces.newValue || [];
         if (area === 'local' && changes.restoreRecoveryReport) renderRecoveryReport(changes.restoreRecoveryReport.newValue);
     });
     loadShortcuts();

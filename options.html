@@ -45,16 +45,25 @@
         .recovery-close:hover { background: #42414d; }
         .recovery-close img { width: 16px; height: 16px; filter: brightness(0) invert(1); }
         #recovery-report-list { max-height: 340px; overflow-y: auto; margin: 10px 0 16px; }
-        .recovery-group { border-top: 1px solid #4b4a53; padding: 10px 0; }
-        .recovery-group-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .recovery-workspace { font-weight: 600; font-size: 14px; }
-        .recovery-copy-group { background: none; color: #ff9400; border: 0; padding: 4px; cursor: pointer; font: inherit; font-size: 12px; }
-        .recovery-copy-group:hover { text-decoration: underline; }
+        .recovery-group { padding: 14px 0; border-top: 1px solid #44434c; }
+        .recovery-group-header { display: flex; align-items: center; gap: 10px; }
+        .recovery-workspace-icon { flex: 0 0 22px; display: grid; place-items: center; font-size: 19px; line-height: 1; }
+        .recovery-workspace-icon img { width: 20px; height: 20px; object-fit: contain; }
+        .recovery-workspace { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; }
+        .recovery-copy-group { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 4px; background: transparent; cursor: pointer; }
+        .recovery-copy-group:hover, .recovery-copy-group:focus-visible { background: #42414d; }
+        .recovery-copy-group img { width: 16px; height: 16px; filter: brightness(0) invert(1); }
+        .recovery-addresses { padding-left: 32px; }
         .recovery-url { display: block; width: 100%; background: none; border: 0; padding: 5px 0; color: #c9c8d0; text-align: left; font: 13px/1.4 monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
         .recovery-url:hover, .recovery-url:focus-visible { color: #ffb34d; text-decoration: underline; }
-        .recovery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-        .recovery-actions .btn { margin: 0; }
-        .recovery-actions select { background: #1c1b22; color: #fbfbfe; border: 1px solid #555; border-radius: 4px; padding: 9px; font: inherit; }
+        .recovery-actions { display: flex; align-items: center; }
+        .recovery-menu { position: relative; }
+        .recovery-menu summary { list-style: none; display: flex; align-items: center; gap: 8px; margin: 0; }
+        .recovery-menu summary::-webkit-details-marker { display: none; }
+        .recovery-menu summary img { width: 16px; height: 16px; filter: brightness(0) invert(1); }
+        .recovery-menu-panel { position: absolute; z-index: 20; bottom: calc(100% + 6px); left: 0; min-width: 190px; padding: 4px; border: 1px solid #555; border-radius: 6px; background: #2b2a33; box-shadow: 0 4px 12px #0006; }
+        .recovery-menu-panel button { display: block; width: 100%; border: 0; border-radius: 4px; background: transparent; color: #fbfbfe; text-align: left; padding: 9px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+        .recovery-menu-panel button:hover, .recovery-menu-panel button:focus-visible { background: #42414d; }
         .btn {
             background-color: #42414d;
             color: #fff;
@@ -415,9 +424,13 @@
         <p class="info-text" data-i18n="recoveryListDescription">Select an address to copy it.</p>
         <div id="recovery-report-list"></div>
         <div class="recovery-actions">
-            <label for="recovery-format" data-i18n="recoveryDownload">Download .md</label>
-            <select id="recovery-format"><option value="flat" data-i18n="recoveryAll">All addresses</option><option value="grouped" data-i18n="recoveryGrouped">By workspace</option></select>
-            <button type="button" class="btn" id="recovery-download" data-i18n="recoverySave">Download</button>
+            <details class="recovery-menu" id="recovery-menu">
+                <summary class="btn"><span data-i18n="recoveryDownload">Download .md</span><img src="icons/workspace-picker/tabler/chevron-down.svg" alt=""></summary>
+                <div class="recovery-menu-panel">
+                    <button type="button" id="recovery-download-flat" data-i18n="recoveryAll">All addresses</button>
+                    <button type="button" id="recovery-download-grouped" data-i18n="recoveryGrouped">By workspace</button>
+                </div>
+            </details>
         </div>
     </section>
 

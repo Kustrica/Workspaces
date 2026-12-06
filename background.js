@@ -1528,7 +1528,7 @@ async function readRecoveryReport() {
             if (typeof url !== 'string' || !url) continue;
             const wsId = tabWorkspaceMap[tab.id];
             const ws = workspaces.find(item => item.id === wsId);
-            report.items.push({ url, workspace: ws?.name || '', workspaceId: wsId || null, tabId: tab.id });
+            report.items.push({ url, workspace: ws?.name || '', workspaceIcon: ws?.icon || '', workspaceId: wsId || null, tabId: tab.id });
             report.unread = true;
         }
         report.scannedLegacy = true;
@@ -1617,7 +1617,7 @@ async function restoreData(data, mode = 'REPLACE') {
                         // creating an extra tab. Backup/export includes pending items.
                         const group = groupRef ? groupMetadata.get(`${ws.id}\n${groupRef}`) : null;
                         if (groupRef && !group) throw new Error(`Missing group metadata for ${groupRef}`);
-                        recoveryItems.push({ url, workspace: ws.name || '', workspaceId: ws.id,
+                        recoveryItems.push({ url, workspace: ws.name || '', workspaceIcon: ws.icon || '', workspaceId: ws.id,
                             pending: true, group: group ? { ...group } : null, groupKey: group ? `${recoveryBatchId}:${groupRef}` : null });
                         manualTabs++;
                     }
@@ -2537,6 +2537,10 @@ let syncLocalChangedAt = 0;
 let syncPrefs = { theme: true, language: true, sidebar: true, uiSettings: true, actionLogs: true };
 let syncLastError = null;
 let syncLastMessage = null;
+let recoveryAttentionUnread = false;
+let recoveryAttentionRevision = 0;
+let actionBadgeQueue = Promise.resolve();
+let sidebarIconQueue = Promise.resolve();
 let syncStatus = 'idle';           // idle | syncing | join | error | unavailable | waiting
 let pendingSyncJoin = null;
 let pendingSyncJoinDoc = null;
@@ -2678,24 +2682,71 @@ function setSyncStatus(status, error = null, message = null) {
     updateSyncActionBadge().catch(() => {});
 }
 
-async function updateSyncActionBadge() {
-    try {
-        if (!browser.action || !browser.action.setBadgeText) return;
-        if (pendingSyncJoin || pendingSyncApply) {
-            await browser.action.setBadgeText({ text: '!' });
+function updateSyncActionBadge() {
+    const run = actionBadgeQueue.then(async () => {
+        if (!browser.action?.setBadgeText) return;
+        if (recoveryAttentionUnread) {
+            await browser.action.setBadgeBackgroundColor({ color: '#e84c50' });
+            await browser.action.setBadgeText({ text: '•' });
+            await browser.action.setTitle({ title: getMessage('recoveryIndicator') || 'Workspaces' });
+        } else if (pendingSyncJoin || pendingSyncApply) {
             await browser.action.setBadgeBackgroundColor({ color: '#ff9400' });
-            await browser.action.setTitle({
-                title: (typeof getMessage === 'function' && getMessage('syncJoinTitle')) || 'Sync join needed'
-            });
-        } else if (syncStatus === 'error') {
             await browser.action.setBadgeText({ text: '!' });
+            await browser.action.setTitle({ title: getMessage('syncJoinTitle') || 'Sync join needed' });
+        } else if (syncStatus === 'error') {
             await browser.action.setBadgeBackgroundColor({ color: '#ff5555' });
+            await browser.action.setBadgeText({ text: '!' });
+            await browser.action.setTitle({ title: 'Workspaces' });
         } else {
             await browser.action.setBadgeText({ text: '' });
             await browser.action.setTitle({ title: 'Workspaces' });
         }
-    } catch (e) { /* badge is best-effort */ }
+    });
+    actionBadgeQueue = run.catch(() => {});
+    return run;
 }
+
+function updateRecoverySidebarIcon() {
+    const run = sidebarIconQueue.then(async () => {
+        if (!browser.sidebarAction?.setIcon) return;
+        if (!recoveryAttentionUnread) {
+            await browser.sidebarAction.setIcon({ path: 'icons/main1-200.png' });
+            return;
+        }
+        const icon = new Image();
+        icon.src = browser.runtime.getURL('icons/main1-200.png');
+        await new Promise((resolve, reject) => { icon.onload = resolve; icon.onerror = reject; });
+        const images = {};
+        for (const size of [16, 32, 64]) {
+            const canvas = document.createElement('canvas');
+            canvas.width = canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(icon, 0, 0, size, size);
+            ctx.beginPath(); ctx.arc(size * .82, size * .18, size * .18, 0, Math.PI * 2);
+            ctx.fillStyle = '#1c1b22'; ctx.fill();
+            ctx.beginPath(); ctx.arc(size * .82, size * .18, size * .135, 0, Math.PI * 2);
+            ctx.fillStyle = '#e84c50'; ctx.fill();
+            images[size] = ctx.getImageData(0, 0, size, size);
+        }
+        await browser.sidebarAction.setIcon({ imageData: images });
+    });
+    sidebarIconQueue = run.catch(() => {});
+    return run;
+}
+function refreshRecoveryIndicators(unread) {
+    recoveryAttentionUnread = !!unread;
+    updateSyncActionBadge().catch(() => {});
+    updateRecoverySidebarIcon().catch(() => {});
+}
+browser.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes.restoreRecoveryReport) return;
+    recoveryAttentionRevision++;
+    refreshRecoveryIndicators(changes.restoreRecoveryReport.newValue?.unread);
+});
+const initialRecoveryRevision = recoveryAttentionRevision;
+browser.storage.local.get('restoreRecoveryReport').then(result => {
+    if (recoveryAttentionRevision === initialRecoveryRevision) refreshRecoveryIndicators(result.restoreRecoveryReport?.unread);
+}).catch(() => {});
 
 async function persistSyncState() {
     await browser.storage.local.set({

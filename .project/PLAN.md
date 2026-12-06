@@ -178,3 +178,8 @@
 ## Phase 22: Recovery list usability
 - [x] STEP-99: Group and copy unavailable addresses, localize controls, preserve them in backups without opening placeholder tabs, and keep version 1.21.
 - [x] STEP-100: Verify restore, backup, translations and package; capture settings and sidebar previews. Node restore, backup, group and 19-locale checks passed; preview verified copy and close/reopen; release ZIP inventory, CRC and changed files verified. Firefox was not launched.
+
+## Phase 23: Recovery list design and browser indicators
+- [x] STEP-101: Extract blocked local addresses from the supplied backup into flat and workspace-grouped Markdown files.
+- [x] STEP-102: Restyle recovery workspaces and download menu using existing icons, and show unread indicators on Firefox sidebar and toolbar icons without masking sync state.
+- [x] STEP-103: Verified seven file URLs and two Markdown exports; checked six existing file paths and one missing; Node restore, sync, localization and indicator tests pass; previewed copy and download menu; archive inventory, CRC and updated files pass. Native Firefox toolbar/sidebar indicators were not manually tested.
