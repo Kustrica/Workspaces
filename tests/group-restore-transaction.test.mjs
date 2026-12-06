@@ -59,6 +59,7 @@ async function runRestore({ failUrl = null, failGroup = false, failOldClose = fa
         rememberTabMeta(tab) { context.tabWindowMap[tab.id] = tab.windowId; context.tabUrlCache[tab.id] = tab.url; },
         getSessionWorkspace(id) { return Promise.resolve(sessions.get(`${id}:workspaceId`) || null); },
         setSessionWorkspace(id, wsId) { sessions.set(`${id}:workspaceId`, wsId); return Promise.resolve(); },
+        async updateRecoveryReport(callback) { await callback({ items: [], unread: false }); },
         async saveState() {}, updateContextMenus() {}, async switchWorkspace() {}, async repairWorkspaceVisibility() {},
         getLocalizedDefaults() { return [{ id: 'ws_default', name: 'Main' }]; },
         setTimeout(callback) { callback(); return 0; }

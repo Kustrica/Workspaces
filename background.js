@@ -1503,6 +1503,38 @@ browser.storage.onChanged.addListener((changes, area) => {
     }
 });
 
+// Serialize report updates so viewing and importing cannot overwrite one another.
+let recoveryReportQueue = Promise.resolve();
+function updateRecoveryReport(operation) {
+    const run = recoveryReportQueue.then(async () => {
+        const stored = await browser.storage.local.get('restoreRecoveryReport');
+        const report = stored.restoreRecoveryReport || { items: [], unread: false, scannedLegacy: false };
+        await operation(report);
+        await browser.storage.local.set({ restoreRecoveryReport: report });
+        return report;
+    });
+    recoveryReportQueue = run.catch(() => {});
+    return run;
+}
+async function readRecoveryReport() {
+    return updateRecoveryReport(async report => {
+        if (report.scannedLegacy || isRestoringData) return;
+        const page = browser.runtime.getURL('restore-unavailable.html');
+        const tabs = await browser.tabs.query({});
+        const known = new Set(report.items.map(item => item.tabId));
+        for (const tab of tabs) {
+            if (tab.url !== page || known.has(tab.id)) continue;
+            const url = await browser.sessions.getTabValue(tab.id, 'workspacesRestoreUrl');
+            if (typeof url !== 'string' || !url) continue;
+            const wsId = tabWorkspaceMap[tab.id];
+            const ws = workspaces.find(item => item.id === wsId);
+            report.items.push({ url, workspace: ws?.name || '', tabId: tab.id });
+            report.unread = true;
+        }
+        report.scannedLegacy = true;
+    });
+}
+
 // Restore/import pipeline. Extracted from the RESTORE_DATA message handler (1.14) so the
 // Firefox Sync apply path reuses the exact same, already hardened restore flow
 // (safety tab, chunked close, explicit windowId, visibility repair) instead of
@@ -1534,6 +1566,7 @@ async function restoreData(data, mode = 'REPLACE') {
     let totalTabs = 0;
     let restoredTabs = 0;
     let manualTabs = 0;
+    const recoveryItems = [];
 
     try {
         const targetWindow = await browser.windows.getCurrent();
@@ -1586,6 +1619,7 @@ async function restoreData(data, mode = 'REPLACE') {
                         await browser.sessions.setTabValue(newTab.id, 'workspacesRestoreUrl', url);
                         newTab = await browser.tabs.update(newTab.id, { url: browser.runtime.getURL('restore-unavailable.html') });
                         manualTabs++;
+                        recoveryItems.push({ url, workspace: ws.name || '', tabId: newTab.id });
                         needsManualRecovery = true;
                     }
                     if (syncApplyInProgress && !needsManualRecovery) {
@@ -1614,6 +1648,12 @@ async function restoreData(data, mode = 'REPLACE') {
                     await browser.tabGroups.update(groupId, { title: group.title, color: group.color, collapsed: group.collapsed });
                 }
             }
+        }
+        if (recoveryItems.length) {
+            await updateRecoveryReport(async report => {
+                report.items.push(...recoveryItems);
+                report.unread = true;
+            });
         }
     } catch (error) {
         let rollbackFailed = false;
@@ -1718,7 +1758,12 @@ browser.runtime.onMessage.addListener(async (message) => {
     if (message && typeof message.action === 'string' && message.action.startsWith('SYNC_')) {
         return handleSyncMessage(message);
     }
-    if (message.action === 'GET_GROUP_BACKUP_SNAPSHOT') {
+    if (message.action === 'GET_RECOVERY_REPORT') {
+        await initReadyPromise;
+        return readRecoveryReport();
+    } else if (message.action === 'ACK_RECOVERY_REPORT') {
+        return updateRecoveryReport(async report => { report.unread = false; });
+    } else if (message.action === 'GET_GROUP_BACKUP_SNAPSHOT') {
         await initReadyPromise;
         return createGroupBackupSnapshot();
     } else if (message.action === 'SWITCH_WORKSPACE') {

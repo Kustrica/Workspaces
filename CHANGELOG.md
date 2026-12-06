@@ -1,5 +1,9 @@
 # Changelog
 
+1.21
+- Added a list of addresses Firefox could not restore, with Markdown export.
+- Added a settings indicator for addresses that need review, including existing recovery tabs.
+
 1.20
 - Fixed backup restoration stopping when Firefox blocks a saved address, including local files.
 - Preserved blocked addresses in their workspaces for manual recovery and in future backups.

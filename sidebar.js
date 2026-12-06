@@ -483,10 +483,17 @@ function localizePage() {
     }
 }
 
+function renderRecoveryIndicator(report) {
+    const button = document.getElementById('settings-btn');
+    button.classList.toggle('has-recovery', !!report?.unread);
+    button.setAttribute('aria-label', report?.unread ? getMessage('recoveryIndicator') : getMessage('settingsTitle'));
+}
+
 // Initialize app, load settings and data
 async function init() {
     if (window.initI18n) await window.initI18n();
     localizePage();
+    browser.runtime.sendMessage({ action: 'GET_RECOVERY_REPORT' }).then(renderRecoveryIndicator).catch(() => {});
     
     const res = await browser.storage.local.get(['workspaces', 'currentWorkspaceId', 'areActionsVisible', 'theme', 'isAllTabsMode', 'tourComplete', 'onboardingComplete', 'lastActiveWsId']);
     workspaces = res.workspaces || getDefaultWorkspaces();
@@ -1608,6 +1615,7 @@ init();
 
 browser.storage.onChanged.addListener((changes, area) => {
     if (area === 'local') {
+        if (changes.restoreRecoveryReport) renderRecoveryIndicator(changes.restoreRecoveryReport.newValue);
         if ((changes.onboardingComplete && !changes.onboardingComplete.newValue) || 
             (changes.tourComplete && !changes.tourComplete.newValue) ||
             (changes.ui_language && changes.ui_language.newValue !== changes.ui_language.oldValue)) {

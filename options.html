@@ -38,6 +38,14 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
         
+        #recovery-report[hidden] { display: none; }
+        #recovery-report { border: 1px solid #a76c28; }
+        #recovery-report-list { max-height: 260px; overflow: auto; margin: 12px 0; }
+        .recovery-item { padding: 9px 0; border-top: 1px solid #555; }
+        .recovery-workspace { font-size: 12px; color: #aaa; }
+        .recovery-url { display: block; overflow-wrap: anywhere; user-select: text; margin-top: 4px; }
+        .recovery-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .recovery-actions .btn { margin: 0; }
         .btn {
             background-color: #42414d;
             color: #fff;
@@ -389,6 +397,16 @@
             </svg>
         </a>
     </div>
+
+    <section class="section" id="recovery-report" hidden aria-live="polite">
+        <h2 data-i18n="recoveryListTitle">Tabs to open manually</h2>
+        <p class="info-text" data-i18n="recoveryListDescription">Firefox could not open these addresses during restoration. Copy them into the address bar to open them.</p>
+        <div id="recovery-report-list"></div>
+        <div class="recovery-actions">
+            <button type="button" class="btn" id="recovery-download" data-i18n="recoveryDownload">Download addresses</button>
+            <button type="button" class="btn" id="recovery-acknowledge" data-i18n="recoveryReviewed">Mark as reviewed</button>
+        </div>
+    </section>
 
     <div class="section">
         <h2 data-i18n="shortcutsTitle">Keyboard Shortcuts</h2>

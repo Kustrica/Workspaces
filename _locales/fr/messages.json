@@ -980,5 +980,20 @@
         "content": "$1"
       }
     }
+  },
+  "recoveryListTitle": {
+    "message": "Tabs to open manually"
+  },
+  "recoveryListDescription": {
+    "message": "Firefox could not open these addresses during restoration. Copy them into the address bar to open them."
+  },
+  "recoveryDownload": {
+    "message": "Download addresses"
+  },
+  "recoveryReviewed": {
+    "message": "Mark as reviewed"
+  },
+  "recoveryIndicator": {
+    "message": "Settings — restored tabs need attention"
   }
 }

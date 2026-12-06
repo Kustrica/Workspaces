@@ -6,6 +6,7 @@
     text('label', 'restoreManualAddress');
     text('select', 'restoreManualSelect');
     text('instruction', 'restoreManualInstruction');
+    text('open-settings', 'syncOpenOptions');
     const field = document.getElementById('address');
     try {
         const tab = await browser.tabs.getCurrent();
@@ -15,4 +16,5 @@
         field.value = getMessage('restoreManualMissing');
     }
     document.getElementById('select').addEventListener('click', () => { field.focus(); field.select(); });
+    document.getElementById('open-settings').addEventListener('click', () => browser.runtime.openOptionsPage());
 })();

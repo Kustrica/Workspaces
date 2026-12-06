@@ -980,5 +980,20 @@
         "content": "$1"
       }
     }
+  },
+  "recoveryListTitle": {
+    "message": "Вкладки для відкриття вручну"
+  },
+  "recoveryListDescription": {
+    "message": "Firefox не зміг відкрити ці адреси під час відновлення. Скопіюйте потрібну адресу в адресний рядок."
+  },
+  "recoveryDownload": {
+    "message": "Завантажити адреси"
+  },
+  "recoveryReviewed": {
+    "message": "Позначити як переглянуте"
+  },
+  "recoveryIndicator": {
+    "message": "Налаштування — є вкладки для перевірки"
   }
 }

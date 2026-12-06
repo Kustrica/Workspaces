@@ -609,6 +609,39 @@ function showStatus(msg, type = 'success') {
     }, 4000);
 }
 
+function renderRecoveryReport(report) {
+    const section = document.getElementById('recovery-report');
+    const list = document.getElementById('recovery-report-list');
+    const items = Array.isArray(report?.items) ? report.items : [];
+    section.hidden = items.length === 0;
+    list.replaceChildren();
+    for (const item of items) {
+        const row = document.createElement('div');
+        row.className = 'recovery-item';
+        if (item.workspace) {
+            const workspace = document.createElement('div');
+            workspace.className = 'recovery-workspace';
+            workspace.textContent = item.workspace;
+            row.appendChild(workspace);
+        }
+        const address = document.createElement('code');
+        address.className = 'recovery-url';
+        address.textContent = item.url;
+        row.appendChild(address);
+        list.appendChild(row);
+    }
+    document.getElementById('recovery-acknowledge').hidden = !report?.unread;
+    document.getElementById('recovery-download').onclick = () => {
+        const blob = new Blob([items.map(item => item.url).join('\n') + '\n'], { type: 'text/markdown;charset=utf-8' });
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = 'workspaces-unopened-addresses.md';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    };
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     if (window.initI18n) await window.initI18n();
     const visibilitySettings = {
@@ -632,6 +665,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
     }
     localizePage();
+    renderRecoveryReport(await browser.runtime.sendMessage({ action: 'GET_RECOVERY_REPORT' }));
+    document.getElementById('recovery-acknowledge').onclick = async () => {
+        renderRecoveryReport(await browser.runtime.sendMessage({ action: 'ACK_RECOVERY_REPORT' }));
+    };
+    browser.storage.onChanged.addListener((changes, area) => {
+        if (area === 'local' && changes.restoreRecoveryReport) renderRecoveryReport(changes.restoreRecoveryReport.newValue);
+    });
     loadShortcuts();
     
     // Init Auto Backup Settings and Language

@@ -170,3 +170,7 @@
 ## Phase 20: Restore restricted and unusual URLs
 - [x] STEP-95: Restore supported URLs, preserve blocked URLs in recoverable workspace tabs, and update release documentation and version.
 - [x] STEP-96: Verify restore, rollback, backup preservation, locale key parity and release packaging. Node tests passed; the archive uses the 1.19.27 release as its base with changed files and new recovery resources verified by CRC and byte comparison. Firefox was not launched.
+
+## Phase 21: Review unavailable restored tabs
+- [x] STEP-97: Add a persistent recovery list, settings notification and Markdown export, including existing recovery tabs.
+- [x] STEP-98: Verify restore reporting, migration, notification and release packaging. Node restore, report, backup and localization checks passed; the release archive was rebuilt from 1.19.27 with updated runtime files and verified for CRC, inventory and modified contents. Firefox was not launched.
