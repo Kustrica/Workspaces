@@ -1396,6 +1396,7 @@
             display: none;
             font-size: 12px;
             font-weight: 600;
+            font-variant-numeric: tabular-nums;
             color: var(--text-color);
             background: rgba(255, 255, 255, 0.08);
             padding: 2px 8px;
@@ -1411,6 +1412,9 @@
         }
         #workspace-list.show-counts .ws-tab-count {
             display: inline-block;
+        }
+        #workspace-list.show-counts .ws-tab-count.is-empty {
+            display: none;
         }
         .workspace-item.active .ws-tab-count {
             background: var(--ws-theme-active-bg, var(--active-bg));

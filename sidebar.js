@@ -962,6 +962,29 @@ function updateActionsVisibility() {
 }
 
 // Compute and display open tab counts per workspace
+function isBlankTabUrl(url) {
+    return !url ||
+        url === 'about:newtab' ||
+        url === 'about:home' ||
+        url === 'about:blank' ||
+        url === 'chrome://newtab/' ||
+        url === 'edge://newtab/' ||
+        url === 'chrome://startpage/' ||
+        url === 'opera://startpage/';
+}
+
+function applyTabCountBadge(countBadge, count) {
+    if (!countBadge) return;
+    const n = Number(count) || 0;
+    if (n <= 0) {
+        countBadge.textContent = '';
+        countBadge.classList.add('is-empty');
+    } else {
+        countBadge.textContent = String(n);
+        countBadge.classList.remove('is-empty');
+    }
+}
+
 let tabCountGeneration = 0;
 let lastTabCounts = {};
 
@@ -976,6 +999,8 @@ async function updateTabCounts() {
         workspaces.forEach(ws => { counts[ws.id] = 0; });
         
         for (const tab of tabs) {
+            const effectiveUrl = tab.pendingUrl || tab.url || '';
+            if (isBlankTabUrl(effectiveUrl)) continue;
             let wsId = tabWorkspaceMap[tab.id];
             if (!wsId && browser.sessions && browser.sessions.getTabValue) {
                 try {
@@ -996,7 +1021,7 @@ async function updateTabCounts() {
             if (wsId && counts[wsId] !== undefined) {
                 const countBadge = item.querySelector('.ws-tab-count');
                 if (countBadge) {
-                    countBadge.textContent = counts[wsId];
+                    applyTabCountBadge(countBadge, counts[wsId]);
                 }
             }
         });
@@ -1591,7 +1616,11 @@ function render() {
         
         const countBadge = document.createElement('span');
         countBadge.className = 'ws-tab-count';
-        countBadge.textContent = lastTabCounts[ws.id] === undefined ? '…' : String(lastTabCounts[ws.id]);
+        if (lastTabCounts[ws.id] === undefined) {
+            countBadge.classList.add('is-empty');
+        } else {
+            applyTabCountBadge(countBadge, lastTabCounts[ws.id]);
+        }
         
         item.appendChild(content);
         item.appendChild(countBadge);
@@ -1786,19 +1815,8 @@ async function copyWorkspaceUrls(wsId) {
 async function checkWorkspaceEmpty(wsId) {
     const res = await browser.runtime.sendMessage({ action: 'GET_WORKSPACE_URLS', wsId });
     if (!res || !res.urls || res.urls.length === 0) return true;
-    
-    const isEffectivelyEmpty = res.urls.every(url => {
-        return !url || 
-               url === 'about:newtab' || 
-               url === 'about:home' || 
-               url === 'about:blank' || 
-               url === 'chrome://newtab/' || 
-               url === 'edge://newtab/' || 
-               url === 'chrome://startpage/' || 
-               url === 'opera://startpage/'; 
-    });
-    
-    return isEffectivelyEmpty;
+
+    return res.urls.every(url => isBlankTabUrl(url));
 }
 
 // Show menu to move tabs to another workspace

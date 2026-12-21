@@ -6,6 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
+DIST_DIR = ROOT.parent / 'dist'
 RUNTIME_FILES = (
     'manifest.json', 'i18n.js', 'background.js', 'sync.js', 'group-visibility.js',
     'group-snapshot.js', 'workspace-themes.js', 'options.html',
@@ -80,13 +81,14 @@ def main():
     files = release_files()
     resources, locales = check_resources(files)
     version = json.loads(files['manifest.json'].read_text(encoding='utf-8-sig'))['version']
-    archive = ROOT / f'Workspaces-{version}.zip'
+    archive = DIST_DIR / f'Workspaces-{version}.zip'
     if not args.check:
+        DIST_DIR.mkdir(parents=True, exist_ok=True)
         with ZipFile(archive, 'w', compression=ZIP_DEFLATED, compresslevel=9) as package:
             for name, file in files.items():
                 package.write(file, name)
     verify_archive(archive, files)
-    print(f'{archive.name}: {len(files)} files, {resources} resource references, {locales} locales; verified')
+    print(f'{archive}: {len(files)} files, {resources} resource references, {locales} locales; verified')
 
 
 if __name__ == '__main__':

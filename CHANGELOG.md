@@ -10,6 +10,7 @@
 - Eliminated the brief default extension icon flash on sidebar/background wake-up.
 - Synced workspace themes, toolbar icon mode, and coloring region preferences through Firefox Sync and included them in JSON exports and backups.
 - Updated Settings checkboxes to match the dark interface palette and simplified hint labels.
+- Hid workspace tab count badges in the sidebar when a workspace is empty or contains only blank/new-tab pages.
 
 1.21
 - Added recovery indicators to the Firefox toolbar and sidebar icons.
