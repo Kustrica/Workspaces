@@ -1,5 +1,8 @@
 # Changelog
 
+1.24
+- Redesigned sidebar workspace tab counters with clean borderless tabular numbers on inactive workspaces and a subtle accent highlight on the active workspace.
+
 1.23
 - Protected browser windows from closing when closing the last visible tab of a workspace (middle-click, close button, or rapid Ctrl+W) by automatically linking surviving workspace tabs as successors.
 - Automatically switched to the revealed workspace when Firefox activates a surviving tab after the active workspace's last tab closes.
