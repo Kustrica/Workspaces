@@ -22,6 +22,7 @@ function persistSyncTabInstance(tabId, instanceId) {
     return write;
 }
 let isInitializingState = true;
+let isStateReadyForIcons = false;
 let isRestoringData = false;
 
 // Add entry to action log
@@ -245,6 +246,26 @@ function applyStorageSnapshot(res, options = {}) {
     if ('isAllTabsMode' in res) isAllTabsMode = !!res.isAllTabsMode;
     if (res.actionLogs) actionLogs = res.actionLogs;
     if (res.lastActiveWsId) lastActiveWsId = res.lastActiveWsId;
+    if ('toolbarIconMode' in res && typeof normalizeToolbarIconMode === 'function') {
+        toolbarIconMode = normalizeToolbarIconMode(res.toolbarIconMode);
+    }
+    if ('workspaceThemeParts' in res && typeof WorkspacesThemes !== 'undefined') {
+        workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(res.workspaceThemeParts);
+    }
+    if ('userBaseFirefoxTheme' in res) {
+        userBaseFirefoxTheme = (res.userBaseFirefoxTheme && typeof res.userBaseFirefoxTheme === 'object')
+            ? res.userBaseFirefoxTheme
+            : null;
+    }
+    if ('lastAppliedWorkspacesTheme' in res) {
+        lastAppliedThemeSnapshot = (res.lastAppliedWorkspacesTheme && typeof res.lastAppliedWorkspacesTheme === 'object')
+            ? res.lastAppliedWorkspacesTheme
+            : null;
+    }
+    if (typeof res.devicePrefersDark === 'boolean') {
+        devicePrefersDark = res.devicePrefersDark;
+        hasStoredDeviceScheme = true;
+    }
 
     if ('workspaces' in res) {
         if (Array.isArray(res.workspaces) && res.workspaces.length > 0) {
@@ -419,7 +440,7 @@ async function rebuildTabWorkspaceMapFromOpenTabs() {
     }
 }
 
-const STATE_KEYS = ['currentWorkspaceId', 'tabWorkspaceMap', 'workspaces', 'workspaceActiveTabMap', 'isAllTabsMode', 'actionLogs', 'lastActiveWsId'];
+const STATE_KEYS = ['currentWorkspaceId', 'tabWorkspaceMap', 'workspaces', 'workspaceActiveTabMap', 'isAllTabsMode', 'actionLogs', 'lastActiveWsId', 'toolbarIconMode', 'workspaceThemeParts', 'userBaseFirefoxTheme', 'lastAppliedWorkspacesTheme', 'devicePrefersDark'];
 
 // Initialize state on startup
 browser.storage.local.get(STATE_KEYS).then(async (res) => {
@@ -453,7 +474,12 @@ browser.storage.local.get(STATE_KEYS).then(async (res) => {
         normalizeLoadedWorkspaceSelection();
 
         await saveState({ force: true });
+        isStateReadyForIcons = true;
         updateContextMenus();
+        await captureBaseFirefoxThemeIfNeeded();
+        await applyActiveWorkspaceTheme();
+        await updateToolbarActionAppearance();
+        await updateSyncActionBadge();
 
         // Soft visibility repair across all normal browser windows — never force-activate on wake (focus steal).
         if (!isAllTabsMode && currentWorkspaceId) {
@@ -467,6 +493,7 @@ browser.storage.local.get(STATE_KEYS).then(async (res) => {
             }
         }
     } finally {
+        isStateReadyForIcons = true;
         isInitializingState = false;
         if (resolveInitReady) resolveInitReady();
         await flushPendingInitActions();
@@ -947,6 +974,15 @@ async function switchWorkspace(workspaceId, preserveActiveTab = false, options =
     await restoreSharedWorkspaceGroups(groupVisibility, pins.groups, workspaceId);
     await restoreWorkspacePins(tabs, pins, workspaceId);
     await saveState();
+    if (typeof applyActiveWorkspaceTheme === 'function') {
+        await applyActiveWorkspaceTheme(windowId);
+    }
+    if (typeof updateToolbarActionAppearance === 'function') {
+        await updateToolbarActionAppearance();
+    }
+    if (typeof updateSyncActionBadge === 'function') {
+        await updateSyncActionBadge();
+    }
     } finally {
         isSwitchingWorkspace = false;
         if (pendingWorkspaceSwitch) {
@@ -1501,6 +1537,19 @@ browser.storage.onChanged.addListener((changes, area) => {
     if (changes.lastActiveWsId && changes.lastActiveWsId.newValue) {
         lastActiveWsId = changes.lastActiveWsId.newValue;
     }
+    if (changes.toolbarIconMode) {
+        toolbarIconMode = normalizeToolbarIconMode(changes.toolbarIconMode.newValue);
+    }
+    if (changes.workspaceThemeParts && typeof WorkspacesThemes !== 'undefined') {
+        workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(changes.workspaceThemeParts.newValue);
+    }
+    if (changes.workspaces || changes.workspaceThemeParts || changes.currentWorkspaceId || changes.isAllTabsMode) {
+        applyActiveWorkspaceTheme().catch(() => {});
+    }
+    if (changes.workspaces || changes.toolbarIconMode || changes.currentWorkspaceId || changes.isAllTabsMode || changes.workspaceThemeParts) {
+        updateToolbarActionAppearance().catch(() => {});
+        updateSyncActionBadge().catch(() => {});
+    }
 });
 
 // Serialize report updates so viewing and importing cannot overwrite one another.
@@ -1775,6 +1824,20 @@ browser.runtime.onMessage.addListener(async (message) => {
             await switchWorkspace(message.workspaceId);
             return { currentWorkspaceId };
         });
+    } else if (message.action === 'APPLY_WORKSPACE_THEME_NOW') {
+        return runWhenReady(async () => {
+            if (message.workspaces) workspaces = message.workspaces;
+            if (message.workspaceThemeParts && typeof WorkspacesThemes !== 'undefined') {
+                workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(message.workspaceThemeParts);
+            }
+            if (message.toolbarIconMode) {
+                toolbarIconMode = normalizeToolbarIconMode(message.toolbarIconMode);
+            }
+            await applyActiveWorkspaceTheme();
+            await updateToolbarActionAppearance();
+            await updateSyncActionBadge();
+            return { success: true };
+        });
     } else if (message.action === 'WORKSPACE_PIN_MODE_CHANGED') {
         return runWhenReady(async () => {
             if (!currentWorkspaceId) return;
@@ -2039,6 +2102,9 @@ browser.runtime.onMessage.addListener(async (message) => {
         });
         
         updateContextMenus();
+        await applyActiveWorkspaceTheme();
+        await updateToolbarActionAppearance();
+        await updateSyncActionBadge();
 
         addLog('RESET_WORKSPACES', 'i18n:logDetailsReset', {
             type: 'RESET_WORKSPACES',
@@ -2143,6 +2209,15 @@ browser.runtime.onMessage.addListener(async (message) => {
             }
             
             await restoreWorkspacePins(allTabs, await readWorkspacePins(allTabs), null);
+            if (typeof applyActiveWorkspaceTheme === 'function') {
+                await applyActiveWorkspaceTheme();
+            }
+            if (typeof updateToolbarActionAppearance === 'function') {
+                await updateToolbarActionAppearance();
+            }
+            if (typeof updateSyncActionBadge === 'function') {
+                await updateSyncActionBadge();
+            }
             return { success: true, shownCount: tabsToShow.length };
         });
     } else if (message.action === 'GET_LOGS') {
@@ -2294,6 +2369,15 @@ browser.runtime.onMessage.addListener(async (message) => {
         }
         
             await browser.storage.local.set({ actionLogs });
+            if (typeof applyActiveWorkspaceTheme === 'function') {
+                await applyActiveWorkspaceTheme().catch(() => {});
+            }
+            if (typeof updateToolbarActionAppearance === 'function') {
+                await updateToolbarActionAppearance().catch(() => {});
+            }
+            if (typeof updateSyncActionBadge === 'function') {
+                await updateSyncActionBadge().catch(() => {});
+            }
             return { success: true, isRedo: isRedo };
         } catch (e) {
             console.error('UNDO_ACTION failed:', e);
@@ -2488,6 +2572,476 @@ browser.storage.onChanged.addListener((changes, area) => {
 
 checkAutoBackupAlarms();
 setTimeout(checkAutoBackupAlarms, 2000);
+
+let toolbarIconMode = 'workspace';
+let workspaceThemeParts = typeof WorkspacesThemes !== 'undefined'
+    ? { ...WorkspacesThemes.DEFAULT_THEME_PARTS }
+    : { frame: true, tabs: true, toolbar: true, urlbar: true, sidebar: true, popup: true };
+let userBaseFirefoxTheme = null;
+let hasCapturedBaseTheme = false;
+let lastAppliedThemeSnapshot = null;
+let devicePrefersDark = true;
+let hasStoredDeviceScheme = false;
+let suppressThemeOnUpdatedUntil = 0;
+const appliedThemeWindows = new Set();
+const applyingThemeWindows = new Set();
+const resettingThemeWindows = new Set();
+let themeApplyQueue = Promise.resolve();
+let actionIconQueue = Promise.resolve();
+let lastActionIconKey = null;
+let lastSidebarIconKey = null;
+
+function normalizeToolbarIconMode(mode) {
+    return mode === 'addon' ? 'addon' : 'workspace';
+}
+
+function readRawMediaPrefersDark() {
+    try {
+        if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+            return window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+    } catch (_) {}
+    return true;
+}
+
+function prefersDarkScheme() {
+    return devicePrefersDark;
+}
+
+if (!hasStoredDeviceScheme) {
+    devicePrefersDark = readRawMediaPrefersDark();
+}
+
+function normalizeThemeColorString(value) {
+    const clean = String(value || '').trim().toLowerCase().replace(/\s+/g, '');
+    return clean === 'transparent' ? 'rgba(0,0,0,0)' : clean;
+}
+
+function themeObjectsMatch(incoming, expected) {
+    if (!incoming && !expected) return true;
+    if (!incoming || !expected) return false;
+    try {
+        const expColors = expected.colors || {};
+        const incColors = incoming.colors || {};
+        const expKeys = Object.keys(expColors);
+        if (expKeys.length === 0) return Object.keys(incColors).length === 0;
+        for (const k of expKeys) {
+            const a = normalizeThemeColorString(expColors[k]);
+            const b = normalizeThemeColorString(incColors[k]);
+            if (a !== b) return false;
+        }
+        return true;
+    } catch (_) {
+        return false;
+    }
+}
+
+async function captureBaseFirefoxThemeIfNeeded() {
+    if (hasCapturedBaseTheme) return;
+    hasCapturedBaseTheme = true;
+    if (!browser.theme?.getCurrent || typeof WorkspacesThemes === 'undefined') {
+        if (!hasStoredDeviceScheme) {
+            devicePrefersDark = readRawMediaPrefersDark();
+            await browser.storage.local.set({ devicePrefersDark }).catch(() => {});
+        }
+        return;
+    }
+    try {
+        const current = await browser.theme.getCurrent();
+        const isOurAppliedTheme = lastAppliedThemeSnapshot && themeObjectsMatch(current, lastAppliedThemeSnapshot);
+        if (!isOurAppliedTheme) {
+            devicePrefersDark = readRawMediaPrefersDark();
+            hasStoredDeviceScheme = true;
+            await browser.storage.local.set({ devicePrefersDark }).catch(() => {});
+        }
+        if (WorkspacesThemes.isNonEmptyTheme(current)) {
+            if (!isOurAppliedTheme) {
+                userBaseFirefoxTheme = current;
+                await browser.storage.local.set({ userBaseFirefoxTheme }).catch(() => {});
+            }
+        } else {
+            userBaseFirefoxTheme = null;
+            await browser.storage.local.set({ userBaseFirefoxTheme: null }).catch(() => {});
+        }
+    } catch (_) {}
+}
+
+async function applyWorkspaceThemeForWindow(windowId, ws) {
+    if (!browser.theme?.update || typeof WorkspacesThemes === 'undefined') return;
+    const wsTheme = !isAllTabsMode && ws
+        ? WorkspacesThemes.normalizeWorkspaceTheme(ws.theme)
+        : null;
+    const built = WorkspacesThemes.buildFirefoxTheme(
+        wsTheme,
+        workspaceThemeParts,
+        userBaseFirefoxTheme,
+        prefersDarkScheme()
+    );
+
+    if (!built) {
+        if (appliedThemeWindows.has(windowId) || lastAppliedThemeSnapshot) {
+            const restorableBase = WorkspacesThemes.buildRestorableBaseTheme(userBaseFirefoxTheme, prefersDarkScheme());
+            if (restorableBase) {
+                applyingThemeWindows.add(windowId);
+                suppressThemeOnUpdatedUntil = Date.now() + 800;
+                lastAppliedThemeSnapshot = restorableBase;
+                try {
+                    await browser.theme.update(windowId, restorableBase);
+                    appliedThemeWindows.delete(windowId);
+                    await browser.storage.local.set({ lastAppliedWorkspacesTheme: restorableBase }).catch(() => {});
+                } catch (_) {
+                } finally {
+                    setTimeout(() => applyingThemeWindows.delete(windowId), 600);
+                }
+                return;
+            }
+            suppressThemeOnUpdatedUntil = Date.now() + 800;
+            if (typeof browser.theme.reset === 'function') {
+                resettingThemeWindows.add(windowId);
+                try {
+                    await browser.theme.reset(windowId);
+                } finally {
+                    setTimeout(() => resettingThemeWindows.delete(windowId), 600);
+                }
+            }
+            appliedThemeWindows.delete(windowId);
+            if (appliedThemeWindows.size === 0 && lastAppliedThemeSnapshot) {
+                lastAppliedThemeSnapshot = null;
+                await browser.storage.local.set({ lastAppliedWorkspacesTheme: null }).catch(() => {});
+                setTimeout(() => {
+                    if (appliedThemeWindows.size === 0 && !lastAppliedThemeSnapshot && Date.now() >= suppressThemeOnUpdatedUntil) {
+                        const rawDark = readRawMediaPrefersDark();
+                        if (rawDark !== devicePrefersDark) {
+                            devicePrefersDark = rawDark;
+                            browser.storage.local.set({ devicePrefersDark }).catch(() => {});
+                        }
+                    }
+                }, 900);
+            }
+        }
+        return;
+    }
+
+    applyingThemeWindows.add(windowId);
+    suppressThemeOnUpdatedUntil = Date.now() + 800;
+    lastAppliedThemeSnapshot = built;
+    try {
+        await browser.theme.update(windowId, built);
+        appliedThemeWindows.add(windowId);
+        await browser.storage.local.set({ lastAppliedWorkspacesTheme: built }).catch(() => {});
+    } catch (_) {
+    } finally {
+        setTimeout(() => applyingThemeWindows.delete(windowId), 600);
+    }
+}
+
+function applyActiveWorkspaceTheme(targetWindowId = null) {
+    const run = themeApplyQueue.then(async () => {
+        if (!browser.theme?.update || typeof WorkspacesThemes === 'undefined') return;
+        await captureBaseFirefoxThemeIfNeeded();
+        const ws = !isAllTabsMode && currentWorkspaceId && Array.isArray(workspaces)
+            ? workspaces.find(w => w.id === currentWorkspaceId) || null
+            : null;
+        let windowIds = [];
+        if (typeof targetWindowId === 'number') {
+            windowIds = [targetWindowId];
+        } else if (browser.windows?.getAll) {
+            const windows = await browser.windows.getAll({ windowTypes: ['normal'] }).catch(() => []);
+            windowIds = windows.map(w => w.id).filter(id => typeof id === 'number');
+        }
+        for (const winId of windowIds) {
+            await applyWorkspaceThemeForWindow(winId, ws);
+        }
+    });
+    themeApplyQueue = run.catch(() => {});
+    return run;
+}
+
+function isMonochromeWorkspaceIcon(relPath) {
+    if (!relPath) return false;
+    if (relPath.startsWith('icons/workspace-picker/logos/')) return false;
+    if (relPath === 'icons/main1-200.png' || relPath === 'icons/addon-128.png') return false;
+    return true;
+}
+
+function measureOpaqueBounds(canvas) {
+    const w = canvas.width;
+    const h = canvas.height;
+    const data = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+    let minX = w, minY = h, maxX = -1, maxY = -1;
+    for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+            if (data[(y * w + x) * 4 + 3] > 16) {
+                if (x < minX) minX = x;
+                if (y < minY) minY = y;
+                if (x > maxX) maxX = x;
+                if (y > maxY) maxY = y;
+            }
+        }
+    }
+    if (maxX < minX || maxY < minY) return { x: 0, y: 0, w, h };
+    return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
+}
+
+function drawRecoveryDotOnCanvas(ctx, size) {
+    ctx.beginPath();
+    ctx.arc(size * 0.82, size * 0.18, size * 0.18, 0, Math.PI * 2);
+    ctx.fillStyle = '#1c1b22';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(size * 0.82, size * 0.18, size * 0.135, 0, Math.PI * 2);
+    ctx.fillStyle = '#e84c50';
+    ctx.fill();
+}
+
+function buildScaledToolbarImageSet(srcCanvas, sizes, inkColor, monochrome, options = {}) {
+    const bounds = measureOpaqueBounds(srcCanvas);
+    const images = {};
+    for (const size of sizes) {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const pad = size * 0.05;
+        const maxDim = size - pad * 2;
+        const scale = Math.min(maxDim / bounds.w, maxDim / bounds.h);
+        const drawW = bounds.w * scale;
+        const drawH = bounds.h * scale;
+        const dx = (size - drawW) / 2;
+        const dy = (size - drawH) / 2;
+        ctx.drawImage(srcCanvas, bounds.x, bounds.y, bounds.w, bounds.h, dx, dy, drawW, drawH);
+        if (monochrome) {
+            ctx.globalCompositeOperation = 'source-in';
+            ctx.fillStyle = inkColor;
+            ctx.fillRect(0, 0, size, size);
+            ctx.globalCompositeOperation = 'source-over';
+        }
+        if (options.withRecoveryDot) {
+            drawRecoveryDotOnCanvas(ctx, size);
+        }
+        images[size] = ctx.getImageData(0, 0, size, size);
+    }
+    return images;
+}
+
+async function renderWorkspaceToolbarImageData(iconValue, inkColor, options = {}) {
+    const sizes = [16, 32, 64];
+    if (typeof iconValue === 'string' && iconValue.startsWith('img:')) {
+        const rel = iconValue.slice(4);
+        if (!rel || rel.includes('..') || !/^icons\/[\w./-]+\.(png|svg|webp|gif)$/i.test(rel)) {
+            return null;
+        }
+        const monochrome = isMonochromeWorkspaceIcon(rel);
+        let objectUrl = null;
+        let imgSrc = browser.runtime.getURL(rel);
+        if (/\.svg$/i.test(rel)) {
+            try {
+                const res = await fetch(imgSrc);
+                if (res.ok) {
+                    let svgText = await res.text();
+                    svgText = svgText.replace(/<svg\b([^>]*)>/i, (match, attrs) => {
+                        const cleaned = attrs.replace(/\s+(?:width|height)\s*=\s*(?:"[^"]*"|'[^']*')/gi, '');
+                        const vbMatch = cleaned.match(/\bviewBox\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+                        let w = 128;
+                        let h = 128;
+                        if (vbMatch) {
+                            const parts = (vbMatch[1] || vbMatch[2] || '').trim().split(/[\s,]+/).map(Number);
+                            if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+                                const scale = 128 / Math.max(parts[2], parts[3]);
+                                w = Math.max(16, Math.round(parts[2] * scale));
+                                h = Math.max(16, Math.round(parts[3] * scale));
+                            }
+                        }
+                        const extraViewBox = vbMatch ? '' : ' viewBox="0 0 24 24"';
+                        return `<svg${cleaned}${extraViewBox} width="${w}" height="${h}">`;
+                    });
+                    if (monochrome) {
+                        svgText = svgText.replace(/currentColor/gi, inkColor);
+                    }
+                    objectUrl = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml' }));
+                    imgSrc = objectUrl;
+                }
+            } catch (_) {}
+        }
+        try {
+            const img = new Image();
+            img.src = imgSrc;
+            await new Promise((resolve, reject) => {
+                img.onload = resolve;
+                img.onerror = reject;
+            });
+            const srcSize = 128;
+            const srcCanvas = document.createElement('canvas');
+            srcCanvas.width = srcCanvas.height = srcSize;
+            const srcCtx = srcCanvas.getContext('2d');
+            const nw = img.naturalWidth || srcSize;
+            const nh = img.naturalHeight || srcSize;
+            const fit = Math.min(srcSize / nw, srcSize / nh);
+            const dw = nw * fit;
+            const dh = nh * fit;
+            srcCtx.drawImage(img, (srcSize - dw) / 2, (srcSize - dh) / 2, dw, dh);
+            return buildScaledToolbarImageSet(srcCanvas, sizes, inkColor, monochrome, options);
+        } finally {
+            if (objectUrl) URL.revokeObjectURL(objectUrl);
+        }
+    }
+
+    const glyph = typeof iconValue === 'string' && iconValue.trim() ? iconValue.trim() : '📁';
+    const srcCanvas = document.createElement('canvas');
+    srcCanvas.width = srcCanvas.height = 96;
+    const srcCtx = srcCanvas.getContext('2d');
+    srcCtx.textAlign = 'center';
+    srcCtx.textBaseline = 'middle';
+    srcCtx.font = '72px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", system-ui, sans-serif';
+    srcCtx.fillStyle = inkColor;
+    srcCtx.fillText(glyph, 48, 52);
+    return buildScaledToolbarImageSet(srcCanvas, sizes, inkColor, false, options);
+}
+
+async function resolveCurrentToolbarInkColor() {
+    let currentThemeObj = lastAppliedThemeSnapshot;
+    if (browser.theme?.getCurrent) {
+        try {
+            const live = await browser.theme.getCurrent();
+            if (live && typeof live === 'object') currentThemeObj = live;
+        } catch (_) {}
+    }
+    return typeof WorkspacesThemes !== 'undefined'
+        ? WorkspacesThemes.getToolbarInkColor(currentThemeObj, prefersDarkScheme())
+        : (prefersDarkScheme() ? '#fbfbfe' : '#15141a');
+}
+
+async function getDynamicSidebarIconImageData(withRecoveryDot = false) {
+    if (toolbarIconMode === 'addon' || isAllTabsMode || !currentWorkspaceId) {
+        return null;
+    }
+    const ws = Array.isArray(workspaces)
+        ? workspaces.find(w => w.id === currentWorkspaceId)
+        : null;
+    if (!ws || !ws.icon) return null;
+    const inkColor = await resolveCurrentToolbarInkColor();
+    try {
+        return await renderWorkspaceToolbarImageData(ws.icon, inkColor, { withRecoveryDot });
+    } catch (_) {
+        return null;
+    }
+}
+
+function updateToolbarActionAppearance() {
+    const run = actionIconQueue.then(async () => {
+        if (!isStateReadyForIcons) return;
+        if (browser.sidebarAction?.setTitle) {
+            browser.sidebarAction.setTitle({ title: getIdleActionTitle() }).catch(() => {});
+        }
+        if (typeof updateRecoverySidebarIcon === 'function') {
+            updateRecoverySidebarIcon().catch(() => {});
+        }
+        if (!browser.action?.setIcon) return;
+        const ws = (toolbarIconMode !== 'addon' && !isAllTabsMode && currentWorkspaceId && Array.isArray(workspaces))
+            ? (workspaces.find(w => w.id === currentWorkspaceId) || null)
+            : null;
+        if (!ws || !ws.icon) {
+            const defaultKey = 'default';
+            if (lastActionIconKey === defaultKey) return;
+            await browser.action.setIcon({ path: 'icons/main1-200.png' });
+            lastActionIconKey = defaultKey;
+            return;
+        }
+        const inkColor = await resolveCurrentToolbarInkColor();
+        const dynamicKey = `ws|${ws.id}|${ws.icon}|${inkColor}`;
+        if (lastActionIconKey === dynamicKey) return;
+        try {
+            const imageData = await renderWorkspaceToolbarImageData(ws.icon, inkColor);
+            if (imageData) {
+                await browser.action.setIcon({ imageData });
+                lastActionIconKey = dynamicKey;
+                return;
+            }
+        } catch (_) {}
+        if (lastActionIconKey !== 'default') {
+            await browser.action.setIcon({ path: 'icons/main1-200.png' });
+            lastActionIconKey = 'default';
+        }
+    });
+    actionIconQueue = run.catch(() => {});
+    return run;
+}
+
+if (typeof browser !== 'undefined' && browser.theme?.onUpdated) {
+    browser.theme.onUpdated.addListener((updateInfo) => {
+        const winId = updateInfo?.windowId;
+        if (Date.now() < suppressThemeOnUpdatedUntil) {
+            return;
+        }
+        if (typeof winId === 'number' && (applyingThemeWindows.has(winId) || resettingThemeWindows.has(winId))) {
+            return;
+        }
+        if (typeof WorkspacesThemes === 'undefined') return;
+        const incoming = updateInfo?.theme;
+        if (lastAppliedThemeSnapshot && themeObjectsMatch(incoming, lastAppliedThemeSnapshot)) return;
+        if (!WorkspacesThemes.isNonEmptyTheme(incoming) && appliedThemeWindows.size > 0 && typeof winId !== 'number') {
+            return;
+        }
+        hasCapturedBaseTheme = true;
+        userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(incoming) ? incoming : null;
+        browser.storage.local.set({ userBaseFirefoxTheme }).catch(() => {});
+        if (!userBaseFirefoxTheme && lastAppliedThemeSnapshot) {
+            lastAppliedThemeSnapshot = null;
+            appliedThemeWindows.clear();
+            browser.storage.local.set({ lastAppliedWorkspacesTheme: null }).catch(() => {});
+            if (typeof browser.theme.reset === 'function') {
+                suppressThemeOnUpdatedUntil = Date.now() + 800;
+                browser.theme.reset().catch(() => {});
+            }
+        }
+        applyActiveWorkspaceTheme().catch(() => {});
+        updateToolbarActionAppearance().catch(() => {});
+    });
+}
+
+if (typeof browser !== 'undefined' && browser.windows?.onCreated) {
+    browser.windows.onCreated.addListener((win) => {
+        if (!win || win.type !== 'normal' || typeof win.id !== 'number') return;
+        runWhenReady(async () => {
+            await applyActiveWorkspaceTheme(win.id);
+            await updateToolbarActionAppearance();
+        }).catch(() => {});
+    });
+}
+
+try {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+        const onSchemeChange = () => {
+            if (isInitializingState) return;
+            // Ignore matchMedia changes caused by our own browser.theme.update calls.
+            if (Date.now() < suppressThemeOnUpdatedUntil || appliedThemeWindows.size > 0 || lastAppliedThemeSnapshot) {
+                return;
+            }
+            devicePrefersDark = darkMedia.matches;
+            hasStoredDeviceScheme = true;
+            browser.storage.local.set({ devicePrefersDark }).catch(() => {});
+            applyActiveWorkspaceTheme().catch(() => {});
+            updateToolbarActionAppearance().catch(() => {});
+        };
+        if (typeof darkMedia.addEventListener === 'function') {
+            darkMedia.addEventListener('change', onSchemeChange);
+        }
+    }
+} catch (_) {}
+
+function getIdleActionTitle() {
+    if (isAllTabsMode) {
+        const allLabel = typeof getMessage === 'function' ? getMessage('allTabs') : '';
+        return `Workspaces - ${allLabel || 'All Tabs'}`;
+    }
+    const activeWs = Array.isArray(workspaces)
+        ? workspaces.find(w => w.id === currentWorkspaceId)
+        : null;
+    if (activeWs && activeWs.name) {
+        return `Workspaces - ${activeWs.name}`;
+    }
+    return 'Workspaces';
+}
 
 // --- Firefox Sync (browser.storage.sync) — added in 1.14 -------------------------------
 //
@@ -2699,7 +3253,7 @@ function updateSyncActionBadge() {
             await browser.action.setTitle({ title: 'Workspaces' });
         } else {
             await browser.action.setBadgeText({ text: '' });
-            await browser.action.setTitle({ title: 'Workspaces' });
+            await browser.action.setTitle({ title: typeof getIdleActionTitle === 'function' ? getIdleActionTitle() : 'Workspaces' });
         }
     });
     actionBadgeQueue = run.catch(() => {});
@@ -2708,9 +3262,29 @@ function updateSyncActionBadge() {
 
 function updateRecoverySidebarIcon() {
     const run = sidebarIconQueue.then(async () => {
-        if (!browser.sidebarAction?.setIcon) return;
+        if ((typeof isStateReadyForIcons !== 'undefined' && !isStateReadyForIcons) || !browser.sidebarAction?.setIcon) return;
+        const hasDedupe = typeof lastSidebarIconKey !== 'undefined';
+        if (typeof getDynamicSidebarIconImageData === 'function') {
+            const ws = (toolbarIconMode !== 'addon' && !isAllTabsMode && currentWorkspaceId && Array.isArray(workspaces))
+                ? (workspaces.find(w => w.id === currentWorkspaceId) || null)
+                : null;
+            if (ws && ws.icon) {
+                const inkColor = await resolveCurrentToolbarInkColor();
+                const dynamicKey = `ws|${ws.id}|${ws.icon}|${inkColor}|${recoveryAttentionUnread}`;
+                if (hasDedupe && lastSidebarIconKey === dynamicKey) return;
+                const dynamicImages = await renderWorkspaceToolbarImageData(ws.icon, inkColor, { withRecoveryDot: recoveryAttentionUnread }).catch(() => null);
+                if (dynamicImages) {
+                    await browser.sidebarAction.setIcon({ imageData: dynamicImages });
+                    if (hasDedupe) lastSidebarIconKey = dynamicKey;
+                    return;
+                }
+            }
+        }
+        const fallbackKey = `default|${recoveryAttentionUnread}`;
+        if (hasDedupe && lastSidebarIconKey === fallbackKey) return;
         if (!recoveryAttentionUnread) {
             await browser.sidebarAction.setIcon({ path: 'icons/main1-200.png' });
+            if (hasDedupe) lastSidebarIconKey = fallbackKey;
             return;
         }
         const icon = new Image();
@@ -2729,6 +3303,7 @@ function updateRecoverySidebarIcon() {
             images[size] = ctx.getImageData(0, 0, size, size);
         }
         await browser.sidebarAction.setIcon({ imageData: images });
+        if (hasDedupe) lastSidebarIconKey = fallbackKey;
     });
     sidebarIconQueue = run.catch(() => {});
     return run;
@@ -2741,12 +3316,15 @@ function refreshRecoveryIndicators(unread) {
 browser.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local' || !changes.restoreRecoveryReport) return;
     recoveryAttentionRevision++;
+    if (typeof isStateReadyForIcons !== 'undefined' && !isStateReadyForIcons) return;
     refreshRecoveryIndicators(changes.restoreRecoveryReport.newValue?.unread);
 });
 const initialRecoveryRevision = recoveryAttentionRevision;
-browser.storage.local.get('restoreRecoveryReport').then(result => {
-    if (recoveryAttentionRevision === initialRecoveryRevision) refreshRecoveryIndicators(result.restoreRecoveryReport?.unread);
-}).catch(() => {});
+(typeof initReadyPromise !== 'undefined' ? initReadyPromise : Promise.resolve())
+    .then(() => browser.storage.local.get('restoreRecoveryReport'))
+    .then(result => {
+        if (recoveryAttentionRevision === initialRecoveryRevision) refreshRecoveryIndicators(result.restoreRecoveryReport?.unread);
+    }).catch(() => {});
 
 async function persistSyncState() {
     await browser.storage.local.set({
@@ -3038,15 +3616,18 @@ function recordWorkspaceTombstone(workspaceId) {
     scheduleSyncSnapshotPreparation();
 }
 
-// The workspaces array is written by the sidebar too, so renames/reorders/deletions are
-// detected by diffing against the last known shape rather than by hooking every call site.
 function reconcileWorkspaceShape(list) {
     const api = syncApi();
     if (!api) return;
     const next = {};
     (list || []).forEach((ws, index) => {
         if (!ws || !ws.id) return;
-        next[ws.id] = { n: ws.name || '', c: ws.icon || '', o: index };
+        next[ws.id] = {
+            n: ws.name || '',
+            c: ws.icon || '',
+            o: index,
+            th: typeof api.themeSignature === 'function' ? api.themeSignature(ws.theme) : ''
+        };
     });
 
     if (syncTrackingAllowed()) {
@@ -3056,7 +3637,7 @@ function reconcileWorkspaceShape(list) {
                 // Newly created here — or re-created after a deletion: drop the tombstone.
                 if (syncTombstones.w && syncTombstones.w[id]) delete syncTombstones.w[id];
                 bumpWorkspaceRev(id);
-            } else if (before.n !== shape.n || before.c !== shape.c || before.o !== shape.o) {
+            } else if (before.n !== shape.n || before.c !== shape.c || before.o !== shape.o || (before.th || '') !== (shape.th || '')) {
                 bumpWorkspaceRev(id);
             }
         }
@@ -3191,7 +3772,12 @@ async function collectLocalSyncDoc() {
     if (Object.keys(syncWsShape).length === 0 && workspaces.length > 0) {
         syncWsShape = {};
         workspaces.forEach((ws, index) => {
-            syncWsShape[ws.id] = { n: ws.name || '', c: ws.icon || '', o: index };
+            syncWsShape[ws.id] = {
+                n: ws.name || '',
+                c: ws.icon || '',
+                o: index,
+                th: typeof api.themeSignature === 'function' ? api.themeSignature(ws.theme) : ''
+            };
         });
         scheduleSyncMetaPersist();
     }
@@ -3215,7 +3801,7 @@ async function applySyncedSettings(settings) {
     const current = await browser.storage.local.get(api.SYNCED_SETTING_KEYS);
     for (const key of api.SYNCED_SETTING_KEYS) {
         if (settings[key] === undefined) continue;
-        if (key === 'theme' && !syncPrefs.theme) continue;
+        if ((key === 'theme' || key === 'toolbarIconMode' || key === 'workspaceThemeParts') && !syncPrefs.theme) continue;
         // Language is handled below: only a newer explicit choice may replace this device's.
         if (key === 'ui_language' || key === 'ui_language_set_at') continue;
         if (key === 'areActionsVisible' && !syncPrefs.sidebar) continue;
@@ -3233,6 +3819,18 @@ async function applySyncedSettings(settings) {
     }
     if (Object.keys(patch).length > 0) {
         await browser.storage.local.set(patch);
+        if ('toolbarIconMode' in patch && typeof normalizeToolbarIconMode === 'function') {
+            toolbarIconMode = normalizeToolbarIconMode(patch.toolbarIconMode);
+        }
+        if ('workspaceThemeParts' in patch && typeof WorkspacesThemes !== 'undefined') {
+            workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(patch.workspaceThemeParts);
+        }
+        if ('workspaceThemeParts' in patch && typeof applyActiveWorkspaceTheme === 'function') {
+            applyActiveWorkspaceTheme().catch(() => {});
+        }
+        if (('toolbarIconMode' in patch || 'workspaceThemeParts' in patch) && typeof updateToolbarActionAppearance === 'function') {
+            updateToolbarActionAppearance().catch(() => {});
+        }
     }
 }
 
@@ -3768,6 +4366,12 @@ async function applySyncedDocIncremental(targetDoc, reason = 'remote', options =
         };
         setSyncStatus('apply-prompt');
         await updateSyncActionBadge();
+        if (typeof applyActiveWorkspaceTheme === 'function') {
+            await applyActiveWorkspaceTheme().catch(() => {});
+        }
+        if (typeof updateToolbarActionAppearance === 'function') {
+            await updateToolbarActionAppearance().catch(() => {});
+        }
         browser.runtime.sendMessage({
             action: 'SYNC_APPLY_PROMPT',
             pendingApply: pendingSyncApply
@@ -3807,8 +4411,13 @@ async function applySyncedDocIncremental(targetDoc, reason = 'remote', options =
             if (existing) {
                 existing.name = up.name;
                 if (up.icon) existing.icon = up.icon;
+                if ('theme' in up) {
+                    if (up.theme) existing.theme = up.theme;
+                    else delete existing.theme;
+                }
             } else {
                 const created = { id: up.id, name: up.name, icon: up.icon || 'img:icons/main-64.png' };
+                if (up.theme) created.theme = up.theme;
                 workspaces.push(created);
                 byId.set(up.id, created);
             }
@@ -4023,6 +4632,12 @@ async function applySyncedDocIncremental(targetDoc, reason = 'remote', options =
             phaseTotal: totalSteps
         });
         await updateSyncActionBadge();
+        if (typeof applyActiveWorkspaceTheme === 'function') {
+            await applyActiveWorkspaceTheme().catch(() => {});
+        }
+        if (typeof updateToolbarActionAppearance === 'function') {
+            await updateToolbarActionAppearance().catch(() => {});
+        }
         const didChange = created > 0 || removed > 0;
         broadcastSyncBreath(didChange ? 'changed' : 'quiet', {
             added: created,
@@ -4236,6 +4851,12 @@ async function handleSyncMessageInternal(message) {
             pendingSyncJoinDoc = null;
             setSyncStatus(syncEnabled ? 'idle' : 'idle');
             await updateSyncActionBadge();
+        if (typeof applyActiveWorkspaceTheme === 'function') {
+            await applyActiveWorkspaceTheme().catch(() => {});
+        }
+        if (typeof updateToolbarActionAppearance === 'function') {
+            await updateToolbarActionAppearance().catch(() => {});
+        }
             return { success: true };
         case 'SYNC_GET_DEVICES':
             await initSyncController();
@@ -4280,6 +4901,12 @@ async function handleSyncMessageInternal(message) {
             syncApplySnoozeUntil = Date.now() + SYNC_SNOOZE_MS;
             setSyncStatus('idle');
             await updateSyncActionBadge();
+        if (typeof applyActiveWorkspaceTheme === 'function') {
+            await applyActiveWorkspaceTheme().catch(() => {});
+        }
+        if (typeof updateToolbarActionAppearance === 'function') {
+            await updateToolbarActionAppearance().catch(() => {});
+        }
             return { success: true, snoozedUntil: syncApplySnoozeUntil };
         }
         case 'SYNC_GET_PENDING_APPLY':

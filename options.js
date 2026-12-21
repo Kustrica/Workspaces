@@ -1,7 +1,7 @@
 
 // Localize page by replacing text of elements with data-i18n attribute
 function localizePage() {
-    document.documentElement.dir = getMessage("@@bidi_dir");
+    document.getElementById("ui-language-select").setAttribute("aria-label", getMessage("interfaceLanguage"));
     const elements = document.querySelectorAll('[data-i18n]');
     elements.forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -91,6 +91,7 @@ async function loadShortcuts() {
     if (moveInput) {
         const moveCmd = commands.find(c => c.name === 'move_to_workspace_1');
         const prefix = extractModifierPrefix(moveCmd?.shortcut || '');
+        moveInput.defaultValue = prefix;
         moveInput.value = prefix;
         moveInput.placeholder = prefix ? 'Press modifiers...' : 'Not set';
     }
@@ -107,13 +108,15 @@ async function loadShortcuts() {
         row.style.alignItems = 'center';
         row.style.gap = '10px';
 
-        const label = document.createElement('span');
+        const label = document.createElement('label');
+        label.htmlFor = cmdName;
         label.style.minWidth = '200px';
         label.style.flexShrink = '0';
         label.style.fontSize = '14px';
         label.textContent = getMessage("shortcutOpenWorkspace", [String(i)]) || `Open workspace ${i}:`;
 
         const input = document.createElement('input');
+        input.id = cmdName;
         input.type = 'text';
         input.className = 'shortcut-input';
         input.readOnly = true;
@@ -127,6 +130,7 @@ async function loadShortcuts() {
         let isRecording = false;
 
         input.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab' || e.key === 'Escape') return;
             e.preventDefault();
             e.stopPropagation();
             
@@ -145,6 +149,7 @@ async function loadShortcuts() {
                     await browser.commands.update({ name: cmdName, shortcut: tempShortcut });
                     showStatus(getMessage("shortcutUpdateSuccess"));
                 } catch (err) {
+                    input.value = cmd?.shortcut || "";
                     showStatus(getMessage("shortcutUpdateError") + " " + err.message, 'error');
                 }
             }
@@ -159,10 +164,10 @@ async function loadShortcuts() {
         resetBtn.onclick = async () => {
             try {
                 await browser.commands.reset(cmdName);
-                showStatus("Reset successful");
+                showStatus(getMessage("shortcutUpdateSuccess"));
                 loadShortcuts();
             } catch (e) {
-                showStatus("Error: " + e.message, 'error');
+                showStatus(getMessage("shortcutUpdateError") + " " + e.message, 'error');
             }
         };
 
@@ -179,8 +184,10 @@ let selectedWorkspaces = new Set();
 let areActionsVisible = true;
 let currentLang = 'auto';
 let isSidebarRecording = false;
+let recordedShortcut = null;
 
 shortcutInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' || e.key === 'Escape') return;
     e.preventDefault();
     e.stopPropagation();
     
@@ -202,6 +209,7 @@ shortcutInput.addEventListener('keyup', async (e) => {
             });
             showStatus(getMessage("shortcutUpdateSuccess"), 'success');
         } catch (e) {
+            loadShortcuts();
             showStatus(getMessage("shortcutUpdateError") + " (" + e.message + ")", 'error');
         }
     }
@@ -210,10 +218,10 @@ shortcutInput.addEventListener('keyup', async (e) => {
 resetShortcutBtn.onclick = async () => {
     try {
         await browser.commands.reset("_execute_sidebar_action");
-        showStatus("Reset successful");
+        showStatus(getMessage("shortcutUpdateSuccess"));
         loadShortcuts();
     } catch (e) {
-        showStatus("Error: " + e.message, 'error');
+        showStatus(getMessage("shortcutUpdateError") + " " + e.message, 'error');
     }
 };
 
@@ -224,6 +232,12 @@ let isMoveRecording = false;
 
 if (moveShortcutInput) {
     moveShortcutInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab' || e.key === 'Escape') {
+            isMoveRecording = false;
+            recordedMoveMods = null;
+            moveShortcutInput.value = moveShortcutInput.defaultValue;
+            return;
+        }
         e.preventDefault();
         e.stopPropagation();
 
@@ -243,7 +257,7 @@ if (moveShortcutInput) {
 
         const hasPrimary = mods.some(m => m === 'Ctrl' || m === 'Alt' || m === 'Command');
         if (!hasPrimary || mods.length > 2) {
-            showStatus(getMessage("shortcutUpdateError") + " (1-2 modifiers: Ctrl/Alt/Command + optional Shift/Alt)", 'error');
+            showStatus(getMessage("shortcutUpdateError"), 'error');
             loadShortcuts();
             return;
         }
@@ -271,10 +285,10 @@ if (resetMoveShortcutBtn) {
             for (let i = 1; i <= 9; i++) {
                 await browser.commands.reset(`move_to_workspace_${i}`);
             }
-            showStatus("Reset successful", 'success');
+            showStatus(getMessage("shortcutUpdateSuccess"), 'success');
             loadShortcuts();
         } catch (err) {
-            showStatus("Error: " + err.message, 'error');
+            showStatus(getMessage("shortcutUpdateError") + " " + err.message, 'error');
         }
     };
 }
@@ -547,6 +561,7 @@ function showImportModal(onConfirm) {
 
 // Show confirmation modal window
 function showConfirmModal(title, message, onConfirm) {
+    const previousFocus = document.activeElement;
     const modal = document.getElementById('confirm-modal');
     const titleEl = document.getElementById('confirm-title');
     const msgEl = document.getElementById('confirm-message');
@@ -560,9 +575,19 @@ function showConfirmModal(title, message, onConfirm) {
     noBtn.textContent = getMessage("no") || "No";
 
     modal.classList.add('visible');
+    noBtn.focus();
+    modal.onkeydown = event => {
+        if (event.key === 'Escape') close();
+        if (event.key === 'Tab') {
+            event.preventDefault();
+            (document.activeElement === noBtn ? yesBtn : noBtn).focus();
+        }
+    };
 
     const close = () => {
         modal.classList.remove('visible');
+        modal.onkeydown = null;
+        previousFocus?.focus();
         yesBtn.onclick = null;
         noBtn.onclick = null;
     };
@@ -731,6 +756,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (area === 'local' && changes.workspaces) recoveryWorkspaces = changes.workspaces.newValue || [];
         if (area === 'local' && changes.restoreRecoveryReport) renderRecoveryReport(changes.restoreRecoveryReport.newValue);
     });
+    initAppearanceSettings();
     loadShortcuts();
     
     // Init Auto Backup Settings and Language
@@ -779,12 +805,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 minutes = DEFAULT_MINUTES;
             }
             applyFrequencyToSelect(minutes);
-            // Normalize storage so alarm + UI stay in sync (fixes blank select / "Disabled" next backup).
-            browser.storage.local.set({
-                autoBackupEnabled: true,
-                autoBackupFrequency: minutes,
-                autoBackupFreqIsMinutes: true
-            });
         }
         
         startupCheck.checked = res.backupOnStartup !== undefined ? !!res.backupOnStartup : true;
@@ -871,7 +891,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         
         browser.storage.onChanged.addListener((changes, area) => {
             if (area === 'local' && changes.autoBackups) {
-                renderBackups(changes.autoBackups.newValue || []);
+                backups = changes.autoBackups.newValue || [];
+                renderBackups(backups);
             }
         });
         // Language Switcher Logic
@@ -891,7 +912,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         
         const list = document.getElementById('auto-backup-list');
         
+        let backupRender = 0;
         function renderBackups(currentBackups) {
+            const renderId = ++backupRender;
             const statsCountEl = document.getElementById('stats-count');
             const statsSizeEl = document.getElementById('stats-size');
             const maxVal = parseInt(document.getElementById('auto-backup-max').value) || 100;
@@ -921,12 +944,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                         try {
                             if (browser.alarms && browser.alarms.get) {
                                 const alarm = await browser.alarms.get('autoBackupAlarm');
+                                if (renderId !== backupRender) return;
                                 if (alarm && alarm.scheduledTime) {
                                     statsNextEl.textContent = formatBackupDate(alarm.scheduledTime);
                                     return;
                                 }
                             }
                         } catch (e) {}
+                        if (renderId !== backupRender) return;
                         if (currentBackups.length > 0) {
                             const newestTime = currentBackups[currentBackups.length - 1].timestamp;
                             // freqVal is minutes
@@ -1178,12 +1203,10 @@ function renderSyncState(state) {
         const l = document.getElementById('sync-pref-language');
         const s = document.getElementById('sync-pref-sidebar');
         const u = document.getElementById('sync-pref-ui');
-        const g = document.getElementById('sync-pref-logs');
         if (t) t.checked = !!state.prefs.theme;
         if (l) l.checked = !!state.prefs.language;
         if (s) s.checked = !!(state.prefs.sidebar !== undefined ? state.prefs.sidebar : state.prefs.sidebarUi);
         if (u) u.checked = !!(state.prefs.uiSettings !== undefined ? state.prefs.uiSettings : state.prefs.sidebarUi);
-        if (g) g.checked = state.prefs.actionLogs !== false;
     }
 
     let statusKey = state.enabled ? 'syncStatusOn' : 'syncStatusOff';
@@ -1532,19 +1555,12 @@ function bindSyncPrefChecks() {
         ['sync-pref-language', 'language'],
         ['sync-pref-sidebar', 'sidebar'],
         ['sync-pref-ui', 'uiSettings'],
-        ['sync-pref-logs', 'actionLogs']
     ];
     for (const [id, key] of map) {
         const el = document.getElementById(id);
         if (!el) continue;
         el.addEventListener('change', async () => {
-            const prefs = {
-                theme: !!(document.getElementById('sync-pref-theme') && document.getElementById('sync-pref-theme').checked),
-                language: !!(document.getElementById('sync-pref-language') && document.getElementById('sync-pref-language').checked),
-                sidebar: !!(document.getElementById('sync-pref-sidebar') && document.getElementById('sync-pref-sidebar').checked),
-                uiSettings: !!(document.getElementById('sync-pref-ui') && document.getElementById('sync-pref-ui').checked),
-                actionLogs: !!(document.getElementById('sync-pref-logs') && document.getElementById('sync-pref-logs').checked)
-            };
+            const prefs = { [key]: el.checked };
             await browser.runtime.sendMessage({ action: 'SYNC_SET_PREFS', prefs });
         });
     }
@@ -1597,3 +1613,679 @@ async function initSyncUi() {
 }
 
 document.addEventListener('DOMContentLoaded', () => { initSyncUi(); });
+
+function isMonochromeOptionIcon(relPath) {
+    if (!relPath) return false;
+    if (relPath.startsWith('icons/workspace-picker/logos/')) return false;
+    if (relPath === 'icons/main1-200.png' || relPath === 'icons/addon-128.png') return false;
+    return true;
+}
+
+function renderWorkspaceIconPreviewInto(target, iconValue) {
+    if (!target) return;
+    target.replaceChildren();
+    if (iconValue && iconValue.startsWith('img:')) {
+        const rel = iconValue.slice(4);
+        const img = document.createElement('img');
+        img.src = rel;
+        img.alt = '';
+        if (isMonochromeOptionIcon(rel)) img.className = 'mono-icon';
+        img.onerror = () => { img.remove(); target.textContent = '📁'; };
+        target.appendChild(img);
+    } else {
+        target.textContent = iconValue || '📁';
+    }
+}
+
+async function initAppearanceSettings() {
+    const modeGroup = document.getElementById('toolbar-icon-mode-group');
+    const livePreview = document.getElementById('options-live-ws-icon-preview');
+    const regionsModeSwitch = document.getElementById('options-regions-mode-switch');
+    const regionsDiagram = document.getElementById('options-regions-diagram');
+    const partsGrid = document.getElementById('options-theme-parts-grid');
+    const wsListEl = document.getElementById('options-workspace-themes-list');
+    if (!modeGroup || !partsGrid || !wsListEl || typeof WorkspacesThemes === 'undefined') return;
+
+    let state = await browser.storage.local.get([
+        'toolbarIconMode',
+        'workspaceThemeParts',
+        'userBaseFirefoxTheme',
+        'copiedWorkspaceTheme',
+        'workspaces',
+        'currentWorkspaceId',
+        'lastActiveWsId',
+        'isAllTabsMode',
+        'devicePrefersDark'
+    ]);
+
+    let expandedCardId = null;
+    const expandedThemesCards = new Set();
+    const draftModes = {};
+    const draftCustomColors = {};
+    let lastOverlayParts = { ...WorkspacesThemes.ACCENT_ONLY_THEME_PARTS };
+    {
+        const initialParts = WorkspacesThemes.normalizeThemeParts(state.workspaceThemeParts);
+        if (WorkspacesThemes.THEME_PART_KEYS.some(k => !initialParts[k])) {
+            lastOverlayParts = { ...initialParts };
+        }
+    }
+
+    const prefersDark = () => {
+        if (typeof state.devicePrefersDark === 'boolean') return state.devicePrefersDark;
+        try {
+            return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (_) {
+            return true;
+        }
+    };
+
+    const getActiveWorkspace = () => {
+        const list = Array.isArray(state.workspaces) ? state.workspaces : [];
+        return list.find(w => w.id === state.currentWorkspaceId)
+            || list.find(w => w.id === state.lastActiveWsId)
+            || list[0]
+            || null;
+    };
+
+    const createMiniBrowserPreview = (wsTheme, previewMode) => {
+        const dark = prefersDark();
+        const target = wsTheme ? { ...wsTheme, mode: previewMode || wsTheme.mode || 'auto' } : null;
+        const p = WorkspacesThemes.getPreviewPalette(target, dark);
+        const frameBg = p.frameGlow && p.frameGlow !== p.frame
+            ? `linear-gradient(125deg, ${p.frame} 38%, ${p.frameGlow} 100%)`
+            : p.frame;
+        const ink = p.isDark ? '#fbfbfe' : '#15141a';
+
+        const frame = document.createElement('div');
+        frame.className = 'theme-preview-browser';
+        frame.style.background = frameBg;
+
+        const tabs = document.createElement('div');
+        tabs.className = 'theme-preview-tabs';
+
+        const activeTab = document.createElement('div');
+        activeTab.className = 'theme-preview-tab';
+        activeTab.style.background = p.tabActive;
+        activeTab.style.borderTopColor = p.accent;
+        const activeBar = document.createElement('span');
+        activeBar.className = 'theme-preview-tab-bar';
+        activeBar.style.background = p.tabText;
+        activeTab.appendChild(activeBar);
+
+        const inactiveTab = document.createElement('div');
+        inactiveTab.className = 'theme-preview-tab';
+        inactiveTab.style.background = p.tabInactive;
+        inactiveTab.style.opacity = '0.72';
+        const inactiveBar = document.createElement('span');
+        inactiveBar.className = 'theme-preview-tab-bar';
+        inactiveBar.style.background = ink;
+        inactiveBar.style.width = '68%';
+        inactiveTab.appendChild(inactiveBar);
+
+        tabs.append(activeTab, inactiveTab);
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'theme-preview-toolbar';
+        toolbar.style.background = p.toolbar;
+
+        const dot1 = document.createElement('span');
+        dot1.className = 'theme-preview-dot';
+        dot1.style.background = ink;
+        const dot2 = document.createElement('span');
+        dot2.className = 'theme-preview-dot';
+        dot2.style.background = ink;
+
+        const urlbar = document.createElement('div');
+        urlbar.className = 'theme-preview-urlbar';
+        urlbar.style.background = p.urlbar;
+        const urlDot = document.createElement('span');
+        urlDot.className = 'theme-preview-dot';
+        urlDot.style.background = p.accent;
+        urlDot.style.opacity = '0.95';
+        const urlLine = document.createElement('span');
+        urlLine.className = 'theme-preview-url-line';
+        urlLine.style.background = ink;
+        urlbar.append(urlDot, urlLine);
+
+        const menu = document.createElement('span');
+        menu.className = 'theme-preview-menu';
+        for (let i = 0; i < 3; i++) {
+            const bar = document.createElement('span');
+            bar.style.background = ink;
+            menu.appendChild(bar);
+        }
+
+        toolbar.append(dot1, dot2, urlbar, menu);
+        frame.append(tabs, toolbar);
+        return frame;
+    };
+
+    const renderMode = () => {
+        const mode = state.toolbarIconMode === 'addon' ? 'addon' : 'workspace';
+        for (const card of modeGroup.querySelectorAll('.toolbar-icon-card')) {
+            card.setAttribute('aria-checked', String(card.dataset.mode === mode));
+        }
+        const activeWs = getActiveWorkspace();
+        renderWorkspaceIconPreviewInto(livePreview, activeWs ? activeWs.icon : 'img:icons/main1-200.png');
+    };
+
+    const renderParts = () => {
+        const parts = WorkspacesThemes.normalizeThemeParts(state.workspaceThemeParts);
+        const allOn = WorkspacesThemes.THEME_PART_KEYS.every(k => parts[k] !== false);
+        if (!allOn) lastOverlayParts = { ...parts };
+
+        if (regionsModeSwitch) {
+            for (const btn of regionsModeSwitch.querySelectorAll('[data-regions-mode]')) {
+                btn.setAttribute('aria-checked', String((btn.dataset.regionsMode === 'full') === allOn));
+            }
+        }
+        for (const checkbox of partsGrid.querySelectorAll('input[data-theme-part]')) {
+            const on = parts[checkbox.dataset.themePart] !== false;
+            checkbox.checked = on;
+            const chip = checkbox.closest('.theme-region-chip');
+            if (chip) chip.classList.toggle('is-checked', on);
+        }
+        if (regionsDiagram) {
+            const activeWs = getActiveWorkspace();
+            const activeTheme = activeWs ? WorkspacesThemes.normalizeWorkspaceTheme(activeWs.theme) : null;
+            const dark = prefersDark();
+            const { onSet, offSet } = WorkspacesThemes.getRegionDiagramPalettes(activeTheme, state.userBaseFirefoxTheme, dark);
+
+            for (const zone of regionsDiagram.querySelectorAll('[data-region-part]')) {
+                const key = zone.dataset.regionPart;
+                const on = parts[key] !== false;
+                zone.setAttribute('aria-pressed', String(on));
+                zone.classList.toggle('is-off', !on);
+                const palette = (on ? onSet : offSet)[key];
+                zone.style.background = palette.bg;
+                zone.style.color = palette.fg;
+                if (key === 'tabs') {
+                    zone.style.borderTopColor = palette.top;
+                }
+            }
+            const dot = regionsDiagram.querySelector('.region-diag-url-dot');
+            if (dot) dot.style.background = parts.urlbar ? onSet.accent : offSet.accent;
+            const sbHi = regionsDiagram.querySelector('.region-diag-sb-pill.is-hi');
+            if (sbHi) sbHi.style.background = parts.sidebar ? onSet.accent : offSet.accent;
+        }
+    };
+
+    const applyThemeParts = async (nextPartsInput) => {
+        const nextParts = WorkspacesThemes.normalizeThemeParts(nextPartsInput);
+        state.workspaceThemeParts = nextParts;
+        renderParts();
+        await browser.storage.local.set({ workspaceThemeParts: nextParts });
+        browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', workspaceThemeParts: nextParts }).catch(() => {});
+    };
+
+    const setRegionPart = async (partKey, enabled) => {
+        const nextParts = { ...state.workspaceThemeParts, [partKey]: enabled };
+        if (WorkspacesThemes.THEME_PART_KEYS.some(k => nextParts[k] === false)) {
+            lastOverlayParts = WorkspacesThemes.normalizeThemeParts(nextParts);
+        }
+        await applyThemeParts(nextParts);
+    };
+
+    const copyWorkspaceTheme = async (wsId, activeTheme) => {
+        const normalized = WorkspacesThemes.normalizeWorkspaceTheme(activeTheme);
+        if (!normalized) return;
+        state.copiedWorkspaceTheme = { sourceWsId: wsId, theme: normalized };
+        renderWorkspacesList();
+        await browser.storage.local.set({ copiedWorkspaceTheme: state.copiedWorkspaceTheme }).catch(() => {});
+    };
+
+    const saveWorkspaceTheme = async (wsId, nextTheme) => {
+        const stored = await browser.storage.local.get('workspaces');
+        const currentList = Array.isArray(stored.workspaces) ? stored.workspaces : (state.workspaces || []);
+        const normalized = WorkspacesThemes.normalizeWorkspaceTheme(nextTheme);
+        const updated = currentList.map(ws => {
+            if (ws.id !== wsId) return ws;
+            const copy = { ...ws };
+            if (normalized) copy.theme = normalized;
+            else delete copy.theme;
+            return copy;
+        });
+        state.workspaces = updated;
+        await browser.storage.local.set({ workspaces: updated });
+        browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', workspaces: updated }).catch(() => {});
+        renderMode();
+        renderParts();
+        renderWorkspacesList();
+    };
+
+    const getModeLabel = (mode) => {
+        if (mode === 'light') return getMessage('themeModeLight') || 'Light';
+        if (mode === 'dark') return getMessage('themeModeDark') || 'Dark';
+        return getMessage('themeModeAuto') || 'Device';
+    };
+
+    const createPresetGridCard = (preset, activeTheme, activeMode, onSave) => {
+        const isActive = !!activeTheme && activeTheme.id === preset.id;
+        const card = document.createElement('div');
+        card.className = 'options-theme-preset-card' + (isActive ? ' is-active' : '');
+        card.appendChild(createMiniBrowserPreview({ id: preset.id, mode: activeMode }, activeMode));
+
+        const footer = document.createElement('div');
+        footer.className = 'options-theme-card-footer';
+        const name = document.createElement('span');
+        name.className = 'options-theme-card-name';
+        name.textContent = getMessage(preset.nameKey) || preset.fallbackName;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'options-theme-pill-btn' + (isActive ? ' is-active' : '');
+        btn.textContent = isActive
+            ? (getMessage('themeDisableBtn') || 'Disable')
+            : (getMessage('themeEnableBtn') || 'Enable');
+        btn.onclick = () => {
+            const next = isActive ? null : { id: preset.id, mode: activeMode };
+            onSave(next).catch(console.error);
+        };
+
+        footer.append(name, btn);
+        card.appendChild(footer);
+        return card;
+    };
+
+    const createThemeDrawer = (targetKey, activeTheme, onSave, onRedraw) => {
+        const drawer = document.createElement('div');
+        drawer.className = 'ws-theme-drawer';
+
+        const activeMode = draftModes[targetKey] || (activeTheme ? activeTheme.mode : 'auto');
+        if (activeTheme && activeTheme.id === 'custom' && activeTheme.color) {
+            draftCustomColors[targetKey] = activeTheme.color;
+        }
+        const currentCustomColor = draftCustomColors[targetKey] || '#3b82f6';
+
+        // Full-width mode switcher: Light | Dark | Device
+        const modeBar = document.createElement('div');
+        modeBar.className = 'options-mode-switch';
+        modeBar.setAttribute('role', 'radiogroup');
+        for (const [mVal, iconPath, key, fallback] of [
+            ['light', 'icons/workspace-picker/tabler/sun.svg', 'themeModeLight', 'Light'],
+            ['dark', 'icons/workspace-picker/tabler/moon.svg', 'themeModeDark', 'Dark'],
+            ['auto', 'icons/workspace-picker/tabler/device-desktop.svg', 'themeModeAuto', 'Device']
+        ]) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'options-mode-btn';
+            btn.setAttribute('role', 'radio');
+            btn.setAttribute('aria-checked', String(activeMode === mVal));
+            btn.dataset.mode = mVal;
+            const img = document.createElement('img');
+            img.src = iconPath;
+            img.alt = '';
+            const span = document.createElement('span');
+            span.textContent = getMessage(key) || fallback;
+            btn.append(img, span);
+            btn.onclick = () => {
+                draftModes[targetKey] = mVal;
+                if (activeTheme) {
+                    onSave({ ...activeTheme, mode: mVal }).catch(console.error);
+                } else {
+                    onRedraw();
+                }
+            };
+            modeBar.appendChild(btn);
+        }
+        drawer.appendChild(modeBar);
+
+        const themesSec = document.createElement('div');
+        themesSec.className = 'options-drawer-section';
+        const themesTitle = document.createElement('h4');
+        themesTitle.className = 'options-drawer-title';
+        themesTitle.textContent = getMessage('themeThemesHeading') || 'Themes';
+        themesSec.appendChild(themesTitle);
+
+        const allPresets = WorkspacesThemes.getPresets();
+        const activePreset = activeTheme && activeTheme.id !== 'custom'
+            ? (allPresets.find(p => p.id === activeTheme.id) || null)
+            : null;
+        const remainingPresets = activePreset
+            ? allPresets.filter(p => p.id !== activePreset.id)
+            : allPresets;
+        const isExpanded = expandedThemesCards.has(targetKey);
+
+        if (activePreset) {
+            const pinnedWrap = document.createElement('div');
+            pinnedWrap.className = 'options-theme-pinned-wrap';
+            pinnedWrap.appendChild(createPresetGridCard(activePreset, activeTheme, activeMode, onSave));
+            themesSec.appendChild(pinnedWrap);
+
+            const divider = document.createElement('div');
+            divider.className = 'options-theme-divider';
+            divider.setAttribute('aria-hidden', 'true');
+            themesSec.appendChild(divider);
+        }
+
+        const collapsedLimit = activePreset ? 6 : 8;
+        const visibleRemaining = isExpanded ? remainingPresets : remainingPresets.slice(0, collapsedLimit);
+        const viewport = document.createElement('div');
+        viewport.className = 'options-theme-viewport'
+            + (!isExpanded && remainingPresets.length > 0 ? ' is-collapsed' : '')
+            + (activePreset ? ' has-pinned' : '');
+        const grid = document.createElement('div');
+        grid.className = 'options-theme-grid';
+        for (const preset of visibleRemaining) {
+            grid.appendChild(createPresetGridCard(preset, activeTheme, activeMode, onSave));
+        }
+        viewport.appendChild(grid);
+        themesSec.appendChild(viewport);
+
+        if (remainingPresets.length > collapsedLimit) {
+            const moreBtn = document.createElement('button');
+            moreBtn.type = 'button';
+            moreBtn.className = 'options-expand-btn';
+            moreBtn.setAttribute('aria-expanded', String(isExpanded));
+            const txt = document.createElement('span');
+            txt.textContent = isExpanded
+                ? (getMessage('themeShowLess') || 'Show less')
+                : (getMessage('themeShowMore') || 'Show more');
+            const chevron = document.createElement('img');
+            chevron.src = isExpanded
+                ? 'icons/workspace-picker/tabler/chevron-up.svg'
+                : 'icons/workspace-picker/tabler/chevron-down.svg';
+            chevron.alt = '';
+            moreBtn.append(txt, chevron);
+            moreBtn.onclick = () => {
+                if (expandedThemesCards.has(targetKey)) expandedThemesCards.delete(targetKey);
+                else expandedThemesCards.add(targetKey);
+                onRedraw();
+            };
+            themesSec.appendChild(moreBtn);
+        }
+        drawer.appendChild(themesSec);
+
+        // Custom color section
+        const customSec = document.createElement('div');
+        customSec.className = 'options-drawer-section';
+        const customTitle = document.createElement('h4');
+        customTitle.className = 'options-drawer-title';
+        customTitle.textContent = getMessage('themeCustomHeading') || 'Custom Color';
+
+        const isCustomActive = !!activeTheme && activeTheme.id === 'custom';
+        const customCard = document.createElement('div');
+        customCard.className = 'options-theme-preset-card' + (isCustomActive ? ' is-active' : '');
+        const customPreviewWrap = document.createElement('div');
+        customPreviewWrap.appendChild(
+            createMiniBrowserPreview({ id: 'custom', mode: activeMode, color: currentCustomColor }, activeMode)
+        );
+        const customFooter = document.createElement('div');
+        customFooter.className = 'options-theme-card-footer';
+        const customControls = document.createElement('div');
+        customControls.className = 'options-custom-controls';
+
+        const colorInput = document.createElement('input');
+        colorInput.type = 'color';
+        colorInput.className = 'options-custom-color-input';
+        colorInput.value = currentCustomColor;
+        colorInput.setAttribute('aria-label', getMessage('themeCustomColor') || 'Custom color');
+        const hexLabel = document.createElement('span');
+        hexLabel.className = 'options-custom-hex';
+        hexLabel.textContent = currentCustomColor.toUpperCase();
+
+        colorInput.addEventListener('input', () => {
+            draftCustomColors[targetKey] = colorInput.value;
+            hexLabel.textContent = colorInput.value.toUpperCase();
+            customPreviewWrap.replaceChildren(
+                createMiniBrowserPreview({ id: 'custom', mode: activeMode, color: colorInput.value }, activeMode)
+            );
+        });
+        colorInput.addEventListener('change', () => {
+            draftCustomColors[targetKey] = colorInput.value;
+            onSave({ id: 'custom', mode: activeMode, color: colorInput.value }).catch(console.error);
+        });
+
+        customControls.append(colorInput, hexLabel);
+
+        const customBtn = document.createElement('button');
+        customBtn.type = 'button';
+        customBtn.className = 'options-theme-pill-btn' + (isCustomActive ? ' is-active' : '');
+        customBtn.textContent = isCustomActive
+            ? (getMessage('themeDisableBtn') || 'Disable')
+            : (getMessage('themeEnableBtn') || 'Enable');
+        customBtn.onclick = () => {
+            const next = isCustomActive
+                ? null
+                : { id: 'custom', mode: activeMode, color: draftCustomColors[targetKey] || currentCustomColor };
+            onSave(next).catch(console.error);
+        };
+
+        customFooter.append(customControls, customBtn);
+        customCard.append(customPreviewWrap, customFooter);
+        customSec.append(customTitle, customCard);
+        drawer.appendChild(customSec);
+
+        return drawer;
+    };
+
+    const buildThemeSummaryCard = ({ targetKey, iconValue, titleText, activeTheme, onSave, onRedraw }) => {
+        const dark = prefersDark();
+        const isExpanded = expandedCardId === targetKey;
+
+        const card = document.createElement('div');
+        card.className = 'ws-theme-card' + (isExpanded ? ' is-expanded' : '');
+
+        const head = document.createElement('div');
+        head.className = 'ws-theme-card-head';
+
+        const info = document.createElement('div');
+        info.className = 'ws-theme-row-info';
+
+        const iconBox = document.createElement('span');
+        iconBox.className = 'ws-theme-row-icon';
+        renderWorkspaceIconPreviewInto(iconBox, iconValue);
+
+        const textCol = document.createElement('div');
+        textCol.className = 'ws-theme-row-text';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'ws-theme-row-name';
+        nameSpan.textContent = titleText;
+
+        textCol.appendChild(nameSpan);
+        info.append(iconBox, textCol);
+
+        const previewBox = document.createElement('div');
+        previewBox.className = 'ws-theme-row-preview';
+        previewBox.title = activeTheme
+            ? `${WorkspacesThemes.getThemeDisplayName(activeTheme, getMessage)} · ${getModeLabel(activeTheme.mode)}`
+            : (getMessage('themeDefaultFirefox') || 'Default (Firefox theme)');
+        previewBox.appendChild(createMiniBrowserPreview(activeTheme, activeTheme ? activeTheme.mode : 'auto'));
+
+        const actions = document.createElement('div');
+        actions.className = 'ws-theme-row-actions';
+
+        const copiedObj = state.copiedWorkspaceTheme && typeof state.copiedWorkspaceTheme === 'object'
+            ? WorkspacesThemes.normalizeWorkspaceTheme(state.copiedWorkspaceTheme.theme)
+            : null;
+        const isCopiedSource = Boolean(
+            copiedObj
+            && state.copiedWorkspaceTheme.sourceWsId === targetKey
+            && WorkspacesThemes.themesEqual(copiedObj, activeTheme)
+        );
+        const canPaste = Boolean(
+            copiedObj
+            && (!activeTheme || !WorkspacesThemes.themesEqual(copiedObj, activeTheme) || state.copiedWorkspaceTheme.sourceWsId !== targetKey)
+        );
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'ws-theme-icon-btn' + (isCopiedSource ? ' is-active' : '');
+        copyBtn.disabled = !activeTheme;
+        const copyLabel = isCopiedSource
+            ? (getMessage('themeCopiedBtn') || 'Theme copied')
+            : (getMessage('themeCopyBtn') || 'Copy theme');
+        copyBtn.title = copyLabel;
+        copyBtn.setAttribute('aria-label', copyLabel);
+        const copyImg = document.createElement('img');
+        copyImg.src = isCopiedSource
+            ? 'icons/workspace-picker/tabler/copy-check.svg'
+            : 'icons/workspace-picker/tabler/copy.svg';
+        copyImg.alt = '';
+        copyBtn.appendChild(copyImg);
+        copyBtn.onclick = () => copyWorkspaceTheme(targetKey, activeTheme).catch(console.error);
+        actions.appendChild(copyBtn);
+
+        const pasteBtn = document.createElement('button');
+        pasteBtn.type = 'button';
+        pasteBtn.className = 'ws-theme-icon-btn' + (canPaste ? ' is-paste-ready' : '');
+        pasteBtn.disabled = !canPaste;
+        const pasteLabel = getMessage('themePasteBtn') || 'Paste theme';
+        pasteBtn.title = pasteLabel;
+        pasteBtn.setAttribute('aria-label', pasteLabel);
+        const pasteImg = document.createElement('img');
+        pasteImg.src = 'icons/workspace-picker/tabler/clipboard.svg';
+        pasteImg.alt = '';
+        pasteBtn.appendChild(pasteImg);
+        pasteBtn.onclick = () => {
+            if (copiedObj) onSave(copiedObj).catch(console.error);
+        };
+        actions.appendChild(pasteBtn);
+
+        const disableBtn = document.createElement('button');
+        disableBtn.type = 'button';
+        disableBtn.className = 'ws-theme-btn';
+        disableBtn.textContent = getMessage('themeDisableBtn') || 'Disable';
+        if (activeTheme) {
+            disableBtn.onclick = () => onSave(null).catch(console.error);
+        } else {
+            disableBtn.disabled = true;
+        }
+        actions.appendChild(disableBtn);
+
+        const chooseBtn = document.createElement('button');
+        chooseBtn.type = 'button';
+        chooseBtn.className = 'ws-theme-btn' + (isExpanded ? ' is-primary' : '');
+        chooseBtn.setAttribute('aria-expanded', String(isExpanded));
+        chooseBtn.textContent = isExpanded
+            ? (getMessage('themeShowLess') || 'Show less')
+            : (getMessage('themeChooseBtn') || 'Choose theme');
+        chooseBtn.onclick = () => {
+            expandedCardId = isExpanded ? null : targetKey;
+            renderWorkspacesList();
+        };
+        actions.appendChild(chooseBtn);
+
+        head.append(info, previewBox, actions);
+        card.appendChild(head);
+
+        if (isExpanded) {
+            card.appendChild(createThemeDrawer(targetKey, activeTheme, onSave, onRedraw));
+        }
+        return card;
+    };
+
+    const renderWorkspacesList = () => {
+        const list = Array.isArray(state.workspaces) ? state.workspaces : [];
+        wsListEl.replaceChildren();
+        for (const ws of list) {
+            const wsTheme = WorkspacesThemes.normalizeWorkspaceTheme(ws.theme);
+            wsListEl.appendChild(
+                buildThemeSummaryCard({
+                    targetKey: ws.id,
+                    iconValue: ws.icon,
+                    titleText: ws.name || '',
+                    activeTheme: wsTheme,
+                    onSave: next => saveWorkspaceTheme(ws.id, next),
+                    onRedraw: renderWorkspacesList
+                })
+            );
+        }
+    };
+
+    modeGroup.addEventListener('click', async event => {
+        const card = event.target.closest('.toolbar-icon-card');
+        if (!card) return;
+        const mode = card.dataset.mode === 'addon' ? 'addon' : 'workspace';
+        state.toolbarIconMode = mode;
+        renderMode();
+        await browser.storage.local.set({ toolbarIconMode: mode });
+        browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', toolbarIconMode: mode }).catch(() => {});
+    });
+
+    if (regionsModeSwitch) {
+        regionsModeSwitch.addEventListener('click', event => {
+            const btn = event.target.closest('[data-regions-mode]');
+            if (!btn) return;
+            const isFull = btn.dataset.regionsMode === 'full';
+            applyThemeParts(isFull ? WorkspacesThemes.DEFAULT_THEME_PARTS : lastOverlayParts).catch(console.error);
+        });
+    }
+
+    partsGrid.addEventListener('change', event => {
+        const checkbox = event.target.closest('input[data-theme-part]');
+        if (!checkbox) return;
+        setRegionPart(checkbox.dataset.themePart, checkbox.checked).catch(console.error);
+    });
+
+    if (regionsDiagram) {
+        regionsDiagram.addEventListener('click', event => {
+            const zone = event.target.closest('[data-region-part]');
+            if (!zone) return;
+            const key = zone.dataset.regionPart;
+            const parts = WorkspacesThemes.normalizeThemeParts(state.workspaceThemeParts);
+            setRegionPart(key, !parts[key]).catch(console.error);
+        });
+    }
+
+    browser.storage.onChanged.addListener((changes, area) => {
+        if (area !== 'local') return;
+        let needMode = false;
+        let needList = false;
+        if (changes.devicePrefersDark && typeof changes.devicePrefersDark.newValue === 'boolean') {
+            state.devicePrefersDark = changes.devicePrefersDark.newValue;
+            needList = true;
+            renderParts();
+        }
+        if (changes.toolbarIconMode) {
+            state.toolbarIconMode = changes.toolbarIconMode.newValue;
+            needMode = true;
+        }
+        if (changes.currentWorkspaceId) {
+            state.currentWorkspaceId = changes.currentWorkspaceId.newValue;
+            needMode = true;
+            renderParts();
+        }
+        if (changes.lastActiveWsId) {
+            state.lastActiveWsId = changes.lastActiveWsId.newValue;
+            needMode = true;
+            renderParts();
+        }
+        if (changes.isAllTabsMode) {
+            state.isAllTabsMode = changes.isAllTabsMode.newValue;
+            needMode = true;
+        }
+        if (changes.workspaces) {
+            state.workspaces = changes.workspaces.newValue || [];
+            needMode = true;
+            needList = true;
+            renderParts();
+        }
+        if (changes.userBaseFirefoxTheme) {
+            state.userBaseFirefoxTheme = changes.userBaseFirefoxTheme.newValue || null;
+            renderParts();
+        }
+        if (changes.copiedWorkspaceTheme) {
+            state.copiedWorkspaceTheme = changes.copiedWorkspaceTheme.newValue || null;
+            needList = true;
+        }
+        if (changes.workspaceThemeParts) {
+            state.workspaceThemeParts = changes.workspaceThemeParts.newValue;
+            renderParts();
+        }
+        if (needMode) renderMode();
+        if (needList) renderWorkspacesList();
+    });
+
+    renderMode();
+    renderParts();
+    renderWorkspacesList();
+
+    const appearanceSection = document.getElementById('appearance-themes-section');
+    if (appearanceSection) {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            appearanceSection.classList.add('is-hydrated');
+        }));
+    }
+}

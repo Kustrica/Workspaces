@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "Interfacetaal"
+  },
   "iconPickerIcons": {
     "message": "Pictogrammen"
   },
@@ -48,7 +51,7 @@
     "message": "Gegevens wissen"
   },
   "clearStorageConfirm": {
-    "message": "Weet u het zeker? Dit reset de instellingen. Alle tabbladen worden naar één werkruimte verplaatst, er wordt niets gesloten"
+    "message": "Werkruimten en instellingen worden teruggezet naar de standaardwaarden. Lokale back-ups en de actiegeschiedenis worden gewist. Lege tabbladen worden gesloten en de overige worden zichtbaar."
   },
   "clearStorageSuccess": {
     "message": "Gereset"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "Zijbalk synchroniseren"
   },
-  "syncPrefLogs": {
-    "message": "Actiegeschiedenis synchroniseren"
+  "syncLocalHistory": {
+    "message": "De actiegeschiedenis blijft op dit apparaat."
   },
   "syncInfoStatus": {
     "message": "Status"
@@ -767,7 +770,7 @@
     "message": "Opties openen"
   },
   "syncPrefUi": {
-    "message": "Interface-instellingen synchroniseren"
+    "message": "Back-upinstellingen synchroniseren"
   },
   "syncLiveReceived": {
     "message": "Wijzigingen ontvangen…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "Adres kopiëren mislukt."
+  },
+  "workspaceThemeBtn": {
+    "message": "Werkruimtethema"
+  },
+  "themePickerTitle": {
+    "message": "Werkruimtethema"
+  },
+  "themeModeLight": {
+    "message": "Licht"
+  },
+  "themeModeDark": {
+    "message": "Donker"
+  },
+  "themeModeAuto": {
+    "message": "Apparaat"
+  },
+  "themeDefaultFirefox": {
+    "message": "Standaard (Firefox-thema)"
+  },
+  "themeDefaultLabel": {
+    "message": "Standaard"
+  },
+  "themeCustomHeading": {
+    "message": "Aangepaste kleur"
+  },
+  "themeCustomColor": {
+    "message": "Aangepaste kleur"
+  },
+  "themeEnableBtn": {
+    "message": "Inschakelen"
+  },
+  "themeDisableBtn": {
+    "message": "Uitschakelen"
+  },
+  "themeShowMore": {
+    "message": "Meer tonen"
+  },
+  "themeShowLess": {
+    "message": "Minder tonen"
+  },
+  "themeRegionsTitle": {
+    "message": "Kleurgebieden"
+  },
+  "themeRegionsHint": {
+    "message": "Uitgevinkte gebieden blijven ongewijzigd en behouden je huidige Firefox-thema."
+  },
+  "themeRegionFrame": {
+    "message": "Vensterrand"
+  },
+  "themeRegionToolbar": {
+    "message": "Werkbalk en bladwijzers"
+  },
+  "themeRegionUrlbar": {
+    "message": "Adresbalk"
+  },
+  "themeRegionSidebar": {
+    "message": "Zijbalk"
+  },
+  "themeRegionPopup": {
+    "message": "Menu’s en lijsten"
+  },
+  "appearanceThemesTitle": {
+    "message": "Uiterlijk en werkruimtethema’s"
+  },
+  "toolbarIconModeTitle": {
+    "message": "Werkbalkpictogram"
+  },
+  "toolbarIconWorkspace": {
+    "message": "Pictogram van actieve werkruimte"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "Toont pictogram en naam van de huidige werkruimte."
+  },
+  "toolbarIconAddon": {
+    "message": "Extensiepictogram"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "Toont altijd het Workspaces-pictogram."
+  },
+  "workspaceThemesListTitle": {
+    "message": "Werkruimtethema’s"
+  },
+  "themePresetSun": {
+    "message": "Zon"
+  },
+  "themePresetSpark": {
+    "message": "Vonk"
+  },
+  "themePresetFlame": {
+    "message": "Vlam"
+  },
+  "themePresetGlow": {
+    "message": "Gloed"
+  },
+  "themePresetLavender": {
+    "message": "Lavendel"
+  },
+  "themePresetOcean": {
+    "message": "Oceaan"
+  },
+  "themePresetEmerald": {
+    "message": "Smaragd"
+  },
+  "themePresetMidnight": {
+    "message": "Middernacht"
+  },
+  "themePresetGray": {
+    "message": "Grijs"
+  },
+  "themePresetBlue": {
+    "message": "Blauw"
+  },
+  "themePresetTeal": {
+    "message": "Blauwgroen"
+  },
+  "themePresetPurple": {
+    "message": "Paars"
+  },
+  "themePresetGreen": {
+    "message": "Groen"
+  },
+  "themePresetRed": {
+    "message": "Rood"
+  },
+  "themePresetOrange": {
+    "message": "Oranje"
+  },
+  "themePresetPink": {
+    "message": "Roze"
+  },
+  "themePresetAmber": {
+    "message": "Amber"
+  },
+  "themePresetIndigo": {
+    "message": "Indigo"
+  },
+  "themeRegionTabs": {
+    "message": "Actief tabblad"
+  },
+  "themeChooseBtn": {
+    "message": "Thema kiezen"
+  },
+  "themeRegionsModeFull": {
+    "message": "Volledig thema"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "Gekozen delen"
+  },
+  "themeCopyBtn": {
+    "message": "Thema kopiëren"
+  },
+  "themeCopiedBtn": {
+    "message": "Thema gekopieerd"
+  },
+  "themePasteBtn": {
+    "message": "Thema plakken"
+  },
+  "themeThemesHeading": {
+    "message": "Thema’s"
   }
 }

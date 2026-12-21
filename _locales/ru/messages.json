@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "Язык интерфейса"
+  },
   "iconPickerIcons": {
     "message": "Иконки"
   },
@@ -48,7 +51,7 @@
     "message": "Сброс данных"
   },
   "clearStorageConfirm": {
-    "message": "Вы уверены? Это сбросит настройки. Все вкладки будут перемещены в одно окно, ни одна не будет закрыта"
+    "message": "Сброс вернёт исходные пространства и настройки, удалит локальные резервные копии и историю действий. Пустые вкладки закроются, остальные станут видимыми."
   },
   "clearStorageSuccess": {
     "message": "Сброшено"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "Синхронизировать сайдбар"
   },
-  "syncPrefLogs": {
-    "message": "Синхронизировать историю действий"
+  "syncLocalHistory": {
+    "message": "История действий хранится только на этом устройстве."
   },
   "syncInfoStatus": {
     "message": "Состояние"
@@ -767,7 +770,7 @@
     "message": "Открыть настройки"
   },
   "syncPrefUi": {
-    "message": "Синхронизировать настройки интерфейса"
+    "message": "Синхронизировать настройки резервного копирования"
   },
   "syncLiveReceived": {
     "message": "Получаем изменения…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "Не удалось скопировать адрес."
+  },
+  "workspaceThemeBtn": {
+    "message": "Тема пространства"
+  },
+  "themePickerTitle": {
+    "message": "Тема пространства"
+  },
+  "themeModeLight": {
+    "message": "Светлая"
+  },
+  "themeModeDark": {
+    "message": "Тёмная"
+  },
+  "themeModeAuto": {
+    "message": "Устройство"
+  },
+  "themeDefaultFirefox": {
+    "message": "По умолчанию (тема Firefox)"
+  },
+  "themeDefaultLabel": {
+    "message": "По умолчанию"
+  },
+  "themeCustomHeading": {
+    "message": "Свой цвет"
+  },
+  "themeCustomColor": {
+    "message": "Свой цвет"
+  },
+  "themeEnableBtn": {
+    "message": "Включить"
+  },
+  "themeDisableBtn": {
+    "message": "Отключить"
+  },
+  "themeShowMore": {
+    "message": "Показать больше"
+  },
+  "themeShowLess": {
+    "message": "Свернуть"
+  },
+  "themeRegionsTitle": {
+    "message": "Области окраски"
+  },
+  "themeRegionsHint": {
+    "message": "Отключённые области не меняются и сохраняют вашу текущую тему Firefox."
+  },
+  "themeRegionFrame": {
+    "message": "Шапка окна"
+  },
+  "themeRegionToolbar": {
+    "message": "Панель инструментов и закладок"
+  },
+  "themeRegionUrlbar": {
+    "message": "Адресная строка"
+  },
+  "themeRegionSidebar": {
+    "message": "Боковая панель"
+  },
+  "themeRegionPopup": {
+    "message": "Меню и выпадающие списки"
+  },
+  "appearanceThemesTitle": {
+    "message": "Оформление и темы пространств"
+  },
+  "toolbarIconModeTitle": {
+    "message": "Иконка на панели инструментов"
+  },
+  "toolbarIconWorkspace": {
+    "message": "Иконка активного пространства"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "Показывает иконку и название текущего пространства."
+  },
+  "toolbarIconAddon": {
+    "message": "Иконка расширения"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "Всегда отображает стандартную иконку Workspaces."
+  },
+  "workspaceThemesListTitle": {
+    "message": "Темы пространств"
+  },
+  "themePresetSun": {
+    "message": "Солнце"
+  },
+  "themePresetSpark": {
+    "message": "Искра"
+  },
+  "themePresetFlame": {
+    "message": "Пламя"
+  },
+  "themePresetGlow": {
+    "message": "Сияние"
+  },
+  "themePresetLavender": {
+    "message": "Лаванда"
+  },
+  "themePresetOcean": {
+    "message": "Океан"
+  },
+  "themePresetEmerald": {
+    "message": "Изумруд"
+  },
+  "themePresetMidnight": {
+    "message": "Полночь"
+  },
+  "themePresetGray": {
+    "message": "Серый"
+  },
+  "themePresetBlue": {
+    "message": "Синий"
+  },
+  "themePresetTeal": {
+    "message": "Бирюзовый"
+  },
+  "themePresetPurple": {
+    "message": "Фиолетовый"
+  },
+  "themePresetGreen": {
+    "message": "Зелёный"
+  },
+  "themePresetRed": {
+    "message": "Красный"
+  },
+  "themePresetOrange": {
+    "message": "Оранжевый"
+  },
+  "themePresetPink": {
+    "message": "Розовый"
+  },
+  "themePresetAmber": {
+    "message": "Янтарный"
+  },
+  "themePresetIndigo": {
+    "message": "Индиго"
+  },
+  "themeRegionTabs": {
+    "message": "Активная вкладка"
+  },
+  "themeChooseBtn": {
+    "message": "Выбрать тему"
+  },
+  "themeRegionsModeFull": {
+    "message": "Вся тема"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "Только выбранные"
+  },
+  "themeCopyBtn": {
+    "message": "Скопировать тему"
+  },
+  "themeCopiedBtn": {
+    "message": "Тема скопирована"
+  },
+  "themePasteBtn": {
+    "message": "Вставить тему"
+  },
+  "themeThemesHeading": {
+    "message": "Темы"
   }
 }

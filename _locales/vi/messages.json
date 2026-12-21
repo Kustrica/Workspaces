@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "Ngôn ngữ giao diện"
+  },
   "iconPickerIcons": {
     "message": "Biểu tượng"
   },
@@ -48,7 +51,7 @@
     "message": "Xóa dữ liệu"
   },
   "clearStorageConfirm": {
-    "message": "Bạn có chắc không? Điều này sẽ đặt lại cài đặt. Tất cả các tab sẽ được chuyển đến một không gian làm việc, không có tab nào bị đóng"
+    "message": "Không gian làm việc và cài đặt sẽ được đặt lại. Các bản sao lưu cục bộ và lịch sử thao tác sẽ bị xóa. Các thẻ trống sẽ đóng và những thẻ còn lại sẽ hiển thị."
   },
   "clearStorageSuccess": {
     "message": "Đã đặt lại"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "Đồng bộ thanh bên"
   },
-  "syncPrefLogs": {
-    "message": "Đồng bộ lịch sử thao tác"
+  "syncLocalHistory": {
+    "message": "Lịch sử thao tác chỉ được lưu trên thiết bị này."
   },
   "syncInfoStatus": {
     "message": "Trạng thái"
@@ -767,7 +770,7 @@
     "message": "Mở Tùy chọn"
   },
   "syncPrefUi": {
-    "message": "Đồng bộ cài đặt giao diện"
+    "message": "Đồng bộ hóa cài đặt sao lưu"
   },
   "syncLiveReceived": {
     "message": "Đang nhận thay đổi…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "Không thể sao chép địa chỉ."
+  },
+  "workspaceThemeBtn": {
+    "message": "Giao diện không gian"
+  },
+  "themePickerTitle": {
+    "message": "Giao diện không gian"
+  },
+  "themeModeLight": {
+    "message": "Sáng"
+  },
+  "themeModeDark": {
+    "message": "Tối"
+  },
+  "themeModeAuto": {
+    "message": "Thiết bị"
+  },
+  "themeDefaultFirefox": {
+    "message": "Mặc định (giao diện Firefox)"
+  },
+  "themeDefaultLabel": {
+    "message": "Mặc định"
+  },
+  "themeCustomHeading": {
+    "message": "Màu tùy chỉnh"
+  },
+  "themeCustomColor": {
+    "message": "Màu tùy chỉnh"
+  },
+  "themeEnableBtn": {
+    "message": "Bật"
+  },
+  "themeDisableBtn": {
+    "message": "Tắt"
+  },
+  "themeShowMore": {
+    "message": "Xem thêm"
+  },
+  "themeShowLess": {
+    "message": "Thu gọn"
+  },
+  "themeRegionsTitle": {
+    "message": "Vùng tô màu"
+  },
+  "themeRegionsHint": {
+    "message": "Các vùng bỏ chọn sẽ giữ nguyên theo giao diện Firefox hiện tại của bạn."
+  },
+  "themeRegionFrame": {
+    "message": "Khung cửa sổ"
+  },
+  "themeRegionToolbar": {
+    "message": "Thanh công cụ & dấu trang"
+  },
+  "themeRegionUrlbar": {
+    "message": "Thanh địa chỉ"
+  },
+  "themeRegionSidebar": {
+    "message": "Thanh bên"
+  },
+  "themeRegionPopup": {
+    "message": "Menu & danh sách thả xuống"
+  },
+  "appearanceThemesTitle": {
+    "message": "Giao diện & Chủ đề không gian"
+  },
+  "toolbarIconModeTitle": {
+    "message": "Biểu tượng trên thanh công cụ"
+  },
+  "toolbarIconWorkspace": {
+    "message": "Biểu tượng không gian hiện tại"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "Hiển thị biểu tượng và tên không gian đang mở."
+  },
+  "toolbarIconAddon": {
+    "message": "Biểu tượng tiện ích"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "Luôn hiển thị biểu tượng Workspaces."
+  },
+  "workspaceThemesListTitle": {
+    "message": "Giao diện từng không gian"
+  },
+  "themePresetSun": {
+    "message": "Mặt trời"
+  },
+  "themePresetSpark": {
+    "message": "Tia lửa"
+  },
+  "themePresetFlame": {
+    "message": "Ngọn lửa"
+  },
+  "themePresetGlow": {
+    "message": "Ánh sáng"
+  },
+  "themePresetLavender": {
+    "message": "Oải hương"
+  },
+  "themePresetOcean": {
+    "message": "Đại dương"
+  },
+  "themePresetEmerald": {
+    "message": "Ngọc lục bảo"
+  },
+  "themePresetMidnight": {
+    "message": "Nửa đêm"
+  },
+  "themePresetGray": {
+    "message": "Xám"
+  },
+  "themePresetBlue": {
+    "message": "Xanh dương"
+  },
+  "themePresetTeal": {
+    "message": "Xanh mòng két"
+  },
+  "themePresetPurple": {
+    "message": "Tím"
+  },
+  "themePresetGreen": {
+    "message": "Xanh lá"
+  },
+  "themePresetRed": {
+    "message": "Đỏ"
+  },
+  "themePresetOrange": {
+    "message": "Cam"
+  },
+  "themePresetPink": {
+    "message": "Hồng"
+  },
+  "themePresetAmber": {
+    "message": "Hổ phách"
+  },
+  "themePresetIndigo": {
+    "message": "Chàm"
+  },
+  "themeRegionTabs": {
+    "message": "Tab đang mở"
+  },
+  "themeChooseBtn": {
+    "message": "Chọn giao diện"
+  },
+  "themeRegionsModeFull": {
+    "message": "Toàn bộ"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "Vùng đã chọn"
+  },
+  "themeCopyBtn": {
+    "message": "Sao chép giao diện"
+  },
+  "themeCopiedBtn": {
+    "message": "Đã sao chép giao diện"
+  },
+  "themePasteBtn": {
+    "message": "Dán giao diện"
+  },
+  "themeThemesHeading": {
+    "message": "Giao diện"
   }
 }

@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "Arayüz dili"
+  },
   "iconPickerIcons": {
     "message": "Simgeler"
   },
@@ -48,7 +51,7 @@
     "message": "Verileri Temizle"
   },
   "clearStorageConfirm": {
-    "message": "Emin misiniz? Bu ayarları sıfırlayacaktır. Tüm sekmeler tek bir çalışma alanına taşınacak, hiçbiri kapatılmayacak"
+    "message": "Çalışma alanları ve ayarlar sıfırlanacak. Yerel yedekler ve işlem geçmişi silinecek. Boş sekmeler kapatılacak ve diğer tüm sekmeler gösterilecek."
   },
   "clearStorageSuccess": {
     "message": "Sıfırlandı"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "Kenar çubuğunu eşitle"
   },
-  "syncPrefLogs": {
-    "message": "İşlem geçmişini eşitle"
+  "syncLocalHistory": {
+    "message": "İşlem geçmişi yalnızca bu cihazda saklanır."
   },
   "syncInfoStatus": {
     "message": "Durum"
@@ -767,7 +770,7 @@
     "message": "Seçenekleri aç"
   },
   "syncPrefUi": {
-    "message": "Arayüz ayarlarını eşitle"
+    "message": "Yedekleme ayarlarını eşitle"
   },
   "syncLiveReceived": {
     "message": "Değişiklikler alınıyor…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "Adres kopyalanamadı."
+  },
+  "workspaceThemeBtn": {
+    "message": "Çalışma alanı teması"
+  },
+  "themePickerTitle": {
+    "message": "Çalışma Alanı Teması"
+  },
+  "themeModeLight": {
+    "message": "Açık"
+  },
+  "themeModeDark": {
+    "message": "Koyu"
+  },
+  "themeModeAuto": {
+    "message": "Cihaz"
+  },
+  "themeDefaultFirefox": {
+    "message": "Varsayılan (Firefox teması)"
+  },
+  "themeDefaultLabel": {
+    "message": "Varsayılan"
+  },
+  "themeCustomHeading": {
+    "message": "Özel Renk"
+  },
+  "themeCustomColor": {
+    "message": "Özel renk"
+  },
+  "themeEnableBtn": {
+    "message": "Etkinleştir"
+  },
+  "themeDisableBtn": {
+    "message": "Devre dışı bırak"
+  },
+  "themeShowMore": {
+    "message": "Daha fazla göster"
+  },
+  "themeShowLess": {
+    "message": "Daha az göster"
+  },
+  "themeRegionsTitle": {
+    "message": "Renklendirilecek alanlar"
+  },
+  "themeRegionsHint": {
+    "message": "İşaretlenmeyen alanlara dokunulmaz ve mevcut Firefox temanız korunur."
+  },
+  "themeRegionFrame": {
+    "message": "Pencere çerçevesi"
+  },
+  "themeRegionToolbar": {
+    "message": "Araç çubuğu ve yer imleri"
+  },
+  "themeRegionUrlbar": {
+    "message": "Adres çubuğu"
+  },
+  "themeRegionSidebar": {
+    "message": "Kenar çubuğu"
+  },
+  "themeRegionPopup": {
+    "message": "Menüler ve açılır listeler"
+  },
+  "appearanceThemesTitle": {
+    "message": "Görünüm ve Çalışma Alanı Temaları"
+  },
+  "toolbarIconModeTitle": {
+    "message": "Araç çubuğu düğme simgesi"
+  },
+  "toolbarIconWorkspace": {
+    "message": "Etkin çalışma alanı simgesi"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "Geçerli çalışma alanının simgesini ve adını gösterir."
+  },
+  "toolbarIconAddon": {
+    "message": "Uzantı simgesi"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "Her zaman Workspaces simgesini gösterir."
+  },
+  "workspaceThemesListTitle": {
+    "message": "Çalışma alanı temaları"
+  },
+  "themePresetSun": {
+    "message": "Güneş"
+  },
+  "themePresetSpark": {
+    "message": "Kıvılcım"
+  },
+  "themePresetFlame": {
+    "message": "Alev"
+  },
+  "themePresetGlow": {
+    "message": "Parıltı"
+  },
+  "themePresetLavender": {
+    "message": "Lavanta"
+  },
+  "themePresetOcean": {
+    "message": "Okyanus"
+  },
+  "themePresetEmerald": {
+    "message": "Zümrüt"
+  },
+  "themePresetMidnight": {
+    "message": "Gece yarısı"
+  },
+  "themePresetGray": {
+    "message": "Gri"
+  },
+  "themePresetBlue": {
+    "message": "Mavi"
+  },
+  "themePresetTeal": {
+    "message": "Camgöbeği"
+  },
+  "themePresetPurple": {
+    "message": "Mor"
+  },
+  "themePresetGreen": {
+    "message": "Yeşil"
+  },
+  "themePresetRed": {
+    "message": "Kırmızı"
+  },
+  "themePresetOrange": {
+    "message": "Turuncu"
+  },
+  "themePresetPink": {
+    "message": "Pembe"
+  },
+  "themePresetAmber": {
+    "message": "Kehribar"
+  },
+  "themePresetIndigo": {
+    "message": "Çivit"
+  },
+  "themeRegionTabs": {
+    "message": "Etkin sekme"
+  },
+  "themeChooseBtn": {
+    "message": "Tema seç"
+  },
+  "themeRegionsModeFull": {
+    "message": "Tam tema"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "Seçili bölgeler"
+  },
+  "themeCopyBtn": {
+    "message": "Temayı kopyala"
+  },
+  "themeCopiedBtn": {
+    "message": "Tema kopyalandı"
+  },
+  "themePasteBtn": {
+    "message": "Temayı yapıştır"
+  },
+  "themeThemesHeading": {
+    "message": "Temalar"
   }
 }

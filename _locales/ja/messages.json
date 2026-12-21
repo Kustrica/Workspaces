@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "表示言語"
+  },
   "iconPickerIcons": {
     "message": "アイコン"
   },
@@ -48,7 +51,7 @@
     "message": "データを消去"
   },
   "clearStorageConfirm": {
-    "message": "本当によろしいですか？設定がリセットされます。すべてのタブは1つのワークスペースに移動され、閉じられることはありません。"
+    "message": "ワークスペースと設定が初期化され、ローカルのバックアップと操作履歴が削除されます。空のタブは閉じられ、ほかのタブはすべて表示されます。"
   },
   "clearStorageSuccess": {
     "message": "リセットしました"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "サイドバーを同期"
   },
-  "syncPrefLogs": {
-    "message": "操作履歴を同期"
+  "syncLocalHistory": {
+    "message": "操作履歴はこの端末にのみ保存されます。"
   },
   "syncInfoStatus": {
     "message": "状態"
@@ -767,7 +770,7 @@
     "message": "オプションを開く"
   },
   "syncPrefUi": {
-    "message": "UI設定を同期"
+    "message": "バックアップ設定を同期"
   },
   "syncLiveReceived": {
     "message": "変更を受信中…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "アドレスをコピーできませんでした。"
+  },
+  "workspaceThemeBtn": {
+    "message": "ワークスペースのテーマ"
+  },
+  "themePickerTitle": {
+    "message": "ワークスペースのテーマ"
+  },
+  "themeModeLight": {
+    "message": "ライト"
+  },
+  "themeModeDark": {
+    "message": "ダーク"
+  },
+  "themeModeAuto": {
+    "message": "デバイス"
+  },
+  "themeDefaultFirefox": {
+    "message": "既定 (Firefox テーマ)"
+  },
+  "themeDefaultLabel": {
+    "message": "既定"
+  },
+  "themeCustomHeading": {
+    "message": "カスタムカラー"
+  },
+  "themeCustomColor": {
+    "message": "カスタムカラー"
+  },
+  "themeEnableBtn": {
+    "message": "有効にする"
+  },
+  "themeDisableBtn": {
+    "message": "無効にする"
+  },
+  "themeShowMore": {
+    "message": "もっと見る"
+  },
+  "themeShowLess": {
+    "message": "閉じる"
+  },
+  "themeRegionsTitle": {
+    "message": "配色する領域"
+  },
+  "themeRegionsHint": {
+    "message": "チェックを外した領域は変更されず、現在の Firefox テーマが維持されます。"
+  },
+  "themeRegionFrame": {
+    "message": "ウィンドウ枠"
+  },
+  "themeRegionToolbar": {
+    "message": "ツールバーとブックマーク"
+  },
+  "themeRegionUrlbar": {
+    "message": "アドレスバー"
+  },
+  "themeRegionSidebar": {
+    "message": "サイドバー"
+  },
+  "themeRegionPopup": {
+    "message": "メニューとドロップダウン"
+  },
+  "appearanceThemesTitle": {
+    "message": "外観とワークスペースのテーマ"
+  },
+  "toolbarIconModeTitle": {
+    "message": "ツールバーボタンのアイコン"
+  },
+  "toolbarIconWorkspace": {
+    "message": "現在のワークスペースのアイコン"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "現在のワークスペースのアイコンと名前を表示します。"
+  },
+  "toolbarIconAddon": {
+    "message": "拡張機能のアイコン"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "常に Workspaces のアイコンを表示します。"
+  },
+  "workspaceThemesListTitle": {
+    "message": "ワークスペースごとのテーマ"
+  },
+  "themePresetSun": {
+    "message": "サン"
+  },
+  "themePresetSpark": {
+    "message": "スパーク"
+  },
+  "themePresetFlame": {
+    "message": "フレイム"
+  },
+  "themePresetGlow": {
+    "message": "グロウ"
+  },
+  "themePresetLavender": {
+    "message": "ラベンダー"
+  },
+  "themePresetOcean": {
+    "message": "オーシャン"
+  },
+  "themePresetEmerald": {
+    "message": "エメラルド"
+  },
+  "themePresetMidnight": {
+    "message": "ミッドナイト"
+  },
+  "themePresetGray": {
+    "message": "グレー"
+  },
+  "themePresetBlue": {
+    "message": "ブルー"
+  },
+  "themePresetTeal": {
+    "message": "ティール"
+  },
+  "themePresetPurple": {
+    "message": "パープル"
+  },
+  "themePresetGreen": {
+    "message": "グリーン"
+  },
+  "themePresetRed": {
+    "message": "レッド"
+  },
+  "themePresetOrange": {
+    "message": "オレンジ"
+  },
+  "themePresetPink": {
+    "message": "ピンク"
+  },
+  "themePresetAmber": {
+    "message": "アンバー"
+  },
+  "themePresetIndigo": {
+    "message": "インディゴ"
+  },
+  "themeRegionTabs": {
+    "message": "アクティブなタブ"
+  },
+  "themeChooseBtn": {
+    "message": "テーマを選択"
+  },
+  "themeRegionsModeFull": {
+    "message": "テーマ全体"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "選択した領域"
+  },
+  "themeCopyBtn": {
+    "message": "テーマをコピー"
+  },
+  "themeCopiedBtn": {
+    "message": "テーマをコピーしました"
+  },
+  "themePasteBtn": {
+    "message": "テーマを貼り付け"
+  },
+  "themeThemesHeading": {
+    "message": "テーマ"
   }
 }

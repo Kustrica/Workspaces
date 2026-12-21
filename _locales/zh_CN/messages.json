@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "界面语言"
+  },
   "iconPickerIcons": {
     "message": "图标"
   },
@@ -48,7 +51,7 @@
     "message": "清除数据"
   },
   "clearStorageConfirm": {
-    "message": "你确定吗？这将重置设置。所有标签页将移动到一个工作区，不会关闭任何标签页。"
+    "message": "工作区和设置将重置，本地备份和操作记录将被删除。空白标签页将关闭，其余标签页将全部显示。"
   },
   "clearStorageSuccess": {
     "message": "已重置"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "同步侧边栏"
   },
-  "syncPrefLogs": {
-    "message": "同步操作历史"
+  "syncLocalHistory": {
+    "message": "操作记录仅保存在此设备上。"
   },
   "syncInfoStatus": {
     "message": "状态"
@@ -767,7 +770,7 @@
     "message": "打开选项"
   },
   "syncPrefUi": {
-    "message": "同步界面设置"
+    "message": "同步备份设置"
   },
   "syncLiveReceived": {
     "message": "正在接收更改…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "无法复制地址。"
+  },
+  "workspaceThemeBtn": {
+    "message": "工作区主题"
+  },
+  "themePickerTitle": {
+    "message": "工作区主题"
+  },
+  "themeModeLight": {
+    "message": "浅色"
+  },
+  "themeModeDark": {
+    "message": "深色"
+  },
+  "themeModeAuto": {
+    "message": "跟随设备"
+  },
+  "themeDefaultFirefox": {
+    "message": "默认（Firefox 主题）"
+  },
+  "themeDefaultLabel": {
+    "message": "默认"
+  },
+  "themeCustomHeading": {
+    "message": "自定义颜色"
+  },
+  "themeCustomColor": {
+    "message": "自定义颜色"
+  },
+  "themeEnableBtn": {
+    "message": "启用"
+  },
+  "themeDisableBtn": {
+    "message": "停用"
+  },
+  "themeShowMore": {
+    "message": "显示更多"
+  },
+  "themeShowLess": {
+    "message": "收起"
+  },
+  "themeRegionsTitle": {
+    "message": "着色区域"
+  },
+  "themeRegionsHint": {
+    "message": "未勾选的区域保持不变，保留您当前的 Firefox 主题。"
+  },
+  "themeRegionFrame": {
+    "message": "窗口边框"
+  },
+  "themeRegionToolbar": {
+    "message": "工具栏与书签栏"
+  },
+  "themeRegionUrlbar": {
+    "message": "地址栏"
+  },
+  "themeRegionSidebar": {
+    "message": "侧边栏"
+  },
+  "themeRegionPopup": {
+    "message": "菜单与下拉列表"
+  },
+  "appearanceThemesTitle": {
+    "message": "外观与工作区主题"
+  },
+  "toolbarIconModeTitle": {
+    "message": "工具栏按钮图标"
+  },
+  "toolbarIconWorkspace": {
+    "message": "当前工作区图标"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "显示当前工作区的图标和名称。"
+  },
+  "toolbarIconAddon": {
+    "message": "扩展图标"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "始终显示 Workspaces 图标。"
+  },
+  "workspaceThemesListTitle": {
+    "message": "工作区主题"
+  },
+  "themePresetSun": {
+    "message": "日照"
+  },
+  "themePresetSpark": {
+    "message": "火花"
+  },
+  "themePresetFlame": {
+    "message": "烈焰"
+  },
+  "themePresetGlow": {
+    "message": "微光"
+  },
+  "themePresetLavender": {
+    "message": "薰衣草"
+  },
+  "themePresetOcean": {
+    "message": "海洋"
+  },
+  "themePresetEmerald": {
+    "message": "翡翠"
+  },
+  "themePresetMidnight": {
+    "message": "午夜"
+  },
+  "themePresetGray": {
+    "message": "灰色"
+  },
+  "themePresetBlue": {
+    "message": "蓝色"
+  },
+  "themePresetTeal": {
+    "message": "青色"
+  },
+  "themePresetPurple": {
+    "message": "紫色"
+  },
+  "themePresetGreen": {
+    "message": "绿色"
+  },
+  "themePresetRed": {
+    "message": "红色"
+  },
+  "themePresetOrange": {
+    "message": "橙色"
+  },
+  "themePresetPink": {
+    "message": "粉色"
+  },
+  "themePresetAmber": {
+    "message": "琥珀"
+  },
+  "themePresetIndigo": {
+    "message": "靛蓝"
+  },
+  "themeRegionTabs": {
+    "message": "当前标签页"
+  },
+  "themeChooseBtn": {
+    "message": "选择主题"
+  },
+  "themeRegionsModeFull": {
+    "message": "完整主题"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "仅所选区域"
+  },
+  "themeCopyBtn": {
+    "message": "复制主题"
+  },
+  "themeCopiedBtn": {
+    "message": "已复制主题"
+  },
+  "themePasteBtn": {
+    "message": "粘贴主题"
+  },
+  "themeThemesHeading": {
+    "message": "主题"
   }
 }

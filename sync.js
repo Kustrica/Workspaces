@@ -37,6 +37,8 @@
     // (huge), actionLogs, tabWorkspaceMap and anything keyed by ephemeral tab ids.
     const SYNCED_SETTING_KEYS = [
         'theme',
+        'toolbarIconMode',
+        'workspaceThemeParts',
         'ui_language',
         // Time of the user's explicit language choice. Without it ui_language never syncs:
         // "Auto" or an old value nobody picked must not overwrite another device.
@@ -94,6 +96,25 @@
         return new TextDecoder().decode(buf);
     }
 
+    function normalizeSyncTheme(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const id = typeof raw.id === 'string' ? raw.id.trim() : '';
+        if (!id) return null;
+        const mode = (raw.mode === 'light' || raw.mode === 'dark' || raw.mode === 'auto') ? raw.mode : 'auto';
+        if (id === 'custom') {
+            const color = typeof raw.color === 'string' ? raw.color.trim().toLowerCase() : '';
+            if (!/^#[0-9a-f]{6}$/.test(color)) return null;
+            return { id: 'custom', mode, color };
+        }
+        return { id, mode };
+    }
+
+    function themeSignature(raw) {
+        const th = normalizeSyncTheme(raw);
+        if (!th) return '';
+        return th.id + '|' + th.mode + (th.color ? '|' + th.color : '');
+    }
+
     // ------------------------------------------------------------ fingerprint
 
     // Stable FNV-1a over a canonical projection of workspaces + tab urls.
@@ -104,6 +125,10 @@
         const list = Array.isArray(doc.ws) ? doc.ws : [];
         for (const ws of list) {
             parts.push('W', String(ws.i), String(ws.n || ''), String(ws.c || ''));
+            if (!legacy && ws.th) {
+                const sig = themeSignature(ws.th);
+                if (sig) parts.push('TH', sig);
+            }
             const tabs = (doc.t && doc.t[ws.i]) || [];
             for (const entry of tabs) {
                 // Same shape as export: one fingerprint slot per tab row (duplicates count).
@@ -160,6 +185,8 @@
                 m: Number(rev.m) || 0
             };
             if (ws.icon) entry.c = ws.icon;
+            const th = normalizeSyncTheme(ws.theme);
+            if (th) entry.th = th;
             doc.ws.push(entry);
 
             // Export/import style: every open tab is one row. Duplicate URLs stay duplicate.
@@ -197,7 +224,8 @@
 
         if (settings) {
             for (const key of SYNCED_SETTING_KEYS) {
-                if (settings[key] !== undefined) doc.s[key] = settings[key];
+                if (settings[key] === undefined) continue;
+                doc.s[key] = settings[key];
             }
             resolveLanguageSetting(doc.s, settings);
         }
@@ -237,7 +265,10 @@
         const list = Array.isArray(doc && doc.ws) ? doc.ws.slice() : [];
         list.sort((a, b) => (a.o || 0) - (b.o || 0));
         for (const ws of list) {
-            workspaces.push({ id: ws.i, name: ws.n || '', icon: ws.c || 'img:icons/main-64.png' });
+            const item = { id: ws.i, name: ws.n || '', icon: ws.c || 'img:icons/main-64.png' };
+            const th = normalizeSyncTheme(ws.th);
+            if (th) item.theme = th;
+            workspaces.push(item);
             const packed = (doc.t && doc.t[ws.i]) || [];
             tabs[ws.i] = packed.map((entry) =>
                 typeof entry === 'string'
@@ -741,6 +772,9 @@
                 if (theirs > mine) {
                     target.n = ws.n || target.n;
                     target.c = ws.c || target.c;
+                    const th = normalizeSyncTheme(ws.th);
+                    if (th) target.th = th;
+                    else delete target.th;
                     target.r = theirs;
                     target.m = Number(ws.m) || target.m;
                 }
@@ -755,6 +789,8 @@
                 m: Number(ws.m) || 0
             };
             if (ws.c) entry.c = ws.c;
+            const th = normalizeSyncTheme(ws.th);
+            if (th) entry.th = th;
             merged.ws.push(entry);
             merged.t[entry.i] = [];
             byId.set(entry.i, entry);
@@ -900,13 +936,17 @@
 
         (targetDoc.ws || []).forEach((ws, index) => {
             const mine = localWs.get(ws.i);
-            if (!mine || mine.n !== ws.n || (mine.c || '') !== (ws.c || '') || (mine.o || 0) !== index) {
-                result.workspacesUpsert.push({
+            const targetTheme = normalizeSyncTheme(ws.th);
+            if (!mine || mine.n !== ws.n || (mine.c || '') !== (ws.c || '') ||
+                themeSignature(mine.th) !== themeSignature(targetTheme) || (mine.o || 0) !== index) {
+                const upsert = {
                     id: ws.i,
                     name: ws.n || '',
                     icon: ws.c || '',
                     order: index
-                });
+                };
+                if (targetTheme !== undefined) upsert.theme = targetTheme;
+                result.workspacesUpsert.push(upsert);
             }
         });
 
@@ -1297,6 +1337,8 @@
         QUOTA_TOTAL_BYTES,
         QUOTA_ITEM_BYTES,
         SYNCED_SETTING_KEYS,
+        normalizeSyncTheme,
+        themeSignature,
         resolveLanguageSetting,
         isAvailable,
         hasCompression,

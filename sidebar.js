@@ -43,9 +43,41 @@ const toggleEmojiBtn = document.getElementById('toggle-emoji');
 const emojiGrid = document.getElementById('emoji-grid');
 const emojiPickerWrap = document.getElementById('emoji-picker-wrap');
 const emojiSearchInput = document.getElementById('emoji-search');
+const emojiPickerCloseBtn = document.getElementById('emoji-picker-close');
+const emojiPickerConfirmBtn = document.getElementById('emoji-picker-confirm');
 const toggleActionsBtn = document.getElementById('toggle-actions-btn');
 const logsBtn = document.getElementById('logs-btn');
 const themeBtn = document.getElementById('theme-btn');
+const themePickerWrap = document.getElementById('theme-picker-wrap');
+const themePickerCopyBtn = document.getElementById('theme-picker-copy');
+const themePickerPasteBtn = document.getElementById('theme-picker-paste');
+const themePickerCloseBtn = document.getElementById('theme-picker-close');
+const themePickerWsBadge = document.getElementById('theme-picker-ws-badge');
+const themePickerWsName = document.getElementById('theme-picker-ws-name');
+const themeModeSwitch = document.getElementById('theme-mode-switch');
+const themeUnifiedViewport = document.getElementById('theme-unified-viewport');
+const themeUnifiedList = document.getElementById('theme-unified-list');
+const themeListMoreBtn = document.getElementById('theme-list-more');
+const themeCustomSlot = document.getElementById('theme-custom-slot');
+const themePickerScroll = document.getElementById('theme-picker-scroll');
+const sidebarRegionsModeSwitch = document.getElementById('sidebar-regions-mode-switch');
+const sidebarRegionsPanel = document.getElementById('sidebar-regions-panel');
+const sidebarRegionsDiagram = document.getElementById('sidebar-regions-diagram');
+const sidebarRegionsChips = document.getElementById('sidebar-regions-chips');
+
+let editingThemeWorkspaceId = null;
+let themePickerMode = 'auto';
+let customThemeColor = '#3b82f6';
+let showAllThemes = false;
+let copiedWorkspaceTheme = null;
+let userBaseFirefoxTheme = null;
+let workspaceThemeParts = typeof WorkspacesThemes !== 'undefined'
+    ? { ...WorkspacesThemes.DEFAULT_THEME_PARTS }
+    : { frame: true, tabs: true, toolbar: true, urlbar: true, sidebar: true, popup: true };
+let lastOverlayThemeParts = typeof WorkspacesThemes !== 'undefined'
+    ? { ...WorkspacesThemes.ACCENT_ONLY_THEME_PARTS }
+    : { frame: false, tabs: true, toolbar: false, urlbar: true, sidebar: false, popup: false };
+let devicePrefersDark = null;
 
 function clearElement(el) {
     while (el.firstChild) {
@@ -64,6 +96,10 @@ let moreIconsAvailable = false;
 let loadingIcons = false;
 let iconRenderRequest = 0;
 let editingWorkspaceId = null;
+let renamingWorkspaceId = null;
+let renameDraftName = '';
+let renameDraftIcon = null;
+let isCommittingRename = false;
 
 function getWorkspaceIconCatalog() {
     if (!workspaceIconCatalog) {
@@ -107,6 +143,13 @@ function workspaceIconLabel(label, fallback) {
 
 async function chooseWorkspaceIcon(value) {
     const id = editingWorkspaceId;
+    if (id !== null && renamingWorkspaceId === id) {
+        renameDraftIcon = value;
+        const row = document.querySelector(`.workspace-item[data-id="${CSS.escape(id)}"]`);
+        const iconBtn = row ? row.querySelector('.change-workspace-icon') : null;
+        if (iconBtn) renderWorkspaceListIcon(iconBtn, value);
+        return;
+    }
     closeEmojiPicker();
     if (id === null) {
         newIconInput.value = value;
@@ -177,7 +220,9 @@ function updateWorkspaceIconPacks() {
     }
 }
 
-function openEmojiPicker(workspaceId = null) {
+function openEmojiPicker(workspaceId = null, options = {}) {
+    closeThemePicker();
+    const { focusSearch = true, showConfirm = false } = options;
     editingWorkspaceId = workspaceId;
     activeIconPack = 'tabler';
     iconPageSize = ICON_PAGE_SIZE;
@@ -186,17 +231,545 @@ function openEmojiPicker(workspaceId = null) {
     renderedIconCount = 0;
     moreIconsAvailable = false;
     updateWorkspaceIconPacks();
+    if (emojiPickerConfirmBtn) emojiPickerConfirmBtn.hidden = !showConfirm;
     emojiPickerWrap.hidden = false;
     toggleEmojiBtn.setAttribute('aria-expanded', 'true');
-    emojiSearchInput.focus({ preventScroll: true });
+    if (focusSearch) {
+        emojiSearchInput.focus({ preventScroll: true });
+    }
     renderEmojiGrid('');
 }
 
 function closeEmojiPicker() {
     ++iconRenderRequest;
     editingWorkspaceId = null;
+    if (emojiPickerConfirmBtn) emojiPickerConfirmBtn.hidden = true;
     emojiPickerWrap.hidden = true;
     toggleEmojiBtn.setAttribute('aria-expanded', 'false');
+}
+
+function prefersDarkScheme() {
+    if (typeof devicePrefersDark === 'boolean') return devicePrefersDark;
+    try {
+        if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+            return window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+    } catch (_) {}
+    return true;
+}
+
+const SIDEBAR_SURFACE_VARS = [
+    '--bg-color', '--header-bg', '--border-color', '--text-color',
+    '--text-muted', '--text-dim', '--item-hover', '--input-bg',
+    '--modal-bg', '--btn-hover', '--cancel-bg', '--cancel-hover',
+    '--icon-filter'
+];
+
+function applyActiveSidebarThemeSurface() {
+    if (!document.body) return;
+    const clearSurface = () => {
+        for (const prop of SIDEBAR_SURFACE_VARS) {
+            document.body.style.removeProperty(prop);
+        }
+        document.body.style.removeProperty('color-scheme');
+        document.body.classList.remove('ws-sidebar-dark', 'ws-sidebar-light');
+    };
+    if (typeof WorkspacesThemes === 'undefined') {
+        clearSurface();
+        return;
+    }
+    const ws = !isAllTabsMode && activeWsId ? workspaces.find(w => w.id === activeWsId) : null;
+    const effectiveTheme = WorkspacesThemes.resolveEffectiveSidebarTheme(
+        ws ? ws.theme : null,
+        workspaceThemeParts
+    );
+    const surface = effectiveTheme ? WorkspacesThemes.getSidebarSurfaceColors(effectiveTheme, prefersDarkScheme()) : null;
+    if (!surface) {
+        clearSurface();
+        return;
+    }
+    document.body.style.setProperty('--bg-color', surface.bg);
+    document.body.style.setProperty('--header-bg', surface.header);
+    document.body.style.setProperty('--border-color', surface.border);
+    document.body.style.setProperty('--text-color', surface.text);
+    document.body.style.setProperty('--text-muted', surface.muted);
+    document.body.style.setProperty('--text-dim', surface.dim);
+    document.body.style.setProperty('--item-hover', surface.itemHover);
+    document.body.style.setProperty('--input-bg', surface.inputBg);
+    document.body.style.setProperty('--modal-bg', surface.modalBg);
+    document.body.style.setProperty('--btn-hover', surface.btnHover);
+    document.body.style.setProperty('--cancel-bg', surface.cancelBg);
+    document.body.style.setProperty('--cancel-hover', surface.cancelHover);
+    document.body.style.setProperty('--icon-filter', surface.isDark ? 'brightness(0) invert(1)' : 'none');
+    document.body.style.setProperty('color-scheme', surface.isDark ? 'dark' : 'light');
+    document.body.classList.toggle('ws-sidebar-dark', surface.isDark);
+    document.body.classList.toggle('ws-sidebar-light', !surface.isDark);
+}
+
+function renderWorkspaceIconInto(container, iconValue) {
+    container.replaceChildren();
+    if (iconValue && iconValue.startsWith('img:')) {
+        const img = document.createElement('img');
+        img.src = iconValue.substring(4);
+        img.alt = '';
+        img.onerror = () => { img.remove(); container.textContent = '📁'; };
+        container.appendChild(img);
+    } else {
+        container.textContent = iconValue || '📁';
+    }
+}
+
+function createMiniBrowserPreview(wsTheme, previewMode) {
+    const prefersDark = prefersDarkScheme();
+    const targetTheme = wsTheme
+        ? { ...wsTheme, mode: previewMode || wsTheme.mode || 'auto' }
+        : null;
+    const p = WorkspacesThemes.getPreviewPalette(targetTheme, prefersDark);
+    const frameBg = p.frameGlow && p.frameGlow !== p.frame
+        ? `linear-gradient(125deg, ${p.frame} 38%, ${p.frameGlow} 100%)`
+        : p.frame;
+    const ink = p.isDark ? '#fbfbfe' : '#15141a';
+
+    const frame = document.createElement('div');
+    frame.className = 'theme-preview-browser';
+    frame.style.background = frameBg;
+
+    const tabs = document.createElement('div');
+    tabs.className = 'theme-preview-tabs';
+
+    const activeTab = document.createElement('div');
+    activeTab.className = 'theme-preview-tab';
+    activeTab.style.background = p.tabActive;
+    activeTab.style.borderTopColor = p.accent;
+    const activeBar = document.createElement('span');
+    activeBar.className = 'theme-preview-tab-bar';
+    activeBar.style.background = p.tabText;
+    activeTab.appendChild(activeBar);
+
+    const inactiveTab = document.createElement('div');
+    inactiveTab.className = 'theme-preview-tab';
+    inactiveTab.style.background = p.tabInactive;
+    inactiveTab.style.opacity = '0.72';
+    const inactiveBar = document.createElement('span');
+    inactiveBar.className = 'theme-preview-tab-bar';
+    inactiveBar.style.background = ink;
+    inactiveBar.style.width = '68%';
+    inactiveTab.appendChild(inactiveBar);
+
+    tabs.append(activeTab, inactiveTab);
+
+    const toolbar = document.createElement('div');
+    toolbar.className = 'theme-preview-toolbar';
+    toolbar.style.background = p.toolbar;
+
+    const dot1 = document.createElement('span');
+    dot1.className = 'theme-preview-dot';
+    dot1.style.background = ink;
+    const dot2 = document.createElement('span');
+    dot2.className = 'theme-preview-dot';
+    dot2.style.background = ink;
+
+    const urlbar = document.createElement('div');
+    urlbar.className = 'theme-preview-urlbar';
+    urlbar.style.background = p.urlbar;
+    const urlDot = document.createElement('span');
+    urlDot.className = 'theme-preview-dot';
+    urlDot.style.background = p.accent;
+    urlDot.style.opacity = '0.95';
+    const urlLine = document.createElement('span');
+    urlLine.className = 'theme-preview-url-line';
+    urlLine.style.background = ink;
+    urlbar.append(urlDot, urlLine);
+
+    const menu = document.createElement('span');
+    menu.className = 'theme-preview-menu';
+    for (let i = 0; i < 3; i++) {
+        const line = document.createElement('span');
+        line.style.background = ink;
+        menu.appendChild(line);
+    }
+
+    toolbar.append(dot1, dot2, urlbar, menu);
+    frame.append(tabs, toolbar);
+    return frame;
+}
+
+async function saveWorkspaceThemeSelection(wsId, nextTheme) {
+    const normalized = nextTheme && typeof WorkspacesThemes !== 'undefined'
+        ? WorkspacesThemes.normalizeWorkspaceTheme(nextTheme)
+        : null;
+    const stored = await browser.storage.local.get('workspaces');
+    const currentList = Array.isArray(stored.workspaces) && stored.workspaces.length ? stored.workspaces : workspaces;
+    const updatedList = currentList.map(ws => {
+        if (ws.id !== wsId) return ws;
+        const copy = { ...ws };
+        if (normalized) copy.theme = normalized;
+        else delete copy.theme;
+        return copy;
+    });
+    workspaces = updatedList;
+    await browser.storage.local.set({ workspaces: updatedList });
+    browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', workspaces: updatedList }).catch(() => {});
+    render();
+    renderThemePicker();
+}
+
+function createThemePresetCard(preset, activeTheme, wsId) {
+    const isActive = !!activeTheme && activeTheme.id === preset.id;
+    const card = document.createElement('div');
+    card.className = 'theme-card' + (isActive ? ' is-active' : '');
+
+    const preview = createMiniBrowserPreview({ id: preset.id, mode: themePickerMode }, themePickerMode);
+    const footer = document.createElement('div');
+    footer.className = 'theme-card-footer';
+
+    const name = document.createElement('span');
+    name.className = 'theme-card-name';
+    name.textContent = getMessage(preset.nameKey) || preset.fallbackName;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'theme-card-btn' + (isActive ? ' is-active' : '');
+    btn.textContent = isActive
+        ? (getMessage('themeDisableBtn') || 'Disable')
+        : (getMessage('themeEnableBtn') || 'Enable');
+    btn.onclick = () => {
+        const next = isActive ? null : { id: preset.id, mode: themePickerMode };
+        saveWorkspaceThemeSelection(wsId, next).catch(console.error);
+    };
+
+    footer.append(name, btn);
+    card.append(preview, footer);
+    return card;
+}
+
+function renderSidebarRegionsDiagram(previewTheme) {
+    if (!sidebarRegionsDiagram || typeof WorkspacesThemes === 'undefined') return;
+    sidebarRegionsDiagram.setAttribute('aria-label', getMessage('themeRegionsTitle') || 'Coloring regions');
+    const { onSet, offSet } = WorkspacesThemes.getRegionDiagramPalettes(
+        previewTheme,
+        userBaseFirefoxTheme,
+        prefersDarkScheme()
+    );
+    for (const zone of sidebarRegionsDiagram.querySelectorAll('[data-region-part]')) {
+        const key = zone.dataset.regionPart;
+        const on = workspaceThemeParts[key] !== false;
+        zone.setAttribute('aria-pressed', String(on));
+        zone.classList.toggle('is-off', !on);
+        const palette = (on ? onSet : offSet)[key];
+        zone.style.background = palette.bg;
+        zone.style.color = palette.fg;
+        if (key === 'tabs') {
+            zone.style.borderTopColor = palette.top;
+        }
+    }
+    const dot = sidebarRegionsDiagram.querySelector('.region-diag-url-dot');
+    if (dot) dot.style.background = workspaceThemeParts.urlbar ? onSet.accent : offSet.accent;
+    const sbHi = sidebarRegionsDiagram.querySelector('.region-diag-sb-pill.is-hi');
+    if (sbHi) sbHi.style.background = workspaceThemeParts.sidebar ? onSet.accent : offSet.accent;
+}
+
+async function applyWorkspaceThemePartsUpdate(nextPartsInput) {
+    if (typeof WorkspacesThemes === 'undefined') return;
+    workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(nextPartsInput);
+    if (WorkspacesThemes.THEME_PART_KEYS.some(k => !workspaceThemeParts[k])) {
+        lastOverlayThemeParts = { ...workspaceThemeParts };
+    }
+    renderThemePicker();
+    applyActiveSidebarThemeSurface();
+    await browser.storage.local.set({ workspaceThemeParts });
+    browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', workspaceThemeParts }).catch(() => {});
+}
+
+async function toggleThemeRegionPart(partKey, enabled) {
+    if (!partKey) return;
+    await applyWorkspaceThemePartsUpdate({
+        ...workspaceThemeParts,
+        [partKey]: enabled
+    });
+}
+
+function renderThemePicker() {
+    if (!themePickerWrap || themePickerWrap.hidden || typeof WorkspacesThemes === 'undefined') return;
+    const ws = workspaces.find(w => w.id === editingThemeWorkspaceId);
+    if (!ws) {
+        closeThemePicker();
+        return;
+    }
+
+    renderWorkspaceIconInto(themePickerWsBadge, ws.icon);
+    themePickerWsName.textContent = ws.name || '';
+
+    for (const btn of themeModeSwitch.querySelectorAll('.theme-mode-btn')) {
+        btn.setAttribute('aria-checked', String(btn.dataset.mode === themePickerMode));
+    }
+
+    const activeTheme = WorkspacesThemes.normalizeWorkspaceTheme(ws.theme);
+
+    if (themePickerCopyBtn) {
+        const isSource = Boolean(
+            copiedWorkspaceTheme
+            && copiedWorkspaceTheme.sourceWsId === ws.id
+            && WorkspacesThemes.themesEqual(copiedWorkspaceTheme.theme, activeTheme)
+        );
+        themePickerCopyBtn.disabled = !activeTheme;
+        themePickerCopyBtn.classList.toggle('is-active', isSource);
+        const label = isSource
+            ? (getMessage('themeCopiedBtn') || 'Theme copied')
+            : (getMessage('themeCopyBtn') || 'Copy theme');
+        themePickerCopyBtn.title = label;
+        themePickerCopyBtn.setAttribute('aria-label', label);
+        const copyImg = themePickerCopyBtn.querySelector('img');
+        if (copyImg) {
+            copyImg.src = isSource
+                ? 'icons/workspace-picker/tabler/copy-check.svg'
+                : 'icons/workspace-picker/tabler/copy.svg';
+        }
+    }
+    if (themePickerPasteBtn) {
+        const copiedObj = copiedWorkspaceTheme ? WorkspacesThemes.normalizeWorkspaceTheme(copiedWorkspaceTheme.theme) : null;
+        const canPaste = Boolean(
+            copiedObj
+            && (!activeTheme || !WorkspacesThemes.themesEqual(copiedObj, activeTheme) || copiedWorkspaceTheme.sourceWsId !== ws.id)
+        );
+        themePickerPasteBtn.disabled = !canPaste;
+        themePickerPasteBtn.classList.toggle('is-paste-ready', canPaste);
+    }
+
+    // Unified Themes list: active preset pinned on top + subtle divider + remaining themes
+    const allPresets = WorkspacesThemes.getPresets();
+    const activePreset = activeTheme && activeTheme.id !== 'custom'
+        ? (allPresets.find(p => p.id === activeTheme.id) || null)
+        : null;
+    const remainingPresets = activePreset
+        ? allPresets.filter(p => p.id !== activePreset.id)
+        : allPresets;
+    const visibleRemaining = showAllThemes
+        ? remainingPresets
+        : remainingPresets.slice(0, activePreset ? 3 : 4);
+
+    const unifiedFrag = document.createDocumentFragment();
+    if (activePreset) {
+        unifiedFrag.appendChild(createThemePresetCard(activePreset, activeTheme, ws.id));
+        if (visibleRemaining.length > 0) {
+            const divider = document.createElement('div');
+            divider.className = 'theme-active-divider';
+            divider.setAttribute('aria-hidden', 'true');
+            unifiedFrag.appendChild(divider);
+        }
+    }
+    for (const preset of visibleRemaining) {
+        unifiedFrag.appendChild(createThemePresetCard(preset, activeTheme, ws.id));
+    }
+    themeUnifiedList.replaceChildren(unifiedFrag);
+    if (themeUnifiedViewport) {
+        themeUnifiedViewport.classList.toggle('is-collapsed', !showAllThemes);
+    }
+    if (themeListMoreBtn) {
+        themeListMoreBtn.hidden = allPresets.length <= 4;
+        themeListMoreBtn.setAttribute('aria-expanded', String(showAllThemes));
+        const moreLabel = themeListMoreBtn.querySelector('span');
+        if (moreLabel) {
+            moreLabel.textContent = showAllThemes
+                ? (getMessage('themeShowLess') || 'Show less')
+                : (getMessage('themeShowMore') || 'Show more');
+        }
+        const chevron = themeListMoreBtn.querySelector('img');
+        if (chevron) {
+            chevron.src = showAllThemes
+                ? 'icons/workspace-picker/tabler/chevron-up.svg'
+                : 'icons/workspace-picker/tabler/chevron-down.svg';
+        }
+    }
+
+    // Custom Color card
+    const isCustomActive = !!activeTheme && activeTheme.id === 'custom';
+    const previewColor = isCustomActive ? activeTheme.color : customThemeColor;
+    const customCard = document.createElement('div');
+    customCard.className = 'theme-card' + (isCustomActive ? ' is-active' : '');
+    const customPreview = createMiniBrowserPreview({ id: 'custom', mode: themePickerMode, color: previewColor }, themePickerMode);
+    const customFooter = document.createElement('div');
+    customFooter.className = 'theme-card-footer';
+
+    const customControls = document.createElement('div');
+    customControls.className = 'theme-custom-controls';
+    const colorInput = document.createElement('input');
+    colorInput.type = 'color';
+    colorInput.className = 'theme-custom-color-input';
+    colorInput.value = previewColor;
+    colorInput.setAttribute('aria-label', getMessage('themeCustomColor') || 'Custom color');
+    const hexLabel = document.createElement('span');
+    hexLabel.className = 'theme-custom-hex';
+    hexLabel.textContent = previewColor.toUpperCase();
+
+    colorInput.addEventListener('input', () => {
+        customThemeColor = colorInput.value;
+        hexLabel.textContent = customThemeColor.toUpperCase();
+        const nextPreview = createMiniBrowserPreview({ id: 'custom', mode: themePickerMode, color: customThemeColor }, themePickerMode);
+        customCard.firstElementChild.replaceWith(nextPreview);
+        if (isCustomActive && sidebarRegionsDiagram) {
+            renderSidebarRegionsDiagram({ id: 'custom', mode: themePickerMode, color: customThemeColor });
+        }
+    });
+    colorInput.addEventListener('change', () => {
+        customThemeColor = colorInput.value;
+        saveWorkspaceThemeSelection(ws.id, { id: 'custom', mode: themePickerMode, color: customThemeColor }).catch(console.error);
+    });
+
+    customControls.append(colorInput, hexLabel);
+
+    const customBtn = document.createElement('button');
+    customBtn.type = 'button';
+    customBtn.className = 'theme-card-btn' + (isCustomActive ? ' is-active' : '');
+    customBtn.textContent = isCustomActive
+        ? (getMessage('themeDisableBtn') || 'Disable')
+        : (getMessage('themeEnableBtn') || 'Enable');
+    customBtn.onclick = () => {
+        const next = isCustomActive ? null : { id: 'custom', mode: themePickerMode, color: customThemeColor };
+        saveWorkspaceThemeSelection(ws.id, next).catch(console.error);
+    };
+
+    customFooter.append(customControls, customBtn);
+    customCard.append(customPreview, customFooter);
+    themeCustomSlot.replaceChildren(customCard);
+
+    if (sidebarRegionsModeSwitch || sidebarRegionsPanel || sidebarRegionsChips) {
+        const allOn = WorkspacesThemes.THEME_PART_KEYS.every(k => workspaceThemeParts[k] !== false);
+        if (!allOn) lastOverlayThemeParts = { ...workspaceThemeParts };
+        if (sidebarRegionsModeSwitch) {
+            for (const btn of sidebarRegionsModeSwitch.querySelectorAll('[data-regions-mode]')) {
+                btn.setAttribute('aria-checked', String((btn.dataset.regionsMode === 'full') === allOn));
+            }
+        }
+        if (sidebarRegionsPanel) {
+            sidebarRegionsPanel.hidden = false;
+        }
+        if (sidebarRegionsChips) {
+            for (const checkbox of sidebarRegionsChips.querySelectorAll('input[data-theme-part]')) {
+                const key = checkbox.dataset.themePart;
+                const checked = workspaceThemeParts[key] !== false;
+                checkbox.checked = checked;
+                const chip = checkbox.closest('.theme-region-chip');
+                if (chip) chip.classList.toggle('is-checked', checked);
+            }
+        }
+        const previewTheme = activeTheme
+            ? { ...activeTheme, mode: themePickerMode }
+            : { id: 'classic_blue', mode: themePickerMode };
+        renderSidebarRegionsDiagram(previewTheme);
+    }
+}
+
+function openThemePicker(workspaceId) {
+    if (!themePickerWrap || typeof WorkspacesThemes === 'undefined') return;
+    closeEmojiPicker();
+    if (addForm.classList.contains('visible')) {
+        addForm.classList.remove('visible');
+        addBtn.style.display = 'block';
+    }
+    editingThemeWorkspaceId = workspaceId;
+    showAllThemes = false;
+    const ws = workspaces.find(w => w.id === workspaceId);
+    const wsTheme = ws ? WorkspacesThemes.normalizeWorkspaceTheme(ws.theme) : null;
+    themePickerMode = wsTheme ? wsTheme.mode : 'auto';
+    if (wsTheme && wsTheme.id === 'custom' && wsTheme.color) {
+        customThemeColor = wsTheme.color;
+    }
+    document.body.classList.add('theme-picker-open');
+    themePickerWrap.hidden = false;
+    renderThemePicker();
+    const row = document.querySelector(`.workspace-item[data-id="${CSS.escape(workspaceId)}"]`);
+    if (row) row.scrollIntoView({ block: 'nearest' });
+}
+
+function closeThemePicker() {
+    if (!themePickerWrap) return;
+    editingThemeWorkspaceId = null;
+    themePickerWrap.hidden = true;
+    document.body.classList.remove('theme-picker-open');
+}
+
+if (themePickerCopyBtn) {
+    themePickerCopyBtn.onclick = async () => {
+        if (typeof WorkspacesThemes === 'undefined') return;
+        const ws = workspaces.find(w => w.id === editingThemeWorkspaceId);
+        const norm = ws ? WorkspacesThemes.normalizeWorkspaceTheme(ws.theme) : null;
+        if (!ws || !norm) return;
+        copiedWorkspaceTheme = { sourceWsId: ws.id, theme: norm };
+        renderThemePicker();
+        await browser.storage.local.set({ copiedWorkspaceTheme }).catch(() => {});
+    };
+}
+if (themePickerPasteBtn) {
+    themePickerPasteBtn.onclick = () => {
+        if (typeof WorkspacesThemes === 'undefined') return;
+        const copiedObj = copiedWorkspaceTheme ? WorkspacesThemes.normalizeWorkspaceTheme(copiedWorkspaceTheme.theme) : null;
+        if (!copiedObj || !editingThemeWorkspaceId) return;
+        saveWorkspaceThemeSelection(editingThemeWorkspaceId, copiedObj).catch(console.error);
+    };
+}
+if (themePickerCloseBtn) {
+    themePickerCloseBtn.onclick = () => closeThemePicker();
+}
+if (themeModeSwitch) {
+    themeModeSwitch.addEventListener('click', event => {
+        const btn = event.target.closest('.theme-mode-btn');
+        if (!btn) return;
+        const mode = btn.dataset.mode;
+        if (!mode || mode === themePickerMode) return;
+        themePickerMode = mode;
+        const ws = workspaces.find(w => w.id === editingThemeWorkspaceId);
+        const currentThemeObj = ws && typeof WorkspacesThemes !== 'undefined'
+            ? WorkspacesThemes.normalizeWorkspaceTheme(ws.theme)
+            : null;
+        if (ws && currentThemeObj) {
+            saveWorkspaceThemeSelection(ws.id, { ...currentThemeObj, mode }).catch(console.error);
+        } else {
+            renderThemePicker();
+        }
+    });
+}
+if (themeListMoreBtn) {
+    themeListMoreBtn.onclick = () => {
+        showAllThemes = !showAllThemes;
+        renderThemePicker();
+    };
+}
+if (sidebarRegionsModeSwitch) {
+    sidebarRegionsModeSwitch.addEventListener('click', async event => {
+        const btn = event.target.closest('[data-regions-mode]');
+        if (!btn || typeof WorkspacesThemes === 'undefined') return;
+        const isFull = btn.dataset.regionsMode === 'full';
+        if (!isFull && themePickerScroll) {
+            themePickerScroll.scrollTop = 0;
+        }
+        await applyWorkspaceThemePartsUpdate(
+            isFull ? WorkspacesThemes.DEFAULT_THEME_PARTS : lastOverlayThemeParts
+        );
+    });
+}
+if (sidebarRegionsDiagram) {
+    sidebarRegionsDiagram.addEventListener('click', async event => {
+        const zone = event.target.closest('[data-region-part]');
+        if (!zone) return;
+        const key = zone.dataset.regionPart;
+        const nextVal = !(workspaceThemeParts[key] !== false);
+        await toggleThemeRegionPart(key, nextVal);
+    });
+}
+if (sidebarRegionsChips) {
+    sidebarRegionsChips.addEventListener('change', async event => {
+        const checkbox = event.target.closest('input[data-theme-part]');
+        if (!checkbox) return;
+        await toggleThemeRegionPart(checkbox.dataset.themePart, checkbox.checked);
+    });
+}
+if (themePickerWrap) {
+    themePickerWrap.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        event.stopPropagation();
+        closeThemePicker();
+    });
 }
 
 workspaceIconPacks.addEventListener('click', event => {
@@ -217,12 +790,42 @@ emojiGrid.addEventListener('scroll', () => {
     iconPageSize += ICON_PAGE_SIZE;
     renderEmojiGrid(emojiSearchInput.value, false);
 }, { passive: true });
+function renderWorkspaceListIcon(iconWrapper, iconValue) {
+    iconWrapper.replaceChildren();
+    if (iconValue && iconValue.startsWith('img:')) {
+        const img = document.createElement('img');
+        img.src = iconValue.substring(4);
+        img.style.width = '20px';
+        img.style.height = '20px';
+        img.style.objectFit = 'contain';
+        img.onerror = () => { img.remove(); iconWrapper.textContent = '📁'; };
+        iconWrapper.appendChild(img);
+    } else if (iconValue) {
+        iconWrapper.textContent = iconValue;
+    }
+}
+
 emojiPickerWrap.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     event.stopPropagation();
+    if (renamingWorkspaceId) {
+        cancelInlineRename();
+        return;
+    }
     closeEmojiPicker();
     if (addForm.classList.contains('visible')) toggleEmojiBtn.focus();
 });
+if (emojiPickerCloseBtn) {
+    emojiPickerCloseBtn.onclick = () => {
+        if (renamingWorkspaceId) cancelInlineRename();
+        else closeEmojiPicker();
+    };
+}
+if (emojiPickerConfirmBtn) {
+    emojiPickerConfirmBtn.onclick = () => {
+        commitInlineRename().catch(console.error);
+    };
+}
 
 // Generate unique name for new workspace
 function generateWorkspaceName() {
@@ -259,6 +862,7 @@ addForm.addEventListener('keydown', event => {
 });
 
 addBtn.onclick = () => {
+    closeThemePicker();
     addForm.classList.toggle('visible');
     if (addForm.classList.contains('visible')) {
         addBtn.style.display = 'none';
@@ -413,6 +1017,7 @@ function applyTheme() {
         themeBtn.title = getMessage("switchToLightTheme") || "Switch to Light Theme";
         themeIcon.src = browser.runtime.getURL('icons/dark-64.png');
     }
+    applyActiveSidebarThemeSurface();
 }
 
 const modalOverlay = document.getElementById('move-modal');
@@ -424,18 +1029,22 @@ const allTabsSection = document.getElementById('all-tabs-section');
 let isAllTabsMode = false;
 
 window.onclick = (e) => {
-    if (e.composedPath().includes(emojiPickerWrap) || e.composedPath().some(node => node?.classList?.contains("change-workspace-icon"))) return;
+    const path = e.composedPath();
+    if (path.includes(emojiPickerWrap) || path.some(node => node?.classList?.contains("change-workspace-icon"))) return;
+    if (themePickerWrap && (path.includes(themePickerWrap) || path.some(node => node?.classList?.contains("ws-theme-btn")))) return;
     if (e.target.classList.contains('modal-overlay')) {
         e.target.classList.remove('visible');
         if (e.target.id === 'delete-modal') {
              workspaceToDeleteId = null;
         }
     }
-    if (!e.composedPath().includes(addForm) && !e.composedPath().includes(addBtn)) {
+    if (!path.includes(addForm) && !path.includes(addBtn)) {
         if (addForm.classList.contains('visible')) {
             closeNewWorkspaceForm();
         } else if (!emojiPickerWrap.hidden) {
             closeEmojiPicker();
+        } else if (themePickerWrap && !themePickerWrap.hidden) {
+            closeThemePicker();
         }
     }
 };
@@ -454,7 +1063,6 @@ let workspaceToDeleteId = null;
 
 // Localize page by replacing text of elements with data-i18n attribute
 function localizePage() {
-    document.documentElement.dir = getMessage("@@bidi_dir");
     const elements = document.querySelectorAll('[data-i18n]');
     elements.forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -495,8 +1103,23 @@ async function init() {
     localizePage();
     browser.runtime.sendMessage({ action: 'GET_RECOVERY_REPORT' }).then(renderRecoveryIndicator).catch(() => {});
     
-    const res = await browser.storage.local.get(['workspaces', 'currentWorkspaceId', 'areActionsVisible', 'theme', 'isAllTabsMode', 'tourComplete', 'onboardingComplete', 'lastActiveWsId']);
+    const res = await browser.storage.local.get(['workspaces', 'currentWorkspaceId', 'areActionsVisible', 'theme', 'isAllTabsMode', 'tourComplete', 'onboardingComplete', 'lastActiveWsId', 'workspaceThemeParts', 'copiedWorkspaceTheme', 'devicePrefersDark', 'userBaseFirefoxTheme']);
     workspaces = res.workspaces || getDefaultWorkspaces();
+    copiedWorkspaceTheme = res.copiedWorkspaceTheme && typeof res.copiedWorkspaceTheme === 'object'
+        ? res.copiedWorkspaceTheme
+        : null;
+    userBaseFirefoxTheme = res.userBaseFirefoxTheme && typeof res.userBaseFirefoxTheme === 'object'
+        ? res.userBaseFirefoxTheme
+        : null;
+    if (typeof res.devicePrefersDark === 'boolean') {
+        devicePrefersDark = res.devicePrefersDark;
+    }
+    if (typeof WorkspacesThemes !== 'undefined') {
+        workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(res.workspaceThemeParts);
+        if (WorkspacesThemes.THEME_PART_KEYS.some(k => !workspaceThemeParts[k])) {
+            lastOverlayThemeParts = { ...workspaceThemeParts };
+        }
+    }
 
     isAllTabsMode = !!res.isAllTabsMode;
     lastActiveWsId = res.lastActiveWsId
@@ -737,6 +1360,7 @@ if (createDefaultsBtn) {
 
 // Render main workspace list interface
 function render() {
+    applyActiveSidebarThemeSurface();
     clearElement(listEl);
     
     const emptyStateContainer = document.getElementById('empty-state-container');
@@ -791,7 +1415,21 @@ function render() {
         item.dataset.id = ws.id;
         item.dataset.index = index;
         
-        if (ws.id === activeWsId) item.classList.add('active');
+        if (ws.id === activeWsId) {
+            item.classList.add('active');
+            const accent = typeof WorkspacesThemes !== 'undefined'
+                ? WorkspacesThemes.getAccentColor(ws.theme, prefersDarkScheme())
+                : null;
+            if (accent) {
+                const surfaceDark = document.body.classList.contains('ws-sidebar-dark')
+                    || (!document.body.classList.contains('ws-sidebar-light') && currentTheme !== 'light');
+                item.style.setProperty('--ws-theme-accent', accent);
+                item.style.setProperty('--ws-theme-active-bg', `color-mix(in oklab, ${accent} ${surfaceDark ? 24 : 18}%, transparent)`);
+            } else {
+                item.style.removeProperty('--ws-theme-accent');
+                item.style.removeProperty('--ws-theme-active-bg');
+            }
+        }
         
         item.addEventListener('dragstart', handleDragStart);
         item.addEventListener('dragover', handleDragOver);
@@ -812,26 +1450,18 @@ function render() {
         iconWrapper.title = getMessage('selectEmoji') || 'Choose icon';
         iconWrapper.onclick = event => {
             event.stopPropagation();
-            if (!emojiPickerWrap.hidden && editingWorkspaceId === ws.id) closeEmojiPicker();
-            else openEmojiPicker(ws.id);
+            if (!emojiPickerWrap.hidden && editingWorkspaceId === ws.id && !renamingWorkspaceId) closeEmojiPicker();
+            else openEmojiPicker(ws.id, { focusSearch: true, showConfirm: renamingWorkspaceId === ws.id });
         };
-        if (ws.icon && ws.icon.startsWith('img:')) {
-            const img = document.createElement('img');
-            img.src = ws.icon.substring(4);
-            img.style.width = '20px';
-            img.style.height = '20px';
-            img.style.objectFit = 'contain';
-            // Missing/broken custom icon file (e.g. imported from another install) must not
-            // render as a broken-image placeholder — fall back to a generic folder icon.
-            img.onerror = () => { img.remove(); iconWrapper.textContent = '📁'; };
-            iconWrapper.appendChild(img);
-        } else if (ws.icon) {
-            iconWrapper.textContent = ws.icon;
-        }
+        const displayIcon = (renamingWorkspaceId === ws.id && renameDraftIcon) ? renameDraftIcon : ws.icon;
+        renderWorkspaceListIcon(iconWrapper, displayIcon);
         
         const nameWrapper = document.createElement('div');
         nameWrapper.className = 'ws-name';
         nameWrapper.textContent = ws.name;
+        if (renamingWorkspaceId === ws.id) {
+            mountInlineRenameInput(item, nameWrapper, ws);
+        }
         
         content.appendChild(iconWrapper);
         content.appendChild(nameWrapper);
@@ -849,9 +1479,17 @@ function render() {
         renameImg.style.height = '16px';
         renameBtn.appendChild(renameImg);
         renameBtn.title = getMessage("renameWs") || "Rename";
+        renameBtn.onmousedown = (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+        };
         renameBtn.onclick = (e) => {
             e.stopPropagation();
-            startInlineRename(ws.id);
+            if (renamingWorkspaceId === ws.id) {
+                commitInlineRename().catch(console.error);
+            } else {
+                startInlineRename(ws.id).catch(console.error);
+            }
         };
         renameImg.onerror = function() { this.replaceWith(document.createTextNode('✏️')); };
 
@@ -914,9 +1552,39 @@ function render() {
         };
         deleteImg.onerror = function() { this.replaceWith(document.createTextNode('🗑')); };
         
+        const themeActionBtn = document.createElement('button');
+        themeActionBtn.type = 'button';
+        themeActionBtn.className = 'ws-action-btn ws-theme-btn';
+        const paletteUrl = browser.runtime.getURL('icons/workspace-picker/tabler/palette.svg');
+        const paletteImg = document.createElement('img');
+        paletteImg.src = paletteUrl;
+        paletteImg.alt = 'Theme';
+        paletteImg.style.width = '16px';
+        paletteImg.style.height = '16px';
+        themeActionBtn.appendChild(paletteImg);
+        themeActionBtn.title = getMessage('workspaceThemeBtn') || 'Workspace theme';
+        const wsAccent = typeof WorkspacesThemes !== 'undefined'
+            ? WorkspacesThemes.getAccentColor(ws.theme, prefersDarkScheme())
+            : null;
+        if (wsAccent) {
+            const dot = document.createElement('span');
+            dot.className = 'ws-theme-dot';
+            dot.style.background = wsAccent;
+            themeActionBtn.appendChild(dot);
+        }
+        themeActionBtn.onclick = (e) => {
+            e.stopPropagation();
+            if (themePickerWrap && !themePickerWrap.hidden && editingThemeWorkspaceId === ws.id) {
+                closeThemePicker();
+            } else {
+                openThemePicker(ws.id);
+            }
+        };
+
         actions.appendChild(renameBtn);
         actions.appendChild(copyBtn);
         actions.appendChild(moveBtn);
+        actions.appendChild(themeActionBtn);
         if (workspaces.length > 0) {
             actions.appendChild(delBtn);
         }
@@ -929,8 +1597,10 @@ function render() {
         item.appendChild(countBadge);
         item.appendChild(actions);
         
-        item.onclick = (e) => {
-             activateWorkspace(ws.id);
+        item.onclick = async () => {
+            if (renamingWorkspaceId === ws.id) return;
+            if (renamingWorkspaceId) await commitInlineRename();
+            activateWorkspace(ws.id);
         };
         
         listEl.appendChild(item);
@@ -940,70 +1610,118 @@ function render() {
     }
 }
 
-// Start inline workspace renaming mode
-function startInlineRename(wsId) {
-    const wsItem = document.querySelector(`.workspace-item[data-id="${wsId}"]`);
-    if (!wsItem) return;
-
-    const nameEl = wsItem.querySelector('.ws-name');
-    if (!nameEl) return;
-
+function mountInlineRenameInput(wsItem, nameEl, ws) {
     wsItem.setAttribute('draggable', 'false');
-    
-    const currentName = nameEl.textContent;
-
     const input = document.createElement('input');
     input.type = 'text';
-    input.value = currentName;
-    input.className = 'inline-rename-input'; 
-
+    input.value = renameDraftName !== undefined ? renameDraftName : ws.name;
+    input.className = 'inline-rename-input';
     input.onclick = (e) => e.stopPropagation();
     input.onmousedown = (e) => e.stopPropagation();
-
-    clearElement(nameEl);
-    nameEl.appendChild(input);
-    input.focus();
-    input.select();
-    
-    let isSaving = false;
-
-    const save = async () => {
-        if (isSaving) return;
-        isSaving = true;
-        
-        const newName = input.value.trim();
-        if (newName && newName !== "" && newName !== currentName) {
-            const ws = workspaces.find(w => w.id === wsId);
-            if (ws) {
-                await browser.runtime.sendMessage({
-                    action: 'LOG_ACTION',
-                    logAction: 'RENAME_WORKSPACE',
-                    details: `i18n:logDetailsRenamed:${currentName}:${newName}`,
-                    undoData: {
-                        type: 'RENAME_WORKSPACE',
-                        data: { id: wsId, oldName: currentName, newName: newName }
-                    }
-                });
-
-                ws.name = newName;
-                await browser.storage.local.set({ workspaces });
-            }
-        } else {
-            render();
-        }
+    input.oninput = () => {
+        renameDraftName = input.value;
     };
-
-    input.onblur = () => {
-        save();
-    };
-
     input.onkeydown = (e) => {
         if (e.key === 'Enter') {
-            input.blur(); 
+            e.preventDefault();
+            e.stopPropagation();
+            commitInlineRename().catch(console.error);
         } else if (e.key === 'Escape') {
-            render();
+            e.preventDefault();
+            e.stopPropagation();
+            cancelInlineRename();
         }
     };
+    clearElement(nameEl);
+    nameEl.appendChild(input);
+    return input;
+}
+
+async function commitInlineRename() {
+    if (isCommittingRename || !renamingWorkspaceId) return;
+    isCommittingRename = true;
+    try {
+        const wsId = renamingWorkspaceId;
+        const ws = workspaces.find(w => w.id === wsId);
+        const liveInput = document.querySelector(`.workspace-item[data-id="${CSS.escape(wsId)}"] .inline-rename-input`);
+        const rawDraft = liveInput ? liveInput.value : renameDraftName;
+
+        renamingWorkspaceId = null;
+        renameDraftName = '';
+        const chosenIcon = renameDraftIcon;
+        renameDraftIcon = null;
+        closeEmojiPicker();
+
+        if (!ws) {
+            render();
+            return;
+        }
+
+        const oldName = ws.name;
+        const nextName = (rawDraft || '').trim() || oldName;
+        const nextIcon = chosenIcon || ws.icon;
+        const nameChanged = nextName !== oldName;
+        const iconChanged = nextIcon !== ws.icon;
+
+        if (!nameChanged && !iconChanged) {
+            render();
+            return;
+        }
+
+        if (nameChanged) {
+            await browser.runtime.sendMessage({
+                action: 'LOG_ACTION',
+                logAction: 'RENAME_WORKSPACE',
+                details: `i18n:logDetailsRenamed:${oldName}:${nextName}`,
+                undoData: {
+                    type: 'RENAME_WORKSPACE',
+                    data: { id: wsId, oldName, newName: nextName }
+                }
+            }).catch(() => {});
+        }
+
+        const updatedWorkspaces = workspaces.map(w =>
+            w.id === wsId ? { ...w, name: nextName, icon: nextIcon } : w
+        );
+        workspaces = updatedWorkspaces;
+        render();
+        await browser.storage.local.set({ workspaces: updatedWorkspaces });
+        browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', workspaces: updatedWorkspaces }).catch(() => {});
+    } finally {
+        isCommittingRename = false;
+    }
+}
+
+function cancelInlineRename() {
+    renamingWorkspaceId = null;
+    renameDraftName = '';
+    renameDraftIcon = null;
+    closeEmojiPicker();
+    render();
+}
+
+// Start inline workspace renaming mode
+async function startInlineRename(wsId) {
+    if (renamingWorkspaceId && renamingWorkspaceId !== wsId) {
+        await commitInlineRename();
+    }
+    const ws = workspaces.find(w => w.id === wsId);
+    if (!ws) return;
+    if (addForm && addForm.classList.contains('visible')) {
+        closeNewWorkspaceForm();
+    }
+    renamingWorkspaceId = wsId;
+    renameDraftName = ws.name;
+    renameDraftIcon = ws.icon;
+    render();
+    openEmojiPicker(wsId, { focusSearch: false, showConfirm: true });
+    const row = document.querySelector(`.workspace-item[data-id="${CSS.escape(wsId)}"]`);
+    if (row) row.scrollIntoView({ block: 'nearest' });
+    const input = row ? row.querySelector('.inline-rename-input') : null;
+    if (input) {
+        input.focus();
+        input.select();
+    }
 }
 
 let dragSrcEl = null;
@@ -1623,9 +2341,36 @@ browser.storage.onChanged.addListener((changes, area) => {
             return;
         }
 
+        if (changes.theme && changes.theme.newValue && changes.theme.newValue !== currentTheme) {
+            currentTheme = changes.theme.newValue;
+            applyTheme();
+        }
+        if (changes.devicePrefersDark && typeof changes.devicePrefersDark.newValue === 'boolean') {
+            devicePrefersDark = changes.devicePrefersDark.newValue;
+            render();
+            if (themePickerWrap && !themePickerWrap.hidden) renderThemePicker();
+        }
+        if (changes.workspaceThemeParts && typeof WorkspacesThemes !== 'undefined') {
+            workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(changes.workspaceThemeParts.newValue);
+            render();
+            if (themePickerWrap && !themePickerWrap.hidden) renderThemePicker();
+        }
+        if (changes.copiedWorkspaceTheme) {
+            copiedWorkspaceTheme = changes.copiedWorkspaceTheme.newValue && typeof changes.copiedWorkspaceTheme.newValue === 'object'
+                ? changes.copiedWorkspaceTheme.newValue
+                : null;
+            if (themePickerWrap && !themePickerWrap.hidden) renderThemePicker();
+        }
+        if (changes.userBaseFirefoxTheme) {
+            userBaseFirefoxTheme = changes.userBaseFirefoxTheme.newValue && typeof changes.userBaseFirefoxTheme.newValue === 'object'
+                ? changes.userBaseFirefoxTheme.newValue
+                : null;
+            if (themePickerWrap && !themePickerWrap.hidden) renderThemePicker();
+        }
         if (changes.workspaces && JSON.stringify(changes.workspaces.newValue) !== JSON.stringify(workspaces)) {
             workspaces = changes.workspaces.newValue || [];
             render();
+            if (themePickerWrap && !themePickerWrap.hidden) renderThemePicker();
         }
         if (changes.tabWorkspaceMap) {
             updateTabCounts();

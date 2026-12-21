@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "인터페이스 언어"
+  },
   "iconPickerIcons": {
     "message": "아이콘"
   },
@@ -48,7 +51,7 @@
     "message": "데이터 삭제"
   },
   "clearStorageConfirm": {
-    "message": "확실합니까? 설정이 초기화됩니다. 모든 탭은 하나의 작업 공간으로 이동하며 닫히지 않습니다"
+    "message": "작업 공간과 설정이 초기화되고 로컬 백업과 작업 기록이 삭제됩니다. 빈 탭은 닫히고 나머지 탭은 모두 표시됩니다."
   },
   "clearStorageSuccess": {
     "message": "초기화됨"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "사이드바 동기화"
   },
-  "syncPrefLogs": {
-    "message": "작업 기록 동기화"
+  "syncLocalHistory": {
+    "message": "작업 기록은 이 기기에만 저장됩니다."
   },
   "syncInfoStatus": {
     "message": "상태"
@@ -767,7 +770,7 @@
     "message": "옵션 열기"
   },
   "syncPrefUi": {
-    "message": "UI 설정 동기화"
+    "message": "백업 설정 동기화"
   },
   "syncLiveReceived": {
     "message": "변경 사항 받는 중…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "주소를 복사하지 못했습니다."
+  },
+  "workspaceThemeBtn": {
+    "message": "워크스페이스 테마"
+  },
+  "themePickerTitle": {
+    "message": "워크스페이스 테마"
+  },
+  "themeModeLight": {
+    "message": "라이트"
+  },
+  "themeModeDark": {
+    "message": "다크"
+  },
+  "themeModeAuto": {
+    "message": "기기"
+  },
+  "themeDefaultFirefox": {
+    "message": "기본값 (Firefox 테마)"
+  },
+  "themeDefaultLabel": {
+    "message": "기본값"
+  },
+  "themeCustomHeading": {
+    "message": "사용자 지정 색상"
+  },
+  "themeCustomColor": {
+    "message": "사용자 지정 색상"
+  },
+  "themeEnableBtn": {
+    "message": "사용"
+  },
+  "themeDisableBtn": {
+    "message": "사용 안 함"
+  },
+  "themeShowMore": {
+    "message": "더 보기"
+  },
+  "themeShowLess": {
+    "message": "접기"
+  },
+  "themeRegionsTitle": {
+    "message": "색상 적용 영역"
+  },
+  "themeRegionsHint": {
+    "message": "선택하지 않은 영역은 변경되지 않고 현재 Firefox 테마를 유지합니다."
+  },
+  "themeRegionFrame": {
+    "message": "창 프레임"
+  },
+  "themeRegionToolbar": {
+    "message": "도구 모음 및 북마크"
+  },
+  "themeRegionUrlbar": {
+    "message": "주소 표시줄"
+  },
+  "themeRegionSidebar": {
+    "message": "사이드바"
+  },
+  "themeRegionPopup": {
+    "message": "메뉴 및 드롭다운"
+  },
+  "appearanceThemesTitle": {
+    "message": "모양 및 워크스페이스 테마"
+  },
+  "toolbarIconModeTitle": {
+    "message": "도구 모음 버튼 아이콘"
+  },
+  "toolbarIconWorkspace": {
+    "message": "활성 워크스페이스 아이콘"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "현재 워크스페이스의 아이콘과 이름을 표시합니다."
+  },
+  "toolbarIconAddon": {
+    "message": "확장 프로그램 아이콘"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "항상 Workspaces 아이콘을 표시합니다."
+  },
+  "workspaceThemesListTitle": {
+    "message": "워크스페이스별 테마"
+  },
+  "themePresetSun": {
+    "message": "선"
+  },
+  "themePresetSpark": {
+    "message": "스파크"
+  },
+  "themePresetFlame": {
+    "message": "플레임"
+  },
+  "themePresetGlow": {
+    "message": "글로우"
+  },
+  "themePresetLavender": {
+    "message": "라벤더"
+  },
+  "themePresetOcean": {
+    "message": "오션"
+  },
+  "themePresetEmerald": {
+    "message": "에메랄드"
+  },
+  "themePresetMidnight": {
+    "message": "미드나잇"
+  },
+  "themePresetGray": {
+    "message": "회색"
+  },
+  "themePresetBlue": {
+    "message": "파랑"
+  },
+  "themePresetTeal": {
+    "message": "청록"
+  },
+  "themePresetPurple": {
+    "message": "보라"
+  },
+  "themePresetGreen": {
+    "message": "초록"
+  },
+  "themePresetRed": {
+    "message": "빨강"
+  },
+  "themePresetOrange": {
+    "message": "주황"
+  },
+  "themePresetPink": {
+    "message": "분홍"
+  },
+  "themePresetAmber": {
+    "message": "호박색"
+  },
+  "themePresetIndigo": {
+    "message": "남색"
+  },
+  "themeRegionTabs": {
+    "message": "활성 탭"
+  },
+  "themeChooseBtn": {
+    "message": "테마 선택"
+  },
+  "themeRegionsModeFull": {
+    "message": "전체 테마"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "선택 영역만"
+  },
+  "themeCopyBtn": {
+    "message": "테마 복사"
+  },
+  "themeCopiedBtn": {
+    "message": "테마 복사됨"
+  },
+  "themePasteBtn": {
+    "message": "테마 붙여넣기"
+  },
+  "themeThemesHeading": {
+    "message": "테마"
   }
 }

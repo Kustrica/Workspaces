@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "Interface language"
+  },
   "iconPickerIcons": {
     "message": "Icons"
   },
@@ -48,7 +51,7 @@
     "message": "Clear Storage"
   },
   "clearStorageConfirm": {
-    "message": "Are you sure? This will reset settings. All tabs will be moved to a single workspace, none will be closed"
+    "message": "Workspaces and settings will be reset. Local backups and action history will be deleted. Empty tabs will close and all other tabs will be shown."
   },
   "clearStorageSuccess": {
     "message": "Reset"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "Sync sidebar"
   },
-  "syncPrefLogs": {
-    "message": "Sync action history"
+  "syncLocalHistory": {
+    "message": "Action history stays on this device."
   },
   "syncInfoStatus": {
     "message": "Status"
@@ -767,7 +770,7 @@
     "message": "Open Options"
   },
   "syncPrefUi": {
-    "message": "Sync UI settings"
+    "message": "Sync backup settings"
   },
   "syncLiveReceived": {
     "message": "Receiving changes…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "Could not copy the address."
+  },
+  "workspaceThemeBtn": {
+    "message": "Workspace theme"
+  },
+  "themePickerTitle": {
+    "message": "Workspace Theme"
+  },
+  "themeModeLight": {
+    "message": "Light"
+  },
+  "themeModeDark": {
+    "message": "Dark"
+  },
+  "themeModeAuto": {
+    "message": "Device"
+  },
+  "themeDefaultFirefox": {
+    "message": "Default (Firefox theme)"
+  },
+  "themeDefaultLabel": {
+    "message": "Default"
+  },
+  "themeCustomHeading": {
+    "message": "Custom Color"
+  },
+  "themeCustomColor": {
+    "message": "Custom color"
+  },
+  "themeEnableBtn": {
+    "message": "Enable"
+  },
+  "themeDisableBtn": {
+    "message": "Disable"
+  },
+  "themeShowMore": {
+    "message": "Show more"
+  },
+  "themeShowLess": {
+    "message": "Show less"
+  },
+  "themeRegionsTitle": {
+    "message": "Coloring regions"
+  },
+  "themeRegionsHint": {
+    "message": "Unchecked areas stay untouched and keep your current Firefox theme."
+  },
+  "themeRegionFrame": {
+    "message": "Window frame"
+  },
+  "themeRegionToolbar": {
+    "message": "Toolbar & bookmarks"
+  },
+  "themeRegionUrlbar": {
+    "message": "Address bar"
+  },
+  "themeRegionSidebar": {
+    "message": "Sidebar"
+  },
+  "themeRegionPopup": {
+    "message": "Menus & dropdowns"
+  },
+  "appearanceThemesTitle": {
+    "message": "Appearance & Workspace Themes"
+  },
+  "toolbarIconModeTitle": {
+    "message": "Toolbar button icon"
+  },
+  "toolbarIconWorkspace": {
+    "message": "Active workspace icon"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "Displays the current workspace icon and name."
+  },
+  "toolbarIconAddon": {
+    "message": "Extension icon"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "Always displays the Workspaces icon."
+  },
+  "workspaceThemesListTitle": {
+    "message": "Workspace themes"
+  },
+  "themePresetSun": {
+    "message": "Sun"
+  },
+  "themePresetSpark": {
+    "message": "Spark"
+  },
+  "themePresetFlame": {
+    "message": "Flame"
+  },
+  "themePresetGlow": {
+    "message": "Glow"
+  },
+  "themePresetLavender": {
+    "message": "Lavender"
+  },
+  "themePresetOcean": {
+    "message": "Ocean"
+  },
+  "themePresetEmerald": {
+    "message": "Emerald"
+  },
+  "themePresetMidnight": {
+    "message": "Midnight"
+  },
+  "themePresetGray": {
+    "message": "Gray"
+  },
+  "themePresetBlue": {
+    "message": "Blue"
+  },
+  "themePresetTeal": {
+    "message": "Teal"
+  },
+  "themePresetPurple": {
+    "message": "Purple"
+  },
+  "themePresetGreen": {
+    "message": "Green"
+  },
+  "themePresetRed": {
+    "message": "Red"
+  },
+  "themePresetOrange": {
+    "message": "Orange"
+  },
+  "themePresetPink": {
+    "message": "Pink"
+  },
+  "themePresetAmber": {
+    "message": "Amber"
+  },
+  "themePresetIndigo": {
+    "message": "Indigo"
+  },
+  "themeRegionTabs": {
+    "message": "Active tab"
+  },
+  "themeChooseBtn": {
+    "message": "Choose theme"
+  },
+  "themeRegionsModeFull": {
+    "message": "Full theme"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "Selected regions"
+  },
+  "themeCopyBtn": {
+    "message": "Copy theme"
+  },
+  "themeCopiedBtn": {
+    "message": "Theme copied"
+  },
+  "themePasteBtn": {
+    "message": "Paste theme"
+  },
+  "themeThemesHeading": {
+    "message": "Themes"
   }
 }

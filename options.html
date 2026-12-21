@@ -205,11 +205,43 @@
         }
 
         input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            flex: 0 0 18px;
-            accent-color: #ff9400;
+            appearance: none;
+            -webkit-appearance: none;
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+            margin: 0;
+            border-radius: 4px;
+            border: 1.5px solid #5a5966;
+            background: #1c1b22;
+            display: inline-grid;
+            place-items: center;
             cursor: pointer;
+            transition: background-color 0.14s, border-color 0.14s;
+        }
+        input[type="checkbox"]:hover:not(:disabled) {
+            border-color: #828092;
+            background: #23222b;
+        }
+        input[type="checkbox"]:checked {
+            background: #ff9400;
+            border-color: #ff9400;
+        }
+        input[type="checkbox"]:checked::after {
+            content: '';
+            width: 4px;
+            height: 8px;
+            border: solid #15141a;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg) translate(-0.5px, -0.5px);
+        }
+        input[type="checkbox"]:focus-visible {
+            outline: 2px solid #ff9400;
+            outline-offset: 2px;
+        }
+        input[type="checkbox"]:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
         .visibility-options { display: grid; gap: 10px; }
         .visibility-options label { display: flex; align-items: center; gap: 8px; margin: 0 !important; }
@@ -322,6 +354,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            margin-top: 12px;
             cursor: pointer;
             font-size: 14px;
         }
@@ -329,6 +362,889 @@
             .review-banner { flex-direction: column; align-items: stretch; }
             .review-cta { justify-content: center; }
             .move-hotkey-row { flex-wrap: wrap; }
+            .toolbar-icon-mode-grid { grid-template-columns: 1fr; }
+            .theme-regions-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .options-theme-grid { grid-template-columns: 1fr; }
+            .ws-theme-card-head { flex-wrap: wrap; }
+        }
+        .appearance-subsection {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid #3a3942;
+        }
+        .appearance-subtitle {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fbfbfe;
+        }
+        .toolbar-icon-mode-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .toolbar-icon-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #1c1b22;
+            color: #fbfbfe;
+            text-align: start;
+            font: inherit;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .toolbar-icon-card:hover {
+            border-color: #777;
+            background: #222129;
+        }
+        .toolbar-icon-card[aria-checked="true"] {
+            border-color: #ff9400;
+            background: rgba(255, 148, 0, 0.1);
+        }
+        .toolbar-icon-card:focus-visible {
+            outline: 2px solid #ff9400;
+            outline-offset: 2px;
+        }
+        .toolbar-mock-bar {
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 6px;
+            background: #2b2a33;
+            border: 1px solid #3a3942;
+        }
+        .toolbar-mock-pills {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+            min-width: 0;
+        }
+        .toolbar-mock-url {
+            flex: 1;
+            height: 12px;
+            border-radius: 5px;
+            background: #1c1b22;
+            border: 1px solid #3a3942;
+        }
+        .toolbar-mock-btn {
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            border-radius: 6px;
+            background: #3a3947;
+            border: 1px solid #525163;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            line-height: 1;
+        }
+        .toolbar-icon-card[aria-checked="true"] .toolbar-mock-btn {
+            border-color: #ff9400;
+            box-shadow: 0 0 0 1px rgba(255, 148, 0, 0.35);
+        }
+        .toolbar-mock-btn img {
+            width: 19px;
+            height: 19px;
+            object-fit: contain;
+            display: block;
+        }
+        .toolbar-mock-btn img.mono-icon {
+            filter: brightness(0) invert(1);
+        }
+        .toolbar-icon-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fbfbfe;
+        }
+        .toolbar-icon-card-desc {
+            font-size: 12.5px;
+            color: #b8b6c3;
+            line-height: 1.4;
+        }
+
+        /* Interactive Coloring Regions Schematic + Toggle Chips */
+        .regions-builder {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .regions-diagram {
+            border-radius: 10px;
+            border: 1px solid #444;
+            background: #15141a;
+            overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+        .region-zone {
+            appearance: none;
+            border: 0;
+            padding: 0;
+            background: #1c1b22;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+        }
+        .region-zone:focus-visible {
+            outline: 2px solid #ff9400;
+            outline-offset: -2px;
+            z-index: 4;
+        }
+        .region-diag-frame-row {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            padding: 8px 10px 0;
+            min-height: 30px;
+            box-sizing: border-box;
+        }
+        .region-diag-frame-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .region-diag-frame-bg:hover {
+            filter: brightness(1.12);
+        }
+        .region-diag-tab-active {
+            position: relative;
+            z-index: 2;
+            height: 24px;
+            min-width: 112px;
+            padding: 0 12px;
+            border-radius: 6px 6px 0 0;
+            border-top: 2px solid #ff9400;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .region-diag-tab-inactive {
+            position: relative;
+            z-index: 1;
+            height: 22px;
+            width: 82px;
+            border-radius: 6px 6px 0 0;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 10px;
+            opacity: 0.65;
+            pointer-events: none;
+        }
+        .region-diag-tab-bar {
+            width: 100%;
+            height: 3px;
+            border-radius: 999px;
+            background: currentColor;
+            opacity: 0.5;
+        }
+        .region-diag-win-btns {
+            margin-inline-start: auto;
+            display: inline-flex;
+            gap: 6px;
+            align-self: center;
+            position: relative;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .region-diag-win-btns span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        .region-diag-toolbar-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .region-diag-toolbar-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        .region-diag-toolbar-bg:hover {
+            filter: brightness(1.1);
+        }
+        .region-diag-nav-dots {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            gap: 5px;
+            pointer-events: none;
+        }
+        .region-diag-nav-dots span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.65;
+        }
+        .region-diag-urlbar {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            min-width: 0;
+            height: 24px;
+            border-radius: 6px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11.5px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .region-diag-urlbar:hover {
+            border-color: #ff9400;
+        }
+        .region-diag-url-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ff9400;
+            flex-shrink: 0;
+        }
+        .region-diag-menu-btn {
+            position: relative;
+            z-index: 1;
+            width: 14px;
+            height: 10px;
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+            opacity: 0.75;
+        }
+        .region-diag-menu-btn span {
+            height: 2px;
+            border-radius: 1px;
+            background: currentColor;
+        }
+        .region-diag-body {
+            display: grid;
+            grid-template-columns: 158px 1fr;
+            min-height: 92px;
+            background: #141319;
+        }
+        .region-diag-sidebar {
+            padding: 9px 10px;
+            border-inline-end: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            text-align: start;
+        }
+        .region-diag-sidebar:hover {
+            filter: brightness(1.08);
+        }
+        .region-diag-sb-title {
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 1px;
+        }
+        .region-diag-sb-pill {
+            height: 11px;
+            border-radius: 4px;
+            background: currentColor;
+            opacity: 0.22;
+        }
+        .region-diag-sb-pill.is-hi {
+            opacity: 0.85;
+            background: #ff9400;
+            width: 78%;
+        }
+        .region-diag-viewport {
+            position: relative;
+            padding: 10px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            background: radial-gradient(circle at 25% 40%, rgba(255, 255, 255, 0.03), transparent 60%);
+        }
+        .region-diag-popup {
+            width: 146px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            text-align: start;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+        .region-diag-popup:hover {
+            border-color: #ff9400;
+        }
+        .region-diag-pop-title {
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .region-diag-pop-line {
+            height: 6px;
+            border-radius: 3px;
+            background: currentColor;
+            opacity: 0.24;
+        }
+        .region-zone.is-off {
+            opacity: 0.72;
+        }
+        .region-diag-badge {
+            margin-inline-start: auto;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 1px 5px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.28);
+            flex-shrink: 0;
+        }
+
+        .theme-regions-chips {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .theme-region-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            border: 1px solid #3f3e4a;
+            background: #1c1b22;
+            color: #d6d5e0;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+        .theme-region-chip:hover {
+            border-color: #666578;
+            background: #222129;
+        }
+        .theme-region-chip.is-checked {
+            border-color: #ff9400;
+            background: rgba(255, 148, 0, 0.11);
+            color: #fbfbfe;
+        }
+        .theme-region-chip input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            border: 0;
+            padding: 0;
+            pointer-events: none;
+        }
+        .theme-region-check {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1.5px solid #6a6978;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #15141a;
+        }
+        .theme-region-chip.is-checked .theme-region-check {
+            background: #ff9400;
+            border-color: #ff9400;
+        }
+        .theme-region-chip.is-checked .theme-region-check::after {
+            content: '';
+            width: 4px;
+            height: 8px;
+            border: solid #15141a;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg) translate(-0.5px, -0.5px);
+        }
+        .theme-region-label {
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #appearance-themes-section.is-hydrated .region-zone {
+            transition: opacity 0.15s, outline-color 0.15s, background-color 0.15s, border-color 0.15s;
+        }
+        #appearance-themes-section.is-hydrated .theme-region-chip {
+            transition: border-color 0.15s, background 0.15s, color 0.15s;
+        }
+        #appearance-themes-section.is-hydrated .theme-region-check {
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        /* Visual Workspace Themes Manager */
+        .ws-themes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ws-theme-card {
+            border-radius: 8px;
+            background: #1c1b22;
+            border: 1px solid #3a3942;
+            overflow: hidden;
+        }
+        .ws-theme-card.is-expanded {
+            border-color: #ff9400;
+        }
+        .ws-theme-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+        }
+        .ws-theme-row-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 130px;
+            flex: 1;
+        }
+        .ws-theme-row-icon {
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .ws-theme-row-icon img {
+            width: 19px;
+            height: 19px;
+            object-fit: contain;
+        }
+        .ws-theme-row-icon img.mono-icon {
+            filter: brightness(0) invert(1);
+        }
+        .ws-theme-row-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            flex: 1;
+        }
+        .ws-theme-row-name {
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #fbfbfe;
+        }
+        .ws-theme-row-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #b4b3c0;
+            min-width: 0;
+        }
+        .ws-theme-row-swatch {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            flex-shrink: 0;
+        }
+        .ws-theme-row-preview {
+            width: 148px;
+            flex: 0 0 148px;
+        }
+        .ws-theme-row-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .ws-theme-btn {
+            background: #2f2e39;
+            color: #fbfbfe;
+            border: 1px solid #494857;
+            border-radius: 6px;
+            padding: 6px 11px;
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .ws-theme-btn:hover:not(:disabled) {
+            background: #3c3b48;
+            border-color: #777;
+        }
+        .ws-theme-btn:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .ws-theme-icon-btn {
+            width: 30px;
+            height: 29px;
+            padding: 0;
+            border-radius: 6px;
+            border: 1px solid #494857;
+            background: #2f2e39;
+            color: #fbfbfe;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+        }
+        .ws-theme-icon-btn img {
+            width: 15px;
+            height: 15px;
+            filter: brightness(0) invert(1);
+            display: block;
+        }
+        .ws-theme-icon-btn:hover:not(:disabled) {
+            background: #3c3b48;
+            border-color: #777;
+        }
+        .ws-theme-icon-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .ws-theme-icon-btn.is-active,
+        .ws-theme-icon-btn.is-paste-ready {
+            border-color: rgba(255, 148, 0, 0.75);
+            background: rgba(255, 148, 0, 0.18);
+        }
+        .ws-theme-btn.is-primary {
+            border-color: rgba(255, 148, 0, 0.55);
+            background: rgba(255, 148, 0, 0.14);
+            color: #ffd08a;
+        }
+        .ws-theme-btn.is-primary:hover {
+            background: rgba(255, 148, 0, 0.24);
+            border-color: #ff9400;
+        }
+        .ws-theme-drawer {
+            padding: 12px;
+            border-top: 1px solid #34333d;
+            background: #24232c;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .options-mode-switch {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 4px;
+            padding: 3px;
+            border-radius: 7px;
+            border: 1px solid #3f3e4a;
+            background: #18171e;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .options-regions-mode {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 4px;
+            padding: 3px;
+            border-radius: 7px;
+            border: 1px solid #3f3e4a;
+            background: #18171e;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .options-regions-mode-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: #c8c7d2;
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .options-regions-mode-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fbfbfe;
+        }
+        .options-regions-mode-btn[aria-checked="true"] {
+            background: #ff9400;
+            color: #15141a;
+            font-weight: 600;
+        }
+        .options-mode-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: #c8c7d2;
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .options-mode-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fbfbfe;
+        }
+        .options-mode-btn[aria-checked="true"] {
+            background: #ff9400;
+            color: #15141a;
+            font-weight: 600;
+        }
+        .options-mode-btn img {
+            width: 14px;
+            height: 14px;
+            filter: brightness(0) invert(1);
+        }
+        .options-mode-btn[aria-checked="true"] img {
+            filter: brightness(0);
+        }
+        .options-drawer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .options-drawer-title {
+            margin: 0;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #d6d5e0;
+        }
+        .options-theme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .options-theme-preset-card {
+            border: 1px solid #3d3c47;
+            border-radius: 8px;
+            background: #1c1b22;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .options-theme-preset-card.is-active {
+            border-color: #ff9400;
+            background: rgba(255, 148, 0, 0.11);
+        }
+        .options-theme-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-width: 0;
+        }
+        .options-theme-card-name {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #fbfbfe;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+            flex: 1;
+        }
+        .options-theme-pill-btn {
+            flex-shrink: 0;
+            padding: 3px 10px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background: transparent;
+            color: #fbfbfe;
+            font: inherit;
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .options-theme-viewport {
+            position: relative;
+        }
+        .options-theme-viewport.is-collapsed {
+            max-height: 332px;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+        }
+        .options-theme-viewport.is-collapsed.has-pinned {
+            max-height: 238px;
+        }
+        .options-theme-divider {
+            height: 1px;
+            background: #363541;
+            margin: 2px 0;
+        }
+        .options-theme-pill-btn:hover {
+            border-color: #ff9400;
+            background: rgba(255, 148, 0, 0.14);
+        }
+        .options-theme-pill-btn.is-active {
+            border-color: #ff9400;
+            background: rgba(255, 148, 0, 0.22);
+            color: #ff9400;
+            font-weight: 600;
+        }
+        .options-expand-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 7px 12px;
+            border: 1px solid #3f3e4a;
+            border-radius: 6px;
+            background: transparent;
+            color: #c8c7d2;
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            align-self: stretch;
+        }
+        .options-expand-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fbfbfe;
+        }
+        .options-expand-btn img {
+            width: 14px;
+            height: 14px;
+            filter: brightness(0) invert(1);
+        }
+        .options-custom-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .options-custom-color-input {
+            width: 30px;
+            height: 26px;
+            padding: 0;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background: transparent;
+            cursor: pointer;
+        }
+        .options-custom-hex {
+            font-family: monospace;
+            font-size: 12px;
+            color: #c8c7d2;
+        }
+        /* Shared mini browser preview inside Options */
+        .theme-preview-browser {
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+        }
+        .theme-preview-tabs {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            padding: 5px 6px 0;
+            height: 18px;
+            box-sizing: border-box;
+        }
+        .theme-preview-tab {
+            height: 14px;
+            border-radius: 4px 4px 0 0;
+            padding: 0 7px;
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            flex: 1 1 0;
+            max-width: 44%;
+            box-sizing: border-box;
+            border-top: 2px solid transparent;
+        }
+        .theme-preview-tab-bar {
+            width: 100%;
+            height: 2.5px;
+            border-radius: 2px;
+            opacity: 0.88;
+        }
+        .theme-preview-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 6px;
+            height: 20px;
+            box-sizing: border-box;
+        }
+        .theme-preview-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            flex: 0 0 5px;
+            opacity: 0.72;
+        }
+        .theme-preview-urlbar {
+            flex: 1;
+            min-width: 0;
+            height: 11px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            gap: 4px;
+        }
+        .theme-preview-url-line {
+            flex: 1;
+            height: 2px;
+            border-radius: 2px;
+            opacity: 0.6;
+        }
+        .theme-preview-menu {
+            width: 8px;
+            height: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-shrink: 0;
+            opacity: 0.68;
+        }
+        .theme-preview-menu span {
+            display: block;
+            height: 1.5px;
+            border-radius: 1px;
         }
     </style>
 </head>
@@ -464,7 +1380,6 @@
                 </div>
                 <button id="reset-move-shortcut-btn" class="btn" data-i18n="resetDefault" style="padding: 8px 12px; min-width: 80px; justify-content: center;">Reset</button>
             </div>
-            <p class="move-hotkey-hint" data-i18n="moveTabsShortcutHint">Moves selected tabs (or the active tab) to that workspace.</p>
             <label class="move-follow-label">
                 <input type="checkbox" id="move-tabs-follow-target">
                 <span data-i18n="moveTabsFollowTarget">Switch to target workspace after moving</span>
@@ -480,6 +1395,90 @@
             <span data-i18n="sharedPinnedTabs">Show pinned tabs in all workspaces</span>
         </label>
             <label><input type="checkbox" id="shared-tab-groups"><span data-i18n="sharedTabGroups">Show tab groups in all workspaces</span></label>
+        </div>
+    </div>
+
+    <div class="section" id="appearance-themes-section">
+        <h2 data-i18n="appearanceThemesTitle">Appearance &amp; Workspace Themes</h2>
+
+        <div>
+            <p class="appearance-subtitle" data-i18n="toolbarIconModeTitle">Toolbar button icon</p>
+            <div id="toolbar-icon-mode-group" class="toolbar-icon-mode-grid" role="radiogroup" aria-label="Toolbar button icon">
+                <button type="button" class="toolbar-icon-card" role="radio" aria-checked="true" data-mode="workspace">
+                    <div class="toolbar-mock-bar" aria-hidden="true">
+                        <div class="toolbar-mock-pills"><span class="toolbar-mock-url"></span></div>
+                        <span id="options-live-ws-icon-preview" class="toolbar-mock-btn"></span>
+                    </div>
+                    <span class="toolbar-icon-card-title" data-i18n="toolbarIconWorkspace">Active workspace icon</span>
+                    <span class="toolbar-icon-card-desc" data-i18n="toolbarIconWorkspaceDesc">Displays the current workspace icon and name.</span>
+                </button>
+                <button type="button" class="toolbar-icon-card" role="radio" aria-checked="false" data-mode="addon">
+                    <div class="toolbar-mock-bar" aria-hidden="true">
+                        <div class="toolbar-mock-pills"><span class="toolbar-mock-url"></span></div>
+                        <span class="toolbar-mock-btn"><img src="icons/main1-200.png" alt=""></span>
+                    </div>
+                    <span class="toolbar-icon-card-title" data-i18n="toolbarIconAddon">Extension icon</span>
+                    <span class="toolbar-icon-card-desc" data-i18n="toolbarIconAddonDesc">Always displays the Workspaces icon.</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="appearance-subsection">
+            <p class="appearance-subtitle" data-i18n="themeRegionsTitle">Coloring regions</p>
+            <p class="info-text" style="margin-bottom: 10px;" data-i18n="themeRegionsHint">Unchecked areas stay untouched and keep your current Firefox theme.</p>
+            <div class="regions-builder">
+                <div id="options-regions-mode-switch" class="options-regions-mode" role="radiogroup">
+                    <button type="button" class="options-regions-mode-btn" role="radio" aria-checked="true" data-regions-mode="full" data-i18n="themeRegionsModeFull">Full theme</button>
+                    <button type="button" class="options-regions-mode-btn" role="radio" aria-checked="false" data-regions-mode="overlay" data-i18n="themeRegionsModeOverlay">Selected regions only</button>
+                </div>
+                <div id="options-regions-diagram" class="regions-diagram">
+                    <div class="region-diag-frame-row">
+                        <button type="button" class="region-zone region-diag-frame-bg" data-region-part="frame" aria-pressed="true" data-i18n-title="themeRegionFrame"></button>
+                        <button type="button" class="region-zone region-diag-tab-active" data-region-part="tabs" aria-pressed="true" data-i18n-title="themeRegionTabs">
+                            <span data-i18n="themeRegionTabs">Active tab</span>
+                        </button>
+                        <div class="region-diag-tab-inactive" aria-hidden="true"><span class="region-diag-tab-bar"></span></div>
+                        <div class="region-diag-win-btns" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <div class="region-diag-toolbar-row">
+                        <button type="button" class="region-zone region-diag-toolbar-bg" data-region-part="toolbar" aria-pressed="true" data-i18n-title="themeRegionToolbar"></button>
+                        <div class="region-diag-nav-dots" aria-hidden="true"><span></span><span></span></div>
+                        <button type="button" class="region-zone region-diag-urlbar" data-region-part="urlbar" aria-pressed="true" data-i18n-title="themeRegionUrlbar">
+                            <span class="region-diag-url-dot" aria-hidden="true"></span>
+                            <span data-i18n="themeRegionUrlbar">Address bar</span>
+                        </button>
+                        <div class="region-diag-menu-btn" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <div class="region-diag-body">
+                        <button type="button" class="region-zone region-diag-sidebar" data-region-part="sidebar" aria-pressed="true" data-i18n-title="themeRegionSidebar">
+                            <span class="region-diag-sb-title" data-i18n="themeRegionSidebar">Sidebar</span>
+                            <span class="region-diag-sb-pill is-hi" aria-hidden="true"></span>
+                            <span class="region-diag-sb-pill" aria-hidden="true"></span>
+                            <span class="region-diag-sb-pill" style="width: 66%;" aria-hidden="true"></span>
+                        </button>
+                        <div class="region-diag-viewport">
+                            <button type="button" class="region-zone region-diag-popup" data-region-part="popup" aria-pressed="true" data-i18n-title="themeRegionPopup">
+                                <span class="region-diag-pop-title" data-i18n="themeRegionPopup">Menus &amp; dropdowns</span>
+                                <span class="region-diag-pop-line" style="width: 86%;" aria-hidden="true"></span>
+                                <span class="region-diag-pop-line" style="width: 64%;" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="options-theme-parts-grid" class="theme-regions-chips">
+                    <label class="theme-region-chip"><input type="checkbox" data-theme-part="frame"><span class="theme-region-check" aria-hidden="true"></span><span class="theme-region-label" data-i18n="themeRegionFrame">Window frame</span></label>
+                    <label class="theme-region-chip"><input type="checkbox" data-theme-part="tabs"><span class="theme-region-check" aria-hidden="true"></span><span class="theme-region-label" data-i18n="themeRegionTabs">Active tab</span></label>
+                    <label class="theme-region-chip"><input type="checkbox" data-theme-part="toolbar"><span class="theme-region-check" aria-hidden="true"></span><span class="theme-region-label" data-i18n="themeRegionToolbar">Toolbar &amp; bookmarks</span></label>
+                    <label class="theme-region-chip"><input type="checkbox" data-theme-part="urlbar"><span class="theme-region-check" aria-hidden="true"></span><span class="theme-region-label" data-i18n="themeRegionUrlbar">Address bar</span></label>
+                    <label class="theme-region-chip"><input type="checkbox" data-theme-part="sidebar"><span class="theme-region-check" aria-hidden="true"></span><span class="theme-region-label" data-i18n="themeRegionSidebar">Sidebar</span></label>
+                    <label class="theme-region-chip"><input type="checkbox" data-theme-part="popup"><span class="theme-region-check" aria-hidden="true"></span><span class="theme-region-label" data-i18n="themeRegionPopup">Menus &amp; dropdowns</span></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="appearance-subsection">
+            <p class="appearance-subtitle" data-i18n="workspaceThemesListTitle">Workspace themes</p>
+            <div id="options-workspace-themes-list" class="ws-themes-list"></div>
         </div>
     </div>
 
@@ -522,12 +1521,9 @@
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                 <input type="checkbox" id="sync-pref-ui" checked>
-                <span data-i18n="syncPrefUi">Sync UI settings</span>
+                <span data-i18n="syncPrefUi">Sync backup settings</span>
             </label>
-            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                <input type="checkbox" id="sync-pref-logs" checked>
-                <span data-i18n="syncPrefLogs">Sync History log</span>
-            </label>
+            <p class="info-text" style="margin: 0" data-i18n="syncLocalHistory">Action history stays on this device.</p>
         </div>
 
         <div class="sync-breath-row" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #3a3942;">
@@ -678,7 +1674,7 @@
     </div>
 
     <!-- Confirmation Modal -->
-    <div id="confirm-modal" class="modal-overlay">
+    <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
         <div class="modal">
             <h3 id="confirm-title">Confirm</h3>
             <p id="confirm-message" style="margin: 10px 0; font-size: 14px;">Are you sure?</p>
@@ -889,6 +1885,7 @@
     <div id="sync-breath" aria-hidden="true"></div>
     <div id="sync-activity-toast" role="status"></div>
     <script src="i18n.js"></script>
+    <script src="workspace-themes.js"></script>
     <script src="sync.js"></script>
     <script src="sync-breath.js"></script>
     <script src="sync-progress.js"></script>

@@ -1,5 +1,16 @@
 # Changelog
 
+1.22
+- Added active workspace icon and name display on the Firefox toolbar button (configurable in Settings between Active workspace icon and Extension icon).
+- Added per-workspace custom Firefox color themes (18 built-in presets in Light, Dark, or Device mode plus Custom Color), with copy and paste between workspaces.
+- Added Full theme and Selected regions coloring modes with an interactive browser preview in both Settings and the sidebar theme drawer (Window frame, Active tab, Toolbar & bookmarks, Address bar, Sidebar, Menus & dropdowns).
+- Matched the active workspace highlight and optional sidebar surface colors to each workspace's theme while keeping unchecked browser areas on your current Firefox theme.
+- Restored the user's previously active Firefox theme (preserving base theme colors and stripping incompatible external image URLs) instead of falling back to Firefox Default when workspace themes are cleared.
+- Fixed inline workspace renaming so the inline icon picker and confirmation button open together, Enter and OK save reliably, and clicking the rename button toggles cleanly on the first click.
+- Eliminated the brief default extension icon flash on sidebar/background wake-up.
+- Synced workspace themes, toolbar icon mode, and coloring region preferences through Firefox Sync and included them in JSON exports and backups.
+- Updated Settings checkboxes to match the dark interface palette and simplified hint labels.
+
 1.21
 - Added recovery indicators to the Firefox toolbar and sidebar icons.
 - Restyled the recovery list with workspace icons, icon-only copy buttons, and a Markdown download menu.

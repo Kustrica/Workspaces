@@ -4,7 +4,7 @@
   "name": "__MSG_extensionName__",
   "author": "Kustrica (Telegram: @Kustrica)",
   "homepage_url": "https://t.me/kustricadev",
-  "version": "1.21",
+  "version": "1.22",
   "description": "__MSG_extensionDescription__",
   "permissions": [
     "tabs",
@@ -15,7 +15,8 @@
     "tabGroups",
     "menus",
     "contextMenus",
-    "alarms"
+    "alarms",
+    "theme"
   ],
   "sidebar_action": {
     "default_panel": "sidebar.html",
@@ -36,6 +37,7 @@
       "sync.js",
       "group-visibility.js",
       "group-snapshot.js",
+      "workspace-themes.js",
       "background.js"
     ]
   },

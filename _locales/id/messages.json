@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "Bahasa antarmuka"
+  },
   "iconPickerIcons": {
     "message": "Ikon"
   },
@@ -48,7 +51,7 @@
     "message": "Hapus Data"
   },
   "clearStorageConfirm": {
-    "message": "Apakah Anda yakin? Ini akan mengatur ulang pengaturan. Semua tab akan dipindahkan ke satu ruang kerja, tidak ada yang akan ditutup"
+    "message": "Ruang kerja dan pengaturan akan diatur ulang. Cadangan lokal dan riwayat tindakan akan dihapus. Tab kosong akan ditutup dan tab lainnya akan ditampilkan."
   },
   "clearStorageSuccess": {
     "message": "Diatur ulang"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "Sinkronkan bilah sisi"
   },
-  "syncPrefLogs": {
-    "message": "Sinkronkan riwayat tindakan"
+  "syncLocalHistory": {
+    "message": "Riwayat tindakan hanya disimpan di perangkat ini."
   },
   "syncInfoStatus": {
     "message": "Status"
@@ -767,7 +770,7 @@
     "message": "Buka Opsi"
   },
   "syncPrefUi": {
-    "message": "Sinkronkan pengaturan antarmuka"
+    "message": "Sinkronkan pengaturan pencadangan"
   },
   "syncLiveReceived": {
     "message": "Menerima perubahan…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "Alamat tidak dapat disalin."
+  },
+  "workspaceThemeBtn": {
+    "message": "Tema ruang kerja"
+  },
+  "themePickerTitle": {
+    "message": "Tema Ruang Kerja"
+  },
+  "themeModeLight": {
+    "message": "Terang"
+  },
+  "themeModeDark": {
+    "message": "Gelap"
+  },
+  "themeModeAuto": {
+    "message": "Perangkat"
+  },
+  "themeDefaultFirefox": {
+    "message": "Default (tema Firefox)"
+  },
+  "themeDefaultLabel": {
+    "message": "Default"
+  },
+  "themeCustomHeading": {
+    "message": "Warna Kustom"
+  },
+  "themeCustomColor": {
+    "message": "Warna kustom"
+  },
+  "themeEnableBtn": {
+    "message": "Aktifkan"
+  },
+  "themeDisableBtn": {
+    "message": "Nonaktifkan"
+  },
+  "themeShowMore": {
+    "message": "Tampilkan lagi"
+  },
+  "themeShowLess": {
+    "message": "Tampilkan lebih sedikit"
+  },
+  "themeRegionsTitle": {
+    "message": "Bagian yang diwarnai"
+  },
+  "themeRegionsHint": {
+    "message": "Bagian yang tidak dicentang tetap sama dan mengikuti tema Firefox Anda."
+  },
+  "themeRegionFrame": {
+    "message": "Bingkai jendela"
+  },
+  "themeRegionToolbar": {
+    "message": "Bilah alat & markah"
+  },
+  "themeRegionUrlbar": {
+    "message": "Bilah alamat"
+  },
+  "themeRegionSidebar": {
+    "message": "Bilah sisi"
+  },
+  "themeRegionPopup": {
+    "message": "Menu & daftar turun"
+  },
+  "appearanceThemesTitle": {
+    "message": "Tampilan & Tema Ruang Kerja"
+  },
+  "toolbarIconModeTitle": {
+    "message": "Ikon tombol bilah alat"
+  },
+  "toolbarIconWorkspace": {
+    "message": "Ikon ruang kerja aktif"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "Menampilkan ikon dan nama ruang kerja saat ini."
+  },
+  "toolbarIconAddon": {
+    "message": "Ikon ekstensi"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "Selalu menampilkan ikon Workspaces."
+  },
+  "workspaceThemesListTitle": {
+    "message": "Tema ruang kerja"
+  },
+  "themePresetSun": {
+    "message": "Matahari"
+  },
+  "themePresetSpark": {
+    "message": "Percikan"
+  },
+  "themePresetFlame": {
+    "message": "Api"
+  },
+  "themePresetGlow": {
+    "message": "Kilau"
+  },
+  "themePresetLavender": {
+    "message": "Lavender"
+  },
+  "themePresetOcean": {
+    "message": "Samudra"
+  },
+  "themePresetEmerald": {
+    "message": "Zamrud"
+  },
+  "themePresetMidnight": {
+    "message": "Tengah malam"
+  },
+  "themePresetGray": {
+    "message": "Abu-abu"
+  },
+  "themePresetBlue": {
+    "message": "Biru"
+  },
+  "themePresetTeal": {
+    "message": "Teal"
+  },
+  "themePresetPurple": {
+    "message": "Ungu"
+  },
+  "themePresetGreen": {
+    "message": "Hijau"
+  },
+  "themePresetRed": {
+    "message": "Merah"
+  },
+  "themePresetOrange": {
+    "message": "Oranye"
+  },
+  "themePresetPink": {
+    "message": "Merah muda"
+  },
+  "themePresetAmber": {
+    "message": "Amber"
+  },
+  "themePresetIndigo": {
+    "message": "Indigo"
+  },
+  "themeRegionTabs": {
+    "message": "Tab aktif"
+  },
+  "themeChooseBtn": {
+    "message": "Pilih tema"
+  },
+  "themeRegionsModeFull": {
+    "message": "Tema penuh"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "Area terpilih"
+  },
+  "themeCopyBtn": {
+    "message": "Salin tema"
+  },
+  "themeCopiedBtn": {
+    "message": "Tema disalin"
+  },
+  "themePasteBtn": {
+    "message": "Tempel tema"
+  },
+  "themeThemesHeading": {
+    "message": "Tema"
   }
 }

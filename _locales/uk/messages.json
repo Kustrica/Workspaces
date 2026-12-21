@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "Мова інтерфейсу"
+  },
   "iconPickerIcons": {
     "message": "Значки"
   },
@@ -48,7 +51,7 @@
     "message": "Очистити дані"
   },
   "clearStorageConfirm": {
-    "message": "Ви впевнені? Це скине налаштування. Всі вкладки будуть переміщені в одне вікно, жодна не буде закрита"
+    "message": "Простори й налаштування повернуться до початкового стану. Локальні резервні копії та історію дій буде видалено. Порожні вкладки закриються, решта стануть видимими."
   },
   "clearStorageSuccess": {
     "message": "Скинуто"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "Синхронізувати бічну панель"
   },
-  "syncPrefLogs": {
-    "message": "Синхронізувати історію дій"
+  "syncLocalHistory": {
+    "message": "Історія дій зберігається лише на цьому пристрої."
   },
   "syncInfoStatus": {
     "message": "Стан"
@@ -767,7 +770,7 @@
     "message": "Відкрити налаштування"
   },
   "syncPrefUi": {
-    "message": "Синхронізувати налаштування інтерфейсу"
+    "message": "Синхронізувати налаштування резервного копіювання"
   },
   "syncLiveReceived": {
     "message": "Отримуємо зміни…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "Не вдалося скопіювати адресу."
+  },
+  "workspaceThemeBtn": {
+    "message": "Тема простору"
+  },
+  "themePickerTitle": {
+    "message": "Тема простору"
+  },
+  "themeModeLight": {
+    "message": "Світла"
+  },
+  "themeModeDark": {
+    "message": "Темна"
+  },
+  "themeModeAuto": {
+    "message": "Пристрій"
+  },
+  "themeDefaultFirefox": {
+    "message": "Типова (тема Firefox)"
+  },
+  "themeDefaultLabel": {
+    "message": "Типова"
+  },
+  "themeCustomHeading": {
+    "message": "Власний колір"
+  },
+  "themeCustomColor": {
+    "message": "Власний колір"
+  },
+  "themeEnableBtn": {
+    "message": "Увімкнути"
+  },
+  "themeDisableBtn": {
+    "message": "Вимкнути"
+  },
+  "themeShowMore": {
+    "message": "Показати більше"
+  },
+  "themeShowLess": {
+    "message": "Згорнути"
+  },
+  "themeRegionsTitle": {
+    "message": "Області забарвлення"
+  },
+  "themeRegionsHint": {
+    "message": "Вимкнені області не змінюються та зберігають вашу поточну тему Firefox."
+  },
+  "themeRegionFrame": {
+    "message": "Рамка вікна"
+  },
+  "themeRegionToolbar": {
+    "message": "Панель інструментів і закладок"
+  },
+  "themeRegionUrlbar": {
+    "message": "Адресний рядок"
+  },
+  "themeRegionSidebar": {
+    "message": "Бічна панель"
+  },
+  "themeRegionPopup": {
+    "message": "Меню та списки"
+  },
+  "appearanceThemesTitle": {
+    "message": "Оформлення та теми просторів"
+  },
+  "toolbarIconModeTitle": {
+    "message": "Піктограма на панелі інструментів"
+  },
+  "toolbarIconWorkspace": {
+    "message": "Піктограма активного простору"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "Показує піктограму й назву поточного простору."
+  },
+  "toolbarIconAddon": {
+    "message": "Піктограма розширення"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "Завжди показує стандартну піктограму Workspaces."
+  },
+  "workspaceThemesListTitle": {
+    "message": "Теми просторів"
+  },
+  "themePresetSun": {
+    "message": "Сонце"
+  },
+  "themePresetSpark": {
+    "message": "Іскра"
+  },
+  "themePresetFlame": {
+    "message": "Полум’я"
+  },
+  "themePresetGlow": {
+    "message": "Сяйво"
+  },
+  "themePresetLavender": {
+    "message": "Лаванда"
+  },
+  "themePresetOcean": {
+    "message": "Океан"
+  },
+  "themePresetEmerald": {
+    "message": "Смарагд"
+  },
+  "themePresetMidnight": {
+    "message": "Північ"
+  },
+  "themePresetGray": {
+    "message": "Сірий"
+  },
+  "themePresetBlue": {
+    "message": "Синій"
+  },
+  "themePresetTeal": {
+    "message": "Бірюзовий"
+  },
+  "themePresetPurple": {
+    "message": "Фіолетовий"
+  },
+  "themePresetGreen": {
+    "message": "Зелений"
+  },
+  "themePresetRed": {
+    "message": "Червоний"
+  },
+  "themePresetOrange": {
+    "message": "Помаранчевий"
+  },
+  "themePresetPink": {
+    "message": "Рожевий"
+  },
+  "themePresetAmber": {
+    "message": "Бурштиновий"
+  },
+  "themePresetIndigo": {
+    "message": "Індиго"
+  },
+  "themeRegionTabs": {
+    "message": "Активна вкладка"
+  },
+  "themeChooseBtn": {
+    "message": "Вибрати тему"
+  },
+  "themeRegionsModeFull": {
+    "message": "Уся тема"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "Лише вибрані"
+  },
+  "themeCopyBtn": {
+    "message": "Скопіювати тему"
+  },
+  "themeCopiedBtn": {
+    "message": "Тему скопійовано"
+  },
+  "themePasteBtn": {
+    "message": "Вставити тему"
+  },
+  "themeThemesHeading": {
+    "message": "Теми"
   }
 }

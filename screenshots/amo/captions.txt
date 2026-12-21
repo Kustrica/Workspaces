@@ -10,13 +10,19 @@ Sync workspaces and tabs between your computers with Firefox Sync – choose wha
 Only the active workspace's tabs are shown in the tab bar; every workspace in the sidebar shows how many tabs it holds.
 
 04_sidebar_themes_history.png
-Clean sidebar in dark and light themes, with emoji or custom icons, tab counters, and a history log of every change.
+Clean sidebar in dark and light themes, with emoji, vector or brand icons, tab counters, and an action history log.
 
 05_settings_shortcuts_backups.png
-Keyboard shortcuts for the sidebar and workspaces 1–9, interface language, JSON export/import, and automatic backups with one-click restore.
+Keyboard shortcuts for the sidebar, workspaces 1–9, and moving tabs, interface language, JSON export/import, and automatic backups.
 
 06_move_tabs.png
-Move one tab or several selected tabs to any workspace from the tab context menu.
+Move one tab or several selected tabs to any workspace directly from the tab context menu.
 
 07_import_options.png
 Import a backup your way: workspaces only, merge with the current setup, or replace everything.
+
+08_workspace_themes_toolbar.png
+Assign a custom Firefox color theme to each workspace, choose coloring regions, and display the active workspace icon on the toolbar.
+
+09_icon_picker_theme_drawer.png
+Search thousands of built-in icons, emojis, and brand logos, customize theme palettes in light or dark mode, and copy themes across workspaces.

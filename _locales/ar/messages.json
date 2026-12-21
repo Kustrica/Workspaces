@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "لغة الواجهة"
+  },
   "iconPickerIcons": {
     "message": "أيقونات"
   },
@@ -48,7 +51,7 @@
     "message": "مسح البيانات"
   },
   "clearStorageConfirm": {
-    "message": "هل أنت متأكد؟ سيؤدي هذا إلى إعادة تعيين الإعدادات. سيتم نقل جميع علامات التبويب إلى مساحة عمل واحدة، ولن يتم إغلاق أي منها"
+    "message": "ستُعاد مساحات العمل والإعدادات إلى الوضع الافتراضي، وستُحذف النسخ الاحتياطية المحلية وسجل الإجراءات. ستُغلق علامات التبويب الفارغة وستظهر بقية علامات التبويب."
   },
   "clearStorageSuccess": {
     "message": "تم إعادة التعيين"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "مزامنة الشريط الجانبي"
   },
-  "syncPrefLogs": {
-    "message": "مزامنة سجل الإجراءات"
+  "syncLocalHistory": {
+    "message": "يبقى سجل الإجراءات على هذا الجهاز."
   },
   "syncInfoStatus": {
     "message": "الحالة"
@@ -767,7 +770,7 @@
     "message": "فتح الخيارات"
   },
   "syncPrefUi": {
-    "message": "مزامنة إعدادات الواجهة"
+    "message": "مزامنة إعدادات النسخ الاحتياطي"
   },
   "syncLiveReceived": {
     "message": "جارٍ استلام التغييرات…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "تعذر نسخ العنوان."
+  },
+  "workspaceThemeBtn": {
+    "message": "سمة مساحة العمل"
+  },
+  "themePickerTitle": {
+    "message": "سمة مساحة العمل"
+  },
+  "themeModeLight": {
+    "message": "فاتح"
+  },
+  "themeModeDark": {
+    "message": "داكن"
+  },
+  "themeModeAuto": {
+    "message": "الجهاز"
+  },
+  "themeDefaultFirefox": {
+    "message": "الافتراضية (سمة Firefox)"
+  },
+  "themeDefaultLabel": {
+    "message": "الافتراضية"
+  },
+  "themeCustomHeading": {
+    "message": "لون مخصص"
+  },
+  "themeCustomColor": {
+    "message": "لون مخصص"
+  },
+  "themeEnableBtn": {
+    "message": "تفعيل"
+  },
+  "themeDisableBtn": {
+    "message": "تعطيل"
+  },
+  "themeShowMore": {
+    "message": "عرض المزيد"
+  },
+  "themeShowLess": {
+    "message": "عرض أقل"
+  },
+  "themeRegionsTitle": {
+    "message": "مناطق التلوين"
+  },
+  "themeRegionsHint": {
+    "message": "تبقى المناطق غير المحددة كما هي وتحافظ على سمة Firefox الحالية."
+  },
+  "themeRegionFrame": {
+    "message": "إطار النافذة"
+  },
+  "themeRegionToolbar": {
+    "message": "شريط الأدوات والإشارات"
+  },
+  "themeRegionUrlbar": {
+    "message": "شريط العناوين"
+  },
+  "themeRegionSidebar": {
+    "message": "الشريط الجانبي"
+  },
+  "themeRegionPopup": {
+    "message": "القوائم والمنسدلات"
+  },
+  "appearanceThemesTitle": {
+    "message": "المظهر وسمات مساحات العمل"
+  },
+  "toolbarIconModeTitle": {
+    "message": "أيقونة شريط الأدوات"
+  },
+  "toolbarIconWorkspace": {
+    "message": "أيقونة مساحة العمل النشطة"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "يعرض أيقونة مساحة العمل الحالية واسمها."
+  },
+  "toolbarIconAddon": {
+    "message": "أيقونة الإضافة"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "يعرض أيقونة Workspaces دائما."
+  },
+  "workspaceThemesListTitle": {
+    "message": "سمات مساحات العمل"
+  },
+  "themePresetSun": {
+    "message": "شمس"
+  },
+  "themePresetSpark": {
+    "message": "شرارة"
+  },
+  "themePresetFlame": {
+    "message": "لهب"
+  },
+  "themePresetGlow": {
+    "message": "توهج"
+  },
+  "themePresetLavender": {
+    "message": "خزامى"
+  },
+  "themePresetOcean": {
+    "message": "محيط"
+  },
+  "themePresetEmerald": {
+    "message": "زمرد"
+  },
+  "themePresetMidnight": {
+    "message": "منتصف الليل"
+  },
+  "themePresetGray": {
+    "message": "رمادي"
+  },
+  "themePresetBlue": {
+    "message": "أزرق"
+  },
+  "themePresetTeal": {
+    "message": "أزرق مخضر"
+  },
+  "themePresetPurple": {
+    "message": "أرجواني"
+  },
+  "themePresetGreen": {
+    "message": "أخضر"
+  },
+  "themePresetRed": {
+    "message": "أحمر"
+  },
+  "themePresetOrange": {
+    "message": "برتقالي"
+  },
+  "themePresetPink": {
+    "message": "وردي"
+  },
+  "themePresetAmber": {
+    "message": "كهرماني"
+  },
+  "themePresetIndigo": {
+    "message": "نيلي"
+  },
+  "themeRegionTabs": {
+    "message": "علامة التبويب النشطة"
+  },
+  "themeChooseBtn": {
+    "message": "اختيار سمة"
+  },
+  "themeRegionsModeFull": {
+    "message": "السمة كاملة"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "مناطق محددة"
+  },
+  "themeCopyBtn": {
+    "message": "نسخ السمة"
+  },
+  "themeCopiedBtn": {
+    "message": "تم نسخ السمة"
+  },
+  "themePasteBtn": {
+    "message": "لصق السمة"
+  },
+  "themeThemesHeading": {
+    "message": "السمات"
   }
 }

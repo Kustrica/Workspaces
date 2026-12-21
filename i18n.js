@@ -7,7 +7,13 @@ window.I18N_LANGUAGES = ['ar', 'be', 'de', 'en', 'es', 'fr', 'id', 'it', 'ja', '
 window.initI18n = async function() {
     const res = await browser.storage.local.get('ui_language');
     const lang = res.ui_language || 'auto';
-    if (lang === 'auto' || !window.I18N_LANGUAGES.includes(lang)) {
+    const manual = window.I18N_LANGUAGES.includes(lang);
+    if (typeof document !== 'undefined' && document.documentElement) {
+        const locale = manual ? lang.replace('_', '-') : browser.i18n.getUILanguage();
+        document.documentElement.lang = locale;
+        document.documentElement.dir = locale.split('-')[0].toLowerCase() === 'ar' ? 'rtl' : 'ltr';
+    }
+    if (!manual) {
         window.i18nDict = null;
         return;
     }

@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "Język interfejsu"
+  },
   "iconPickerIcons": {
     "message": "Ikony"
   },
@@ -48,7 +51,7 @@
     "message": "Wyczyść dane"
   },
   "clearStorageConfirm": {
-    "message": "Jesteś pewien? To zresetuje ustawienia. Wszystkie karty zostaną przeniesione do jednego obszaru roboczego, żadna nie zostanie zamknięta"
+    "message": "Obszary robocze i ustawienia zostaną zresetowane. Lokalne kopie zapasowe i historia działań zostaną usunięte. Puste karty zostaną zamknięte, a pozostałe wyświetlone."
   },
   "clearStorageSuccess": {
     "message": "Zresetowano"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "Synchronizuj panel boczny"
   },
-  "syncPrefLogs": {
-    "message": "Synchronizuj historię działań"
+  "syncLocalHistory": {
+    "message": "Historia działań pozostaje na tym urządzeniu."
   },
   "syncInfoStatus": {
     "message": "Status"
@@ -767,7 +770,7 @@
     "message": "Otwórz Opcje"
   },
   "syncPrefUi": {
-    "message": "Synchronizuj ustawienia interfejsu"
+    "message": "Synchronizuj ustawienia kopii zapasowych"
   },
   "syncLiveReceived": {
     "message": "Odbieranie zmian…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "Nie udało się skopiować adresu."
+  },
+  "workspaceThemeBtn": {
+    "message": "Motyw obszaru"
+  },
+  "themePickerTitle": {
+    "message": "Motyw obszaru"
+  },
+  "themeModeLight": {
+    "message": "Jasny"
+  },
+  "themeModeDark": {
+    "message": "Ciemny"
+  },
+  "themeModeAuto": {
+    "message": "Urządzenie"
+  },
+  "themeDefaultFirefox": {
+    "message": "Domyślny (motyw Firefox)"
+  },
+  "themeDefaultLabel": {
+    "message": "Domyślny"
+  },
+  "themeCustomHeading": {
+    "message": "Własny kolor"
+  },
+  "themeCustomColor": {
+    "message": "Własny kolor"
+  },
+  "themeEnableBtn": {
+    "message": "Włącz"
+  },
+  "themeDisableBtn": {
+    "message": "Wyłącz"
+  },
+  "themeShowMore": {
+    "message": "Pokaż więcej"
+  },
+  "themeShowLess": {
+    "message": "Zwiń"
+  },
+  "themeRegionsTitle": {
+    "message": "Obszary kolorowania"
+  },
+  "themeRegionsHint": {
+    "message": "Odznaczone obszary nie zmieniają się i zachowują bieżący motyw Firefox."
+  },
+  "themeRegionFrame": {
+    "message": "Ramka okna"
+  },
+  "themeRegionToolbar": {
+    "message": "Pasek narzędzi i zakładek"
+  },
+  "themeRegionUrlbar": {
+    "message": "Pasek adresu"
+  },
+  "themeRegionSidebar": {
+    "message": "Panel boczny"
+  },
+  "themeRegionPopup": {
+    "message": "Menu i listy"
+  },
+  "appearanceThemesTitle": {
+    "message": "Wygląd i motywy obszarów"
+  },
+  "toolbarIconModeTitle": {
+    "message": "Ikona na pasku narzędzi"
+  },
+  "toolbarIconWorkspace": {
+    "message": "Ikona aktywnego obszaru"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "Pokazuje ikonę i nazwę bieżącego obszaru."
+  },
+  "toolbarIconAddon": {
+    "message": "Ikona rozszerzenia"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "Zawsze pokazuje ikonę Workspaces."
+  },
+  "workspaceThemesListTitle": {
+    "message": "Motywy obszarów"
+  },
+  "themePresetSun": {
+    "message": "Słońce"
+  },
+  "themePresetSpark": {
+    "message": "Iskra"
+  },
+  "themePresetFlame": {
+    "message": "Płomień"
+  },
+  "themePresetGlow": {
+    "message": "Blask"
+  },
+  "themePresetLavender": {
+    "message": "Lawenda"
+  },
+  "themePresetOcean": {
+    "message": "Ocean"
+  },
+  "themePresetEmerald": {
+    "message": "Szmaragd"
+  },
+  "themePresetMidnight": {
+    "message": "Północ"
+  },
+  "themePresetGray": {
+    "message": "Szary"
+  },
+  "themePresetBlue": {
+    "message": "Niebieski"
+  },
+  "themePresetTeal": {
+    "message": "Morski"
+  },
+  "themePresetPurple": {
+    "message": "Fioletowy"
+  },
+  "themePresetGreen": {
+    "message": "Zielony"
+  },
+  "themePresetRed": {
+    "message": "Czerwony"
+  },
+  "themePresetOrange": {
+    "message": "Pomarańczowy"
+  },
+  "themePresetPink": {
+    "message": "Różowy"
+  },
+  "themePresetAmber": {
+    "message": "Bursztynowy"
+  },
+  "themePresetIndigo": {
+    "message": "Indygo"
+  },
+  "themeRegionTabs": {
+    "message": "Aktywna karta"
+  },
+  "themeChooseBtn": {
+    "message": "Wybierz motyw"
+  },
+  "themeRegionsModeFull": {
+    "message": "Pełny motyw"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "Wybrane obszary"
+  },
+  "themeCopyBtn": {
+    "message": "Kopiuj motyw"
+  },
+  "themeCopiedBtn": {
+    "message": "Skopiowano motyw"
+  },
+  "themePasteBtn": {
+    "message": "Wklej motyw"
+  },
+  "themeThemesHeading": {
+    "message": "Motywy"
   }
 }

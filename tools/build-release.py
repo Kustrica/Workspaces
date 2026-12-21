@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME_FILES = (
     'manifest.json', 'i18n.js', 'background.js', 'sync.js', 'group-visibility.js',
-    'group-snapshot.js', 'options.html',
+    'group-snapshot.js', 'workspace-themes.js', 'options.html',
     'options.js', 'sidebar.html', 'sidebar.js', 'restore-unavailable.html', 'restore-unavailable.js', 'restore-unavailable.css', 'workspace-icon-catalog.json',
     'LICENSE', 'LICENSE-LUCIDE.txt', 'ICON-LICENSES.txt', 'LICENSE-TABLER.txt',
     'LICENSE-SVG-LOGOS.txt', 'LICENSE-UNICODE.txt', 'LICENSE-SIMPLE-ICONS.txt',

@@ -1,4 +1,7 @@
 {
+  "interfaceLanguage": {
+    "message": "Idioma de la interfaz"
+  },
   "iconPickerIcons": {
     "message": "Iconos"
   },
@@ -48,7 +51,7 @@
     "message": "Borrar datos"
   },
   "clearStorageConfirm": {
-    "message": "¿Estás seguro? Esto restablecerá la configuración. Todas las pestañas se moverán a un solo espacio de trabajo, ninguna se cerrará"
+    "message": "Se restablecerán los espacios de trabajo y los ajustes. Se borrarán las copias de seguridad locales y el historial de acciones. Se cerrarán las pestañas vacías y se mostrarán las demás."
   },
   "clearStorageSuccess": {
     "message": "Restablecido"
@@ -709,8 +712,8 @@
   "syncPrefSidebar": {
     "message": "Sincronizar barra lateral"
   },
-  "syncPrefLogs": {
-    "message": "Sincronizar el historial de acciones"
+  "syncLocalHistory": {
+    "message": "El historial de acciones se guarda solo en este dispositivo."
   },
   "syncInfoStatus": {
     "message": "Estado"
@@ -767,7 +770,7 @@
     "message": "Abrir Opciones"
   },
   "syncPrefUi": {
-    "message": "Sincronizar ajustes de la interfaz"
+    "message": "Sincronizar ajustes de copias de seguridad"
   },
   "syncLiveReceived": {
     "message": "Recibiendo cambios…"
@@ -1019,5 +1022,164 @@
   },
   "recoveryCopyFailed": {
     "message": "No se pudo copiar la dirección."
+  },
+  "workspaceThemeBtn": {
+    "message": "Tema del espacio"
+  },
+  "themePickerTitle": {
+    "message": "Tema del espacio"
+  },
+  "themeModeLight": {
+    "message": "Claro"
+  },
+  "themeModeDark": {
+    "message": "Oscuro"
+  },
+  "themeModeAuto": {
+    "message": "Dispositivo"
+  },
+  "themeDefaultFirefox": {
+    "message": "Predeterminado (tema de Firefox)"
+  },
+  "themeDefaultLabel": {
+    "message": "Predeterminado"
+  },
+  "themeCustomHeading": {
+    "message": "Color personalizado"
+  },
+  "themeCustomColor": {
+    "message": "Color personalizado"
+  },
+  "themeEnableBtn": {
+    "message": "Activar"
+  },
+  "themeDisableBtn": {
+    "message": "Desactivar"
+  },
+  "themeShowMore": {
+    "message": "Mostrar más"
+  },
+  "themeShowLess": {
+    "message": "Mostrar menos"
+  },
+  "themeRegionsTitle": {
+    "message": "Áreas a colorear"
+  },
+  "themeRegionsHint": {
+    "message": "Las áreas desmarcadas no cambian y mantienen tu tema actual de Firefox."
+  },
+  "themeRegionFrame": {
+    "message": "Marco de ventana"
+  },
+  "themeRegionToolbar": {
+    "message": "Barra de herramientas y marcadores"
+  },
+  "themeRegionUrlbar": {
+    "message": "Barra de direcciones"
+  },
+  "themeRegionSidebar": {
+    "message": "Barra lateral"
+  },
+  "themeRegionPopup": {
+    "message": "Menús y desplegables"
+  },
+  "appearanceThemesTitle": {
+    "message": "Apariencia y temas de espacios"
+  },
+  "toolbarIconModeTitle": {
+    "message": "Icono de la barra de herramientas"
+  },
+  "toolbarIconWorkspace": {
+    "message": "Icono del espacio activo"
+  },
+  "toolbarIconWorkspaceDesc": {
+    "message": "Muestra el icono y nombre del espacio actual."
+  },
+  "toolbarIconAddon": {
+    "message": "Icono de la extensión"
+  },
+  "toolbarIconAddonDesc": {
+    "message": "Muestra siempre el icono de Workspaces."
+  },
+  "workspaceThemesListTitle": {
+    "message": "Temas de espacios"
+  },
+  "themePresetSun": {
+    "message": "Sol"
+  },
+  "themePresetSpark": {
+    "message": "Chispa"
+  },
+  "themePresetFlame": {
+    "message": "Llama"
+  },
+  "themePresetGlow": {
+    "message": "Brillo"
+  },
+  "themePresetLavender": {
+    "message": "Lavanda"
+  },
+  "themePresetOcean": {
+    "message": "Océano"
+  },
+  "themePresetEmerald": {
+    "message": "Esmeralda"
+  },
+  "themePresetMidnight": {
+    "message": "Medianoche"
+  },
+  "themePresetGray": {
+    "message": "Gris"
+  },
+  "themePresetBlue": {
+    "message": "Azul"
+  },
+  "themePresetTeal": {
+    "message": "Verde azulado"
+  },
+  "themePresetPurple": {
+    "message": "Morado"
+  },
+  "themePresetGreen": {
+    "message": "Verde"
+  },
+  "themePresetRed": {
+    "message": "Rojo"
+  },
+  "themePresetOrange": {
+    "message": "Naranja"
+  },
+  "themePresetPink": {
+    "message": "Rosa"
+  },
+  "themePresetAmber": {
+    "message": "Ámbar"
+  },
+  "themePresetIndigo": {
+    "message": "Índigo"
+  },
+  "themeRegionTabs": {
+    "message": "Pestaña activa"
+  },
+  "themeChooseBtn": {
+    "message": "Elegir tema"
+  },
+  "themeRegionsModeFull": {
+    "message": "Tema completo"
+  },
+  "themeRegionsModeOverlay": {
+    "message": "Regiones elegidas"
+  },
+  "themeCopyBtn": {
+    "message": "Copiar tema"
+  },
+  "themeCopiedBtn": {
+    "message": "Tema copiado"
+  },
+  "themePasteBtn": {
+    "message": "Pegar tema"
+  },
+  "themeThemesHeading": {
+    "message": "Temas"
   }
 }
