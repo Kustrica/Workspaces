@@ -1252,79 +1252,182 @@ async function moveTabsToEnd(tabIds) {
     }
 }
 
-// Update context menu items
-async function updateContextMenus() {
-    try {
-        if (browser.menus && browser.menus.removeAll) {
-            await browser.menus.removeAll();
-        } else if (browser.contextMenus && browser.contextMenus.removeAll) {
-            browser.contextMenus.removeAll(() => {});
-        }
-    } catch (e) {
-    }
-    
-    const menuAPI = browser.menus || browser.contextMenus;
-    if (!menuAPI) return;
+let contextMenuQueue = Promise.resolve();
+let lastContextMenuSignature = null;
+let lastHighlightedTabCount = 1;
+const menuIconDataUrlCache = new Map();
 
-    const parentId = "move-to-workspace";
-    const groupParentId = "move-group-to-workspace";
-    menuAPI.create({ id: groupParentId, title: getMessage("moveTabGroup"), contexts: ["tab"], visible: false }, () => {
-        if (browser.runtime.lastError) return;
-        for (const ws of workspaces || []) {
-            const title = ws.icon && !ws.icon.startsWith('img:') ? `${ws.icon} ${ws.name}` : ws.name;
-            const opts = { id: `move-group-to-${ws.id}`, parentId: groupParentId, contexts: ["tab"], title };
-            if (ws.icon?.startsWith('img:') && menuAPI === browser.menus) opts.icons = { "16": ws.icon.substring(4) };
-            try { menuAPI.create(opts, () => { if (browser.runtime.lastError) {} }); } catch (_) {
-                delete opts.icons;
-                try { menuAPI.create(opts, () => { if (browser.runtime.lastError) {} }); } catch (_) {}
+function createMenuItemSafe(menuAPI, opts) {
+    return new Promise((resolve) => {
+        const payload = { ...opts };
+        let settled = false;
+        const finish = (ok) => {
+            if (!settled) {
+                settled = true;
+                resolve(ok);
             }
-        }
-    });
-    
-    menuAPI.create({
-        id: parentId,
-        title: getMessage("moveTab"),
-        contexts: ["tab"]
-    }, () => {
-        if (browser.runtime.lastError) return;
-
-        if (!workspaces || workspaces.length === 0) return;
-
-        // Firefox's `menus` API supports a real per-item icon (`icons: { "16": url }`).
-        // Previously `img:`-type icons (all 5 default workspaces use one) were blanked out,
-        // so the "Move tab to..." submenu showed no icon at all for them. Use the real icon
-        // where the API supports it; only fall back to no icon on APIs that don't (e.g. Chrome's
-        // contextMenus, which has no `icons` option for menu items).
-        const supportsItemIcons = menuAPI === browser.menus;
-
-        workspaces.forEach(ws => {
-            let title = ws.name;
-            const createOpts = {
-                id: `move-to-${ws.id}`,
-                parentId: parentId,
-                contexts: ["tab"]
-            };
-
-            if (ws.icon && ws.icon.startsWith('img:')) {
-                if (supportsItemIcons) {
-                    createOpts.icons = { "16": ws.icon.substring(4) };
+        };
+        const onCreated = () => {
+            const err = browser.runtime.lastError;
+            if (!err) {
+                finish(true);
+                return;
+            }
+            if (payload.icons) {
+                const withoutIcons = { ...payload };
+                delete withoutIcons.icons;
+                try {
+                    const retryRet = menuAPI.create(withoutIcons, () => finish(!browser.runtime.lastError));
+                    if (retryRet && typeof retryRet.then === 'function') {
+                        retryRet.then(() => finish(true), () => finish(false));
+                    }
+                } catch (_) {
+                    finish(false);
                 }
-            } else if (ws.icon) {
-                title = `${ws.icon} ${ws.name}`;
+            } else {
+                finish(false);
             }
-            createOpts.title = title;
-
-            try {
-                menuAPI.create(createOpts, () => {
-                    if (browser.runtime.lastError) { /* ignore: e.g. icons unsupported on this platform */ }
-                });
-            } catch (e) {
-                // Retry without icons if this platform rejected the extra option entirely.
-                delete createOpts.icons;
-                try { menuAPI.create(createOpts, () => { if (browser.runtime.lastError) {} }); } catch (e2) {}
+        };
+        try {
+            const ret = menuAPI.create(payload, onCreated);
+            if (ret && typeof ret.then === 'function') {
+                ret.then(() => finish(true), () => finish(false));
             }
-        });
+        } catch (_) {
+            if (payload.icons) {
+                const withoutIcons = { ...payload };
+                delete withoutIcons.icons;
+                try {
+                    const retryRet = menuAPI.create(withoutIcons, () => finish(!browser.runtime.lastError));
+                    if (retryRet && typeof retryRet.then === 'function') {
+                        retryRet.then(() => finish(true), () => finish(false));
+                    }
+                } catch (_) {
+                    finish(false);
+                }
+            } else {
+                finish(false);
+            }
+        }
     });
+}
+
+async function resolveWorkspaceMenuIcons(ws, inkColor, supportsItemIcons) {
+    if (!supportsItemIcons || !ws?.icon || !ws.icon.startsWith('img:')) return null;
+    if (typeof renderWorkspaceMenuIcons === 'function') {
+        try {
+            return await renderWorkspaceMenuIcons(ws.icon, inkColor);
+        } catch (_) {}
+    }
+    return { "16": ws.icon.substring(4) };
+}
+
+// Update context menu items
+function updateContextMenus(force = false) {
+    const run = contextMenuQueue.then(async () => {
+        const menuAPI = browser.menus || browser.contextMenus;
+        if (!menuAPI) return;
+
+        // Firefox's `menus` API supports per-item icons (`icons: { "16": ..., "32": ... }`).
+        // Tint monochrome PNGs and Tabler SVGs to match the active popup ink color so dark
+        // themes keep full contrast, while leaving Chrome contextMenus (no icons option)
+        // and full-color brand logos untouched.
+        const supportsItemIcons = menuAPI === browser.menus;
+        const inkColor = (supportsItemIcons && typeof resolveContextMenuInkColor === 'function')
+            ? await resolveContextMenuInkColor().catch(() => '#fbfbfe')
+            : '#fbfbfe';
+        const list = Array.isArray(workspaces) ? workspaces : [];
+        const moveTabLabel = getMessage("moveTab") || 'Move tab to Workspace';
+        const moveTabsSample = getMessage("moveTabs", ["2"]) || 'Move 2 Tabs to Workspace';
+        const moveGroupLabel = getMessage("moveTabGroup") || 'Move tab group to Workspace';
+        const signature = [
+            supportsItemIcons ? inkColor : 'no-icons',
+            moveTabLabel,
+            moveTabsSample,
+            moveGroupLabel,
+            ...list.map(ws => `${ws.id}|${ws.name}|${ws.icon || ''}`)
+        ].join('\n');
+
+        if (!force && signature === lastContextMenuSignature) return;
+
+        const resolvedIcons = await Promise.all(
+            list.map(ws => resolveWorkspaceMenuIcons(ws, inkColor, supportsItemIcons))
+        );
+
+        let highlightedCount = lastHighlightedTabCount;
+        try {
+            const highlighted = await browser.tabs.query({ currentWindow: true, highlighted: true });
+            if (Array.isArray(highlighted) && highlighted.length > 0) {
+                highlightedCount = highlighted.length;
+                lastHighlightedTabCount = highlightedCount;
+            }
+        } catch (_) {}
+
+        try {
+            if (typeof menuAPI.removeAll === 'function') {
+                await new Promise((resolve) => {
+                    let settled = false;
+                    const done = () => {
+                        if (!settled) {
+                            settled = true;
+                            resolve();
+                        }
+                    };
+                    try {
+                        const ret = menuAPI.removeAll(done);
+                        if (ret && typeof ret.then === 'function') ret.then(done, done);
+                    } catch (_) {
+                        done();
+                    }
+                });
+            }
+        } catch (_) {}
+
+        const parentId = "move-to-workspace";
+        const groupParentId = "move-group-to-workspace";
+
+        const groupOk = await createMenuItemSafe(menuAPI, {
+            id: groupParentId,
+            title: moveGroupLabel,
+            contexts: ["tab"],
+            visible: false
+        });
+        if (groupOk) {
+            for (let i = 0; i < list.length; i++) {
+                const ws = list[i];
+                const title = ws.icon && !ws.icon.startsWith('img:') ? `${ws.icon} ${ws.name}` : ws.name;
+                const opts = { id: `move-group-to-${ws.id}`, parentId: groupParentId, contexts: ["tab"], title };
+                if (resolvedIcons[i]) opts.icons = resolvedIcons[i];
+                await createMenuItemSafe(menuAPI, opts);
+            }
+        }
+
+        const moveTitle = highlightedCount > 1
+            ? getMessage("moveTabs", [highlightedCount.toString()])
+            : moveTabLabel;
+        const parentOk = await createMenuItemSafe(menuAPI, {
+            id: parentId,
+            title: moveTitle,
+            contexts: ["tab"]
+        });
+        if (parentOk) {
+            for (let i = 0; i < list.length; i++) {
+                const ws = list[i];
+                const createOpts = {
+                    id: `move-to-${ws.id}`,
+                    parentId,
+                    contexts: ["tab"],
+                    title: (!ws.icon?.startsWith('img:') && ws.icon) ? `${ws.icon} ${ws.name}` : ws.name
+                };
+                if (resolvedIcons[i]) createOpts.icons = resolvedIcons[i];
+                await createMenuItemSafe(menuAPI, createOpts);
+            }
+        }
+
+        lastContextMenuSignature = signature;
+    });
+    contextMenuQueue = run.catch(() => {});
+    return run;
 }
 
 // Context menu click listener
@@ -1375,7 +1478,8 @@ function updateMenuTitle(tabCount) {
 
 // Tab selection listener
 browser.tabs.onHighlighted.addListener(async (highlightInfo) => {
-    updateMenuTitle(highlightInfo.tabIds.length);
+    lastHighlightedTabCount = Array.isArray(highlightInfo?.tabIds) ? highlightInfo.tabIds.length : 1;
+    updateMenuTitle(lastHighlightedTabCount);
 });
 
 // Extension installation listener
@@ -1889,6 +1993,9 @@ browser.storage.onChanged.addListener((changes, area) => {
     if (changes.workspaces) {
         workspaces = changes.workspaces.newValue || [];
         updateContextMenus();
+    }
+    if (changes.ui_language && typeof window !== 'undefined' && typeof window.initI18n === 'function') {
+        window.initI18n().then(() => updateContextMenus()).catch(() => {});
     }
 
     if (isInitializingState) {
@@ -3105,6 +3212,9 @@ async function applyWorkspaceThemeForWindow(windowId, ws) {
                         if (rawDark !== devicePrefersDark) {
                             devicePrefersDark = rawDark;
                             browser.storage.local.set({ devicePrefersDark }).catch(() => {});
+                            if (typeof updateContextMenus === 'function') {
+                                updateContextMenus().catch(() => {});
+                            }
                         }
                     }
                 }, 900);
@@ -3142,6 +3252,9 @@ function applyActiveWorkspaceTheme(targetWindowId = null) {
         }
         for (const winId of windowIds) {
             await applyWorkspaceThemeForWindow(winId, ws);
+        }
+        if (typeof updateContextMenus === 'function') {
+            updateContextMenus().catch(() => {});
         }
     });
     themeApplyQueue = run.catch(() => {});
@@ -3185,9 +3298,9 @@ function drawRecoveryDotOnCanvas(ctx, size) {
     ctx.fill();
 }
 
-function buildScaledToolbarImageSet(srcCanvas, sizes, inkColor, monochrome, options = {}) {
+function buildScaledIconCanvases(srcCanvas, sizes, inkColor, monochrome, options = {}) {
     const bounds = measureOpaqueBounds(srcCanvas);
-    const images = {};
+    const canvases = {};
     for (const size of sizes) {
         const canvas = document.createElement('canvas');
         canvas.width = canvas.height = size;
@@ -3209,71 +3322,122 @@ function buildScaledToolbarImageSet(srcCanvas, sizes, inkColor, monochrome, opti
         if (options.withRecoveryDot) {
             drawRecoveryDotOnCanvas(ctx, size);
         }
-        images[size] = ctx.getImageData(0, 0, size, size);
+        canvases[size] = canvas;
+    }
+    return canvases;
+}
+
+function buildScaledToolbarImageSet(srcCanvas, sizes, inkColor, monochrome, options = {}) {
+    const canvases = buildScaledIconCanvases(srcCanvas, sizes, inkColor, monochrome, options);
+    const images = {};
+    for (const size of sizes) {
+        const canvas = canvases[size];
+        images[size] = canvas.getContext('2d').getImageData(0, 0, size, size);
     }
     return images;
+}
+
+async function loadWorkspaceIconSourceCanvas(iconValue, inkColor) {
+    if (typeof iconValue !== 'string' || !iconValue.startsWith('img:')) return null;
+    const rel = iconValue.slice(4);
+    if (!rel || rel.includes('..') || !/^icons\/[\w./-]+\.(png|svg|webp|gif)$/i.test(rel)) {
+        return null;
+    }
+    const monochrome = isMonochromeWorkspaceIcon(rel);
+    let objectUrl = null;
+    let imgSrc = browser.runtime.getURL(rel);
+    if (/\.svg$/i.test(rel)) {
+        try {
+            const res = await fetch(imgSrc);
+            if (res.ok) {
+                let svgText = await res.text();
+                svgText = svgText.replace(/<svg\b([^>]*)>/i, (match, attrs) => {
+                    const cleaned = attrs.replace(/\s+(?:width|height)\s*=\s*(?:"[^"]*"|'[^']*')/gi, '');
+                    const vbMatch = cleaned.match(/\bviewBox\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+                    let w = 128;
+                    let h = 128;
+                    if (vbMatch) {
+                        const parts = (vbMatch[1] || vbMatch[2] || '').trim().split(/[\s,]+/).map(Number);
+                        if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+                            const scale = 128 / Math.max(parts[2], parts[3]);
+                            w = Math.max(16, Math.round(parts[2] * scale));
+                            h = Math.max(16, Math.round(parts[3] * scale));
+                        }
+                    }
+                    const extraViewBox = vbMatch ? '' : ' viewBox="0 0 24 24"';
+                    return `<svg${cleaned}${extraViewBox} width="${w}" height="${h}">`;
+                });
+                if (monochrome) {
+                    svgText = svgText.replace(/currentColor/gi, inkColor);
+                }
+                objectUrl = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml' }));
+                imgSrc = objectUrl;
+            }
+        } catch (_) {}
+    }
+    try {
+        const img = new Image();
+        img.src = imgSrc;
+        await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+        });
+        const srcSize = 128;
+        const srcCanvas = document.createElement('canvas');
+        srcCanvas.width = srcCanvas.height = srcSize;
+        const srcCtx = srcCanvas.getContext('2d');
+        const nw = img.naturalWidth || srcSize;
+        const nh = img.naturalHeight || srcSize;
+        const fit = Math.min(srcSize / nw, srcSize / nh);
+        const dw = nw * fit;
+        const dh = nh * fit;
+        srcCtx.drawImage(img, (srcSize - dw) / 2, (srcSize - dh) / 2, dw, dh);
+        return { srcCanvas, monochrome, rel };
+    } finally {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+    }
+}
+
+async function renderWorkspaceMenuIcons(iconValue, inkColor) {
+    if (typeof iconValue !== 'string' || !iconValue.startsWith('img:')) return null;
+    const rel = iconValue.slice(4);
+    if (!rel || rel.includes('..') || !/^icons\/[\w./-]+\.(png|svg|webp|gif)$/i.test(rel)) {
+        return null;
+    }
+    if (!isMonochromeWorkspaceIcon(rel)) {
+        return { "16": rel };
+    }
+    if (typeof document === 'undefined') {
+        return { "16": rel };
+    }
+    const cacheKey = `${rel}|${inkColor}`;
+    if (menuIconDataUrlCache.has(cacheKey)) {
+        return menuIconDataUrlCache.get(cacheKey);
+    }
+    try {
+        const loaded = await loadWorkspaceIconSourceCanvas(iconValue, inkColor);
+        if (!loaded) return { "16": rel };
+        const canvases = buildScaledIconCanvases(loaded.srcCanvas, [16, 32], inkColor, loaded.monochrome);
+        const result = {
+            "16": canvases[16].toDataURL('image/png'),
+            "32": canvases[32].toDataURL('image/png')
+        };
+        if (menuIconDataUrlCache.size >= 200) {
+            menuIconDataUrlCache.clear();
+        }
+        menuIconDataUrlCache.set(cacheKey, result);
+        return result;
+    } catch (_) {
+        return { "16": rel };
+    }
 }
 
 async function renderWorkspaceToolbarImageData(iconValue, inkColor, options = {}) {
     const sizes = [16, 32, 64];
     if (typeof iconValue === 'string' && iconValue.startsWith('img:')) {
-        const rel = iconValue.slice(4);
-        if (!rel || rel.includes('..') || !/^icons\/[\w./-]+\.(png|svg|webp|gif)$/i.test(rel)) {
-            return null;
-        }
-        const monochrome = isMonochromeWorkspaceIcon(rel);
-        let objectUrl = null;
-        let imgSrc = browser.runtime.getURL(rel);
-        if (/\.svg$/i.test(rel)) {
-            try {
-                const res = await fetch(imgSrc);
-                if (res.ok) {
-                    let svgText = await res.text();
-                    svgText = svgText.replace(/<svg\b([^>]*)>/i, (match, attrs) => {
-                        const cleaned = attrs.replace(/\s+(?:width|height)\s*=\s*(?:"[^"]*"|'[^']*')/gi, '');
-                        const vbMatch = cleaned.match(/\bviewBox\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
-                        let w = 128;
-                        let h = 128;
-                        if (vbMatch) {
-                            const parts = (vbMatch[1] || vbMatch[2] || '').trim().split(/[\s,]+/).map(Number);
-                            if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
-                                const scale = 128 / Math.max(parts[2], parts[3]);
-                                w = Math.max(16, Math.round(parts[2] * scale));
-                                h = Math.max(16, Math.round(parts[3] * scale));
-                            }
-                        }
-                        const extraViewBox = vbMatch ? '' : ' viewBox="0 0 24 24"';
-                        return `<svg${cleaned}${extraViewBox} width="${w}" height="${h}">`;
-                    });
-                    if (monochrome) {
-                        svgText = svgText.replace(/currentColor/gi, inkColor);
-                    }
-                    objectUrl = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml' }));
-                    imgSrc = objectUrl;
-                }
-            } catch (_) {}
-        }
-        try {
-            const img = new Image();
-            img.src = imgSrc;
-            await new Promise((resolve, reject) => {
-                img.onload = resolve;
-                img.onerror = reject;
-            });
-            const srcSize = 128;
-            const srcCanvas = document.createElement('canvas');
-            srcCanvas.width = srcCanvas.height = srcSize;
-            const srcCtx = srcCanvas.getContext('2d');
-            const nw = img.naturalWidth || srcSize;
-            const nh = img.naturalHeight || srcSize;
-            const fit = Math.min(srcSize / nw, srcSize / nh);
-            const dw = nw * fit;
-            const dh = nh * fit;
-            srcCtx.drawImage(img, (srcSize - dw) / 2, (srcSize - dh) / 2, dw, dh);
-            return buildScaledToolbarImageSet(srcCanvas, sizes, inkColor, monochrome, options);
-        } finally {
-            if (objectUrl) URL.revokeObjectURL(objectUrl);
-        }
+        const loaded = await loadWorkspaceIconSourceCanvas(iconValue, inkColor);
+        if (!loaded) return null;
+        return buildScaledToolbarImageSet(loaded.srcCanvas, sizes, inkColor, loaded.monochrome, options);
     }
 
     const glyph = typeof iconValue === 'string' && iconValue.trim() ? iconValue.trim() : '📁';
@@ -3288,7 +3452,7 @@ async function renderWorkspaceToolbarImageData(iconValue, inkColor, options = {}
     return buildScaledToolbarImageSet(srcCanvas, sizes, inkColor, false, options);
 }
 
-async function resolveCurrentToolbarInkColor() {
+async function getCurrentThemeSnapshot() {
     let currentThemeObj = lastAppliedThemeSnapshot;
     if (browser.theme?.getCurrent) {
         try {
@@ -3296,9 +3460,22 @@ async function resolveCurrentToolbarInkColor() {
             if (live && typeof live === 'object') currentThemeObj = live;
         } catch (_) {}
     }
+    return currentThemeObj;
+}
+
+async function resolveCurrentToolbarInkColor() {
+    const currentThemeObj = await getCurrentThemeSnapshot();
     return typeof WorkspacesThemes !== 'undefined'
         ? WorkspacesThemes.getToolbarInkColor(currentThemeObj, prefersDarkScheme())
         : (prefersDarkScheme() ? '#fbfbfe' : '#15141a');
+}
+
+async function resolveContextMenuInkColor() {
+    const currentThemeObj = await getCurrentThemeSnapshot();
+    if (typeof WorkspacesThemes !== 'undefined' && typeof WorkspacesThemes.getContextMenuInkColor === 'function') {
+        return WorkspacesThemes.getContextMenuInkColor(currentThemeObj, prefersDarkScheme());
+    }
+    return prefersDarkScheme() ? '#fbfbfe' : '#15141a';
 }
 
 async function getDynamicSidebarIconImageData(withRecoveryDot = false) {
@@ -3386,6 +3563,7 @@ if (typeof browser !== 'undefined' && browser.theme?.onUpdated) {
         }
         applyActiveWorkspaceTheme().catch(() => {});
         updateToolbarActionAppearance().catch(() => {});
+        updateContextMenus().catch(() => {});
     });
 }
 
@@ -3436,6 +3614,7 @@ try {
             browser.storage.local.set({ devicePrefersDark }).catch(() => {});
             applyActiveWorkspaceTheme().catch(() => {});
             updateToolbarActionAppearance().catch(() => {});
+            updateContextMenus().catch(() => {});
         };
         if (typeof darkMedia.addEventListener === 'function') {
             darkMedia.addEventListener('change', onSchemeChange);

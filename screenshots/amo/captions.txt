@@ -1,28 +1,28 @@
 Workspaces – AMO screenshot captions (upload in this order)
 
-01_welcome.png
-Quick onboarding on first launch: separate your tabs by task and keep your browser organized.
-
-02_sync_devices.png
-Sync workspaces and tabs between your computers with Firefox Sync – choose what to sync, check the quota, and see every device in sync.
-
-03_workspace_in_action.png
+01_workspace_in_action.png
 Only the active workspace's tabs are shown in the tab bar; every workspace in the sidebar shows how many tabs it holds.
 
-04_sidebar_themes_history.png
-Clean sidebar in dark and light themes, with emoji, vector or brand icons, tab counters, and an action history log.
-
-05_settings_shortcuts_backups.png
-Keyboard shortcuts for the sidebar, workspaces 1–9, and moving tabs, interface language, JSON export/import, and automatic backups.
-
-06_move_tabs.png
-Move one tab or several selected tabs to any workspace directly from the tab context menu.
-
-07_import_options.png
-Import a backup your way: workspaces only, merge with the current setup, or replace everything.
-
-08_workspace_themes_toolbar.png
+02_workspace_themes_toolbar.png
 Assign a custom Firefox color theme to each workspace, choose coloring regions, and display the active workspace icon on the toolbar.
 
-09_icon_picker_theme_drawer.png
+03_icon_picker_theme_drawer.png
 Search thousands of built-in icons, emojis, and brand logos, customize theme palettes in light or dark mode, and copy themes across workspaces.
+
+04_welcome.png
+Quick onboarding on first launch: separate your tabs by task and keep your browser organized.
+
+05_sync_devices.png
+Sync workspaces and tabs between your computers with Firefox Sync – choose what to sync, check the quota, and see every device in sync.
+
+06_sidebar_themes_history.png
+Clean sidebar in dark and light themes, with emoji, vector or brand icons, tab counters, and an action history log.
+
+07_settings_shortcuts_backups.png
+Keyboard shortcuts for the sidebar, workspaces 1–9, and moving tabs, interface language, JSON export/import, and automatic backups.
+
+08_move_tabs.png
+Move one tab or several selected tabs to any workspace directly from the tab context menu.
+
+09_import_options.png
+Import a backup your way: workspaces only, merge with the current setup, or replace everything.

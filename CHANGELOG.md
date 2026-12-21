@@ -1,5 +1,8 @@
 # Changelog
 
+1.25
+- Adapted monochrome and default workspace icons in the tab and tab-group context menus to match light and dark Firefox menu themes for crisp contrast.
+
 1.24
 - Redesigned sidebar workspace tab counters with clean borderless tabular numbers on inactive workspaces and a subtle accent highlight on the active workspace.
 

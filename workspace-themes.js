@@ -1069,6 +1069,24 @@
         return prefersDark !== false ? '#fbfbfe' : '#15141a';
     }
 
+    function getContextMenuInkColor(themeObj, prefersDark = true) {
+        const colors = themeObj && themeObj.colors;
+        if (colors && typeof colors === 'object') {
+            if (typeof colors.popup_text === 'string' && parseAnyColorToRgb(colors.popup_text)) {
+                return colors.popup_text;
+            }
+            const popupBg = parseAnyColorToRgb(colors.popup);
+            if (popupBg) {
+                return relativeLuminance(popupBg) < 0.35 ? '#fbfbfe' : '#15141a';
+            }
+            const fallbackBg = parseAnyColorToRgb(colors.toolbar || colors.frame);
+            if (fallbackBg) {
+                return relativeLuminance(fallbackBg) < 0.35 ? '#fbfbfe' : '#15141a';
+            }
+        }
+        return prefersDark !== false ? '#fbfbfe' : '#15141a';
+    }
+
     function getThemeDisplayName(wsTheme, getMessageFn) {
         const norm = normalizeWorkspaceTheme(wsTheme);
         if (!norm) {
@@ -1116,6 +1134,7 @@
         getRegionDiagramPalettes,
         getSidebarSurfaceColors,
         getToolbarInkColor,
+        getContextMenuInkColor,
         getThemeDisplayName,
         themesEqual
     };
