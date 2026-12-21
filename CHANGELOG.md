@@ -1,21 +1,21 @@
 # Changelog
 
 1.23
-- Protected browser windows from closing when closing the last visible tab of a workspace (middle-click, close button, or rapid Ctrl+W) via automatic per-window `successorTabId` chaining into surviving workspace tabs.
+- Protected browser windows from closing when closing the last visible tab of a workspace (middle-click, close button, or rapid Ctrl+W) by automatically linking surviving workspace tabs as successors.
 - Automatically switched to the revealed workspace when Firefox activates a surviving tab after the active workspace's last tab closes.
 - Added a local IndexedDB session journal with durable tab and window UUIDs plus a non-intrusive sidebar restore prompt after unexpected window closures without duplicating already-restored tabs.
+- Restored the user's previously active Firefox theme (preserving base theme colors and stripping incompatible external image URLs) instead of falling back to Firefox Default when workspace themes are cleared.
+- Fixed inline workspace renaming so the inline icon picker and confirmation button open together, Enter and OK save reliably, and clicking the rename button toggles cleanly on the first click.
+- Eliminated the brief default extension icon flash on sidebar/background wake-up.
+- Hid workspace tab count badges in the sidebar when a workspace is empty or contains only blank/new-tab pages.
 
 1.22
 - Added active workspace icon and name display on the Firefox toolbar button (configurable in Settings between Active workspace icon and Extension icon).
 - Added per-workspace custom Firefox color themes (18 built-in presets in Light, Dark, or Device mode plus Custom Color), with copy and paste between workspaces.
 - Added Full theme and Selected regions coloring modes with an interactive browser preview in both Settings and the sidebar theme drawer (Window frame, Active tab, Toolbar & bookmarks, Address bar, Sidebar, Menus & dropdowns).
 - Matched the active workspace highlight and optional sidebar surface colors to each workspace's theme while keeping unchecked browser areas on your current Firefox theme.
-- Restored the user's previously active Firefox theme (preserving base theme colors and stripping incompatible external image URLs) instead of falling back to Firefox Default when workspace themes are cleared.
-- Fixed inline workspace renaming so the inline icon picker and confirmation button open together, Enter and OK save reliably, and clicking the rename button toggles cleanly on the first click.
-- Eliminated the brief default extension icon flash on sidebar/background wake-up.
 - Synced workspace themes, toolbar icon mode, and coloring region preferences through Firefox Sync and included them in JSON exports and backups.
 - Updated Settings checkboxes to match the dark interface palette and simplified hint labels.
-- Hid workspace tab count badges in the sidebar when a workspace is empty or contains only blank/new-tab pages.
 
 1.21
 - Added recovery indicators to the Firefox toolbar and sidebar icons.
