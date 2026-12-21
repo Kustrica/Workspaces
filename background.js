@@ -24,6 +24,35 @@ function persistSyncTabInstance(tabId, instanceId) {
 let isInitializingState = true;
 let isStateReadyForIcons = false;
 let isRestoringData = false;
+let pendingSessionRecoveryOffer = null;
+const tabUuidMap = new Map();
+const windowUuidMap = new Map();
+
+function isBlankTabUrlLocal(url) {
+    return !url ||
+        url === 'about:newtab' ||
+        url === 'about:home' ||
+        url === 'about:blank' ||
+        url === 'chrome://newtab/' ||
+        url === 'edge://newtab/' ||
+        url === 'chrome://startpage/' ||
+        url === 'opera://startpage/';
+}
+
+const tabProtection = (typeof WorkspacesTabProtection !== 'undefined')
+    ? WorkspacesTabProtection.createController(browser, {
+        shouldSkip: () => isRestoringData || isSwitchingWorkspace,
+        isAllTabsMode: () => isAllTabsMode,
+        getTabWorkspaceMap: () => tabWorkspaceMap,
+        resolveWorkspaceId: resolveExistingWorkspaceId
+    })
+    : null;
+
+const sessionJournal = (typeof WorkspacesSessionJournal !== 'undefined')
+    ? WorkspacesSessionJournal.create({
+        isBlankUrl: isBlankTabUrlLocal
+    })
+    : null;
 
 // Add entry to action log
 function addLog(action, details, undoData = null) {
@@ -170,6 +199,16 @@ function assignTabToWorkspace(tabId, workspaceId, options = {}) {
     if (!tabId || !workspaceId) return;
     const previousWorkspaceId = tabWorkspaceMap[tabId];
     tabWorkspaceMap[tabId] = workspaceId;
+    if (typeof sessionJournal !== 'undefined' && sessionJournal && !isRestoringData && !isInitializingState
+        && typeof tabUuidMap !== 'undefined' && tabUuidMap.has(tabId)) {
+        sessionJournal.upsertTab({
+            tabUuid: tabUuidMap.get(tabId),
+            windowUuid: typeof windowUuidMap !== 'undefined' ? (windowUuidMap.get(tabWindowMap[tabId]) || null) : null,
+            browserTabId: tabId,
+            workspaceId,
+            url: tabUrlCache[tabId] || ''
+        }).catch(() => {});
+    }
     // 1.18: a tab entering/leaving a workspace changes that workspace's content.
     if (typeof bumpWorkspaceRev === 'function' && previousWorkspaceId !== workspaceId) {
         bumpWorkspaceRev(workspaceId);
@@ -316,11 +355,193 @@ async function runWhenReady(action) {
 }
 
 async function enforceNoCloseOnLastTabSetting() {
-    // Unsupported by Firefox WebExtensions API
+    // Unsupported by Firefox WebExtensions API (protected via tabProtection successorTabId chains).
 }
 
 async function clearNoCloseOnLastTabSetting() {
     // Unsupported by Firefox WebExtensions API
+}
+
+async function ensureWindowUuid(win) {
+    if (!win || win.id == null || win.incognito) return null;
+    if (windowUuidMap.has(win.id)) return windowUuidMap.get(win.id);
+    let winUuid = null;
+    if (browser.sessions?.getWindowValue) {
+        try {
+            const val = await browser.sessions.getWindowValue(win.id, WorkspacesSessionJournal.WINDOW_UUID_KEY);
+            if (typeof val === 'string' && val) winUuid = val;
+        } catch (_) {}
+    }
+    if (!winUuid) {
+        winUuid = crypto.randomUUID();
+        if (browser.sessions?.setWindowValue) {
+            browser.sessions.setWindowValue(win.id, WorkspacesSessionJournal.WINDOW_UUID_KEY, winUuid).catch(() => {});
+        }
+    }
+    windowUuidMap.set(win.id, winUuid);
+    return winUuid;
+}
+
+async function ensureTabUuid(tab) {
+    if (!tab || tab.id == null || tab.incognito) return null;
+    if (tabUuidMap.has(tab.id)) return tabUuidMap.get(tab.id);
+    let tabUuid = null;
+    if (browser.sessions?.getTabValue && typeof WorkspacesSessionJournal !== 'undefined') {
+        try {
+            const val = await browser.sessions.getTabValue(tab.id, WorkspacesSessionJournal.TAB_UUID_KEY);
+            if (typeof val === 'string' && val) tabUuid = val;
+        } catch (_) {}
+    }
+    if (!tabUuid) {
+        tabUuid = crypto.randomUUID();
+        if (browser.sessions?.setTabValue && typeof WorkspacesSessionJournal !== 'undefined') {
+            browser.sessions.setTabValue(tab.id, WorkspacesSessionJournal.TAB_UUID_KEY, tabUuid).catch(() => {});
+        }
+    }
+    tabUuidMap.set(tab.id, tabUuid);
+    return tabUuid;
+}
+
+async function reconcileJournalOnStartup() {
+    if (!sessionJournal) return;
+    try {
+        const windows = await browser.windows.getAll({ windowTypes: ['normal'], populate: true });
+        const liveWindowUuids = new Set();
+        const liveTabUuids = new Set();
+        const liveTabs = [];
+
+        for (const win of windows) {
+            if (win.incognito) continue;
+            const winUuid = await ensureWindowUuid(win);
+            if (!winUuid) continue;
+            liveWindowUuids.add(winUuid);
+            await sessionJournal.upsertWindow({
+                windowUuid: winUuid,
+                browserWindowId: win.id,
+                activeWorkspaceId: currentWorkspaceId || null,
+                state: 'open'
+            });
+
+            for (const tab of win.tabs || []) {
+                if (tab.incognito) continue;
+                liveTabs.push(tab);
+                const tabUuid = await ensureTabUuid(tab);
+                if (!tabUuid) continue;
+                liveTabUuids.add(tabUuid);
+                await sessionJournal.upsertTab({
+                    tabUuid,
+                    windowUuid: winUuid,
+                    browserTabId: tab.id,
+                    workspaceId: tabWorkspaceMap[tab.id] || null,
+                    url: tab.pendingUrl || tab.url || '',
+                    title: tab.title || '',
+                    pinned: !!tab.pinned,
+                    index: tab.index
+                });
+            }
+        }
+
+        let recentlyClosed = [];
+        if (browser.sessions?.getRecentlyClosed) {
+            try {
+                recentlyClosed = await browser.sessions.getRecentlyClosed({ maxResults: 25 });
+            } catch (_) {}
+        }
+
+        pendingSessionRecoveryOffer = await sessionJournal.reconcileStartup({
+            liveWindowUuids,
+            liveTabUuids,
+            liveTabs,
+            recentlyClosed,
+            workspaces
+        });
+
+        if (pendingSessionRecoveryOffer) {
+            browser.runtime.sendMessage({
+                action: 'SESSION_RECOVERY_UPDATED',
+                offer: pendingSessionRecoveryOffer
+            }).catch(() => {});
+        }
+    } catch (e) {
+        console.warn('Session journal reconcile failed:', e);
+    }
+}
+
+async function restoreSessionRecoveryOffer() {
+    const offer = pendingSessionRecoveryOffer;
+    if (!offer || !sessionJournal) return { success: false, restored: 0 };
+
+    if (offer.sessionId && browser.sessions?.restore) {
+        try {
+            const restoredSession = await browser.sessions.restore(offer.sessionId);
+            if (restoredSession && restoredSession.window) {
+                await rebuildTabWorkspaceMapFromOpenTabs();
+                for (const tab of restoredSession.window.tabs || []) {
+                    await ensureTabUuid(tab);
+                }
+                if (typeof restoredSession.window.id === 'number' && currentWorkspaceId && !isAllTabsMode) {
+                    await repairWorkspaceVisibility(currentWorkspaceId, { allowActivate: false, windowId: restoredSession.window.id });
+                    if (tabProtection) await tabProtection.syncWindow(restoredSession.window.id);
+                }
+                await sessionJournal.dismissWindows(offer.windowUuids);
+                pendingSessionRecoveryOffer = null;
+                browser.runtime.sendMessage({ action: 'SESSION_RECOVERY_UPDATED', offer: null }).catch(() => {});
+                return { success: true, restored: offer.totalTabs, usedNativeSession: true };
+            }
+        } catch (_) {}
+    }
+
+    let targetWinId;
+    try {
+        const currentWin = await browser.windows.getCurrent();
+        targetWinId = currentWin?.id;
+    } catch (_) {}
+
+    let restoredCount = 0;
+    const winUuid = typeof targetWinId === 'number' ? windowUuidMap.get(targetWinId) : null;
+    for (const group of offer.groups || []) {
+        for (const row of group.tabs || []) {
+            if (!row.url || isBlankTabUrlLocal(row.url)) continue;
+            try {
+                const created = await browser.tabs.create({
+                    ...(typeof targetWinId === 'number' ? { windowId: targetWinId } : {}),
+                    url: row.url,
+                    pinned: !!row.pinned,
+                    active: false
+                });
+                const tabUuid = row.tabUuid || crypto.randomUUID();
+                tabUuidMap.set(created.id, tabUuid);
+                if (browser.sessions?.setTabValue && typeof WorkspacesSessionJournal !== 'undefined') {
+                    browser.sessions.setTabValue(created.id, WorkspacesSessionJournal.TAB_UUID_KEY, tabUuid).catch(() => {});
+                }
+                await assignTabToWorkspace(created.id, group.workspaceId);
+                rememberTabMeta(created);
+                if (winUuid) {
+                    await sessionJournal.upsertTab({
+                        tabUuid,
+                        windowUuid: winUuid,
+                        browserTabId: created.id,
+                        workspaceId: group.workspaceId,
+                        url: row.url,
+                        title: row.title || '',
+                        pinned: !!row.pinned,
+                        index: created.index
+                    });
+                }
+                restoredCount++;
+            } catch (_) {}
+        }
+    }
+
+    await saveState({ force: true });
+    if (typeof targetWinId === 'number' && !isAllTabsMode && currentWorkspaceId) {
+        await repairWorkspaceVisibility(currentWorkspaceId, { allowActivate: false, windowId: targetWinId });
+        if (tabProtection) await tabProtection.syncWindow(targetWinId);
+    }
+    await sessionJournal.dismissWindows(offer.windowUuids);
+    pendingSessionRecoveryOffer = null;
+    browser.runtime.sendMessage({ action: 'SESSION_RECOVERY_UPDATED', offer: null }).catch(() => {});
+    return { success: true, restored: restoredCount };
 }
 
 async function rebuildTabWorkspaceMapFromOpenTabs() {
@@ -492,11 +713,15 @@ browser.storage.local.get(STATE_KEYS).then(async (res) => {
                 await repairWorkspaceVisibility(currentWorkspaceId, { allowActivate: false });
             }
         }
+        await reconcileJournalOnStartup();
     } finally {
         isStateReadyForIcons = true;
         isInitializingState = false;
         if (resolveInitReady) resolveInitReady();
         await flushPendingInitActions();
+        if (tabProtection) {
+            tabProtection.syncAllWindows().catch(() => {});
+        }
     }
 });
 
@@ -547,18 +772,38 @@ function saveState(options = {}) {
     return browser.storage.local.set(payload);
 }
 
-// Track tab activation to update active tab map
+// Track tab activation to update active tab map and synchronize successor-activated workspaces
 browser.tabs.onActivated.addListener(async (activeInfo) => {
     if (isInitializingState || isRestoringData || isSwitchingWorkspace || workspacePinChanges) return;
 
     const tabId = activeInfo.tabId;
     const mapped = resolveExistingWorkspaceId(tabWorkspaceMap[tabId]);
-    if (currentWorkspaceId && mapped && mapped !== currentWorkspaceId) return;
+    const wasProtectedTarget = tabProtection ? tabProtection.consumeManagedTarget(tabId) : false;
+
+    if (!isAllTabsMode && currentWorkspaceId && mapped && mapped !== currentWorkspaceId) {
+        if (wasProtectedTarget) {
+            workspaceActiveTabMap[mapped] = tabId;
+            await switchWorkspace(mapped, true, { windowId: activeInfo.windowId });
+            return;
+        }
+        try {
+            const tab = await browser.tabs.get(tabId);
+            if (tab && !tab.hidden) {
+                workspaceActiveTabMap[mapped] = tabId;
+                await switchWorkspace(mapped, true, { windowId: activeInfo.windowId });
+                return;
+            }
+        } catch (_) {}
+        return;
+    }
     const wsId = mapped || resolveExistingWorkspaceId(currentWorkspaceId);
     if (!wsId) return;
 
     workspaceActiveTabMap[wsId] = tabId;
     saveState();
+    if (!isAllTabsMode && tabProtection && typeof activeInfo.windowId === 'number') {
+        tabProtection.syncWindow(activeInfo.windowId).catch(() => {});
+    }
 });
 
 let isSwitchingWorkspace = false;
@@ -771,6 +1016,9 @@ async function repairWorkspaceVisibility(workspaceId, options = {}) {
     await restoreWorkspacePins(tabs, pins, workspaceId);
 
     saveState({ force: !isInitializingState });
+    if (tabProtection && !isInitializingState) {
+        await tabProtection.syncWindow(windowId);
+    }
 }
 
 function normalizeTabId(rawId) {
@@ -989,6 +1237,8 @@ async function switchWorkspace(workspaceId, preserveActiveTab = false, options =
             const next = pendingWorkspaceSwitch;
             pendingWorkspaceSwitch = null;
             switchWorkspace(next.workspaceId, next.preserveActiveTab, next.options || {});
+        } else if (tabProtection && !isAllTabsMode && !isInitializingState) {
+            tabProtection.syncWindow(windowId).catch(() => {});
         }
     }
 }
@@ -1252,6 +1502,23 @@ browser.tabs.onCreated.addListener(async (tab) => {
     pendingTabAssignments.add(tab.id);
     assignTabToWorkspace(tab.id, provisionalWorkspaceId, { persistSession: !isInitializingState });
 
+    let liveTabUuid = null;
+    if (sessionJournal && !tab.incognito) {
+        liveTabUuid = crypto.randomUUID();
+        tabUuidMap.set(tab.id, liveTabUuid);
+        const winUuid = windowUuidMap.get(tab.windowId) || null;
+        sessionJournal.upsertTab({
+            tabUuid: liveTabUuid,
+            windowUuid: winUuid,
+            browserTabId: tab.id,
+            workspaceId: provisionalWorkspaceId,
+            url: tab.pendingUrl || tab.url || '',
+            title: tab.title || '',
+            pinned: !!tab.pinned,
+            index: tab.index
+        }).catch(() => {});
+    }
+
     try {
         // Background may wake cold: wait until storage/map are loaded before final assign.
         if (isInitializingState) {
@@ -1267,6 +1534,33 @@ browser.tabs.onCreated.addListener(async (tab) => {
         } else {
             // Ensure session is persisted after init barrier.
             assignTabToWorkspace(tab.id, targetWorkspaceId, { persistSession: true });
+        }
+        if (liveTabUuid && browser.sessions?.setTabValue && typeof WorkspacesSessionJournal !== 'undefined') {
+            browser.sessions.setTabValue(tab.id, WorkspacesSessionJournal.TAB_UUID_KEY, liveTabUuid).catch(() => {});
+        }
+        if (sessionJournal && liveTabUuid && !tab.incognito) {
+            let winUuid = windowUuidMap.get(tab.windowId) || null;
+            if (!winUuid && typeof tab.windowId === 'number') {
+                winUuid = await ensureWindowUuid({ id: tab.windowId, incognito: tab.incognito });
+                if (winUuid) {
+                    await sessionJournal.upsertWindow({
+                        windowUuid: winUuid,
+                        browserWindowId: tab.windowId,
+                        activeWorkspaceId: currentWorkspaceId || null,
+                        state: 'open'
+                    });
+                }
+            }
+            sessionJournal.upsertTab({
+                tabUuid: liveTabUuid,
+                windowUuid: winUuid,
+                browserTabId: tab.id,
+                workspaceId: targetWorkspaceId,
+                url: tab.pendingUrl || tab.url || '',
+                title: tab.title || '',
+                pinned: !!tab.pinned,
+                index: tab.index
+            }).catch(() => {});
         }
         if (!tabSyncInstanceIds.has(tab.id) && browser.sessions?.setTabValue) {
             const instanceId = `tab:${crypto.randomUUID()}`;
@@ -1301,12 +1595,15 @@ browser.tabs.onCreated.addListener(async (tab) => {
                 }
             } catch (e) {}
         }
+        if (!isInitializingState && !isAllTabsMode && tabProtection && typeof tab.windowId === 'number') {
+            tabProtection.syncWindow(tab.windowId).catch(() => {});
+        }
     } finally {
         pendingTabAssignments.delete(tab.id);
     }
 });
 
-// Keep URL/window cache fresh for crash-recovery snapshots (no await needed on the hot path).
+// Keep URL/window cache fresh for journal & crash-recovery snapshots (no await needed on the hot path).
 browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     const internalGroupMembershipChange = typeof changeInfo.groupId === 'number'
         && typeof WorkspacesGroupVisibility !== 'undefined'
@@ -1349,6 +1646,20 @@ browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     if (tab && typeof tab.windowId === 'number') {
         tabWindowMap[tabId] = tab.windowId;
     }
+    if (typeof sessionJournal !== 'undefined' && sessionJournal && !tab?.incognito
+        && typeof tabUuidMap !== 'undefined' && tabUuidMap.has(tabId)
+        && (changeInfo.url || changeInfo.title !== undefined || changeInfo.pinned !== undefined)) {
+        sessionJournal.upsertTab({
+            tabUuid: tabUuidMap.get(tabId),
+            windowUuid: typeof windowUuidMap !== 'undefined' ? (windowUuidMap.get(tab.windowId) || null) : null,
+            browserTabId: tabId,
+            workspaceId: tabWorkspaceMap[tabId] || null,
+            url: changeInfo.url || tab.url || '',
+            title: changeInfo.title ?? tab.title ?? '',
+            pinned: tab.pinned,
+            index: tab.index
+        }).catch(() => {});
+    }
     // Intentional open/navigate after a peer close: stamp birth > tombstone.
     if (!isRestoringData && navigated && typeof noteSyncTabUrlAlive === 'function') {
         const wsId = tabWorkspaceMap[tabId];
@@ -1380,6 +1691,36 @@ if (browser.tabs.onAttached) {
     browser.tabs.onAttached.addListener((tabId, attachInfo) => {
         if (attachInfo && typeof attachInfo.newWindowId === 'number') {
             tabWindowMap[tabId] = attachInfo.newWindowId;
+            if (sessionJournal && tabUuidMap.has(tabId)) {
+                sessionJournal.upsertTab({
+                    tabUuid: tabUuidMap.get(tabId),
+                    windowUuid: windowUuidMap.get(attachInfo.newWindowId) || null,
+                    browserTabId: tabId,
+                    workspaceId: tabWorkspaceMap[tabId] || null,
+                    index: attachInfo.newPosition
+                }).catch(() => {});
+            }
+            if (!isInitializingState && !isRestoringData && !isAllTabsMode && tabProtection) {
+                tabProtection.syncWindow(attachInfo.newWindowId).catch(() => {});
+            }
+        }
+    });
+}
+
+if (browser.tabs?.onMoved?.addListener) {
+    browser.tabs.onMoved.addListener((tabId, moveInfo) => {
+        if (isInitializingState || isRestoringData || isSwitchingWorkspace) return;
+        if (tabProtection && !isAllTabsMode && typeof moveInfo?.windowId === 'number') {
+            tabProtection.syncWindow(moveInfo.windowId).catch(() => {});
+        }
+    });
+}
+
+if (browser.tabs?.onDetached?.addListener) {
+    browser.tabs.onDetached.addListener((tabId, detachInfo) => {
+        if (tabProtection) tabProtection.forgetTab(tabId);
+        if (!isInitializingState && !isRestoringData && !isAllTabsMode && tabProtection && typeof detachInfo?.oldWindowId === 'number') {
+            tabProtection.syncWindow(detachInfo.oldWindowId).catch(() => {});
         }
     });
 }
@@ -1387,6 +1728,10 @@ if (browser.tabs.onAttached) {
 // Tab replaced listener (for suspended/discarded tabs)
 if (browser.tabs.onReplaced) {
     browser.tabs.onReplaced.addListener(async (addedTabId, removedTabId) => {
+        if (tabUuidMap.has(removedTabId)) {
+            tabUuidMap.set(addedTabId, tabUuidMap.get(removedTabId));
+            tabUuidMap.delete(removedTabId);
+        }
         const ws = tabWorkspaceMap[removedTabId];
         if (ws) {
             assignTabToWorkspace(addedTabId, ws);
@@ -1406,6 +1751,15 @@ if (browser.tabs.onReplaced) {
 browser.tabs.onRemoved.addListener((tabId, removeInfo) => {
     if (isRestoringData) return;
 
+    const windowId = (removeInfo && typeof removeInfo.windowId === 'number')
+        ? removeInfo.windowId
+        : tabWindowMap[tabId];
+
+    const closedTabUuid = tabUuidMap.get(tabId);
+    const closedWindowUuid = typeof windowId === 'number' ? windowUuidMap.get(windowId) : null;
+    tabUuidMap.delete(tabId);
+    if (tabProtection) tabProtection.forgetTab(tabId);
+
     const removedWorkspaceId = tabWorkspaceMap[tabId];
     const closedUrl = tabIntendedUrl[tabId] || tabUrlCache[tabId] || null;
     delete tabIntendedUrl[tabId];
@@ -1417,9 +1771,14 @@ browser.tabs.onRemoved.addListener((tabId, removeInfo) => {
         recordTabTombstone(removedWorkspaceId, closedUrl, tabSyncInstanceIds.get(tabId));
     }
     tabSyncInstanceIds.delete(tabId);
-    const windowId = (removeInfo && typeof removeInfo.windowId === 'number')
-        ? removeInfo.windowId
-        : tabWindowMap[tabId];
+
+    if (sessionJournal && closedTabUuid) {
+        sessionJournal.recordTabClosed({
+            tabUuid: closedTabUuid,
+            windowUuid: closedWindowUuid,
+            isWindowClosing: Boolean(removeInfo && removeInfo.isWindowClosing)
+        }).catch(() => {});
+    }
 
     // Collect siblings BEFORE unassign clears this tab's window mapping.
     const otherIds = getOtherTabIdsInWindow(windowId, tabId);
@@ -1437,13 +1796,14 @@ browser.tabs.onRemoved.addListener((tabId, removeInfo) => {
     // CRITICAL PATH — must not await anything before keeping at least one VISIBLE tab.
     // Hidden tabs (other workspaces) do NOT prevent Firefox from closing the window.
     // Showing already-present hidden tabs wins the race; tabs.create() often loses it.
-    // Emergency snapshot above also lets the next startup recover via sessions.restore /
-    // crashRecoverySnapshot if we still lose (same idea as Ctrl+Shift+T, plus workspace map).
 
     const currentWsOthersHere = otherIds.filter(id => tabWorkspaceMap[id] === currentWorkspaceId);
 
     if (currentWsOthersHere.length > 0) {
         browser.tabs.show(currentWsOthersHere).catch(() => {});
+        if (tabProtection && typeof windowId === 'number') {
+            tabProtection.syncWindow(windowId).catch(() => {});
+        }
         return;
     }
 
@@ -1457,7 +1817,9 @@ browser.tabs.onRemoved.addListener((tabId, removeInfo) => {
     // which tabs still exist in this window and show them — do not await before create().
     if (typeof windowId === 'number') {
         browser.tabs.query({ windowId }).then((tabs) => {
-            const ids = tabs.map(t => t.id).filter(id => id !== tabId);
+            const ids = tabs
+                .filter(t => t.id !== tabId)
+                .map(t => t.id);
             if (ids.length === 0) return;
             browser.tabs.show(ids).catch(() => {});
             finishKeepWindowAlive(windowId, ids).catch(() => {});
@@ -1479,16 +1841,28 @@ browser.tabs.onRemoved.addListener((tabId, removeInfo) => {
 
 async function finishKeepWindowAlive(windowId, otherIds) {
     // Pick a destination workspace that actually owns one of the surviving tabs.
-    // Prefer lastActiveWsId / previous current only if they still have tabs here; otherwise the
-    // first workspace that has a surviving tab. Tab↔workspace ownership is NOT rewritten —
-    // we only change which workspace is active so the window stays open with real tabs visible.
+    // Prefer the workspace of the currently active tab (e.g., revealed via successorTabId) first.
     let destination = null;
-    const candidates = [lastActiveWsId, currentWorkspaceId].concat(workspaces.map(w => w.id));
-    for (const wsId of candidates) {
-        if (!wsId) continue;
-        if (otherIds.some(id => tabWorkspaceMap[id] === wsId)) {
-            destination = wsId;
-            break;
+    if (typeof windowId === 'number') {
+        try {
+            const [activeTab] = await browser.tabs.query({ active: true, windowId });
+            if (activeTab) {
+                const activeWs = resolveExistingWorkspaceId(tabWorkspaceMap[activeTab.id]);
+                if (activeWs && otherIds.includes(activeTab.id)) {
+                    destination = activeWs;
+                }
+            }
+        } catch (_) {}
+    }
+
+    if (!destination) {
+        const candidates = [lastActiveWsId, currentWorkspaceId].concat(workspaces.map(w => w.id));
+        for (const wsId of candidates) {
+            if (!wsId) continue;
+            if (otherIds.some(id => tabWorkspaceMap[id] === wsId)) {
+                destination = wsId;
+                break;
+            }
         }
     }
     if (!destination) {
@@ -1845,6 +2219,20 @@ browser.runtime.onMessage.addListener(async (message) => {
             for (const window of windows) {
                 await repairWorkspaceVisibility(currentWorkspaceId, { allowActivate: true, windowId: window.id });
             }
+        });
+    } else if (message.action === 'GET_SESSION_RECOVERY') {
+        await initReadyPromise;
+        return { offer: pendingSessionRecoveryOffer };
+    } else if (message.action === 'RESTORE_SESSION_RECOVERY') {
+        return runWhenReady(async () => restoreSessionRecoveryOffer());
+    } else if (message.action === 'DISMISS_SESSION_RECOVERY') {
+        return runWhenReady(async () => {
+            if (pendingSessionRecoveryOffer && sessionJournal) {
+                await sessionJournal.dismissWindows(pendingSessionRecoveryOffer.windowUuids);
+            }
+            pendingSessionRecoveryOffer = null;
+            browser.runtime.sendMessage({ action: 'SESSION_RECOVERY_UPDATED', offer: null }).catch(() => {});
+            return { success: true };
         });
     } else if (message.action === 'GET_CURRENT_WORKSPACE') {
         await initReadyPromise;
@@ -2217,6 +2605,9 @@ browser.runtime.onMessage.addListener(async (message) => {
             }
             if (typeof updateSyncActionBadge === 'function') {
                 await updateSyncActionBadge();
+            }
+            if (tabProtection) {
+                await tabProtection.syncAllWindows();
             }
             return { success: true, shownCount: tabsToShow.length };
         });
@@ -3002,9 +3393,32 @@ if (typeof browser !== 'undefined' && browser.windows?.onCreated) {
     browser.windows.onCreated.addListener((win) => {
         if (!win || win.type !== 'normal' || typeof win.id !== 'number') return;
         runWhenReady(async () => {
+            if (!win.incognito && sessionJournal) {
+                const winUuid = await ensureWindowUuid(win);
+                if (winUuid) {
+                    await sessionJournal.upsertWindow({
+                        windowUuid: winUuid,
+                        browserWindowId: win.id,
+                        activeWorkspaceId: currentWorkspaceId || null,
+                        state: 'open'
+                    });
+                }
+            }
             await applyActiveWorkspaceTheme(win.id);
             await updateToolbarActionAppearance();
+            if (tabProtection && !isAllTabsMode) {
+                await tabProtection.syncWindow(win.id);
+            }
         }).catch(() => {});
+    });
+}
+if (typeof browser !== 'undefined' && browser.windows?.onRemoved) {
+    browser.windows.onRemoved.addListener((windowId) => {
+        const winUuid = windowUuidMap.get(windowId);
+        windowUuidMap.delete(windowId);
+        if (sessionJournal && winUuid) {
+            sessionJournal.recordWindowClosed(winUuid).catch(() => {});
+        }
     });
 }
 

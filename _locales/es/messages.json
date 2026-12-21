@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Temas"
+  },
+  "sessionRecoveryBanner": {
+    "message": "La ventana anterior se cerró con $TABS$ pestaña(s) en $WORKSPACES$ espacio(s).",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Restaurar"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Descartar"
   }
 }

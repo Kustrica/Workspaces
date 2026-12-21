@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Motywy"
+  },
+  "sessionRecoveryBanner": {
+    "message": "Poprzednie okno zamknięto z $TABS$ kartami w $WORKSPACES$ przestrzeniach.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Przywróć"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Odrzuć"
   }
 }

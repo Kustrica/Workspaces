@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Теми"
+  },
+  "sessionRecoveryBanner": {
+    "message": "Попереднє вікно закрилося з $TABS$ вкл. у $WORKSPACES$ прост.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Відновити"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Сховати"
   }
 }

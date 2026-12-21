@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "主题"
+  },
+  "sessionRecoveryBanner": {
+    "message": "上一个窗口关闭前在 $WORKSPACES$ 个工作区中共有 $TABS$ 个标签页。",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "恢复"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "忽略"
   }
 }

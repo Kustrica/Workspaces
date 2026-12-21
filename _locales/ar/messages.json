@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "السمات"
+  },
+  "sessionRecoveryBanner": {
+    "message": "أُغلقت النافذة السابقة مع $TABS$ علامة تبويب في $WORKSPACES$ مساحة عمل.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "استعادة"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "تجاهل"
   }
 }

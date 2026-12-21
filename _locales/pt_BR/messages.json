@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Temas"
+  },
+  "sessionRecoveryBanner": {
+    "message": "A janela anterior foi fechada com $TABS$ aba(s) em $WORKSPACES$ espaço(s).",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Restaurar"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Dispensar"
   }
 }

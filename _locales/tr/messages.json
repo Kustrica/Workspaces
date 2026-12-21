@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Temalar"
+  },
+  "sessionRecoveryBanner": {
+    "message": "Önceki pencere $WORKSPACES$ çalışma alanında $TABS$ sekme ile kapandı.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Geri yükle"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Kapat"
   }
 }

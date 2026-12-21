@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Thèmes"
+  },
+  "sessionRecoveryBanner": {
+    "message": "La fenêtre précédente s’est fermée avec $TABS$ onglet(s) dans $WORKSPACES$ espace(s).",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Restaurer"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Ignorer"
   }
 }

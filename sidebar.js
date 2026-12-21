@@ -2450,6 +2450,10 @@ browser.runtime.onMessage.addListener((message) => {
         }
         return;
     }
+    if (message.action === 'SESSION_RECOVERY_UPDATED') {
+        renderSessionRecoveryBanner(message.offer || null);
+        return;
+    }
     if (message.action === 'RESTORE_PROGRESS') {
         const overlay = document.getElementById('restore-progress-overlay');
         const textEl = document.getElementById('restore-progress-text');
@@ -2469,7 +2473,46 @@ browser.runtime.onMessage.addListener((message) => {
     }
 });
 
+function renderSessionRecoveryBanner(offer) {
+    const banner = document.getElementById('session-recovery-banner');
+    const textEl = document.getElementById('session-recovery-text');
+    if (!banner || !textEl) return;
+    if (!offer || !offer.totalTabs) {
+        banner.style.display = 'none';
+        return;
+    }
+    const tpl = getMessage('sessionRecoveryBanner', [
+        String(offer.totalTabs),
+        String(offer.workspaceCount || 1)
+    ]);
+    textEl.textContent = tpl || `Previous window closed with ${offer.totalTabs} tab(s) in ${offer.workspaceCount || 1} workspace(s).`;
+    banner.style.display = 'block';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    const restoreBtn = document.getElementById('session-recovery-restore-btn');
+    if (restoreBtn) {
+        restoreBtn.addEventListener('click', async () => {
+            restoreBtn.disabled = true;
+            try {
+                await browser.runtime.sendMessage({ action: 'RESTORE_SESSION_RECOVERY' });
+                renderSessionRecoveryBanner(null);
+                updateTabCounts();
+            } finally {
+                restoreBtn.disabled = false;
+            }
+        });
+    }
+    const dismissBtn = document.getElementById('session-recovery-dismiss-btn');
+    if (dismissBtn) {
+        dismissBtn.addEventListener('click', async () => {
+            await browser.runtime.sendMessage({ action: 'DISMISS_SESSION_RECOVERY' }).catch(() => {});
+            renderSessionRecoveryBanner(null);
+        });
+    }
+    browser.runtime.sendMessage({ action: 'GET_SESSION_RECOVERY' }).then((res) => {
+        renderSessionRecoveryBanner(res && res.offer ? res.offer : null);
+    }).catch(() => {});
     const btn = document.getElementById('sync-banner-options-btn');
     if (btn) {
         btn.addEventListener('click', () => {

@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Tema"
+  },
+  "sessionRecoveryBanner": {
+    "message": "Jendela sebelumnya tertutup dengan $TABS$ tab di $WORKSPACES$ ruang kerja.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Pulihkan"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Abaikan"
   }
 }

@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Thema’s"
+  },
+  "sessionRecoveryBanner": {
+    "message": "Vorig venster gesloten met $TABS$ tabblad(en) in $WORKSPACES$ werkruimte(n).",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Herstellen"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Negeren"
   }
 }

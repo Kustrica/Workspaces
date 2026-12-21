@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Themes"
+  },
+  "sessionRecoveryBanner": {
+    "message": "Previous window closed with $TABS$ tab(s) in $WORKSPACES$ workspace(s).",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Restore"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Dismiss"
   }
 }

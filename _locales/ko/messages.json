@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "테마"
+  },
+  "sessionRecoveryBanner": {
+    "message": "이전 창이 $WORKSPACES$개 작업 공간의 $TABS$개 탭과 함께 닫혔습니다.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "복원"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "닫기"
   }
 }

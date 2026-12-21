@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Designs"
+  },
+  "sessionRecoveryBanner": {
+    "message": "Vorheriges Fenster mit $TABS$ Tab(s) in $WORKSPACES$ Arbeitsbereich(en) geschlossen.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Wiederherstellen"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Verwerfen"
   }
 }

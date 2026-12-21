@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Giao diện"
+  },
+  "sessionRecoveryBanner": {
+    "message": "Cửa sổ trước đã đóng với $TABS$ thẻ trong $WORKSPACES$ không gian.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Khôi phục"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Bỏ qua"
   }
 }

@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Темы"
+  },
+  "sessionRecoveryBanner": {
+    "message": "Предыдущее окно закрылось с $TABS$ вкл. в $WORKSPACES$ простр.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Восстановить"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Скрыть"
   }
 }

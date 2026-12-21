@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Temi"
+  },
+  "sessionRecoveryBanner": {
+    "message": "La finestra precedente è stata chiusa con $TABS$ scheda/e in $WORKSPACES$ spazio/i.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Ripristina"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Ignora"
   }
 }

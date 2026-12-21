@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "Тэмы"
+  },
+  "sessionRecoveryBanner": {
+    "message": "Папярэдняе акно закрылася з $TABS$ укл. у $WORKSPACES$ праст.",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "Аднавіць"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "Схаваць"
   }
 }

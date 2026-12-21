@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "テーマ"
+  },
+  "sessionRecoveryBanner": {
+    "message": "前回のウィンドウは $WORKSPACES$ 個のワークスペースで $TABS$ 個のタブを開いたまま閉じられました。",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "復元"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "閉じる"
   }
 }

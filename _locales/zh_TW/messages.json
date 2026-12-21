@@ -1181,5 +1181,22 @@
   },
   "themeThemesHeading": {
     "message": "主題"
+  },
+  "sessionRecoveryBanner": {
+    "message": "上一個視窗關閉前在 $WORKSPACES$ 個工作區中共有 $TABS$ 個分頁。",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "workspaces": {
+        "content": "$2"
+      }
+    }
+  },
+  "sessionRecoveryRestore": {
+    "message": "還原"
+  },
+  "sessionRecoveryDismiss": {
+    "message": "忽略"
   }
 }

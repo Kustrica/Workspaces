@@ -1,5 +1,10 @@
 # Changelog
 
+1.23
+- Protected browser windows from closing when closing the last visible tab of a workspace (middle-click, close button, or rapid Ctrl+W) via automatic per-window `successorTabId` chaining into surviving workspace tabs.
+- Automatically switched to the revealed workspace when Firefox activates a surviving tab after the active workspace's last tab closes.
+- Added a local IndexedDB session journal with durable tab and window UUIDs plus a non-intrusive sidebar restore prompt after unexpected window closures without duplicating already-restored tabs.
+
 1.22
 - Added active workspace icon and name display on the Firefox toolbar button (configurable in Settings between Active workspace icon and Extension icon).
 - Added per-workspace custom Firefox color themes (18 built-in presets in Light, Dark, or Device mode plus Custom Color), with copy and paste between workspaces.
