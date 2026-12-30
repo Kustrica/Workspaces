@@ -189,23 +189,132 @@
         );
     }
 
+    const NAMED_COLORS = Object.freeze({
+        black: '#000000',
+        white: '#ffffff',
+        gray: '#808080',
+        grey: '#808080',
+        darkgray: '#a9a9a9',
+        darkgrey: '#a9a9a9',
+        dimgray: '#696969',
+        dimgrey: '#696969',
+        lightgray: '#d3d3d3',
+        lightgrey: '#d3d3d3',
+        silver: '#c0c0c0',
+        navy: '#000080'
+    });
+
+    function parseColorAlpha(rawAlpha) {
+        if (rawAlpha === undefined || rawAlpha === null || rawAlpha === '') return 1;
+        const s = String(rawAlpha).trim();
+        if (s.endsWith('%')) {
+            const pct = parseFloat(s.slice(0, -1));
+            return Number.isFinite(pct) ? Math.max(0, Math.min(1, pct / 100)) : 1;
+        }
+        const n = parseFloat(s);
+        return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 1;
+    }
+
+    function parseRgbChannel(raw) {
+        const s = String(raw).trim();
+        if (s.endsWith('%')) {
+            const pct = parseFloat(s.slice(0, -1));
+            return Number.isFinite(pct) ? Math.max(0, Math.min(255, Math.round(pct * 2.55))) : null;
+        }
+        const n = parseFloat(s);
+        return Number.isFinite(n) ? Math.max(0, Math.min(255, Math.round(n))) : null;
+    }
+
+    function parseHueDegrees(raw) {
+        const s = String(raw).trim().toLowerCase();
+        if (s.endsWith('turn')) return (parseFloat(s.slice(0, -4)) || 0) * 360;
+        if (s.endsWith('rad')) return (parseFloat(s.slice(0, -3)) || 0) * (180 / Math.PI);
+        if (s.endsWith('grad')) return (parseFloat(s.slice(0, -4)) || 0) * 0.9;
+        if (s.endsWith('deg')) return parseFloat(s.slice(0, -3)) || 0;
+        return parseFloat(s) || 0;
+    }
+
     function parseAnyColorToRgb(value) {
         if (typeof value !== 'string') return null;
-        const hex = normalizeHex(value);
+        const trimmed = value.trim().toLowerCase();
+        if (!trimmed || trimmed === 'transparent' || trimmed === 'none') return null;
+        if (NAMED_COLORS[trimmed]) return hexToRgb(NAMED_COLORS[trimmed]);
+
+        const hex = normalizeHex(trimmed);
         if (hex) return hexToRgb(hex);
-        const short = value.trim().match(/^#([0-9a-f]{3})$/i);
+
+        const hex8 = trimmed.match(/^#([0-9a-f]{8})$/i);
+        if (hex8) {
+            const alpha = parseInt(hex8[1].slice(6, 8), 16) / 255;
+            if (alpha <= 0) return null;
+            return hexToRgb('#' + hex8[1].slice(0, 6));
+        }
+
+        const short = trimmed.match(/^#([0-9a-f]{3,4})$/i);
         if (short) {
             const s = short[1];
+            if (s.length === 4 && parseInt(s[3] + s[3], 16) === 0) return null;
             return hexToRgb('#' + s[0] + s[0] + s[1] + s[1] + s[2] + s[2]);
         }
-        const rgbMatch = value.trim().match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+
+        const rgbMatch = trimmed.match(/^rgba?\(\s*([^)]+)\)$/);
         if (rgbMatch) {
-            return {
-                r: Math.min(255, parseInt(rgbMatch[1], 10)),
-                g: Math.min(255, parseInt(rgbMatch[2], 10)),
-                b: Math.min(255, parseInt(rgbMatch[3], 10))
-            };
+            const inner = rgbMatch[1].trim();
+            let channels = null;
+            let alpha = 1;
+            if (inner.includes(',')) {
+                const parts = inner.split(',').map(p => p.trim());
+                if (parts.length >= 3) {
+                    channels = parts.slice(0, 3);
+                    if (parts[3] !== undefined) alpha = parseColorAlpha(parts[3]);
+                }
+            } else {
+                const [left, right] = inner.split('/').map(p => p.trim());
+                const parts = left.split(/\s+/).filter(Boolean);
+                if (parts.length >= 3) {
+                    channels = parts.slice(0, 3);
+                    if (right !== undefined) alpha = parseColorAlpha(right);
+                }
+            }
+            if (channels && alpha > 0) {
+                const r = parseRgbChannel(channels[0]);
+                const g = parseRgbChannel(channels[1]);
+                const b = parseRgbChannel(channels[2]);
+                if (r !== null && g !== null && b !== null) return { r, g, b };
+            }
+            return null;
         }
+
+        const hslMatch = trimmed.match(/^hsla?\(\s*([^)]+)\)$/);
+        if (hslMatch) {
+            const inner = hslMatch[1].trim();
+            let parts = null;
+            let alpha = 1;
+            if (inner.includes(',')) {
+                const split = inner.split(',').map(p => p.trim());
+                if (split.length >= 3) {
+                    parts = split.slice(0, 3);
+                    if (split[3] !== undefined) alpha = parseColorAlpha(split[3]);
+                }
+            } else {
+                const [left, right] = inner.split('/').map(p => p.trim());
+                const split = left.split(/\s+/).filter(Boolean);
+                if (split.length >= 3) {
+                    parts = split.slice(0, 3);
+                    if (right !== undefined) alpha = parseColorAlpha(right);
+                }
+            }
+            if (parts && alpha > 0) {
+                const h = parseHueDegrees(parts[0]);
+                const s = parseFloat(parts[1]);
+                const l = parseFloat(parts[2]);
+                if (Number.isFinite(h) && Number.isFinite(s) && Number.isFinite(l)) {
+                    return hexToRgb(hslToHex(h, s, l));
+                }
+            }
+            return null;
+        }
+
         return null;
     }
 
@@ -226,8 +335,9 @@
         return (bright + 0.05) / (dark + 0.05);
     }
 
-    function pickReadableText(bgHex, lightCandidate = '#fbfbfe', darkCandidate = '#15141a') {
-        const bg = normalizeHex(bgHex) || '#1c1b22';
+    function pickReadableText(bgColor, lightCandidate = '#fbfbfe', darkCandidate = '#15141a') {
+        const parsed = parseAnyColorToRgb(bgColor);
+        const bg = parsed ? rgbToHex(parsed.r, parsed.g, parsed.b) : (normalizeHex(bgColor) || '#1c1b22');
         return contrastRatio(bg, lightCandidate) >= contrastRatio(bg, darkCandidate)
             ? lightCandidate
             : darkCandidate;
@@ -895,8 +1005,14 @@
     function detectThemeIsDark(themeObj, fallbackDark = true) {
         const colors = themeObj && themeObj.colors;
         if (colors && typeof colors === 'object') {
-            const sample = parseAnyColorToRgb(colors.toolbar || colors.frame || colors.sidebar);
-            if (sample) return relativeLuminance(sample) < 0.35;
+            for (const key of ['toolbar', 'frame', 'sidebar', 'toolbar_field', 'popup']) {
+                const sample = parseAnyColorToRgb(colors[key]);
+                if (sample) return relativeLuminance(sample) < 0.35;
+            }
+            for (const key of ['toolbar_text', 'tab_background_text', 'toolbar_field_text', 'sidebar_text']) {
+                const sample = parseAnyColorToRgb(colors[key]);
+                if (sample) return relativeLuminance(sample) > 0.5;
+            }
         }
         const scheme = themeObj?.properties?.color_scheme;
         if (scheme === 'light') return false;
@@ -917,7 +1033,24 @@
             : (prefersDark !== false);
         const baseline = baseIsDark ? NATIVE_FIREFOX_DARK_COLORS : NATIVE_FIREFOX_LIGHT_COLORS;
         const result = hasBase ? cloneThemeBase(baseTheme) : {};
-        result.colors = { ...baseline, ...(result.colors || {}) };
+        const baseColors = (result.colors && typeof result.colors === 'object') ? { ...result.colors } : {};
+        const inheritedBase = { ...baseColors };
+        if (hasBase) {
+            if (!inheritedBase.frame_inactive && baseColors.frame) inheritedBase.frame_inactive = baseColors.frame;
+            if (!inheritedBase.tab_text && (baseColors.toolbar_text || baseColors.tab_background_text)) {
+                inheritedBase.tab_text = baseColors.toolbar_text || baseColors.tab_background_text;
+            }
+            if (!inheritedBase.bookmark_text && baseColors.toolbar_text) inheritedBase.bookmark_text = baseColors.toolbar_text;
+            if (!inheritedBase.icons && baseColors.toolbar_text) inheritedBase.icons = baseColors.toolbar_text;
+            if (!inheritedBase.toolbar_field_focus && baseColors.toolbar_field) inheritedBase.toolbar_field_focus = baseColors.toolbar_field;
+            if (!inheritedBase.toolbar_field_text_focus && baseColors.toolbar_field_text) inheritedBase.toolbar_field_text_focus = baseColors.toolbar_field_text;
+            if (!inheritedBase.toolbar_field_border_focus && baseColors.toolbar_field_border) inheritedBase.toolbar_field_border_focus = baseColors.toolbar_field_border;
+            if (!inheritedBase.popup && (baseColors.toolbar || baseColors.frame)) inheritedBase.popup = baseColors.toolbar || baseColors.frame;
+            if (!inheritedBase.popup_text && (baseColors.toolbar_text || baseColors.tab_background_text)) {
+                inheritedBase.popup_text = baseColors.toolbar_text || baseColors.tab_background_text;
+            }
+        }
+        result.colors = { ...baseline, ...inheritedBase };
 
         const bundle = resolveThemeBundle(activeWsTheme, prefersDark);
         if (bundle) {
@@ -929,6 +1062,29 @@
                         result.colors[colorKey] = sourceColors[colorKey];
                     }
                 }
+            }
+        }
+
+        // Guarantee readable foreground/background contrast even when mixing partial base themes.
+        const contrastPairs = [
+            ['toolbar_field_text', 'toolbar_field'],
+            ['toolbar_field_text_focus', 'toolbar_field_focus'],
+            ['popup_text', 'popup'],
+            ['toolbar_text', 'toolbar'],
+            ['bookmark_text', 'toolbar'],
+            ['icons', 'toolbar'],
+            ['tab_text', 'tab_selected'],
+            ['tab_background_text', 'frame'],
+            ['sidebar_text', 'sidebar']
+        ];
+        for (const [fgKey, bgKey] of contrastPairs) {
+            const bgRgb = parseAnyColorToRgb(result.colors[bgKey]);
+            const fgRgb = parseAnyColorToRgb(result.colors[fgKey]);
+            if (!bgRgb || !fgRgb) continue;
+            const bgHex = rgbToHex(bgRgb.r, bgRgb.g, bgRgb.b);
+            const fgHex = rgbToHex(fgRgb.r, fgRgb.g, fgRgb.b);
+            if (contrastRatio(fgHex, bgHex) < 3.5) {
+                result.colors[fgKey] = pickReadableText(bgHex);
             }
         }
 
@@ -986,10 +1142,7 @@
 
         const colors = (baseTheme && baseTheme.colors) || {};
         const hasUserTheme = isNonEmptyTheme(baseTheme);
-        const baseScheme = baseTheme && baseTheme.properties && baseTheme.properties.color_scheme;
-        const baseDark = hasUserTheme
-            ? (baseScheme === 'light' ? false : (baseScheme === 'dark' ? true : dark))
-            : dark;
+        const baseDark = hasUserTheme ? detectThemeIsDark(baseTheme, dark) : dark;
         const nativeSet = baseDark
             ? {
                 accent: '#6a6978',
@@ -1129,6 +1282,8 @@
         getAccentColor,
         getPreviewPalette,
         isNonEmptyTheme,
+        parseAnyColorToRgb,
+        detectThemeIsDark,
         buildRestorableBaseTheme,
         buildFirefoxTheme,
         getRegionDiagramPalettes,

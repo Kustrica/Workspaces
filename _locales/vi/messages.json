@@ -917,7 +917,7 @@
     "message": "Bạn thích Workspaces?"
   },
   "reviewBannerDesc": {
-    "message": "Hãy để lại đánh giá trên Firefox Add-ons hoặc chia sẻ ý tưởng của bạn qua Telegram Direct."
+    "message": "Hãy để lại đánh giá trên Firefox Add-ons hoặc chia sẻ ý tưởng của bạn qua Telegram."
   },
   "reviewBannerButton": {
     "message": "Viết đánh giá"
@@ -1183,7 +1183,7 @@
     "message": "Giao diện"
   },
   "sessionRecoveryBanner": {
-    "message": "Thẻ từ cửa sổ đã đóng trước đó: $TABS$ (không gian làm việc: $WORKSPACES$).",
+    "message": "Thẻ từ cửa sổ đã đóng trước đó: $TABS$ (không gian làm việc: $WORKSPACES$)",
     "placeholders": {
       "tabs": {
         "content": "$1"

@@ -917,7 +917,7 @@
     "message": "Workspaces hoşunuza gitti mi?"
   },
   "reviewBannerDesc": {
-    "message": "Firefox Add-ons üzerinde yorum bırakın veya fikirlerinizi Telegram Direct üzerinden paylaşın."
+    "message": "Firefox Add-ons üzerinde yorum bırakın veya fikirlerinizi Telegram üzerinden paylaşın."
   },
   "reviewBannerButton": {
     "message": "Yorum yaz"
@@ -1183,7 +1183,7 @@
     "message": "Temalar"
   },
   "sessionRecoveryBanner": {
-    "message": "Önceki kapatılan penceredeki sekmeler: $TABS$ (çalışma alanları: $WORKSPACES$).",
+    "message": "Önceki kapatılan penceredeki sekmeler: $TABS$ (çalışma alanları: $WORKSPACES$)",
     "placeholders": {
       "tabs": {
         "content": "$1"

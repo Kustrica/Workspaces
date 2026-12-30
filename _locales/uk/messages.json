@@ -917,7 +917,7 @@
     "message": "Подобається Workspaces?"
   },
   "reviewBannerDesc": {
-    "message": "Залиште відгук на Firefox Add-ons або запропонуйте свої ідеї в Telegram Direct."
+    "message": "Залиште відгук на Firefox Add-ons або запропонуйте свої ідеї в Telegram."
   },
   "reviewBannerButton": {
     "message": "Залишити відгук"
@@ -1183,7 +1183,7 @@
     "message": "Теми"
   },
   "sessionRecoveryBanner": {
-    "message": "У попередньому закритому вікні залишилося вкладок: $TABS$ (просторів: $WORKSPACES$).",
+    "message": "У попередньому закритому вікні залишилося вкладок: $TABS$ (просторів: $WORKSPACES$)",
     "placeholders": {
       "tabs": {
         "content": "$1"

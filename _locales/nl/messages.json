@@ -917,7 +917,7 @@
     "message": "Bevalt Workspaces?"
   },
   "reviewBannerDesc": {
-    "message": "Laat een beoordeling achter op Firefox Add-ons of deel je ideeën in Telegram Direct."
+    "message": "Laat een beoordeling achter op Firefox Add-ons of deel je ideeën in Telegram."
   },
   "reviewBannerButton": {
     "message": "Beoordeling schrijven"
@@ -1183,7 +1183,7 @@
     "message": "Thema’s"
   },
   "sessionRecoveryBanner": {
-    "message": "Tabbladen uit het vorige gesloten venster: $TABS$ (werkruimten: $WORKSPACES$).",
+    "message": "Tabbladen uit het vorige gesloten venster: $TABS$ (werkruimten: $WORKSPACES$)",
     "placeholders": {
       "tabs": {
         "content": "$1"

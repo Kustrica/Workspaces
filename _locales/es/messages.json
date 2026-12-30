@@ -917,7 +917,7 @@
     "message": "¿Te gusta Workspaces?"
   },
   "reviewBannerDesc": {
-    "message": "Deja una reseña en Firefox Add-ons o comparte tus ideas en Telegram Direct."
+    "message": "Deja una reseña en Firefox Add-ons o comparte tus ideas en Telegram."
   },
   "reviewBannerButton": {
     "message": "Escribir reseña"
@@ -1183,7 +1183,7 @@
     "message": "Temas"
   },
   "sessionRecoveryBanner": {
-    "message": "Pestañas de la ventana cerrada anterior: $TABS$ (espacios de trabajo: $WORKSPACES$).",
+    "message": "Pestañas de la ventana cerrada anterior: $TABS$ (espacios de trabajo: $WORKSPACES$)",
     "placeholders": {
       "tabs": {
         "content": "$1"

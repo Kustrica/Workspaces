@@ -3292,6 +3292,17 @@ function normalizeThemeColorString(value) {
     return clean === 'transparent' ? 'rgba(0,0,0,0)' : clean;
 }
 
+function themeColorsEqual(a, b) {
+    if (typeof WorkspacesThemes !== 'undefined' && typeof WorkspacesThemes.parseAnyColorToRgb === 'function') {
+        const rgbA = WorkspacesThemes.parseAnyColorToRgb(a);
+        const rgbB = WorkspacesThemes.parseAnyColorToRgb(b);
+        if (rgbA && rgbB) {
+            return rgbA.r === rgbB.r && rgbA.g === rgbB.g && rgbA.b === rgbB.b;
+        }
+    }
+    return normalizeThemeColorString(a) === normalizeThemeColorString(b);
+}
+
 function themeObjectsMatch(incoming, expected) {
     if (!incoming && !expected) return true;
     if (!incoming || !expected) return false;
@@ -3301,9 +3312,7 @@ function themeObjectsMatch(incoming, expected) {
         const expKeys = Object.keys(expColors);
         if (expKeys.length === 0) return Object.keys(incColors).length === 0;
         for (const k of expKeys) {
-            const a = normalizeThemeColorString(expColors[k]);
-            const b = normalizeThemeColorString(incColors[k]);
-            if (a !== b) return false;
+            if (!themeColorsEqual(expColors[k], incColors[k])) return false;
         }
         return true;
     } catch (_) {
@@ -3325,18 +3334,14 @@ async function captureBaseFirefoxThemeIfNeeded() {
         const current = await browser.theme.getCurrent();
         const isOurAppliedTheme = lastAppliedThemeSnapshot && themeObjectsMatch(current, lastAppliedThemeSnapshot);
         if (!isOurAppliedTheme) {
-            devicePrefersDark = readRawMediaPrefersDark();
+            userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(current) ? current : null;
+            devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
+            hasStoredDeviceScheme = true;
+            await browser.storage.local.set({ devicePrefersDark, userBaseFirefoxTheme }).catch(() => {});
+        } else if (userBaseFirefoxTheme) {
+            devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
             hasStoredDeviceScheme = true;
             await browser.storage.local.set({ devicePrefersDark }).catch(() => {});
-        }
-        if (WorkspacesThemes.isNonEmptyTheme(current)) {
-            if (!isOurAppliedTheme) {
-                userBaseFirefoxTheme = current;
-                await browser.storage.local.set({ userBaseFirefoxTheme }).catch(() => {});
-            }
-        } else {
-            userBaseFirefoxTheme = null;
-            await browser.storage.local.set({ userBaseFirefoxTheme: null }).catch(() => {});
         }
     } catch (_) {}
 }
@@ -3355,47 +3360,32 @@ async function applyWorkspaceThemeForWindow(windowId, ws) {
 
     if (!built) {
         if (appliedThemeWindows.has(windowId) || lastAppliedThemeSnapshot) {
-            const restorableBase = WorkspacesThemes.buildRestorableBaseTheme(userBaseFirefoxTheme, prefersDarkScheme());
-            if (restorableBase) {
-                applyingThemeWindows.add(windowId);
-                suppressThemeOnUpdatedUntil = Date.now() + 800;
-                lastAppliedThemeSnapshot = restorableBase;
-                try {
-                    await browser.theme.update(windowId, restorableBase);
-                    appliedThemeWindows.delete(windowId);
-                    await browser.storage.local.set({ lastAppliedWorkspacesTheme: restorableBase }).catch(() => {});
-                } catch (_) {
-                } finally {
-                    setTimeout(() => applyingThemeWindows.delete(windowId), 600);
-                }
-                return;
-            }
             suppressThemeOnUpdatedUntil = Date.now() + 800;
             if (typeof browser.theme.reset === 'function') {
                 resettingThemeWindows.add(windowId);
                 try {
                     await browser.theme.reset(windowId);
+                } catch (_) {
                 } finally {
                     setTimeout(() => resettingThemeWindows.delete(windowId), 600);
                 }
             }
             appliedThemeWindows.delete(windowId);
-            if (appliedThemeWindows.size === 0 && lastAppliedThemeSnapshot) {
+            if (appliedThemeWindows.size === 0) {
                 lastAppliedThemeSnapshot = null;
                 await browser.storage.local.set({ lastAppliedWorkspacesTheme: null }).catch(() => {});
-                setTimeout(() => {
-                    if (appliedThemeWindows.size === 0 && !lastAppliedThemeSnapshot && Date.now() >= suppressThemeOnUpdatedUntil) {
-                        const rawDark = readRawMediaPrefersDark();
-                        if (rawDark !== devicePrefersDark) {
-                            devicePrefersDark = rawDark;
-                            browser.storage.local.set({ devicePrefersDark }).catch(() => {});
-                            if (typeof updateContextMenus === 'function') {
-                                updateContextMenus().catch(() => {});
-                            }
-                        }
-                    }
-                }, 900);
             }
+            try {
+                const restored = browser.theme?.getCurrent
+                    ? await browser.theme.getCurrent(windowId)
+                    : null;
+                if (restored !== undefined) {
+                    userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(restored) ? restored : null;
+                    devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
+                    hasStoredDeviceScheme = true;
+                    await browser.storage.local.set({ userBaseFirefoxTheme, devicePrefersDark }).catch(() => {});
+                }
+            } catch (_) {}
         }
         return;
     }
@@ -3717,6 +3707,9 @@ if (typeof browser !== 'undefined' && browser.theme?.onUpdated) {
         if (Date.now() < suppressThemeOnUpdatedUntil) {
             return;
         }
+        if (applyingThemeWindows.size > 0 || resettingThemeWindows.size > 0) {
+            return;
+        }
         if (typeof winId === 'number' && (applyingThemeWindows.has(winId) || resettingThemeWindows.has(winId))) {
             return;
         }
@@ -3728,7 +3721,9 @@ if (typeof browser !== 'undefined' && browser.theme?.onUpdated) {
         }
         hasCapturedBaseTheme = true;
         userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(incoming) ? incoming : null;
-        browser.storage.local.set({ userBaseFirefoxTheme }).catch(() => {});
+        devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
+        hasStoredDeviceScheme = true;
+        browser.storage.local.set({ userBaseFirefoxTheme, devicePrefersDark }).catch(() => {});
         if (!userBaseFirefoxTheme && lastAppliedThemeSnapshot) {
             lastAppliedThemeSnapshot = null;
             appliedThemeWindows.clear();

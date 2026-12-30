@@ -721,6 +721,8 @@ function renderRecoveryReport(report) {
 function renderSessionRecoverySection(offer) {
     const section = document.getElementById('session-recovery-section');
     const summaryEl = document.getElementById('session-recovery-summary');
+    const summaryTextEl = document.getElementById('session-recovery-summary-text');
+    const summaryDateEl = document.getElementById('session-recovery-summary-date');
     const listEl = document.getElementById('session-recovery-list');
     const closeBtn = document.getElementById('session-recovery-close-btn');
     if (!section || !summaryEl || !listEl) return;
@@ -735,26 +737,40 @@ function renderSessionRecoverySection(offer) {
 
     if (!currentSessionRecoveryOffer) {
         section.hidden = true;
-        summaryEl.textContent = '';
+        if (summaryTextEl && summaryDateEl) {
+            summaryTextEl.textContent = '';
+            summaryDateEl.textContent = '';
+        } else {
+            summaryEl.textContent = '';
+        }
         listEl.replaceChildren();
         return;
     }
 
     const wsCount = currentSessionRecoveryOffer.workspaceCount || currentSessionRecoveryOffer.groups.length || 1;
-    let summaryText = getMessage('sessionRecoveryBanner', [
+    const rawSummary = getMessage('sessionRecoveryBanner', [
         String(currentSessionRecoveryOffer.totalTabs),
         String(wsCount)
-    ]) || `Previous window closed with ${currentSessionRecoveryOffer.totalTabs} tabs in ${wsCount} workspaces.`;
+    ]) || `Tabs from the previous closed window: ${currentSessionRecoveryOffer.totalTabs} (workspaces: ${wsCount})`;
+    const cleanSummary = rawSummary.replace(/[.。]+$/, '');
+
+    let formattedDate = '';
     if (currentSessionRecoveryOffer.closedAt) {
         try {
-            const formatted = new Intl.DateTimeFormat(document.documentElement.lang || undefined, {
+            formattedDate = new Intl.DateTimeFormat(document.documentElement.lang || undefined, {
                 dateStyle: 'short',
                 timeStyle: 'short'
             }).format(new Date(currentSessionRecoveryOffer.closedAt));
-            summaryText = `${summaryText.replace(/\.$/, '')} · ${formatted}`;
         } catch (_) {}
     }
-    summaryEl.textContent = summaryText;
+
+    if (summaryTextEl && summaryDateEl) {
+        summaryTextEl.textContent = cleanSummary;
+        summaryDateEl.textContent = formattedDate;
+        summaryDateEl.hidden = !formattedDate;
+    } else {
+        summaryEl.textContent = formattedDate ? `${cleanSummary} ${formattedDate}` : cleanSummary;
+    }
 
     listEl.replaceChildren();
     for (const group of currentSessionRecoveryOffer.groups) {

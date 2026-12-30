@@ -146,6 +146,17 @@
         .session-recovery-copy-tab {
             flex-shrink: 0;
         }
+        .session-recovery-summary {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+        }
+        .session-recovery-date {
+            font-size: 12.5px;
+            color: #8b8a99;
+            font-variant-numeric: tabular-nums;
+        }
         .session-recovery-actions {
             display: flex;
             align-items: center;
@@ -372,13 +383,13 @@
         .review-banner-left {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             flex: 1 1 280px;
             min-width: 0;
         }
         .review-icon {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             border-radius: 6px;
             background: rgba(255, 148, 0, 0.14);
             display: flex;
@@ -387,16 +398,21 @@
             flex-shrink: 0;
             color: #ff9400;
         }
-        .review-text {
-            font-size: 13px;
-            color: #dcdbe4;
-            margin: 0;
-            line-height: 1.4;
+        .review-copy {
             min-width: 0;
         }
-        .review-text strong {
-            color: #fbfbfe;
+        .review-title {
+            font-size: 13.5px;
             font-weight: 600;
+            color: #fbfbfe;
+            margin: 0 0 2px 0;
+            line-height: 1.35;
+        }
+        .review-desc {
+            font-size: 12.5px;
+            color: #c8c7d2;
+            margin: 0;
+            line-height: 1.4;
         }
         .review-actions {
             display: flex;
@@ -1455,10 +1471,10 @@
                     <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>
                 </svg>
             </div>
-            <p class="review-text">
-                <strong data-i18n="reviewBannerTitle">Enjoying Workspaces?</strong>
-                <span data-i18n="reviewBannerDesc">Leave a review on Firefox Add-ons or share your ideas in Telegram Direct.</span>
-            </p>
+            <div class="review-copy">
+                <p class="review-title" data-i18n="reviewBannerTitle">Enjoying Workspaces?</p>
+                <p class="review-desc" data-i18n="reviewBannerDesc">Leave a review on Firefox Add-ons or share your ideas in Telegram.</p>
+            </div>
         </div>
         <div class="review-actions">
             <a class="review-cta" id="review-banner-amo-btn" href="https://addons.mozilla.org/firefox/addon/workspaces-sidebar/" target="_blank" rel="noopener noreferrer">
@@ -1477,7 +1493,10 @@
             <h2 data-i18n="sessionRecoveryTitle">Closed window recovery</h2>
             <button type="button" class="recovery-close" id="session-recovery-close-btn" data-i18n-title="sessionRecoveryDismiss" aria-label="Dismiss"><img src="icons/workspace-picker/tabler/x.svg" alt=""></button>
         </div>
-        <p class="info-text" id="session-recovery-summary"></p>
+        <p class="info-text session-recovery-summary" id="session-recovery-summary">
+            <span id="session-recovery-summary-text"></span>
+            <span id="session-recovery-summary-date" class="session-recovery-date"></span>
+        </p>
         <div id="session-recovery-list"></div>
         <div class="session-recovery-actions">
             <button type="button" class="btn btn-primary" id="session-recovery-restore-all-btn" data-i18n="sessionRecoveryRestoreAll">Restore all</button>

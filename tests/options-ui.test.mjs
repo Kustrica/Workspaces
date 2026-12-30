@@ -19,11 +19,15 @@ test('options contains closed-window recovery section and redesigned review bann
     const optionsJs = read('options.js');
 
     assert.ok(optionsHtml.includes('id="session-recovery-section"'));
+    assert.ok(optionsHtml.includes('id="session-recovery-summary-text"'));
+    assert.ok(optionsHtml.includes('id="session-recovery-summary-date"'));
     assert.ok(optionsHtml.includes('id="session-recovery-list"'));
     assert.ok(optionsHtml.includes('id="session-recovery-restore-all-btn"'));
     assert.ok(optionsHtml.includes('id="session-recovery-dismiss-btn"'));
     assert.ok(optionsJs.includes('renderSessionRecoverySection'));
     assert.ok(optionsJs.includes('SESSION_RECOVERY_UPDATED'));
+    assert.ok(optionsHtml.includes('class="review-title"'));
+    assert.ok(optionsHtml.includes('class="review-desc"'));
 
     assert.ok(optionsHtml.includes('id="review-banner"'));
     assert.ok(optionsHtml.includes('id="review-banner-amo-btn"'));

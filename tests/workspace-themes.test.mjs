@@ -288,3 +288,136 @@ assert.equal(restoredBase.colors.accentcolor, undefined, 'deprecated accentcolor
 assert.equal(restoredBase.images, undefined, 'foreign image URLs stripped from restored base');
 assert.equal(restoredBase.properties.color_scheme, 'light', 'restored base preserves detected light scheme');
 console.log('ok buildRestorableBaseTheme and partial overlays strip foreign images and preserve user theme');
+
+// 8. Color format parsing (hsl, hsla, space-separated rgb, named gray) + partial region & reset regressions
+assert.deepEqual(T.parseAnyColorToRgb('hsla(240, 1%, 20%, 1)'), { r: 50, g: 50, b: 52 });
+assert.deepEqual(T.parseAnyColorToRgb('rgb(42 28 18 / 1)'), { r: 42, g: 28, b: 18 });
+assert.deepEqual(T.parseAnyColorToRgb('gray'), { r: 128, g: 128, b: 128 });
+assert.equal(T.parseAnyColorToRgb('transparent'), null);
+assert.equal(T.parseAnyColorToRgb('rgba(0, 0, 0, 0)'), null);
+
+// Firefox Dark / gray hsla base theme on a Light OS (prefersDark=false) must stay dark
+const firefoxGrayHsla = {
+    colors: {
+        frame: 'hsl(240, 5%, 14%)',
+        toolbar: 'hsla(240, 1%, 20%, 1)',
+        toolbar_text: 'rgb(251, 251, 254)',
+        toolbar_field: 'rgb(28, 27, 34)',
+        toolbar_field_text: '#fbfbfe'
+    }
+};
+assert.equal(T.detectThemeIsDark(firefoxGrayHsla, false), true, 'hsla dark/gray theme detected as dark even on light OS');
+
+// Reproduces the exact screenshot bug: fx_glow with urlbar=false on a gray theme missing toolbar_field_focus
+const glowWithoutUrlbar = T.buildFirefoxTheme(
+    { id: 'fx_glow', mode: 'dark' },
+    { frame: true, tabs: true, toolbar: true, urlbar: false, sidebar: true, popup: true },
+    firefoxGrayHsla,
+    false
+);
+assert.equal(glowWithoutUrlbar.colors.toolbar_field, 'rgb(28, 27, 34)', 'unchecked urlbar preserves base toolbar_field');
+assert.equal(glowWithoutUrlbar.colors.toolbar_field_focus, 'rgb(28, 27, 34)', 'unchecked urlbar inherits dark toolbar_field for focus popup instead of white #ffffff');
+assert.equal(glowWithoutUrlbar.properties.color_scheme, 'dark', 'partial theme preserves dark color_scheme on gray/dark base');
+assert.ok(contrast('#fbfbfe', '#1c1b22') >= 4.5);
+
+// Classic blue custom base theme + fx_sun tabs-only overlay
+const classicBlueBase = {
+    colors: {
+        frame: '#1a2f4b',
+        toolbar: '#243f63',
+        toolbar_text: '#f5f8ff',
+        toolbar_field: '#14263d',
+        toolbar_field_text: '#f5f8ff'
+    }
+};
+const sunTabsOnly = T.buildFirefoxTheme(
+    { id: 'fx_sun', mode: 'auto' },
+    { frame: false, tabs: true, toolbar: false, urlbar: false, sidebar: false, popup: false },
+    classicBlueBase,
+    false
+);
+assert.equal(sunTabsOnly.colors.frame, '#1a2f4b', 'tabs-only preserves custom blue frame');
+assert.equal(sunTabsOnly.colors.toolbar, '#243f63', 'tabs-only preserves custom blue toolbar');
+assert.equal(sunTabsOnly.colors.toolbar_field_focus, '#14263d', 'tabs-only inherits custom blue urlbar focus');
+assert.equal(sunTabsOnly.colors.popup, '#243f63', 'tabs-only inherits custom blue popup from toolbar');
+
+// Contrast safety pass fixes unreadable fg/bg if base has light bg with light text
+const badContrastBase = {
+    colors: {
+        frame: '#e5e5ea',
+        toolbar: '#f2f2f7',
+        toolbar_text: '#15141a',
+        toolbar_field: '#ffffff',
+        toolbar_field_text: '#ffffff'
+    }
+};
+const safeLightPartial = T.buildFirefoxTheme(
+    { id: 'classic_blue', mode: 'light' },
+    { frame: true, tabs: false, toolbar: false, urlbar: false, sidebar: false, popup: false },
+    badContrastBase,
+    false
+);
+assert.equal(safeLightPartial.colors.toolbar_field_text, '#15141a', 'contrast safety fixes white-on-white field text');
+
+// Verify background.js themeObjectsMatch + browser.theme.reset on disable
+const bgSource = readFileSync(new URL('../background.js', import.meta.url), 'utf8');
+const startBg = bgSource.indexOf('function normalizeThemeColorString(');
+const endBg = bgSource.indexOf('\nfunction applyActiveWorkspaceTheme(', startBg);
+assert.ok(startBg >= 0 && endBg > startBg);
+
+let currentBrowserTheme = structuredClone(firefoxGrayHsla);
+const themeCalls = [];
+const storageWrites = [];
+const bgCtx = vm.createContext({
+    Promise, Set, Map, Date, setTimeout,
+    WorkspacesThemes: T,
+    isAllTabsMode: false,
+    currentWorkspaceId: 'ws_1',
+    userBaseFirefoxTheme: null,
+    hasCapturedBaseTheme: false,
+    lastAppliedThemeSnapshot: null,
+    devicePrefersDark: false,
+    hasStoredDeviceScheme: false,
+    suppressThemeOnUpdatedUntil: 0,
+    appliedThemeWindows: new Set(),
+    applyingThemeWindows: new Set(),
+    resettingThemeWindows: new Set(),
+    workspaceThemeParts: { frame: true, tabs: true, toolbar: true, urlbar: false, sidebar: true, popup: true },
+    readRawMediaPrefersDark: () => false,
+    prefersDarkScheme: () => bgCtx.devicePrefersDark,
+    browser: {
+        storage: { local: { async set(v) { storageWrites.push(v); } } },
+        theme: {
+            async getCurrent() { return structuredClone(currentBrowserTheme); },
+            async update(winId, theme) {
+                themeCalls.push(['update', winId, theme]);
+                currentBrowserTheme = structuredClone(theme);
+            },
+            async reset(winId) {
+                themeCalls.push(['reset', winId]);
+                currentBrowserTheme = structuredClone(firefoxGrayHsla);
+            }
+        }
+    }
+});
+vm.runInContext(bgSource.slice(startBg, endBg), bgCtx);
+
+// Test RGB-aware match (#2a1c12 vs Firefox's normalized rgb(42, 28, 18))
+assert.equal(
+    bgCtx.themeObjectsMatch({ colors: { frame: 'rgb(42, 28, 18)' } }, { colors: { frame: '#2a1c12' } }),
+    true,
+    'themeObjectsMatch compares parsed RGB values'
+);
+
+await bgCtx.captureBaseFirefoxThemeIfNeeded();
+assert.equal(bgCtx.devicePrefersDark, true, 'captured hsla gray theme sets devicePrefersDark=true');
+await bgCtx.applyWorkspaceThemeForWindow(1, { id: 'ws_1', theme: { id: 'fx_glow', mode: 'dark' } });
+assert.equal(themeCalls.at(-1)[0], 'update');
+assert.equal(currentBrowserTheme.colors.toolbar_field_focus, 'rgb(28, 27, 34)', 'applied partial theme keeps gray urlbar focus');
+
+// Disabling workspace theme must call browser.theme.reset(windowId), never theme.update
+await bgCtx.applyWorkspaceThemeForWindow(1, { id: 'ws_1', theme: null });
+assert.equal(themeCalls.at(-1)[0], 'reset', 'disabling workspace theme resets via browser.theme.reset');
+assert.equal(themeCalls.at(-1)[1], 1);
+assert.equal(currentBrowserTheme.colors.toolbar, 'hsla(240, 1%, 20%, 1)', 'original gray Firefox theme restored cleanly');
+console.log('ok color parsing, partial inheritance, contrast safety, RGB matching, and theme.reset verified');

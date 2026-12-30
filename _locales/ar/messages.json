@@ -917,7 +917,7 @@
     "message": "هل يعجبك Workspaces؟"
   },
   "reviewBannerDesc": {
-    "message": "اترك تقييمًا على Firefox Add-ons أو شارك أفكارك عبر Telegram Direct."
+    "message": "اترك تقييمًا على Firefox Add-ons أو شارك أفكارك عبر Telegram."
   },
   "reviewBannerButton": {
     "message": "كتابة تقييم"
@@ -1183,7 +1183,7 @@
     "message": "السمات"
   },
   "sessionRecoveryBanner": {
-    "message": "علامات التبويب من النافذة المغلقة السابقة: $TABS$ (مساحات العمل: $WORKSPACES$).",
+    "message": "علامات التبويب من النافذة المغلقة السابقة: $TABS$ (مساحات العمل: $WORKSPACES$)",
     "placeholders": {
       "tabs": {
         "content": "$1"

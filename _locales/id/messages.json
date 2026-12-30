@@ -917,7 +917,7 @@
     "message": "Suka dengan Workspaces?"
   },
   "reviewBannerDesc": {
-    "message": "Tulis ulasan di Firefox Add-ons atau bagikan ide Anda di Telegram Direct."
+    "message": "Tulis ulasan di Firefox Add-ons atau bagikan ide Anda di Telegram."
   },
   "reviewBannerButton": {
     "message": "Tulis ulasan"
@@ -1183,7 +1183,7 @@
     "message": "Tema"
   },
   "sessionRecoveryBanner": {
-    "message": "Tab dari jendela yang ditutup sebelumnya: $TABS$ (ruang kerja: $WORKSPACES$).",
+    "message": "Tab dari jendela yang ditutup sebelumnya: $TABS$ (ruang kerja: $WORKSPACES$)",
     "placeholders": {
       "tabs": {
         "content": "$1"
