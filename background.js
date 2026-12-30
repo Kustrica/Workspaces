@@ -3309,11 +3309,66 @@ let baseVariants = null;
 let preparedBase = null;
 const restoredVariantWindows = new Set();
 
+// Proton 1.1 (proton-theme@mozilla.org) has no image URL to locate its
+// manifest. Firefox exposes only theme, never dark_theme. Match the complete
+// RGB(A) palette, including alpha, so other light themes stay untouched.
+const protonColors = {
+    frame: [[234, 234, 237], [28, 27, 34]],
+    frame_inactive: [[240, 240, 244], [31, 30, 37]],
+    toolbar: [[249, 249, 251], [43, 42, 51]],
+    toolbar_text: [[21, 20, 26], [251, 251, 254]],
+    icons: [[91, 91, 102], [251, 251, 254]],
+    toolbar_top_separator: [[0, 0, 0, 0], [0, 0, 0, 0]],
+    toolbar_bottom_separator: [[21, 20, 26, 0.1], [251, 251, 254, 0.1]],
+    tab_selected: [[255, 255, 255], [106, 106, 120, 0.7]],
+    tab_text: [[21, 20, 26], [255, 255, 255]],
+    tab_background_text: [[21, 20, 26], [251, 251, 254]],
+    tab_line: [[183, 182, 186], [49, 47, 51]],
+    toolbar_field: [[0, 0, 0, 0.05], [0, 0, 0, 0.3]],
+    toolbar_field_text: [[21, 20, 26], [251, 251, 254]],
+    toolbar_field_border: [[0, 0, 0, 0], [0, 0, 0, 0]],
+    toolbar_field_focus: [[255, 255, 255], [66, 65, 77]],
+    popup: [[255, 255, 255], [66, 65, 77]],
+    popup_text: [[21, 20, 26], [251, 251, 254]],
+    popup_border: [[240, 240, 244], [82, 82, 94]],
+    popup_highlight: [[224, 224, 230], [43, 42, 51]],
+    popup_highlight_text: [[21, 20, 26], null],
+    sidebar: [[255, 255, 255], [28, 27, 34]],
+    sidebar_text: [[21, 20, 26], [249, 249, 250]],
+    sidebar_border: [[21, 20, 26, 0.1], [251, 251, 254, 0.1]],
+    ntp_background: [[249, 249, 251], [43, 42, 51]],
+    ntp_card_background: [null, [66, 65, 77]],
+    ntp_text: [[21, 20, 26], [251, 251, 254]]
+};
+
+function protonVariants(theme) {
+    const colors = theme?.colors;
+    if (!Array.isArray(colors?.frame) || theme.images) return null;
+    const scheme = theme.properties?.color_scheme;
+    if (scheme && scheme !== 'system') return null;
+    if (Object.keys(colors).some(key => colors[key] != null && !Object.hasOwn(protonColors, key))) return null;
+    // A resumed background page may see our restored dark variant.
+    const entries = Object.entries(protonColors);
+    const matches = index => entries.every(([key, pair]) => {
+        const expected = pair[index];
+        const value = colors[key];
+        if (!expected) return value == null;
+        return Array.isArray(value) && value.length === expected.length
+            && expected.every((channel, i) => value[i] === channel);
+    });
+    if (!matches(0) && !(scheme === 'system' && matches(1))) return null;
+    const variant = i => ({
+        colors: Object.fromEntries(entries.filter(([, pair]) => pair[i]).map(([key, pair]) => [key, pair[i]])),
+        properties: { color_scheme: 'system' }
+    });
+    return { light: variant(0), dark: variant(1) };
+}
+
 async function readThemeVariants(theme) {
     const images = theme?.images;
     const source = [images?.theme_frame, ...(images?.additional_backgrounds || [])]
         .find(value => typeof value === 'string' && value.startsWith('moz-extension://'));
-    if (!source) return null;
+    if (!source) return protonVariants(theme);
     try {
         const root = new URL('/', source);
         const response = await fetch(new URL('manifest.json', root), { redirect: 'error' });
@@ -3411,11 +3466,17 @@ async function captureBaseFirefoxThemeIfNeeded() {
             .some(url => typeof url === 'string' && url.startsWith('data:image/'));
     const source = overlay || restored ? userBaseFirefoxTheme : current;
     baseVariants = await readThemeVariants(source);
+    // On upgrade Firefox drops the old window overrides and can leave Default
+    // painted even after 1.26's Disable. Only the old cache lacks the scheme.
+    const migrateProton = baseVariants && !source?.images && !userBaseFirefoxTheme?.properties?.color_scheme
+        && protonVariants(userBaseFirefoxTheme);
     const forced = overlay && lastAppliedThemeSnapshot?.properties?.color_scheme !== 'system';
     await rememberFirefoxBase(source, forced && hasStoredDeviceScheme ? devicePrefersDark : readRawMediaPrefersDark());
-    if (restored && baseVariants && browser.windows?.getAll) {
+    const restoredVariant = !overlay && baseVariants && (restored || current?.properties?.color_scheme === 'system');
+    if ((migrateProton || restoredVariant) && browser.windows?.getAll) {
         for (const win of await browser.windows.getAll({ windowTypes: ['normal'] })) {
-            restoredVariantWindows.add(win.id);
+            if (migrateProton) appliedThemeWindows.add(win.id);
+            else restoredVariantWindows.add(win.id);
         }
     }
 }

@@ -1220,6 +1220,13 @@
         return null;
     }
 
+    function previewColor(value) {
+        if (!Array.isArray(value)) return value;
+        const rgba = parseAnyColorWithAlpha(value);
+        if (!rgba) return null;
+        return `rgba(${rgba.r}, ${rgba.g}, ${rgba.b}, ${rgba.a})`;
+    }
+
     function getRegionDiagramPalettes(activeTheme, baseTheme, prefersDark = true) {
         const dark = prefersDark !== false;
         const normActive = normalizeWorkspaceTheme(activeTheme);
@@ -1237,7 +1244,8 @@
             popup: { bg: c.popup || (p.isDark ? '#2b2a33' : '#ffffff'), fg: c.popup_text || fgDefault }
         };
 
-        const colors = (baseTheme && baseTheme.colors) || {};
+        const colors = Object.fromEntries(Object.entries(baseTheme?.colors || {})
+            .map(([key, value]) => [key, previewColor(value)]));
         const hasUserTheme = isNonEmptyTheme(baseTheme);
         const baseDark = hasUserTheme ? detectThemeIsDark(baseTheme, dark) : dark;
         const nativeSet = baseDark

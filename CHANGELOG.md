@@ -1,5 +1,9 @@
 # Changelog
 
+1.27
+- Fixed Device mode, selective coloring and theme restoration when Firefox uses the dark variant of Proton 1.1.
+- Fixed the coloring preview retaining old colors on themes that use RGB or RGBA arrays.
+
 1.26
 - Fixed a bug that made Firefox show its default colors after disabling a workspace theme, clearing the last coloring region, or switching to an unthemed workspace.
 - Coloring regions are now saved separately for each workspace. You can tint just the active tab or window frame while keeping the rest of your Firefox theme.

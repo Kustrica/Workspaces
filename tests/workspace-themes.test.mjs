@@ -419,6 +419,59 @@ assert.equal(themeCalls.at(-1)[0], 'update', 'disabling must repaint the install
 assert.equal(themeCalls.at(-1)[1], 1);
 assert.equal(currentBrowserTheme.colors.toolbar, 'hsla(240, 1%, 20%, 1)', 'original gray Firefox theme restored cleanly');
 
+// Firefox returns the light RGB arrays even when Proton 1.1 paints its dark variant.
+const protonLight = {
+    frame: [234, 234, 237], frame_inactive: [240, 240, 244],
+    toolbar: [249, 249, 251], toolbar_text: [21, 20, 26], icons: [91, 91, 102],
+    toolbar_top_separator: [0, 0, 0, 0], toolbar_bottom_separator: [21, 20, 26, 0.1],
+    tab_selected: [255, 255, 255], tab_text: [21, 20, 26],
+    tab_background_text: [21, 20, 26], tab_line: [183, 182, 186],
+    toolbar_field: [0, 0, 0, 0.05], toolbar_field_text: [21, 20, 26],
+    toolbar_field_border: [0, 0, 0, 0], toolbar_field_focus: [255, 255, 255],
+    popup: [255, 255, 255], popup_text: [21, 20, 26], popup_border: [240, 240, 244],
+    popup_highlight: [224, 224, 230], popup_highlight_text: [21, 20, 26],
+    sidebar: [255, 255, 255], sidebar_text: [21, 20, 26], sidebar_border: [21, 20, 26, 0.1],
+    ntp_background: [249, 249, 251], ntp_text: [21, 20, 26]
+};
+assert.equal(await bgCtx.readThemeVariants({ colors: { ...protonLight, toolbar_field: [0, 0, 0, 0.2] } }), null);
+assert.equal(await bgCtx.readThemeVariants({ colors: protonLight, properties: { color_scheme: 'light' } }), null);
+const red = { id: 'classic_red', mode: 'auto' };
+bgCtx.workspaceThemeParts = { ...T.ACCENT_ONLY_THEME_PARTS, urlbar: false };
+for (const dark of [true, false]) {
+    currentBrowserTheme = { colors: { ...protonLight, accentcolor: null }, images: null, properties: null };
+    bgCtx.hasCapturedBaseTheme = false;
+    bgCtx.readRawMediaPrefersDark = () => dark;
+    await bgCtx.captureBaseFirefoxThemeIfNeeded();
+    assert.equal(bgCtx.devicePrefersDark, dark);
+    const diagram = T.getRegionDiagramPalettes(red, bgCtx.userBaseFirefoxTheme, dark);
+    assert.equal(diagram.offSet.frame.bg, dark ? 'rgba(28, 27, 34, 1)' : 'rgba(234, 234, 237, 1)');
+    assert.equal(diagram.offSet.urlbar.bg, dark ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.05)');
+    await bgCtx.applyWorkspaceThemeForWindow(1, { id: 'ws_1', theme: red });
+    assert.deepEqual(currentBrowserTheme.colors.toolbar, dark ? [43, 42, 51] : protonLight.toolbar);
+    assert.equal(currentBrowserTheme.colors.tab_selected, T.getPresetById(red.id)[dark ? 'dark' : 'light'].colors.tab_selected);
+    await bgCtx.applyWorkspaceThemeForWindow(1, { id: 'ws_1', theme: null });
+    assert.deepEqual(currentBrowserTheme.colors.tab_selected, dark ? [106, 106, 120, 0.7] : protonLight.tab_selected);
+    assert.equal(currentBrowserTheme.properties.color_scheme, 'system');
+    assert.ok(await bgCtx.readThemeVariants(currentBrowserTheme), 'restored palette recognized on background wake');
+}
+// An update removes old overrides. With no active workspace theme Firefox can
+// still show Default even while getCurrent reports the original light colors.
+bgCtx.browser.windows = { async getAll() { return [{ id: 1 }, { id: 2 }]; } };
+bgCtx.readRawMediaPrefersDark = () => true;
+bgCtx.userBaseFirefoxTheme = { colors: protonLight };
+currentBrowserTheme = structuredClone(bgCtx.userBaseFirefoxTheme);
+bgCtx.hasCapturedBaseTheme = false;
+await bgCtx.captureBaseFirefoxThemeIfNeeded();
+for (const id of [1, 2]) {
+    await bgCtx.applyWorkspaceThemeForWindow(id, null);
+    assert.equal(themeCalls.at(-1)[1], id);
+    assert.deepEqual(currentBrowserTheme.colors.frame, [28, 27, 34]);
+}
+bgCtx.hasCapturedBaseTheme = false;
+await bgCtx.captureBaseFirefoxThemeIfNeeded();
+assert.equal(bgCtx.appliedThemeWindows.size, 0, 'migration is not repeated on wake');
+console.log('ok Proton Device mode, RGB(A) diagram, active tab, restore and upgrade from 1.26');
+
 // Verify global theme.onUpdated two-event sequence ({} followed by <BlueStaticTheme>) & sidebar-only no-op
 const fullThemeSliceStart = bgSource.indexOf('let globalThemeUpdateTimer = null;');
 const fullThemeSliceEnd = bgSource.indexOf("\nif (typeof browser !== 'undefined' && browser.windows?.onCreated)", fullThemeSliceStart);
