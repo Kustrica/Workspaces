@@ -917,7 +917,7 @@
     "message": "Workspaces を気に入りましたか？"
   },
   "reviewBannerDesc": {
-    "message": "Firefox Add-ons でレビューを書いていただけると、拡張機能の開発の大きな励みになります。"
+    "message": "Firefox Add-ons でレビューを書くか、Telegram Direct でアイデアをお寄せください。"
   },
   "reviewBannerButton": {
     "message": "レビューを書く"
@@ -1183,7 +1183,7 @@
     "message": "テーマ"
   },
   "sessionRecoveryBanner": {
-    "message": "前回のウィンドウは $WORKSPACES$ 個のワークスペースで $TABS$ 個のタブを開いたまま閉じられました。",
+    "message": "前回閉じたウィンドウのタブ数: $TABS$（ワークスペース数: $WORKSPACES$）",
     "placeholders": {
       "tabs": {
         "content": "$1"
@@ -1198,5 +1198,20 @@
   },
   "sessionRecoveryDismiss": {
     "message": "閉じる"
+  },
+  "openLinkInWorkspace": {
+    "message": "ワークスペースでリンクを開く"
+  },
+  "sessionRecoveryTitle": {
+    "message": "閉じたウィンドウの復元"
+  },
+  "sessionRecoveryRestoreAll": {
+    "message": "すべて復元"
+  },
+  "sessionRecoveryRestoreWorkspace": {
+    "message": "復元"
+  },
+  "reviewBannerTelegramButton": {
+    "message": "アイデアを提案"
   }
 }

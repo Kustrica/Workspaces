@@ -917,7 +917,7 @@
     "message": "Подобається Workspaces?"
   },
   "reviewBannerDesc": {
-    "message": "Будь ласка, залиште відгук на Firefox Add-ons. Це дуже допомагає розвитку розширення."
+    "message": "Залиште відгук на Firefox Add-ons або запропонуйте свої ідеї в Telegram Direct."
   },
   "reviewBannerButton": {
     "message": "Залишити відгук"
@@ -1183,7 +1183,7 @@
     "message": "Теми"
   },
   "sessionRecoveryBanner": {
-    "message": "Попереднє вікно закрилося з $TABS$ вкл. у $WORKSPACES$ прост.",
+    "message": "У попередньому закритому вікні залишилося вкладок: $TABS$ (просторів: $WORKSPACES$).",
     "placeholders": {
       "tabs": {
         "content": "$1"
@@ -1198,5 +1198,20 @@
   },
   "sessionRecoveryDismiss": {
     "message": "Сховати"
+  },
+  "openLinkInWorkspace": {
+    "message": "Відкрити посилання у просторі"
+  },
+  "sessionRecoveryTitle": {
+    "message": "Відновлення закритого вікна"
+  },
+  "sessionRecoveryRestoreAll": {
+    "message": "Відновити все"
+  },
+  "sessionRecoveryRestoreWorkspace": {
+    "message": "Відновити"
+  },
+  "reviewBannerTelegramButton": {
+    "message": "Запропонувати ідею"
   }
 }

@@ -917,7 +917,7 @@
     "message": "Workspaces hoşunuza gitti mi?"
   },
   "reviewBannerDesc": {
-    "message": "Lütfen Firefox Add-ons üzerinde bir yorum bırakın. Bu, eklentinin gelişmesine çok yardımcı olur."
+    "message": "Firefox Add-ons üzerinde yorum bırakın veya fikirlerinizi Telegram Direct üzerinden paylaşın."
   },
   "reviewBannerButton": {
     "message": "Yorum yaz"
@@ -1183,7 +1183,7 @@
     "message": "Temalar"
   },
   "sessionRecoveryBanner": {
-    "message": "Önceki pencere $WORKSPACES$ çalışma alanında $TABS$ sekme ile kapandı.",
+    "message": "Önceki kapatılan penceredeki sekmeler: $TABS$ (çalışma alanları: $WORKSPACES$).",
     "placeholders": {
       "tabs": {
         "content": "$1"
@@ -1198,5 +1198,20 @@
   },
   "sessionRecoveryDismiss": {
     "message": "Kapat"
+  },
+  "openLinkInWorkspace": {
+    "message": "Bağlantıyı çalışma alanında aç"
+  },
+  "sessionRecoveryTitle": {
+    "message": "Kapatılan pencere kurtarma"
+  },
+  "sessionRecoveryRestoreAll": {
+    "message": "Tümünü geri yükle"
+  },
+  "sessionRecoveryRestoreWorkspace": {
+    "message": "Geri yükle"
+  },
+  "reviewBannerTelegramButton": {
+    "message": "Fikir öner"
   }
 }

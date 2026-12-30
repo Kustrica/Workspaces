@@ -1,5 +1,11 @@
 # Changelog
 
+1.26
+- Moved closed-window tab recovery out of the sidebar into Settings, grouped by workspace with per-workspace restore and one-click URL copying.
+- Added an "Open link in Workspace" right-click context menu for links to open pages in the background of any workspace without switching.
+- Redesigned the Settings review bar into a compact bar with a Telegram Direct link for ideas and automatic dismissal after clicking Leave a review.
+- Clarified the combined ICON-LICENSES.txt link inside the Icon licenses footer in Settings.
+
 1.25
 - Adapted monochrome and default workspace icons in the tab and tab-group context menus to match light and dark Firefox menu themes for crisp contrast.
 

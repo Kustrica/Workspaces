@@ -38,23 +38,126 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
         
-        #recovery-report[hidden] { display: none; }
+        #recovery-report[hidden],
+        #session-recovery-section[hidden] { display: none; }
         .recovery-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .recovery-heading h2 { margin: 15px 0; }
         .recovery-close { width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center; padding: 0; border: 1px solid #555; border-radius: 6px; background: transparent; cursor: pointer; }
         .recovery-close:hover { background: #42414d; }
         .recovery-close img { width: 16px; height: 16px; filter: brightness(0) invert(1); }
-        #recovery-report-list { max-height: 340px; overflow-y: auto; margin: 10px 0 16px; }
-        .recovery-group { padding: 14px 0; border-top: 1px solid #44434c; }
-        .recovery-group-header { display: flex; align-items: center; gap: 10px; }
+        #recovery-report-list,
+        #session-recovery-list { max-height: 360px; overflow-y: auto; margin: 10px 0 16px; }
+        .recovery-group,
+        .session-recovery-group { padding: 14px 0; border-top: 1px solid #44434c; }
+        .recovery-group-header,
+        .session-recovery-group-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .recovery-workspace-icon { flex: 0 0 22px; display: grid; place-items: center; font-size: 19px; line-height: 1; }
         .recovery-workspace-icon img { width: 20px; height: 20px; object-fit: contain; }
+        .recovery-workspace-icon img.mono-icon { filter: brightness(0) invert(1); }
         .recovery-workspace { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; }
+        .session-recovery-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .session-recovery-title-wrap .recovery-workspace {
+            flex: 0 1 auto;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .session-recovery-count {
+            font-size: 12.5px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: #ff9400;
+            background: rgba(255, 148, 0, 0.14);
+            border-radius: 6px;
+            padding: 2px 6px;
+            min-width: 24px;
+            box-sizing: border-box;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .session-recovery-group-header .session-recovery-ws-restore-btn {
+            padding: 6px 12px;
+            font-size: 12.5px;
+            margin-right: 0;
+            margin-inline-start: auto;
+            flex-shrink: 0;
+        }
+        .session-recovery-tabs {
+            padding-inline-start: 32px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .session-recovery-tab-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-width: 0;
+        }
+        .session-recovery-tab-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: none;
+            border: 0;
+            padding: 4px 0;
+            margin: 0;
+            color: inherit;
+            font: inherit;
+            text-align: start;
+            cursor: pointer;
+        }
+        .session-recovery-tab-main:hover .session-recovery-tab-url,
+        .session-recovery-tab-main:focus-visible .session-recovery-tab-url {
+            color: #ffb34d;
+            text-decoration: underline;
+        }
+        .session-recovery-tab-main:focus-visible {
+            outline: 2px solid #ff9400;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+        .session-recovery-tab-title {
+            font-size: 13px;
+            color: #fbfbfe;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .session-recovery-tab-url {
+            font: 12px/1.35 monospace;
+            color: #9f9ead;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: start;
+            unicode-bidi: plaintext;
+        }
+        .session-recovery-copy-tab {
+            flex-shrink: 0;
+        }
+        .session-recovery-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .session-recovery-actions .btn { margin-right: 0; }
         .recovery-copy-group { flex: 0 0 32px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 4px; background: transparent; cursor: pointer; }
         .recovery-copy-group:hover, .recovery-copy-group:focus-visible { background: #42414d; }
         .recovery-copy-group img { width: 16px; height: 16px; filter: brightness(0) invert(1); }
-        .recovery-addresses { padding-left: 32px; }
-        .recovery-url { display: block; width: 100%; background: none; border: 0; padding: 5px 0; color: #c9c8d0; text-align: left; font: 13px/1.4 monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+        .recovery-addresses { padding-inline-start: 32px; }
+        .recovery-url { display: block; width: 100%; background: none; border: 0; padding: 5px 0; color: #c9c8d0; text-align: start; font: 13px/1.4 monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
         .recovery-url:hover, .recovery-url:focus-visible { color: #ffb34d; text-decoration: underline; }
         .recovery-actions { display: flex; align-items: center; }
         .recovery-menu { position: relative; }
@@ -253,62 +356,97 @@
         .icon-license-section li { margin-block: 4px; }
         .icon-license-section a { color: inherit; text-decoration-color: currentColor; text-underline-offset: 3px; }
 
+        .review-banner[hidden] { display: none; }
         .review-banner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            background: linear-gradient(135deg, rgba(255, 148, 0, 0.13) 0%, rgba(255, 148, 0, 0.04) 100%);
-            border: 1px solid rgba(255, 148, 0, 0.38);
+            flex-wrap: wrap;
+            gap: 12px 16px;
+            background: #25242c;
+            border: 1px solid #3c3b46;
             border-radius: 8px;
-            padding: 14px 18px;
+            padding: 12px 16px;
             margin-bottom: 25px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
         }
-        .review-banner-left { display: flex; align-items: flex-start; gap: 13px; min-width: 0; }
+        .review-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1 1 280px;
+            min-width: 0;
+        }
         .review-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: rgba(255, 148, 0, 0.16);
-            border: 1px solid rgba(255, 148, 0, 0.35);
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: rgba(255, 148, 0, 0.14);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
             color: #ff9400;
-            margin-top: 1px;
         }
-        .review-copy { min-width: 0; }
-        .review-title {
-            font-size: 15px;
-            font-weight: 600;
+        .review-text {
+            font-size: 13px;
+            color: #dcdbe4;
+            margin: 0;
+            line-height: 1.4;
+            min-width: 0;
+        }
+        .review-text strong {
             color: #fbfbfe;
-            margin: 0 0 3px 0;
+            font-weight: 600;
+        }
+        .review-actions {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
+            flex-shrink: 0;
+            max-width: 100%;
         }
-        .review-stars { color: #ff9400; letter-spacing: 1px; font-size: 13px; }
-        .review-desc { font-size: 13px; color: #c8c7d2; margin: 0; line-height: 1.45; }
-        .review-cta {
+        .review-cta,
+        .review-cta-secondary {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 7px;
-            background: #ff9400;
-            color: #1c1b22;
             text-decoration: none;
-            font-size: 13.5px;
+            font-size: 12.5px;
             font-weight: 600;
-            padding: 9px 15px;
+            padding: 7px 13px;
+            min-height: 32px;
+            box-sizing: border-box;
             border-radius: 6px;
             white-space: nowrap;
-            flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(255, 148, 0, 0.25);
-            transition: background 0.15s, transform 0.15s;
+            transition: background 0.15s, border-color 0.15s, transform 0.15s;
         }
-        .review-cta:hover { background: #ffb347; transform: translateY(-1px); }
+        .review-cta {
+            background: #ff9400;
+            color: #1c1b22;
+            border: 1px solid #ff9400;
+        }
+        .review-cta:hover { background: #ffb347; border-color: #ffb347; transform: translateY(-1px); }
+        .review-cta-secondary {
+            background: #33323d;
+            color: #fbfbfe;
+            border: 1px solid #4c4b5a;
+        }
+        .review-cta-secondary:hover { background: #3e3d4a; border-color: #656475; transform: translateY(-1px); }
+        .review-cta img,
+        .review-cta-secondary img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
+        .review-cta:focus-visible,
+        .review-cta-secondary:focus-visible {
+            outline: 2px solid #ff9400;
+            outline-offset: 2px;
+        }
 
         .move-hotkey-block {
             margin-top: 20px;
@@ -360,7 +498,8 @@
         }
         @media (max-width: 600px) {
             .review-banner { flex-direction: column; align-items: stretch; }
-            .review-cta { justify-content: center; }
+            .review-actions { justify-content: stretch; }
+            .review-cta, .review-cta-secondary { flex: 1; }
             .move-hotkey-row { flex-wrap: wrap; }
             .toolbar-icon-mode-grid { grid-template-columns: 1fr; }
             .theme-regions-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1309,28 +1448,42 @@
         </div>
     </div>
 
-    <div class="review-banner">
+    <div class="review-banner" id="review-banner">
         <div class="review-banner-left">
             <div class="review-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/>
                 </svg>
             </div>
-            <div class="review-copy">
-                <p class="review-title">
-                    <span data-i18n="reviewBannerTitle">Enjoying Workspaces?</span>
-                    <span class="review-stars" aria-hidden="true">★★★★★</span>
-                </p>
-                <p class="review-desc" data-i18n="reviewBannerDesc">Please leave a review on Firefox Add-ons. It really helps the extension grow.</p>
-            </div>
+            <p class="review-text">
+                <strong data-i18n="reviewBannerTitle">Enjoying Workspaces?</strong>
+                <span data-i18n="reviewBannerDesc">Leave a review on Firefox Add-ons or share your ideas in Telegram Direct.</span>
+            </p>
         </div>
-        <a class="review-cta" href="https://addons.mozilla.org/firefox/addon/workspaces-sidebar/" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="reviewBannerButton">Leave a review</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
-            </svg>
-        </a>
+        <div class="review-actions">
+            <a class="review-cta" id="review-banner-amo-btn" href="https://addons.mozilla.org/firefox/addon/workspaces-sidebar/" target="_blank" rel="noopener noreferrer">
+                <img src="icons/workspace-picker/logos/firefox.svg" alt="">
+                <span data-i18n="reviewBannerButton">Leave a review</span>
+            </a>
+            <a class="review-cta-secondary" id="review-banner-tg-btn" href="https://t.me/kustricadev?direct" target="_blank" rel="noopener noreferrer">
+                <img src="icons/telegram-1000-1000.png" alt="">
+                <span data-i18n="reviewBannerTelegramButton">Suggest an idea</span>
+            </a>
+        </div>
     </div>
+
+    <section class="section" id="session-recovery-section" hidden aria-live="polite">
+        <div class="recovery-heading">
+            <h2 data-i18n="sessionRecoveryTitle">Closed window recovery</h2>
+            <button type="button" class="recovery-close" id="session-recovery-close-btn" data-i18n-title="sessionRecoveryDismiss" aria-label="Dismiss"><img src="icons/workspace-picker/tabler/x.svg" alt=""></button>
+        </div>
+        <p class="info-text" id="session-recovery-summary"></p>
+        <div id="session-recovery-list"></div>
+        <div class="session-recovery-actions">
+            <button type="button" class="btn btn-primary" id="session-recovery-restore-all-btn" data-i18n="sessionRecoveryRestoreAll">Restore all</button>
+            <button type="button" class="btn" id="session-recovery-dismiss-btn" data-i18n="sessionRecoveryDismiss">Dismiss</button>
+        </div>
+    </section>
 
     <section class="section" id="recovery-report" hidden aria-live="polite">
         <div class="recovery-heading">
@@ -1900,8 +2053,8 @@
             <li>SVG Logos · <a href="LICENSE-SVG-LOGOS.txt">CC0</a></li>
             <li>Simple Icons · <a href="LICENSE-SIMPLE-ICONS.txt">CC0</a></li>
             <li>Unicode CLDR · <a href="LICENSE-UNICODE.txt">Unicode License</a></li>
+            <li><a href="ICON-LICENSES.txt">ICON-LICENSES.txt</a></li>
         </ul>
-        <a href="ICON-LICENSES.txt" data-i18n="iconPickerLicenses">Icon licenses</a>
     </details>
     </footer>
 </body>

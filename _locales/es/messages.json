@@ -917,7 +917,7 @@
     "message": "¿Te gusta Workspaces?"
   },
   "reviewBannerDesc": {
-    "message": "Por favor, deja una reseña en Firefox Add-ons. Ayuda mucho al crecimiento de la extensión."
+    "message": "Deja una reseña en Firefox Add-ons o comparte tus ideas en Telegram Direct."
   },
   "reviewBannerButton": {
     "message": "Escribir reseña"
@@ -1183,7 +1183,7 @@
     "message": "Temas"
   },
   "sessionRecoveryBanner": {
-    "message": "La ventana anterior se cerró con $TABS$ pestaña(s) en $WORKSPACES$ espacio(s).",
+    "message": "Pestañas de la ventana cerrada anterior: $TABS$ (espacios de trabajo: $WORKSPACES$).",
     "placeholders": {
       "tabs": {
         "content": "$1"
@@ -1198,5 +1198,20 @@
   },
   "sessionRecoveryDismiss": {
     "message": "Descartar"
+  },
+  "openLinkInWorkspace": {
+    "message": "Abrir enlace en espacio de trabajo"
+  },
+  "sessionRecoveryTitle": {
+    "message": "Recuperación de ventana cerrada"
+  },
+  "sessionRecoveryRestoreAll": {
+    "message": "Restaurar todo"
+  },
+  "sessionRecoveryRestoreWorkspace": {
+    "message": "Restaurar"
+  },
+  "reviewBannerTelegramButton": {
+    "message": "Proponer una idea"
   }
 }

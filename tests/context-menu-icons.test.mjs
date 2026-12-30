@@ -101,7 +101,8 @@ test('monochrome menu icons tint for dark/light themes, brand logos stay intact,
     const messages = {
         moveTab: 'Move tab to Workspace',
         moveTabs: 'Move $COUNT$ Tabs to Workspace',
-        moveTabGroup: 'Move tab group to workspace'
+        moveTabGroup: 'Move tab group to workspace',
+        openLinkInWorkspace: 'Open link in Workspace'
     };
 
     const context = vm.createContext({
@@ -156,8 +157,14 @@ test('monochrome menu icons tint for dark/light themes, brand logos stay intact,
     const parent = createdItems.find(i => i.id === 'move-to-workspace');
     assert.equal(parent?.title, 'Move 8 Tabs to Workspace');
 
+    const openLinkParent = createdItems.find(i => i.id === 'open-link-in-workspace');
+    assert.equal(openLinkParent?.title, 'Open link in Workspace');
+    assert.deepEqual([...(openLinkParent?.contexts || [])], ['link']);
+
     const mainItem = createdItems.find(i => i.id === 'move-to-ws_main');
     const mainGroupItem = createdItems.find(i => i.id === 'move-group-to-ws_main');
+    const openLinkMain = createdItems.find(i => i.id === 'open-link-in-ws_main');
+    const openLinkGame = createdItems.find(i => i.id === 'open-link-in-ws_game');
     const aiItem = createdItems.find(i => i.id === 'move-to-ws_ai');
     const ffItem = createdItems.find(i => i.id === 'move-to-ws_ff');
     const gameItem = createdItems.find(i => i.id === 'move-to-ws_game');
@@ -165,6 +172,10 @@ test('monochrome menu icons tint for dark/light themes, brand logos stay intact,
     assert.ok(mainItem?.icons?.['16']?.startsWith('data:image/png;base64,'));
     assert.ok(mainItem?.icons?.['32']?.startsWith('data:image/png;base64,'));
     assert.equal(mainGroupItem?.icons?.['16'], mainItem?.icons?.['16']);
+    assert.equal(openLinkMain?.icons?.['16'], mainItem?.icons?.['16']);
+    assert.deepEqual([...(openLinkMain?.contexts || [])], ['link']);
+    assert.equal(openLinkGame?.title, '🎮 Games');
+    assert.equal(openLinkGame?.icons, undefined);
     assert.ok(aiItem?.icons?.['16']?.startsWith('data:image/png;base64,'));
     assert.deepEqual({ ...ffItem?.icons }, { '16': 'icons/workspace-picker/logos/firefox.svg' });
     assert.equal(gameItem?.title, '🎮 Games');

@@ -917,7 +917,7 @@
     "message": "Podoba Ci się Workspaces?"
   },
   "reviewBannerDesc": {
-    "message": "Zostaw opinię na Firefox Add-ons. To bardzo pomaga w rozwoju rozszerzenia."
+    "message": "Zostaw opinię na Firefox Add-ons lub podziel się pomysłami na Telegram Direct."
   },
   "reviewBannerButton": {
     "message": "Napisz opinię"
@@ -1183,7 +1183,7 @@
     "message": "Motywy"
   },
   "sessionRecoveryBanner": {
-    "message": "Poprzednie okno zamknięto z $TABS$ kartami w $WORKSPACES$ przestrzeniach.",
+    "message": "Karty z poprzedniego zamkniętego okna: $TABS$ (obszary robocze: $WORKSPACES$).",
     "placeholders": {
       "tabs": {
         "content": "$1"
@@ -1198,5 +1198,20 @@
   },
   "sessionRecoveryDismiss": {
     "message": "Odrzuć"
+  },
+  "openLinkInWorkspace": {
+    "message": "Otwórz link w obszarze roboczym"
+  },
+  "sessionRecoveryTitle": {
+    "message": "Odzyskiwanie zamkniętego okna"
+  },
+  "sessionRecoveryRestoreAll": {
+    "message": "Przywróć wszystko"
+  },
+  "sessionRecoveryRestoreWorkspace": {
+    "message": "Przywróć"
+  },
+  "reviewBannerTelegramButton": {
+    "message": "Zaproponuj pomysł"
   }
 }

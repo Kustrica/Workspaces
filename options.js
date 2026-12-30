@@ -636,6 +636,7 @@ function showStatus(msg, type = 'success') {
 
 let recoveryPanelOpen = null;
 let recoveryWorkspaces = [];
+let currentSessionRecoveryOffer = null;
 async function copyRecoveryAddresses(text) {
     try {
         await navigator.clipboard.writeText(text);
@@ -717,8 +718,157 @@ function renderRecoveryReport(report) {
     document.getElementById('recovery-download-grouped').onclick = () => download(true);
 }
 
+function renderSessionRecoverySection(offer) {
+    const section = document.getElementById('session-recovery-section');
+    const summaryEl = document.getElementById('session-recovery-summary');
+    const listEl = document.getElementById('session-recovery-list');
+    const closeBtn = document.getElementById('session-recovery-close-btn');
+    if (!section || !summaryEl || !listEl) return;
+
+    currentSessionRecoveryOffer = offer && offer.totalTabs && Array.isArray(offer.groups) && offer.groups.length
+        ? offer
+        : null;
+
+    if (closeBtn) {
+        closeBtn.setAttribute('aria-label', getMessage('sessionRecoveryDismiss') || 'Dismiss');
+    }
+
+    if (!currentSessionRecoveryOffer) {
+        section.hidden = true;
+        summaryEl.textContent = '';
+        listEl.replaceChildren();
+        return;
+    }
+
+    const wsCount = currentSessionRecoveryOffer.workspaceCount || currentSessionRecoveryOffer.groups.length || 1;
+    let summaryText = getMessage('sessionRecoveryBanner', [
+        String(currentSessionRecoveryOffer.totalTabs),
+        String(wsCount)
+    ]) || `Previous window closed with ${currentSessionRecoveryOffer.totalTabs} tabs in ${wsCount} workspaces.`;
+    if (currentSessionRecoveryOffer.closedAt) {
+        try {
+            const formatted = new Intl.DateTimeFormat(document.documentElement.lang || undefined, {
+                dateStyle: 'short',
+                timeStyle: 'short'
+            }).format(new Date(currentSessionRecoveryOffer.closedAt));
+            summaryText = `${summaryText.replace(/\.$/, '')} · ${formatted}`;
+        } catch (_) {}
+    }
+    summaryEl.textContent = summaryText;
+
+    listEl.replaceChildren();
+    for (const group of currentSessionRecoveryOffer.groups) {
+        const ws = recoveryWorkspaces.find(item => item.id === group.workspaceId);
+        const wsName = ws?.name || getMessage('recoveryUnknownWorkspace') || group.workspaceId;
+        const tabs = Array.isArray(group.tabs) ? group.tabs : [];
+
+        const card = document.createElement('div');
+        card.className = 'session-recovery-group';
+
+        const header = document.createElement('div');
+        header.className = 'session-recovery-group-header';
+
+        const iconEl = document.createElement('span');
+        iconEl.className = 'recovery-workspace-icon';
+        renderWorkspaceIconPreviewInto(iconEl, ws?.icon || '');
+
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'session-recovery-title-wrap';
+
+        const titleEl = document.createElement('span');
+        titleEl.className = 'recovery-workspace';
+        titleEl.textContent = wsName;
+
+        const countEl = document.createElement('span');
+        countEl.className = 'session-recovery-count';
+        countEl.textContent = String(tabs.length);
+
+        titleWrap.append(titleEl, countEl);
+
+        const restoreWsBtn = document.createElement('button');
+        restoreWsBtn.type = 'button';
+        restoreWsBtn.className = 'btn session-recovery-ws-restore-btn';
+        restoreWsBtn.textContent = getMessage('sessionRecoveryRestoreWorkspace') || getMessage('sessionRecoveryRestore') || 'Restore';
+        restoreWsBtn.addEventListener('click', async () => {
+            restoreWsBtn.disabled = true;
+            try {
+                const res = await browser.runtime.sendMessage({
+                    action: 'RESTORE_SESSION_RECOVERY',
+                    workspaceId: group.workspaceId
+                });
+                if (res?.success) {
+                    renderSessionRecoverySection(res.offer || null);
+                } else {
+                    restoreWsBtn.disabled = false;
+                }
+            } catch (_) {
+                restoreWsBtn.disabled = false;
+            }
+        });
+
+        header.append(iconEl, titleWrap, restoreWsBtn);
+        card.appendChild(header);
+
+        const tabsEl = document.createElement('div');
+        tabsEl.className = 'session-recovery-tabs';
+        const copyLabel = getMessage('recoveryCopyAddress') || 'Copy address';
+        for (const tabRow of tabs) {
+            const row = document.createElement('div');
+            row.className = 'session-recovery-tab-row';
+
+            const tabMainBtn = document.createElement('button');
+            tabMainBtn.type = 'button';
+            tabMainBtn.className = 'session-recovery-tab-main';
+            tabMainBtn.title = copyLabel;
+            tabMainBtn.addEventListener('click', () => copyRecoveryAddresses(tabRow.url || ''));
+
+            const tabTitle = document.createElement('span');
+            tabTitle.className = 'session-recovery-tab-title';
+            tabTitle.textContent = tabRow.title || tabRow.url || '';
+
+            const tabUrl = document.createElement('span');
+            tabUrl.className = 'session-recovery-tab-url';
+            tabUrl.dir = 'ltr';
+            tabUrl.textContent = tabRow.url || '';
+
+            tabMainBtn.append(tabTitle, tabUrl);
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'recovery-copy-group session-recovery-copy-tab';
+            copyBtn.title = copyLabel;
+            copyBtn.setAttribute('aria-label', `${copyLabel}: ${tabRow.url || ''}`);
+            const copyImg = document.createElement('img');
+            copyImg.src = 'icons/copy-64.png';
+            copyImg.alt = '';
+            copyBtn.appendChild(copyImg);
+            copyBtn.addEventListener('click', () => copyRecoveryAddresses(tabRow.url || ''));
+
+            row.append(tabMainBtn, copyBtn);
+            tabsEl.appendChild(row);
+        }
+
+        card.appendChild(tabsEl);
+        listEl.appendChild(card);
+    }
+
+    section.hidden = false;
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     if (window.initI18n) await window.initI18n();
+    const reviewBanner = document.getElementById('review-banner');
+    const reviewAmoBtn = document.getElementById('review-banner-amo-btn');
+    if (reviewBanner) {
+        const { reviewBannerDismissed } = await browser.storage.local.get('reviewBannerDismissed');
+        reviewBanner.hidden = reviewBannerDismissed === true;
+        if (reviewAmoBtn) {
+            reviewAmoBtn.addEventListener('click', () => {
+                browser.storage.local.set({ reviewBannerDismissed: true }).catch(() => {});
+                reviewBanner.hidden = true;
+            });
+        }
+    }
     const visibilitySettings = {
         'shared-pinned-tabs': 'sharedPinnedTabs',
         'shared-tab-groups': 'sharedTabGroups'
@@ -742,6 +892,34 @@ document.addEventListener('DOMContentLoaded', async () => {
     localizePage();
     recoveryWorkspaces = (await browser.storage.local.get('workspaces')).workspaces || [];
     renderRecoveryReport(await browser.runtime.sendMessage({ action: 'GET_RECOVERY_REPORT' }));
+    renderSessionRecoverySection((await browser.runtime.sendMessage({ action: 'GET_SESSION_RECOVERY' }).catch(() => null))?.offer || null);
+    const sessionRestoreAllBtn = document.getElementById('session-recovery-restore-all-btn');
+    if (sessionRestoreAllBtn) {
+        sessionRestoreAllBtn.onclick = async () => {
+            sessionRestoreAllBtn.disabled = true;
+            try {
+                const res = await browser.runtime.sendMessage({ action: 'RESTORE_SESSION_RECOVERY' });
+                if (res?.success) renderSessionRecoverySection(res.offer || null);
+            } finally {
+                sessionRestoreAllBtn.disabled = false;
+            }
+        };
+    }
+    const dismissSessionRecovery = async () => {
+        await browser.runtime.sendMessage({ action: 'DISMISS_SESSION_RECOVERY' }).catch(() => {});
+        renderSessionRecoverySection(null);
+    };
+    const sessionDismissBtn = document.getElementById('session-recovery-dismiss-btn');
+    if (sessionDismissBtn) sessionDismissBtn.onclick = dismissSessionRecovery;
+    const sessionCloseBtn = document.getElementById('session-recovery-close-btn');
+    if (sessionCloseBtn) sessionCloseBtn.onclick = dismissSessionRecovery;
+    if (browser.runtime?.onMessage?.addListener) {
+        browser.runtime.onMessage.addListener((message) => {
+            if (message && message.action === 'SESSION_RECOVERY_UPDATED') {
+                renderSessionRecoverySection(message.offer || null);
+            }
+        });
+    }
     document.getElementById('recovery-acknowledge').onclick = async () => {
         recoveryPanelOpen = false;
         renderRecoveryReport(await browser.runtime.sendMessage({ action: 'ACK_RECOVERY_REPORT' }));
@@ -753,8 +931,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('recovery-report').scrollIntoView({ behavior: 'smooth' });
     };
     browser.storage.onChanged.addListener((changes, area) => {
-        if (area === 'local' && changes.workspaces) recoveryWorkspaces = changes.workspaces.newValue || [];
+        if (area === 'local' && changes.workspaces) {
+            recoveryWorkspaces = changes.workspaces.newValue || [];
+            if (currentSessionRecoveryOffer) renderSessionRecoverySection(currentSessionRecoveryOffer);
+        }
         if (area === 'local' && changes.restoreRecoveryReport) renderRecoveryReport(changes.restoreRecoveryReport.newValue);
+        if (area === 'local' && changes.reviewBannerDismissed && reviewBanner) {
+            reviewBanner.hidden = changes.reviewBannerDismissed.newValue === true;
+        }
     });
     initAppearanceSettings();
     loadShortcuts();

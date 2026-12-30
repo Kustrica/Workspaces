@@ -917,7 +917,7 @@
     "message": "喜欢 Workspaces 吗？"
   },
   "reviewBannerDesc": {
-    "message": "欢迎在 Firefox Add-ons 上留下评价，这能大大帮助扩展的持续改进。"
+    "message": "在 Firefox Add-ons 上留下评价，或通过 Telegram Direct 分享你的想法。"
   },
   "reviewBannerButton": {
     "message": "撰写评价"
@@ -1183,7 +1183,7 @@
     "message": "主题"
   },
   "sessionRecoveryBanner": {
-    "message": "上一个窗口关闭前在 $WORKSPACES$ 个工作区中共有 $TABS$ 个标签页。",
+    "message": "上一个已关闭窗口中的标签页：$TABS$（工作区：$WORKSPACES$）",
     "placeholders": {
       "tabs": {
         "content": "$1"
@@ -1198,5 +1198,20 @@
   },
   "sessionRecoveryDismiss": {
     "message": "忽略"
+  },
+  "openLinkInWorkspace": {
+    "message": "在工作区中打开链接"
+  },
+  "sessionRecoveryTitle": {
+    "message": "恢复已关闭窗口"
+  },
+  "sessionRecoveryRestoreAll": {
+    "message": "全部恢复"
+  },
+  "sessionRecoveryRestoreWorkspace": {
+    "message": "恢复"
+  },
+  "reviewBannerTelegramButton": {
+    "message": "提出建议"
   }
 }

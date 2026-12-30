@@ -917,7 +917,7 @@
     "message": "Bạn thích Workspaces?"
   },
   "reviewBannerDesc": {
-    "message": "Hãy để lại đánh giá trên Firefox Add-ons. Điều đó giúp tiện ích phát triển rất nhiều."
+    "message": "Hãy để lại đánh giá trên Firefox Add-ons hoặc chia sẻ ý tưởng của bạn qua Telegram Direct."
   },
   "reviewBannerButton": {
     "message": "Viết đánh giá"
@@ -1183,7 +1183,7 @@
     "message": "Giao diện"
   },
   "sessionRecoveryBanner": {
-    "message": "Cửa sổ trước đã đóng với $TABS$ thẻ trong $WORKSPACES$ không gian.",
+    "message": "Thẻ từ cửa sổ đã đóng trước đó: $TABS$ (không gian làm việc: $WORKSPACES$).",
     "placeholders": {
       "tabs": {
         "content": "$1"
@@ -1198,5 +1198,20 @@
   },
   "sessionRecoveryDismiss": {
     "message": "Bỏ qua"
+  },
+  "openLinkInWorkspace": {
+    "message": "Mở liên kết trong không gian làm việc"
+  },
+  "sessionRecoveryTitle": {
+    "message": "Khôi phục cửa sổ đã đóng"
+  },
+  "sessionRecoveryRestoreAll": {
+    "message": "Khôi phục tất cả"
+  },
+  "sessionRecoveryRestoreWorkspace": {
+    "message": "Khôi phục"
+  },
+  "reviewBannerTelegramButton": {
+    "message": "Đề xuất ý tưởng"
   }
 }

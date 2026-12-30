@@ -917,7 +917,7 @@
     "message": "Suka dengan Workspaces?"
   },
   "reviewBannerDesc": {
-    "message": "Silakan tulis ulasan di Firefox Add-ons. Ini sangat membantu pengembangan ekstensi."
+    "message": "Tulis ulasan di Firefox Add-ons atau bagikan ide Anda di Telegram Direct."
   },
   "reviewBannerButton": {
     "message": "Tulis ulasan"
@@ -1183,7 +1183,7 @@
     "message": "Tema"
   },
   "sessionRecoveryBanner": {
-    "message": "Jendela sebelumnya tertutup dengan $TABS$ tab di $WORKSPACES$ ruang kerja.",
+    "message": "Tab dari jendela yang ditutup sebelumnya: $TABS$ (ruang kerja: $WORKSPACES$).",
     "placeholders": {
       "tabs": {
         "content": "$1"
@@ -1198,5 +1198,20 @@
   },
   "sessionRecoveryDismiss": {
     "message": "Abaikan"
+  },
+  "openLinkInWorkspace": {
+    "message": "Buka tautan di ruang kerja"
+  },
+  "sessionRecoveryTitle": {
+    "message": "Pemulihan jendela tertutup"
+  },
+  "sessionRecoveryRestoreAll": {
+    "message": "Pulihkan semua"
+  },
+  "sessionRecoveryRestoreWorkspace": {
+    "message": "Pulihkan"
+  },
+  "reviewBannerTelegramButton": {
+    "message": "Sarankan ide"
   }
 }

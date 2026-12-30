@@ -138,7 +138,49 @@ function getFallbackWorkspaceId() {
     return workspaces.length === 0 ? 'ws_default' : workspaces[0].id;
 }
 
+const pendingExplicitTabQueue = [];
+const explicitCreatedTabWorkspace = new Map();
+
+function queueExplicitTabWorkspace(url, windowId, workspaceId) {
+    const token = {
+        url: typeof url === 'string' ? url : '',
+        windowId: typeof windowId === 'number' ? windowId : null,
+        workspaceId,
+        expiresAt: Date.now() + 15000
+    };
+    pendingExplicitTabQueue.push(token);
+    return token;
+}
+
+function cancelExplicitTabWorkspace(token) {
+    const idx = pendingExplicitTabQueue.indexOf(token);
+    if (idx !== -1) pendingExplicitTabQueue.splice(idx, 1);
+}
+
+function takeExplicitTabWorkspace(tab) {
+    const now = Date.now();
+    for (let i = pendingExplicitTabQueue.length - 1; i >= 0; i--) {
+        if (pendingExplicitTabQueue[i].expiresAt < now) {
+            pendingExplicitTabQueue.splice(i, 1);
+        }
+    }
+    if (pendingExplicitTabQueue.length === 0 || !tab) return null;
+    const candidateUrl = tab.pendingUrl || tab.url || '';
+    const isBlankCandidate = !candidateUrl || isBlankTabUrlLocal(candidateUrl);
+    const idx = pendingExplicitTabQueue.findIndex(entry =>
+        (entry.windowId == null || tab.windowId == null || entry.windowId === tab.windowId)
+        && (!entry.url || isBlankCandidate || entry.url === candidateUrl)
+    );
+    if (idx === -1) return null;
+    const [matched] = pendingExplicitTabQueue.splice(idx, 1);
+    return resolveExistingWorkspaceId(matched.workspaceId);
+}
+
 function resolveNewTabWorkspaceSync(tab) {
+    if (tab && tab.id != null && explicitCreatedTabWorkspace.has(tab.id)) {
+        const explicit = resolveExistingWorkspaceId(explicitCreatedTabWorkspace.get(tab.id));
+        if (explicit) return explicit;
+    }
     if (tab && tab.openerTabId != null) {
         const openerWs = resolveExistingWorkspaceId(tabWorkspaceMap[tab.openerTabId]);
         if (openerWs) return openerWs;
@@ -153,6 +195,10 @@ function resolveNewTabWorkspaceSync(tab) {
 }
 
 async function resolveNewTabWorkspaceAsync(tab) {
+    if (tab && tab.id != null && explicitCreatedTabWorkspace.has(tab.id)) {
+        const explicit = resolveExistingWorkspaceId(explicitCreatedTabWorkspace.get(tab.id));
+        if (explicit) return explicit;
+    }
     let fresh = tab;
     try {
         fresh = await browser.tabs.get(tab.id);
@@ -467,11 +513,11 @@ async function reconcileJournalOnStartup() {
     }
 }
 
-async function restoreSessionRecoveryOffer() {
+async function restoreSessionRecoveryOffer(targetWorkspaceId = null) {
     const offer = pendingSessionRecoveryOffer;
     if (!offer || !sessionJournal) return { success: false, restored: 0 };
 
-    if (offer.sessionId && browser.sessions?.restore) {
+    if (!targetWorkspaceId && offer.sessionId && browser.sessions?.restore) {
         try {
             const restoredSession = await browser.sessions.restore(offer.sessionId);
             if (restoredSession && restoredSession.window) {
@@ -491,17 +537,28 @@ async function restoreSessionRecoveryOffer() {
         } catch (_) {}
     }
 
+    const groupsToRestore = targetWorkspaceId
+        ? (offer.groups || []).filter(g => g.workspaceId === targetWorkspaceId)
+        : (offer.groups || []);
+    if (groupsToRestore.length === 0) {
+        return { success: false, restored: 0 };
+    }
+
     let targetWinId;
     try {
-        const currentWin = await browser.windows.getCurrent();
+        const currentWin = await browser.windows.getLastFocused({ windowTypes: ['normal'] }).catch(() => null)
+            || await browser.windows.getCurrent();
         targetWinId = currentWin?.id;
     } catch (_) {}
 
     let restoredCount = 0;
-    const winUuid = typeof targetWinId === 'number' ? windowUuidMap.get(targetWinId) : null;
-    for (const group of offer.groups || []) {
+    const winUuid = typeof targetWinId === 'number'
+        ? (windowUuidMap.get(targetWinId) || await ensureWindowUuid({ id: targetWinId, incognito: false }))
+        : null;
+    for (const group of groupsToRestore) {
         for (const row of group.tabs || []) {
             if (!row.url || isBlankTabUrlLocal(row.url)) continue;
+            const explicitToken = queueExplicitTabWorkspace(row.url, targetWinId, group.workspaceId);
             try {
                 const created = await browser.tabs.create({
                     ...(typeof targetWinId === 'number' ? { windowId: targetWinId } : {}),
@@ -529,7 +586,9 @@ async function restoreSessionRecoveryOffer() {
                     });
                 }
                 restoredCount++;
-            } catch (_) {}
+            } catch (_) {
+                cancelExplicitTabWorkspace(explicitToken);
+            }
         }
     }
 
@@ -538,10 +597,32 @@ async function restoreSessionRecoveryOffer() {
         await repairWorkspaceVisibility(currentWorkspaceId, { allowActivate: false, windowId: targetWinId });
         if (tabProtection) await tabProtection.syncWindow(targetWinId);
     }
-    await sessionJournal.dismissWindows(offer.windowUuids);
-    pendingSessionRecoveryOffer = null;
-    browser.runtime.sendMessage({ action: 'SESSION_RECOVERY_UPDATED', offer: null }).catch(() => {});
-    return { success: true, restored: restoredCount };
+
+    if (targetWorkspaceId) {
+        const remainingGroups = (offer.groups || []).filter(g => g.workspaceId !== targetWorkspaceId);
+        if (remainingGroups.length === 0) {
+            await sessionJournal.dismissWindows(offer.windowUuids);
+            pendingSessionRecoveryOffer = null;
+        } else {
+            const totalTabs = remainingGroups.reduce((sum, g) => sum + (Array.isArray(g.tabs) ? g.tabs.length : 0), 0);
+            pendingSessionRecoveryOffer = {
+                ...offer,
+                sessionId: null,
+                totalTabs,
+                workspaceCount: remainingGroups.length,
+                groups: remainingGroups
+            };
+        }
+    } else {
+        await sessionJournal.dismissWindows(offer.windowUuids);
+        pendingSessionRecoveryOffer = null;
+    }
+
+    browser.runtime.sendMessage({
+        action: 'SESSION_RECOVERY_UPDATED',
+        offer: pendingSessionRecoveryOffer
+    }).catch(() => {});
+    return { success: true, restored: restoredCount, offer: pendingSessionRecoveryOffer };
 }
 
 async function rebuildTabWorkspaceMapFromOpenTabs() {
@@ -1237,7 +1318,7 @@ async function switchWorkspace(workspaceId, preserveActiveTab = false, options =
             const next = pendingWorkspaceSwitch;
             pendingWorkspaceSwitch = null;
             switchWorkspace(next.workspaceId, next.preserveActiveTab, next.options || {});
-        } else if (tabProtection && !isAllTabsMode && !isInitializingState) {
+        } else if (typeof tabProtection !== 'undefined' && tabProtection && !isAllTabsMode && !isInitializingState) {
             tabProtection.syncWindow(windowId).catch(() => {});
         }
     }
@@ -1340,11 +1421,13 @@ function updateContextMenus(force = false) {
         const moveTabLabel = getMessage("moveTab") || 'Move tab to Workspace';
         const moveTabsSample = getMessage("moveTabs", ["2"]) || 'Move 2 Tabs to Workspace';
         const moveGroupLabel = getMessage("moveTabGroup") || 'Move tab group to Workspace';
+        const openLinkLabel = getMessage("openLinkInWorkspace") || 'Open link in Workspace';
         const signature = [
             supportsItemIcons ? inkColor : 'no-icons',
             moveTabLabel,
             moveTabsSample,
             moveGroupLabel,
+            openLinkLabel,
             ...list.map(ws => `${ws.id}|${ws.name}|${ws.icon || ''}`)
         ].join('\n');
 
@@ -1385,6 +1468,7 @@ function updateContextMenus(force = false) {
 
         const parentId = "move-to-workspace";
         const groupParentId = "move-group-to-workspace";
+        const openLinkParentId = "open-link-in-workspace";
 
         const groupOk = await createMenuItemSafe(menuAPI, {
             id: groupParentId,
@@ -1424,6 +1508,25 @@ function updateContextMenus(force = false) {
             }
         }
 
+        const openLinkOk = await createMenuItemSafe(menuAPI, {
+            id: openLinkParentId,
+            title: openLinkLabel,
+            contexts: ["link"]
+        });
+        if (openLinkOk) {
+            for (let i = 0; i < list.length; i++) {
+                const ws = list[i];
+                const createOpts = {
+                    id: `open-link-in-${ws.id}`,
+                    parentId: openLinkParentId,
+                    contexts: ["link"],
+                    title: (!ws.icon?.startsWith('img:') && ws.icon) ? `${ws.icon} ${ws.name}` : ws.name
+                };
+                if (resolvedIcons[i]) createOpts.icons = resolvedIcons[i];
+                await createMenuItemSafe(menuAPI, createOpts);
+            }
+        }
+
         lastContextMenuSignature = signature;
     });
     contextMenuQueue = run.catch(() => {});
@@ -1434,11 +1537,16 @@ function updateContextMenus(force = false) {
 const menuAPI = browser.menus || browser.contextMenus;
 if (menuAPI && menuAPI.onClicked) {
     menuAPI.onClicked.addListener((info, tab) => {
+        if (typeof info.menuItemId === 'string' && info.menuItemId.startsWith('open-link-in-') && info.menuItemId !== 'open-link-in-workspace') {
+            const targetWsId = info.menuItemId.slice('open-link-in-'.length);
+            runWhenReady(() => openLinkInWorkspace(info, tab, targetWsId)).catch(console.error);
+            return;
+        }
         if (typeof info.menuItemId === 'string' && info.menuItemId.startsWith('move-group-to-') && info.menuItemId !== 'move-group-to-workspace') {
             runWhenReady(() => moveTabGroupToWorkspace(tab, info.menuItemId.slice('move-group-to-'.length))).catch(console.error);
             return;
         }
-        if (info.menuItemId.startsWith("move-to-")) {
+        if (typeof info.menuItemId === 'string' && info.menuItemId.startsWith("move-to-")) {
             const targetWsId = info.menuItemId.replace("move-to-", "");
             if (targetWsId !== "workspace") {
                 moveTabsToWorkspace(info, tab, targetWsId);
@@ -1594,11 +1702,79 @@ async function moveTabsToWorkspaceByHotkey(activeTab, targetWsId, followTarget) 
     }
 }
 
+async function openLinkInWorkspace(info, tab, targetWsId) {
+    const url = typeof info?.linkUrl === 'string' ? info.linkUrl.trim() : '';
+    if (!url || !workspaceExists(targetWsId)) return false;
+
+    let windowId = (tab && typeof tab.windowId === 'number') ? tab.windowId : undefined;
+    if (windowId === undefined) {
+        try {
+            const lastFocused = await browser.windows.getLastFocused({ windowTypes: ['normal'] });
+            if (lastFocused && typeof lastFocused.id === 'number') windowId = lastFocused.id;
+        } catch (_) {}
+    }
+
+    const explicitToken = queueExplicitTabWorkspace(url, windowId, targetWsId);
+    let created = null;
+    try {
+        created = await browser.tabs.create({
+            ...(typeof windowId === 'number' ? { windowId } : {}),
+            url,
+            active: false
+        });
+    } catch (err) {
+        cancelExplicitTabWorkspace(explicitToken);
+        console.warn('Could not open link in workspace:', err);
+        return false;
+    }
+
+    if (!created || created.id == null) return false;
+    const resolvedUrl = (created.url && !isBlankTabUrlLocal(created.url)) ? created.url : (created.pendingUrl || url);
+    if (tabWorkspaceMap[created.id] !== targetWsId) {
+        await assignTabToWorkspace(created.id, targetWsId);
+    }
+    rememberTabMeta(created);
+    if (resolvedUrl && !isBlankTabUrlLocal(resolvedUrl)) {
+        tabUrlCache[created.id] = resolvedUrl;
+    }
+    if (typeof sessionJournal !== 'undefined' && sessionJournal && !created.incognito) {
+        const tabUuid = await ensureTabUuid(created);
+        const winUuid = typeof created.windowId === 'number'
+            ? (windowUuidMap.get(created.windowId) || await ensureWindowUuid({ id: created.windowId, incognito: false }))
+            : null;
+        if (tabUuid) {
+            await sessionJournal.upsertTab({
+                tabUuid,
+                windowUuid: winUuid,
+                browserTabId: created.id,
+                workspaceId: targetWsId,
+                url: resolvedUrl,
+                title: created.title || '',
+                pinned: !!created.pinned,
+                index: created.index
+            }).catch(() => {});
+        }
+    }
+    if (!isAllTabsMode && currentWorkspaceId && targetWsId !== currentWorkspaceId) {
+        await browser.tabs.hide(created.id).catch(() => {});
+    }
+    if (!isAllTabsMode && typeof tabProtection !== 'undefined' && tabProtection && typeof created.windowId === 'number') {
+        await tabProtection.syncWindow(created.windowId).catch(() => {});
+    }
+    await saveState();
+    return true;
+}
+
 // New tab creation listener
 browser.tabs.onCreated.addListener(async (tab) => {
     if (isRestoringData) return;
 
     rememberTabMeta(tab);
+
+    const explicitWs = takeExplicitTabWorkspace(tab);
+    if (explicitWs) {
+        explicitCreatedTabWorkspace.set(tab.id, explicitWs);
+    }
 
     // Provisional sync assignment before any await — prevents switchWorkspace races.
     // During init: memory only (no session) so rebuild cannot cement default Main.
@@ -1703,6 +1879,7 @@ browser.tabs.onCreated.addListener(async (tab) => {
             tabProtection.syncWindow(tab.windowId).catch(() => {});
         }
     } finally {
+        explicitCreatedTabWorkspace.delete(tab.id);
         pendingTabAssignments.delete(tab.id);
     }
 });
@@ -2331,7 +2508,7 @@ browser.runtime.onMessage.addListener(async (message) => {
         await initReadyPromise;
         return { offer: pendingSessionRecoveryOffer };
     } else if (message.action === 'RESTORE_SESSION_RECOVERY') {
-        return runWhenReady(async () => restoreSessionRecoveryOffer());
+        return runWhenReady(async () => restoreSessionRecoveryOffer(message.workspaceId || null));
     } else if (message.action === 'DISMISS_SESSION_RECOVERY') {
         return runWhenReady(async () => {
             if (pendingSessionRecoveryOffer && sessionJournal) {

@@ -917,7 +917,7 @@
     "message": "Workspaces이(가) 마음에 드시나요?"
   },
   "reviewBannerDesc": {
-    "message": "Firefox Add-ons에 리뷰를 남겨 주세요. 확장 프로그램 성장에 큰 도움이 됩니다."
+    "message": "Firefox Add-ons에 리뷰를 남기거나 Telegram Direct로 아이디어를 제안해 주세요."
   },
   "reviewBannerButton": {
     "message": "리뷰 작성"
@@ -1183,7 +1183,7 @@
     "message": "테마"
   },
   "sessionRecoveryBanner": {
-    "message": "이전 창이 $WORKSPACES$개 작업 공간의 $TABS$개 탭과 함께 닫혔습니다.",
+    "message": "이전에 닫힌 창의 탭 수: $TABS$ (작업 공간 수: $WORKSPACES$)",
     "placeholders": {
       "tabs": {
         "content": "$1"
@@ -1198,5 +1198,20 @@
   },
   "sessionRecoveryDismiss": {
     "message": "닫기"
+  },
+  "openLinkInWorkspace": {
+    "message": "작업 공간에서 링크 열기"
+  },
+  "sessionRecoveryTitle": {
+    "message": "닫힌 창 복원"
+  },
+  "sessionRecoveryRestoreAll": {
+    "message": "모두 복원"
+  },
+  "sessionRecoveryRestoreWorkspace": {
+    "message": "복원"
+  },
+  "reviewBannerTelegramButton": {
+    "message": "아이디어 제안"
   }
 }

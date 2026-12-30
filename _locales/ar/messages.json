@@ -917,7 +917,7 @@
     "message": "هل يعجبك Workspaces؟"
   },
   "reviewBannerDesc": {
-    "message": "يرجى ترك تقييم على Firefox Add-ons. هذا يساعد الإضافة كثيراً على النمو."
+    "message": "اترك تقييمًا على Firefox Add-ons أو شارك أفكارك عبر Telegram Direct."
   },
   "reviewBannerButton": {
     "message": "كتابة تقييم"
@@ -1183,7 +1183,7 @@
     "message": "السمات"
   },
   "sessionRecoveryBanner": {
-    "message": "أُغلقت النافذة السابقة مع $TABS$ علامة تبويب في $WORKSPACES$ مساحة عمل.",
+    "message": "علامات التبويب من النافذة المغلقة السابقة: $TABS$ (مساحات العمل: $WORKSPACES$).",
     "placeholders": {
       "tabs": {
         "content": "$1"
@@ -1198,5 +1198,20 @@
   },
   "sessionRecoveryDismiss": {
     "message": "تجاهل"
+  },
+  "openLinkInWorkspace": {
+    "message": "فتح الرابط في مساحة العمل"
+  },
+  "sessionRecoveryTitle": {
+    "message": "استعادة النافذة المغلقة"
+  },
+  "sessionRecoveryRestoreAll": {
+    "message": "استعادة الكل"
+  },
+  "sessionRecoveryRestoreWorkspace": {
+    "message": "استعادة"
+  },
+  "reviewBannerTelegramButton": {
+    "message": "اقتراح فكرة"
   }
 }
