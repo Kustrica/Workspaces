@@ -104,7 +104,7 @@ assert.equal(tabsOnly.colors.toolbar, '#2b2a33', 'unchecked toolbar stays native
 assert.equal(tabsOnly.colors.sidebar, '#1c1b22', 'unchecked sidebar stays native dark Proton #1c1b22');
 assert.equal(tabsOnly.colors.popup, '#2b2a33', 'unchecked popup stays native dark Proton #2b2a33');
 assert.equal(tabsOnly.properties.color_scheme, 'dark', 'partial theme preserves dark color_scheme on dark base');
-assert.equal(tabsOnly.properties.content_color_scheme, 'dark', 'partial theme preserves dark content_color_scheme');
+assert.equal(tabsOnly.properties.content_color_scheme, 'system', 'content_color_scheme stays system so websites keep OS scheme');
 assert.notEqual(tabsOnly.colors.tab_selected, '#42414d', 'active tab updated independently when tabs=true');
 
 const frameOnlyLightOnDark = T.buildFirefoxTheme(
@@ -116,7 +116,7 @@ const frameOnlyLightOnDark = T.buildFirefoxTheme(
 assert.equal(frameOnlyLightOnDark.colors.sidebar, '#1c1b22', 'unchecked sidebar stays #1c1b22 when only frame is light');
 assert.equal(frameOnlyLightOnDark.colors.toolbar, '#2b2a33', 'unchecked toolbar stays #2b2a33 when only frame is light');
 assert.equal(frameOnlyLightOnDark.properties.color_scheme, 'dark', 'partial light frame preserves dark color_scheme');
-assert.equal(frameOnlyLightOnDark.properties.content_color_scheme, 'dark', 'partial light frame preserves dark content_color_scheme');
+assert.equal(frameOnlyLightOnDark.properties.content_color_scheme, 'system', 'partial light frame keeps content_color_scheme=system');
 
 const toolbarOnlyLightOnDark = T.buildFirefoxTheme(
     { id: 'fx_sun', mode: 'light' },
@@ -127,7 +127,7 @@ const toolbarOnlyLightOnDark = T.buildFirefoxTheme(
 assert.equal(toolbarOnlyLightOnDark.colors.frame, '#1c1b22', 'unchecked frame stays #1c1b22 when only toolbar is light');
 assert.equal(toolbarOnlyLightOnDark.colors.sidebar, '#1c1b22', 'unchecked sidebar stays #1c1b22 when only toolbar is light');
 assert.equal(toolbarOnlyLightOnDark.properties.color_scheme, 'dark', 'partial light toolbar preserves dark color_scheme');
-assert.equal(toolbarOnlyLightOnDark.properties.content_color_scheme, 'dark', 'partial light toolbar preserves dark content_color_scheme');
+assert.equal(toolbarOnlyLightOnDark.properties.content_color_scheme, 'system', 'partial light toolbar keeps content_color_scheme=system');
 
 const sidebarOnlyLightOnDarkBase = T.buildFirefoxTheme(
     { id: 'fx_sun', mode: 'light' },
@@ -497,5 +497,52 @@ listenerCtx.browser.theme.reset = async (winId) => { sidebarOnlyThemeCalls.push(
 listenerCtx.browser.theme.getCurrent = async () => blueStaticTheme;
 await listenerCtx.applyWorkspaceThemeForWindow(1, { id: 'ws_1', theme: { id: 'fx_flame', mode: 'dark' } });
 assert.equal(sidebarOnlyThemeCalls.length, 0, 'sidebar-only mode leaves static Blue theme untouched when no dynamic theme was active');
+
+// Translucent glass Dark Blue AMO theme (toolbar rgba(255,255,255,0.1) + image + white text) on Light OS
+const darkBlueGlassAmoTheme = {
+    colors: {
+        toolbar: 'rgba(255, 255, 255, 0.1)',
+        toolbar_field: 'rgba(255, 255, 255, 0.15)',
+        tab_background_text: '#ffffff',
+        toolbar_text: '#ffffff',
+        toolbar_field_text: '#ffffff',
+        experimental_unknown_key: '#123456'
+    },
+    images: {
+        theme_frame: 'moz-extension://x/blue.png'
+    }
+};
+assert.equal(
+    T.detectThemeIsDark(darkBlueGlassAmoTheme, false),
+    true,
+    'translucent white overlay + bright white text on image theme detected as dark even on light OS'
+);
+const redAutoOnDarkBlue = T.buildFirefoxTheme(
+    { id: 'classic_red', mode: 'auto' },
+    T.DEFAULT_THEME_PARTS,
+    darkBlueGlassAmoTheme,
+    false
+);
+assert.equal(redAutoOnDarkBlue.colors.frame, '#331214', 'auto Red on dark blue theme resolves to Dark Red frame, never light/white');
+assert.equal(redAutoOnDarkBlue.colors.toolbar, '#3d1719', 'auto Red on dark blue theme resolves to Dark Red toolbar');
+assert.equal(redAutoOnDarkBlue.colors.ntp_background, '#1c1b22', 'full dark theme sets dark ntp_background');
+assert.equal(redAutoOnDarkBlue.properties.color_scheme, 'dark');
+assert.equal(redAutoOnDarkBlue.properties.content_color_scheme, 'system');
+assert.equal(redAutoOnDarkBlue.images, undefined, 'full mode builds clean theme without inherited base images');
+
+// Partial mode on translucent glass Dark Blue preserves white text in translucent urlbar
+const partialOnDarkBlueGlass = T.buildFirefoxTheme(
+    { id: 'classic_red', mode: 'auto' },
+    { frame: false, tabs: true, toolbar: false, urlbar: false, sidebar: false, popup: false },
+    darkBlueGlassAmoTheme,
+    false
+);
+assert.equal(partialOnDarkBlueGlass.colors.toolbar_field_text, '#ffffff', 'translucent urlbar composites over dark backdrop and preserves white text');
+assert.equal(partialOnDarkBlueGlass.colors.experimental_unknown_key, undefined, 'non-standard color keys stripped');
+assert.equal(partialOnDarkBlueGlass.properties.content_color_scheme, 'system');
+
+// RGB array syntax support
+assert.deepEqual(T.parseAnyColorToRgb([15, 30, 70]), { r: 15, g: 30, b: 70 });
+assert.equal(T.detectThemeIsDark({ colors: { frame: [15, 30, 70], toolbar: [22, 42, 92] } }, false), true);
 
 console.log('ok color parsing, partial inheritance, contrast safety, RGB matching, and theme.reset verified');

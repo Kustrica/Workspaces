@@ -189,6 +189,13 @@
         );
     }
 
+    const ALLOWED_THEME_COLOR_KEYS = new Set([
+        ...Object.values(REGION_COLOR_KEYS).flat(),
+        'ntp_background',
+        'ntp_card_background',
+        'ntp_text'
+    ]);
+
     const NAMED_COLORS = Object.freeze({
         black: '#000000',
         white: '#ffffff',
@@ -234,27 +241,48 @@
         return parseFloat(s) || 0;
     }
 
-    function parseAnyColorToRgb(value) {
+    function parseAnyColorWithAlpha(value) {
+        if (Array.isArray(value) && value.length >= 3) {
+            const r = Math.max(0, Math.min(255, Math.round(Number(value[0]))));
+            const g = Math.max(0, Math.min(255, Math.round(Number(value[1]))));
+            const b = Math.max(0, Math.min(255, Math.round(Number(value[2]))));
+            if ([r, g, b].every(Number.isFinite)) {
+                let a = 1;
+                if (value.length >= 4 && value[3] !== undefined && value[3] !== null) {
+                    const rawA = Number(value[3]);
+                    if (Number.isFinite(rawA)) a = Math.max(0, Math.min(1, rawA > 1 ? rawA / 255 : rawA));
+                }
+                return { r, g, b, a };
+            }
+            return null;
+        }
         if (typeof value !== 'string') return null;
         const trimmed = value.trim().toLowerCase();
         if (!trimmed || trimmed === 'transparent' || trimmed === 'none') return null;
-        if (NAMED_COLORS[trimmed]) return hexToRgb(NAMED_COLORS[trimmed]);
+        if (NAMED_COLORS[trimmed]) {
+            const rgb = hexToRgb(NAMED_COLORS[trimmed]);
+            return rgb ? { ...rgb, a: 1 } : null;
+        }
 
         const hex = normalizeHex(trimmed);
-        if (hex) return hexToRgb(hex);
+        if (hex) {
+            const rgb = hexToRgb(hex);
+            return rgb ? { ...rgb, a: 1 } : null;
+        }
 
         const hex8 = trimmed.match(/^#([0-9a-f]{8})$/i);
         if (hex8) {
             const alpha = parseInt(hex8[1].slice(6, 8), 16) / 255;
-            if (alpha <= 0) return null;
-            return hexToRgb('#' + hex8[1].slice(0, 6));
+            const rgb = hexToRgb('#' + hex8[1].slice(0, 6));
+            return rgb ? { ...rgb, a: alpha } : null;
         }
 
         const short = trimmed.match(/^#([0-9a-f]{3,4})$/i);
         if (short) {
             const s = short[1];
-            if (s.length === 4 && parseInt(s[3] + s[3], 16) === 0) return null;
-            return hexToRgb('#' + s[0] + s[0] + s[1] + s[1] + s[2] + s[2]);
+            const alpha = s.length === 4 ? (parseInt(s[3] + s[3], 16) / 255) : 1;
+            const rgb = hexToRgb('#' + s[0] + s[0] + s[1] + s[1] + s[2] + s[2]);
+            return rgb ? { ...rgb, a: alpha } : null;
         }
 
         const rgbMatch = trimmed.match(/^rgba?\(\s*([^)]+)\)$/);
@@ -276,11 +304,11 @@
                     if (right !== undefined) alpha = parseColorAlpha(right);
                 }
             }
-            if (channels && alpha > 0) {
+            if (channels) {
                 const r = parseRgbChannel(channels[0]);
                 const g = parseRgbChannel(channels[1]);
                 const b = parseRgbChannel(channels[2]);
-                if (r !== null && g !== null && b !== null) return { r, g, b };
+                if (r !== null && g !== null && b !== null) return { r, g, b, a: alpha };
             }
             return null;
         }
@@ -304,18 +332,25 @@
                     if (right !== undefined) alpha = parseColorAlpha(right);
                 }
             }
-            if (parts && alpha > 0) {
+            if (parts) {
                 const h = parseHueDegrees(parts[0]);
                 const s = parseFloat(parts[1]);
                 const l = parseFloat(parts[2]);
                 if (Number.isFinite(h) && Number.isFinite(s) && Number.isFinite(l)) {
-                    return hexToRgb(hslToHex(h, s, l));
+                    const rgb = hexToRgb(hslToHex(h, s, l));
+                    return rgb ? { ...rgb, a: alpha } : null;
                 }
             }
             return null;
         }
 
         return null;
+    }
+
+    function parseAnyColorToRgb(value) {
+        const parsed = parseAnyColorWithAlpha(value);
+        if (!parsed || parsed.a <= 0) return null;
+        return { r: parsed.r, g: parsed.g, b: parsed.b };
     }
 
     function relativeLuminance(rgb) {
@@ -942,9 +977,9 @@
         if (baseTheme.colors && typeof baseTheme.colors === 'object') {
             const cleanColors = {};
             for (const [k, v] of Object.entries(baseTheme.colors)) {
-                if (k === 'accentcolor' || k === 'textcolor') continue;
+                if (!ALLOWED_THEME_COLOR_KEYS.has(k)) continue;
                 if (v !== null && v !== undefined && v !== '') {
-                    cleanColors[k] = v;
+                    cleanColors[k] = Array.isArray(v) ? v.slice() : v;
                 }
             }
             if (Object.keys(cleanColors).length > 0) clone.colors = cleanColors;
@@ -1007,19 +1042,28 @@
     function detectThemeIsDark(themeObj, fallbackDark = true) {
         const colors = themeObj && themeObj.colors;
         if (colors && typeof colors === 'object') {
-            for (const key of ['toolbar', 'frame', 'sidebar', 'toolbar_field', 'popup']) {
-                const sample = parseAnyColorToRgb(colors[key]);
-                if (sample) return relativeLuminance(sample) < 0.35;
+            for (const key of ['frame', 'toolbar', 'sidebar', 'toolbar_field', 'popup']) {
+                const sample = parseAnyColorWithAlpha(colors[key]);
+                if (sample && sample.a >= 0.6) return relativeLuminance(sample) < 0.35;
             }
-            for (const key of ['toolbar_text', 'tab_background_text', 'toolbar_field_text', 'sidebar_text']) {
-                const sample = parseAnyColorToRgb(colors[key]);
-                if (sample) return relativeLuminance(sample) > 0.5;
+            for (const key of ['tab_background_text', 'toolbar_text', 'toolbar_field_text', 'sidebar_text', 'popup_text']) {
+                const sample = parseAnyColorWithAlpha(colors[key]);
+                if (sample && sample.a >= 0.5) return relativeLuminance(sample) > 0.5;
             }
         }
         const scheme = themeObj?.properties?.color_scheme;
         if (scheme === 'light') return false;
         if (scheme === 'dark') return true;
         return fallbackDark !== false;
+    }
+
+    function compositeOver(fg, bg) {
+        const a = Math.max(0, Math.min(1, fg.a));
+        return {
+            r: Math.round(fg.r * a + bg.r * (1 - a)),
+            g: Math.round(fg.g * a + bg.g * (1 - a)),
+            b: Math.round(fg.b * a + bg.b * (1 - a))
+        };
     }
 
     function buildFirefoxTheme(wsTheme, partsInput, baseTheme = null, prefersDark = true) {
@@ -1033,6 +1077,25 @@
         const baseIsDark = hasBase
             ? detectThemeIsDark(baseTheme, prefersDark)
             : (prefersDark !== false);
+        const effectivePrefersDark = hasBase ? baseIsDark : prefersDark;
+        const bundle = resolveThemeBundle(activeWsTheme, effectivePrefersDark);
+        const allEnabled = THEME_PART_KEYS.every(key => parts[key]);
+
+        if (allEnabled && bundle) {
+            const scheme = bundle.isDark ? 'dark' : 'light';
+            return {
+                colors: {
+                    ...bundle.palette.colors,
+                    ntp_background: bundle.isDark ? '#1c1b22' : '#f9f9fb',
+                    ntp_text: bundle.isDark ? '#fbfbfe' : '#15141a'
+                },
+                properties: {
+                    color_scheme: scheme,
+                    content_color_scheme: 'system'
+                }
+            };
+        }
+
         const baseline = baseIsDark ? NATIVE_FIREFOX_DARK_COLORS : NATIVE_FIREFOX_LIGHT_COLORS;
         const result = hasBase ? cloneThemeBase(baseTheme) : {};
         const baseColors = (result.colors && typeof result.colors === 'object') ? { ...result.colors } : {};
@@ -1054,7 +1117,6 @@
         }
         result.colors = { ...baseline, ...inheritedBase };
 
-        const bundle = resolveThemeBundle(activeWsTheme, prefersDark);
         if (bundle) {
             const sourceColors = bundle.palette.colors;
             for (const key of THEME_PART_KEYS) {
@@ -1067,7 +1129,14 @@
             }
         }
 
-        // Guarantee readable foreground/background contrast even when mixing partial base themes.
+        // Guarantee readable foreground/background contrast even when mixing partial or translucent base themes.
+        const fallbackBackdrop = baseIsDark ? { r: 28, g: 27, b: 34 } : { r: 249, g: 249, b: 251 };
+        const frameOpaque = parseAnyColorWithAlpha(result.colors.frame);
+        const toolbarOpaque = parseAnyColorWithAlpha(result.colors.toolbar);
+        const surfaceBackdrop = (toolbarOpaque && toolbarOpaque.a >= 0.8)
+            ? toolbarOpaque
+            : ((frameOpaque && frameOpaque.a >= 0.8) ? frameOpaque : fallbackBackdrop);
+
         const contrastPairs = [
             ['toolbar_field_text', 'toolbar_field'],
             ['toolbar_field_text_focus', 'toolbar_field_focus'],
@@ -1080,9 +1149,11 @@
             ['sidebar_text', 'sidebar']
         ];
         for (const [fgKey, bgKey] of contrastPairs) {
-            const bgRgb = parseAnyColorToRgb(result.colors[bgKey]);
-            const fgRgb = parseAnyColorToRgb(result.colors[fgKey]);
-            if (!bgRgb || !fgRgb) continue;
+            const bgAlpha = parseAnyColorWithAlpha(result.colors[bgKey]);
+            const fgAlpha = parseAnyColorWithAlpha(result.colors[fgKey]);
+            if (!bgAlpha || bgAlpha.a <= 0 || !fgAlpha || fgAlpha.a <= 0) continue;
+            const bgRgb = bgAlpha.a < 1 ? compositeOver(bgAlpha, surfaceBackdrop) : bgAlpha;
+            const fgRgb = fgAlpha.a < 1 ? compositeOver(fgAlpha, bgRgb) : fgAlpha;
             const bgHex = rgbToHex(bgRgb.r, bgRgb.g, bgRgb.b);
             const fgHex = rgbToHex(fgRgb.r, fgRgb.g, fgRgb.b);
             if (contrastRatio(fgHex, bgHex) < 3.5) {
@@ -1090,15 +1161,12 @@
             }
         }
 
-        // In partial-region mode, preserve the base Firefox color scheme so styling 1 light region
-        // (such as Toolbar or Window frame) does not flip web content, menus, or sidebar to white.
-        const allEnabled = THEME_PART_KEYS.every(key => parts[key]);
-        const effectiveIsDark = allEnabled ? detectThemeIsDark(result, baseIsDark) : baseIsDark;
-        const effectiveScheme = effectiveIsDark ? 'dark' : 'light';
+        // Keep browser chrome scheme synced with base theme while leaving web content at 'system' (ATBC pattern).
+        const effectiveScheme = baseIsDark ? 'dark' : 'light';
         result.properties = {
             ...(result.properties || {}),
             color_scheme: effectiveScheme,
-            content_color_scheme: effectiveScheme
+            content_color_scheme: 'system'
         };
 
         // Strip base frame image assets whenever frame is explicitly overridden by workspace theme.
