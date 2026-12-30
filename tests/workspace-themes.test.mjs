@@ -160,7 +160,7 @@ const withFrame = T.buildFirefoxTheme(
 );
 assert.equal(withFrame.images, undefined, 'base frame image stripped when frame=true');
 assert.notEqual(withFrame.colors.frame, '#112233', 'frame updated when frame=true');
-assert.equal(withFrame.colors.tab_selected, '#42414d', 'tabs stay default dark when tabs=false even if frame=true');
+assert.equal(withFrame.colors.tab_selected, staticBase.colors.toolbar, 'unspecified tab color inherits the original toolbar before applying the overlay');
 
 assert.equal(
     T.buildFirefoxTheme(
@@ -231,11 +231,11 @@ console.log('ok sync roundtrip handles workspace themes and appearance settings'
 // 6. Shared region diagram palette helper
 const diagDefaultDark = T.getRegionDiagramPalettes(null, null, true);
 assert.equal(diagDefaultDark.offSet.frame.bg, '#1c1b22', 'native dark frame fallback when baseTheme is null');
-assert.equal(diagDefaultDark.onSet.frame.bg, T.getPresetById('classic_blue').dark.colors.frame, 'default onSet falls back to classic_blue dark');
+assert.equal(diagDefaultDark.onSet.frame.bg, diagDefaultDark.offSet.frame.bg, 'no workspace theme shows the actual dark base');
 
 const diagDefaultLight = T.getRegionDiagramPalettes(null, null, false);
 assert.equal(diagDefaultLight.offSet.frame.bg, '#f0f0f4', 'native light frame fallback when baseTheme is null');
-assert.equal(diagDefaultLight.onSet.frame.bg, T.getPresetById('classic_blue').light.colors.frame, 'default onSet falls back to classic_blue light');
+assert.equal(diagDefaultLight.onSet.frame.bg, diagDefaultLight.offSet.frame.bg, 'no workspace theme shows the actual light base');
 
 const diagFlameWithBase = T.getRegionDiagramPalettes({ id: 'fx_flame', mode: 'dark' }, staticBase, true);
 assert.equal(diagFlameWithBase.onSet.tabs.bg, T.getPresetById('fx_flame').dark.colors.tab_selected, 'preset tabs color reflected in onSet');
@@ -378,10 +378,8 @@ const bgCtx = vm.createContext({
     lastAppliedThemeSnapshot: null,
     devicePrefersDark: false,
     hasStoredDeviceScheme: false,
-    suppressThemeOnUpdatedUntil: 0,
+    themeApplyQueue: Promise.resolve(),
     appliedThemeWindows: new Set(),
-    applyingThemeWindows: new Set(),
-    resettingThemeWindows: new Set(),
     workspaceThemeParts: { frame: true, tabs: true, toolbar: true, urlbar: false, sidebar: true, popup: true },
     readRawMediaPrefersDark: () => false,
     prefersDarkScheme: () => bgCtx.devicePrefersDark,
@@ -415,9 +413,9 @@ await bgCtx.applyWorkspaceThemeForWindow(1, { id: 'ws_1', theme: { id: 'fx_glow'
 assert.equal(themeCalls.at(-1)[0], 'update');
 assert.equal(currentBrowserTheme.colors.toolbar_field_focus, 'rgb(28, 27, 34)', 'applied partial theme keeps gray urlbar focus');
 
-// Disabling workspace theme must call browser.theme.reset(windowId), never theme.update
+// Firefox reset would paint Default while getCurrent still reports gray (bug 1415267).
 await bgCtx.applyWorkspaceThemeForWindow(1, { id: 'ws_1', theme: null });
-assert.equal(themeCalls.at(-1)[0], 'reset', 'disabling workspace theme resets via browser.theme.reset');
+assert.equal(themeCalls.at(-1)[0], 'update', 'disabling must repaint the installed theme');
 assert.equal(themeCalls.at(-1)[1], 1);
 assert.equal(currentBrowserTheme.colors.toolbar, 'hsla(240, 1%, 20%, 1)', 'original gray Firefox theme restored cleanly');
 
@@ -450,10 +448,8 @@ const listenerCtx = vm.createContext({
     lastAppliedThemeSnapshot: null,
     devicePrefersDark: false,
     hasStoredDeviceScheme: false,
-    suppressThemeOnUpdatedUntil: 0,
+    themeApplyQueue: Promise.resolve(),
     appliedThemeWindows: new Set(),
-    applyingThemeWindows: new Set(),
-    resettingThemeWindows: new Set(),
     workspaceThemeParts: { frame: false, tabs: false, toolbar: false, urlbar: false, sidebar: true, popup: false },
     readRawMediaPrefersDark: () => false,
     prefersDarkScheme: () => listenerCtx.devicePrefersDark,
@@ -465,6 +461,7 @@ const listenerCtx = vm.createContext({
         theme: { onUpdated: { addListener(fn) { onUpdatedCb = fn; } } }
     }
 });
+vm.runInContext(bgSource.slice(startBg, endBg), listenerCtx);
 vm.runInContext(bgSource.slice(fullThemeSliceStart, fullThemeSliceEnd), listenerCtx);
 assert.equal(typeof onUpdatedCb, 'function');
 
@@ -475,6 +472,23 @@ onUpdatedCb({ theme: blueStaticTheme });
 await new Promise(r => setTimeout(r, 200));
 assert.equal(listenerCtx.userBaseFirefoxTheme?.colors?.frame, '#14305c', 'global onUpdated settles on the new Blue static theme');
 assert.equal(listenerCtx.devicePrefersDark, true, 'Blue dark theme updates devicePrefersDark=true');
+
+onUpdatedCb({ windowId: 1, theme: {} });
+assert.equal(listenerCtx.userBaseFirefoxTheme.colors.frame, '#14305c', 'per-window reset never replaces the base');
+
+const sun = { id: 'fx_sun', mode: 'auto' };
+const uncolored = Object.fromEntries(T.THEME_PART_KEYS.map(key => [key, false]));
+assert.notEqual(T.getPresetById('fx_sun').light.colors.tab_selected, '#ffffff');
+assert.equal(T.detectThemeIsDark({ properties: { color_scheme: 'dark' }, colors: { frame: '#ffffff' } }), true);
+for (const key of T.THEME_PART_KEYS) {
+    const base = { colors: T.getPresetById('classic_blue').dark.colors };
+    const actual = T.buildFirefoxTheme(sun, { ...uncolored, [key]: true }, base, true);
+    for (const [region, keys] of Object.entries(T.REGION_COLOR_KEYS)) {
+        const expected = region === key ? T.getPresetById('fx_sun').dark.colors : base.colors;
+        for (const color of keys) assert.equal(actual.colors[color], expected[color], key + ' / ' + color);
+    }
+}
+assert.equal(T.getRegionDiagramPalettes(null, blueStaticTheme, true).onSet.frame.bg, '#14305c');
 
 // Verify cloneThemeBase strips invalid getCurrent() properties like zap_gradient & additional_backgrounds_size
 const builtOnBlue = T.buildFirefoxTheme(
@@ -489,7 +503,6 @@ assert.equal(builtOnBlue.colors.frame, '#14305c', 'Blue static theme frame prese
 assert.equal(builtOnBlue.colors.toolbar_field_focus, '#10284c', 'Blue static theme urlbar focus preserved');
 
 // Verify sidebar-only returns null in background chrome application
-vm.runInContext(bgSource.slice(startBg, endBg), listenerCtx);
 listenerCtx.browser.windows = { getAll: async () => [{ id: 1 }] };
 const sidebarOnlyThemeCalls = [];
 listenerCtx.browser.theme.update = async (winId, theme) => { sidebarOnlyThemeCalls.push(['update', winId, theme]); };
@@ -497,6 +510,33 @@ listenerCtx.browser.theme.reset = async (winId) => { sidebarOnlyThemeCalls.push(
 listenerCtx.browser.theme.getCurrent = async () => blueStaticTheme;
 await listenerCtx.applyWorkspaceThemeForWindow(1, { id: 'ws_1', theme: { id: 'fx_flame', mode: 'dark' } });
 assert.equal(sidebarOnlyThemeCalls.length, 0, 'sidebar-only mode leaves static Blue theme untouched when no dynamic theme was active');
+
+listenerCtx.workspaceThemeParts = { ...uncolored, tabs: true };
+const ids = [{ id: 'home' }, { id: 'work' }];
+const tabRegion = { ...uncolored, tabs: true };
+const localRegions = T.updateWorkspaceParts(T.DEFAULT_THEME_PARTS, 'home', tabRegion, ids);
+assert.deepEqual(T.partsForWorkspace(localRegions, 'work'), T.DEFAULT_THEME_PARTS);
+const backToFull = T.updateWorkspaceParts(localRegions, 'home', T.DEFAULT_THEME_PARTS, ids);
+assert.deepEqual(T.partsForWorkspace(backToFull, 'home', true), tabRegion);
+assert.deepEqual(T.partsForWorkspace(backToFull, 'home'), T.DEFAULT_THEME_PARTS);
+assert.deepEqual(T.partsForWorkspace(tabRegion, 'work'), tabRegion, 'existing global preference remains a fallback');
+const themed = { theme: sun };
+await listenerCtx.applyWorkspaceThemeForWindow(1, themed);
+await listenerCtx.applyWorkspaceThemeForWindow(2, themed);
+assert.equal(sidebarOnlyThemeCalls.at(-1)[2].colors.tab_selected, '#3a2a1e');
+listenerCtx.workspaceThemeParts = uncolored;
+await listenerCtx.applyWorkspaceThemeForWindow(1, themed);
+assert.equal(sidebarOnlyThemeCalls.at(-1)[2].colors.frame, '#14305c');
+assert.ok(listenerCtx.lastAppliedThemeSnapshot);
+await listenerCtx.applyWorkspaceThemeForWindow(2, null);
+assert.equal(sidebarOnlyThemeCalls.at(-1)[2].colors.toolbar, '#1d4480');
+assert.equal(listenerCtx.lastAppliedThemeSnapshot, null);
+listenerCtx.userBaseFirefoxTheme = null;
+listenerCtx.workspaceThemeParts = T.DEFAULT_THEME_PARTS;
+await listenerCtx.applyWorkspaceThemeForWindow(1, themed);
+listenerCtx.isAllTabsMode = true;
+await listenerCtx.applyWorkspaceThemeForWindow(1, themed);
+assert.deepEqual(sidebarOnlyThemeCalls.at(-1), ['reset', 1], 'native default resets when entering All Tabs');
 
 // Translucent glass Dark Blue AMO theme (toolbar rgba(255,255,255,0.1) + image + white text) on Light OS
 const darkBlueGlassAmoTheme = {

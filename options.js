@@ -1862,13 +1862,11 @@ async function initAppearanceSettings() {
     const expandedThemesCards = new Set();
     const draftModes = {};
     const draftCustomColors = {};
-    let lastOverlayParts = { ...WorkspacesThemes.ACCENT_ONLY_THEME_PARTS };
-    {
-        const initialParts = WorkspacesThemes.normalizeThemeParts(state.workspaceThemeParts);
-        if (WorkspacesThemes.THEME_PART_KEYS.some(k => !initialParts[k])) {
-            lastOverlayParts = { ...initialParts };
-        }
-    }
+    const regionsWorkspace = () => state.workspaces?.find(ws => ws.id === expandedCardId)
+        || (state.isAllTabsMode ? null : getActiveWorkspace());
+    const currentParts = (selectedOnly = false) => WorkspacesThemes.partsForWorkspace(
+        state.workspaceThemeParts, regionsWorkspace()?.id, selectedOnly
+    );
 
     const prefersDark = () => {
         if (typeof state.devicePrefersDark === 'boolean') return state.devicePrefersDark;
@@ -1970,9 +1968,11 @@ async function initAppearanceSettings() {
     };
 
     const renderParts = () => {
-        const parts = WorkspacesThemes.normalizeThemeParts(state.workspaceThemeParts);
+        const activeWs = regionsWorkspace();
+        document.getElementById('options-regions-workspace').textContent = activeWs?.name || getMessage('allTabs');
+        partsGrid.closest('.regions-builder').inert = !activeWs;
+        const parts = currentParts();
         const allOn = WorkspacesThemes.THEME_PART_KEYS.every(k => parts[k] !== false);
-        if (!allOn) lastOverlayParts = { ...parts };
 
         if (regionsModeSwitch) {
             for (const btn of regionsModeSwitch.querySelectorAll('[data-regions-mode]')) {
@@ -1986,7 +1986,6 @@ async function initAppearanceSettings() {
             if (chip) chip.classList.toggle('is-checked', on);
         }
         if (regionsDiagram) {
-            const activeWs = getActiveWorkspace();
             const activeTheme = activeWs ? WorkspacesThemes.normalizeWorkspaceTheme(activeWs.theme) : null;
             const dark = prefersDark();
             const { onSet, offSet } = WorkspacesThemes.getRegionDiagramPalettes(activeTheme, state.userBaseFirefoxTheme, dark);
@@ -2011,20 +2010,16 @@ async function initAppearanceSettings() {
     };
 
     const applyThemeParts = async (nextPartsInput) => {
-        const nextParts = WorkspacesThemes.normalizeThemeParts(nextPartsInput);
-        state.workspaceThemeParts = nextParts;
+        const ws = regionsWorkspace();
+        if (!ws) return;
+        state.workspaceThemeParts = WorkspacesThemes.updateWorkspaceParts(
+            state.workspaceThemeParts, ws.id, nextPartsInput, state.workspaces
+        );
         renderParts();
-        await browser.storage.local.set({ workspaceThemeParts: nextParts });
-        browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', workspaceThemeParts: nextParts }).catch(() => {});
+        await browser.storage.local.set({ workspaceThemeParts: state.workspaceThemeParts });
     };
 
-    const setRegionPart = async (partKey, enabled) => {
-        const nextParts = { ...state.workspaceThemeParts, [partKey]: enabled };
-        if (WorkspacesThemes.THEME_PART_KEYS.some(k => nextParts[k] === false)) {
-            lastOverlayParts = WorkspacesThemes.normalizeThemeParts(nextParts);
-        }
-        await applyThemeParts(nextParts);
-    };
+    const setRegionPart = (partKey, enabled) => applyThemeParts({ ...currentParts(), [partKey]: enabled });
 
     const copyWorkspaceTheme = async (wsId, activeTheme) => {
         const normalized = WorkspacesThemes.normalizeWorkspaceTheme(activeTheme);
@@ -2047,7 +2042,6 @@ async function initAppearanceSettings() {
         });
         state.workspaces = updated;
         await browser.storage.local.set({ workspaces: updated });
-        browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', workspaces: updated }).catch(() => {});
         renderMode();
         renderParts();
         renderWorkspacesList();
@@ -2091,7 +2085,7 @@ async function initAppearanceSettings() {
         const drawer = document.createElement('div');
         drawer.className = 'ws-theme-drawer';
 
-        const activeMode = draftModes[targetKey] || (activeTheme ? activeTheme.mode : 'auto');
+        const activeMode = activeTheme?.mode || draftModes[targetKey] || 'auto';
         if (activeTheme && activeTheme.id === 'custom' && activeTheme.color) {
             draftCustomColors[targetKey] = activeTheme.color;
         }
@@ -2363,6 +2357,7 @@ async function initAppearanceSettings() {
             : (getMessage('themeChooseBtn') || 'Choose theme');
         chooseBtn.onclick = () => {
             expandedCardId = isExpanded ? null : targetKey;
+            renderParts();
             renderWorkspacesList();
         };
         actions.appendChild(chooseBtn);
@@ -2401,7 +2396,6 @@ async function initAppearanceSettings() {
         state.toolbarIconMode = mode;
         renderMode();
         await browser.storage.local.set({ toolbarIconMode: mode });
-        browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', toolbarIconMode: mode }).catch(() => {});
     });
 
     if (regionsModeSwitch) {
@@ -2409,7 +2403,7 @@ async function initAppearanceSettings() {
             const btn = event.target.closest('[data-regions-mode]');
             if (!btn) return;
             const isFull = btn.dataset.regionsMode === 'full';
-            applyThemeParts(isFull ? WorkspacesThemes.DEFAULT_THEME_PARTS : lastOverlayParts).catch(console.error);
+            applyThemeParts(isFull ? WorkspacesThemes.DEFAULT_THEME_PARTS : currentParts(true)).catch(console.error);
         });
     }
 
@@ -2424,7 +2418,7 @@ async function initAppearanceSettings() {
             const zone = event.target.closest('[data-region-part]');
             if (!zone) return;
             const key = zone.dataset.regionPart;
-            const parts = WorkspacesThemes.normalizeThemeParts(state.workspaceThemeParts);
+            const parts = currentParts();
             setRegionPart(key, !parts[key]).catch(console.error);
         });
     }
@@ -2442,8 +2436,10 @@ async function initAppearanceSettings() {
             state.toolbarIconMode = changes.toolbarIconMode.newValue;
             needMode = true;
         }
-        if (changes.currentWorkspaceId) {
+        if (changes.currentWorkspaceId && changes.currentWorkspaceId.newValue !== state.currentWorkspaceId) {
             state.currentWorkspaceId = changes.currentWorkspaceId.newValue;
+            expandedCardId = null;
+            needList = true;
             needMode = true;
             renderParts();
         }
@@ -2454,6 +2450,7 @@ async function initAppearanceSettings() {
         }
         if (changes.isAllTabsMode) {
             state.isAllTabsMode = changes.isAllTabsMode.newValue;
+            renderParts();
             needMode = true;
         }
         if (changes.workspaces) {

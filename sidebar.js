@@ -71,12 +71,10 @@ let customThemeColor = '#3b82f6';
 let showAllThemes = false;
 let copiedWorkspaceTheme = null;
 let userBaseFirefoxTheme = null;
-let workspaceThemeParts = typeof WorkspacesThemes !== 'undefined'
-    ? { ...WorkspacesThemes.DEFAULT_THEME_PARTS }
-    : { frame: true, tabs: true, toolbar: true, urlbar: true, sidebar: true, popup: true };
-let lastOverlayThemeParts = typeof WorkspacesThemes !== 'undefined'
-    ? { ...WorkspacesThemes.ACCENT_ONLY_THEME_PARTS }
-    : { frame: false, tabs: true, toolbar: false, urlbar: true, sidebar: false, popup: false };
+let regionSettings = null;
+function pickerParts(selectedOnly = false) {
+    return WorkspacesThemes.partsForWorkspace(regionSettings, editingThemeWorkspaceId, selectedOnly);
+}
 let devicePrefersDark = null;
 
 function clearElement(el) {
@@ -281,7 +279,7 @@ function applyActiveSidebarThemeSurface() {
     const ws = !isAllTabsMode && activeWsId ? workspaces.find(w => w.id === activeWsId) : null;
     const effectiveTheme = WorkspacesThemes.resolveEffectiveSidebarTheme(
         ws ? ws.theme : null,
-        workspaceThemeParts
+        WorkspacesThemes.partsForWorkspace(regionSettings, activeWsId)
     );
     const surface = effectiveTheme ? WorkspacesThemes.getSidebarSurfaceColors(effectiveTheme, prefersDarkScheme()) : null;
     if (!surface) {
@@ -409,7 +407,6 @@ async function saveWorkspaceThemeSelection(wsId, nextTheme) {
     });
     workspaces = updatedList;
     await browser.storage.local.set({ workspaces: updatedList });
-    browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', workspaces: updatedList }).catch(() => {});
     render();
     renderThemePicker();
 }
@@ -445,6 +442,7 @@ function createThemePresetCard(preset, activeTheme, wsId) {
 
 function renderSidebarRegionsDiagram(previewTheme) {
     if (!sidebarRegionsDiagram || typeof WorkspacesThemes === 'undefined') return;
+    const workspaceThemeParts = pickerParts();
     sidebarRegionsDiagram.setAttribute('aria-label', getMessage('themeRegionsTitle') || 'Coloring regions');
     const { onSet, offSet } = WorkspacesThemes.getRegionDiagramPalettes(
         previewTheme,
@@ -471,20 +469,19 @@ function renderSidebarRegionsDiagram(previewTheme) {
 
 async function applyWorkspaceThemePartsUpdate(nextPartsInput) {
     if (typeof WorkspacesThemes === 'undefined') return;
-    workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(nextPartsInput);
-    if (WorkspacesThemes.THEME_PART_KEYS.some(k => !workspaceThemeParts[k])) {
-        lastOverlayThemeParts = { ...workspaceThemeParts };
-    }
+    if (!editingThemeWorkspaceId) return;
+    regionSettings = WorkspacesThemes.updateWorkspaceParts(
+        regionSettings, editingThemeWorkspaceId, nextPartsInput, workspaces
+    );
     renderThemePicker();
     applyActiveSidebarThemeSurface();
-    await browser.storage.local.set({ workspaceThemeParts });
-    browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', workspaceThemeParts }).catch(() => {});
+    await browser.storage.local.set({ workspaceThemeParts: regionSettings });
 }
 
 async function toggleThemeRegionPart(partKey, enabled) {
     if (!partKey) return;
     await applyWorkspaceThemePartsUpdate({
-        ...workspaceThemeParts,
+        ...pickerParts(),
         [partKey]: enabled
     });
 }
@@ -634,8 +631,8 @@ function renderThemePicker() {
     themeCustomSlot.replaceChildren(customCard);
 
     if (sidebarRegionsModeSwitch || sidebarRegionsPanel || sidebarRegionsChips) {
+        const workspaceThemeParts = pickerParts();
         const allOn = WorkspacesThemes.THEME_PART_KEYS.every(k => workspaceThemeParts[k] !== false);
-        if (!allOn) lastOverlayThemeParts = { ...workspaceThemeParts };
         if (sidebarRegionsModeSwitch) {
             for (const btn of sidebarRegionsModeSwitch.querySelectorAll('[data-regions-mode]')) {
                 btn.setAttribute('aria-checked', String((btn.dataset.regionsMode === 'full') === allOn));
@@ -655,7 +652,7 @@ function renderThemePicker() {
         }
         const previewTheme = activeTheme
             ? { ...activeTheme, mode: themePickerMode }
-            : { id: 'classic_blue', mode: themePickerMode };
+            : null;
         renderSidebarRegionsDiagram(previewTheme);
     }
 }
@@ -744,7 +741,7 @@ if (sidebarRegionsModeSwitch) {
             themePickerScroll.scrollTop = 0;
         }
         await applyWorkspaceThemePartsUpdate(
-            isFull ? WorkspacesThemes.DEFAULT_THEME_PARTS : lastOverlayThemeParts
+            isFull ? WorkspacesThemes.DEFAULT_THEME_PARTS : pickerParts(true)
         );
     });
 }
@@ -753,7 +750,7 @@ if (sidebarRegionsDiagram) {
         const zone = event.target.closest('[data-region-part]');
         if (!zone) return;
         const key = zone.dataset.regionPart;
-        const nextVal = !(workspaceThemeParts[key] !== false);
+        const nextVal = !pickerParts()[key];
         await toggleThemeRegionPart(key, nextVal);
     });
 }
@@ -1139,12 +1136,7 @@ async function init() {
     if (typeof res.devicePrefersDark === 'boolean') {
         devicePrefersDark = res.devicePrefersDark;
     }
-    if (typeof WorkspacesThemes !== 'undefined') {
-        workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(res.workspaceThemeParts);
-        if (WorkspacesThemes.THEME_PART_KEYS.some(k => !workspaceThemeParts[k])) {
-            lastOverlayThemeParts = { ...workspaceThemeParts };
-        }
-    }
+    regionSettings = res.workspaceThemeParts;
 
     isAllTabsMode = !!res.isAllTabsMode;
     lastActiveWsId = res.lastActiveWsId
@@ -1442,7 +1434,7 @@ function render() {
         
         if (ws.id === activeWsId) {
             item.classList.add('active');
-            const accent = typeof WorkspacesThemes !== 'undefined'
+            const accent = typeof WorkspacesThemes !== 'undefined' && WorkspacesThemes.partsForWorkspace(regionSettings, ws.id).sidebar
                 ? WorkspacesThemes.getAccentColor(ws.theme, prefersDarkScheme())
                 : null;
             if (accent) {
@@ -1715,7 +1707,6 @@ async function commitInlineRename() {
         workspaces = updatedWorkspaces;
         render();
         await browser.storage.local.set({ workspaces: updatedWorkspaces });
-        browser.runtime.sendMessage({ action: 'APPLY_WORKSPACE_THEME_NOW', workspaces: updatedWorkspaces }).catch(() => {});
     } finally {
         isCommittingRename = false;
     }
@@ -2369,7 +2360,7 @@ browser.storage.onChanged.addListener((changes, area) => {
             if (themePickerWrap && !themePickerWrap.hidden) renderThemePicker();
         }
         if (changes.workspaceThemeParts && typeof WorkspacesThemes !== 'undefined') {
-            workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(changes.workspaceThemeParts.newValue);
+            regionSettings = changes.workspaceThemeParts.newValue;
             render();
             if (themePickerWrap && !themePickerWrap.hidden) renderThemePicker();
         }

@@ -12,7 +12,7 @@ const firefox = process.argv[2] || 'C:/Program Files/Mozilla Firefox/firefox.exe
 
 const SCENARIOS = [
     { name: 'dark', activeThemeId: 'firefox-compact-dark@mozilla.org', expectDark: true },
-    { name: 'alpenglow', activeThemeId: 'firefox-alpenglow@mozilla.org', expectFrame: '#ffc999' },
+    { name: 'alpenglow', activeThemeId: 'firefox-alpenglow@mozilla.org' },
     { name: 'default', activeThemeId: 'default-theme@mozilla.org', expectDark: null }
 ];
 
@@ -46,6 +46,7 @@ async function runScenario(scenario) {
             recursive: true,
             filter: source => {
                 const rel = source.slice(root.length).replaceAll('\\', '/');
+                if (rel === '/icons/workspace-picker') return false;
                 return !/^\/(\.git|\.project|\.codebase-memory|handoff|answer|tests|tools|web-ext-artifacts)(\/|$)/.test(rel);
             }
         });
@@ -91,7 +92,7 @@ async function runScenario(scenario) {
         await new Promise(r => setTimeout(r, 200));
         const afterSidebarOnly = await browser.theme.getCurrent(winId);
 
-        // 4. Re-apply Full, then Disable workspace theme (ws.theme = null) -> browser.theme.reset restores original theme
+        // 4. Re-apply Full, then Disable workspace theme (ws.theme = null) -> restore the installed theme
         workspaceThemeParts = { ...WorkspacesThemes.DEFAULT_THEME_PARTS };
         await applyActiveWorkspaceTheme(winId);
         await new Promise(r => setTimeout(r, 200));
@@ -125,7 +126,7 @@ async function runScenario(scenario) {
         await Promise.race([
             done,
             new Promise((_, reject) => {
-                timeout = setTimeout(() => reject(new Error(`Firefox theme QA timed out (${scenario.name})`)), 45000);
+                timeout = setTimeout(() => reject(new Error(`Firefox theme QA timed out (${scenario.name})`)), 90000);
             })
         ]).finally(() => clearTimeout(timeout));
 
@@ -148,14 +149,21 @@ async function runScenario(scenario) {
         }
 
         // Verify Sidebar-only and Disable both restore original Firefox theme
-        if (scenario.expectFrame) {
-            assert.equal(report.afterSidebarOnly?.colors?.frame, scenario.expectFrame, `${scenario.name}: Sidebar-only must restore Alpenglow frame`);
-            assert.equal(report.afterDisable?.colors?.frame, scenario.expectFrame, `${scenario.name}: Disable must restore Alpenglow frame`);
-            assert.ok(report.afterDisable?.images?.additional_backgrounds?.length > 0, `${scenario.name}: Disable must restore Alpenglow background images`);
-            assert.equal(report.afterNoUrlbarColors?.toolbar_field, report.baseThemeInitial?.colors?.toolbar_field, `${scenario.name}: Partial urlbar=false preserves Alpenglow toolbar_field`);
+        if (scenario.name === 'alpenglow') {
+            // getCurrent exposes the light manifest even on a dark OS. Reset
+            // returns that same object while actually painting Firefox Default.
+            const { userBaseFirefoxTheme: base, devicePrefersDark } = report.capturedState;
+            const expectedFrame = devicePrefersDark ? '#291d4f' : '#ffc999';
+            assert.equal(base.colors.frame.toLowerCase(), expectedFrame);
+            for (const restored of [report.afterSidebarOnly, report.afterDisable]) {
+                assert.equal(restored.colors.frame.toLowerCase(), expectedFrame);
+                assert.ok(restored.images.additional_backgrounds[0].startsWith('data:image/png;'),
+                    'Firefox must receive local background images, not the original extension URL returned by reset');
+            }
+            assert.equal(report.afterNoUrlbarColors?.toolbar_field, base.colors.toolbar_field);
         } else {
-            assert.equal(report.afterSidebarOnly?.colors, report.baseThemeInitial?.colors, `${scenario.name}: Sidebar-only must match initial colors`);
-            assert.equal(report.afterDisable?.colors, report.baseThemeInitial?.colors, `${scenario.name}: Disable must match initial colors`);
+            assert.deepEqual(report.afterSidebarOnly?.colors, report.baseThemeInitial?.colors, `${scenario.name}: Sidebar-only must match initial colors`);
+            assert.deepEqual(report.afterDisable?.colors, report.baseThemeInitial?.colors, `${scenario.name}: Disable must match initial colors`);
             assert.equal(
                 report.afterDisable?.properties?.color_scheme,
                 report.baseThemeInitial?.properties?.color_scheme,

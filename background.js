@@ -335,7 +335,7 @@ function applyStorageSnapshot(res, options = {}) {
         toolbarIconMode = normalizeToolbarIconMode(res.toolbarIconMode);
     }
     if ('workspaceThemeParts' in res && typeof WorkspacesThemes !== 'undefined') {
-        workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(res.workspaceThemeParts);
+        workspaceThemeParts = res.workspaceThemeParts;
     }
     if ('userBaseFirefoxTheme' in res) {
         userBaseFirefoxTheme = (res.userBaseFirefoxTheme && typeof res.userBaseFirefoxTheme === 'object')
@@ -2199,7 +2199,7 @@ browser.storage.onChanged.addListener((changes, area) => {
         toolbarIconMode = normalizeToolbarIconMode(changes.toolbarIconMode.newValue);
     }
     if (changes.workspaceThemeParts && typeof WorkspacesThemes !== 'undefined') {
-        workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(changes.workspaceThemeParts.newValue);
+        workspaceThemeParts = changes.workspaceThemeParts.newValue;
     }
     if (changes.workspaces || changes.workspaceThemeParts || changes.currentWorkspaceId || changes.isAllTabsMode) {
         applyActiveWorkspaceTheme().catch(() => {});
@@ -2481,20 +2481,6 @@ browser.runtime.onMessage.addListener(async (message) => {
         return runWhenReady(async () => {
             await switchWorkspace(message.workspaceId);
             return { currentWorkspaceId };
-        });
-    } else if (message.action === 'APPLY_WORKSPACE_THEME_NOW') {
-        return runWhenReady(async () => {
-            if (message.workspaces) workspaces = message.workspaces;
-            if (message.workspaceThemeParts && typeof WorkspacesThemes !== 'undefined') {
-                workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(message.workspaceThemeParts);
-            }
-            if (message.toolbarIconMode) {
-                toolbarIconMode = normalizeToolbarIconMode(message.toolbarIconMode);
-            }
-            await applyActiveWorkspaceTheme();
-            await updateToolbarActionAppearance();
-            await updateSyncActionBadge();
-            return { success: true };
         });
     } else if (message.action === 'WORKSPACE_PIN_MODE_CHANGED') {
         return runWhenReady(async () => {
@@ -3257,10 +3243,7 @@ let hasCapturedBaseTheme = false;
 let lastAppliedThemeSnapshot = null;
 let devicePrefersDark = true;
 let hasStoredDeviceScheme = false;
-let suppressThemeOnUpdatedUntil = 0;
 const appliedThemeWindows = new Set();
-const applyingThemeWindows = new Set();
-const resettingThemeWindows = new Set();
 let themeApplyQueue = Promise.resolve();
 let actionIconQueue = Promise.resolve();
 let lastActionIconKey = null;
@@ -3320,94 +3303,174 @@ function themeObjectsMatch(incoming, expected) {
     }
 }
 
-async function captureBaseFirefoxThemeIfNeeded() {
-    if (hasCapturedBaseTheme) return;
-    hasCapturedBaseTheme = true;
-    if (!browser.theme?.getCurrent || typeof WorkspacesThemes === 'undefined') {
-        if (!hasStoredDeviceScheme) {
-            devicePrefersDark = readRawMediaPrefersDark();
-            await browser.storage.local.set({ devicePrefersDark }).catch(() => {});
+// Firefox exposes the light manifest even while it paints the dark variant.
+// Only read local files belonging to the theme identified by Firefox's image URLs.
+let baseVariants = null;
+let preparedBase = null;
+const restoredVariantWindows = new Set();
+
+async function readThemeVariants(theme) {
+    const images = theme?.images;
+    const source = [images?.theme_frame, ...(images?.additional_backgrounds || [])]
+        .find(value => typeof value === 'string' && value.startsWith('moz-extension://'));
+    if (!source) return null;
+    try {
+        const root = new URL('/', source);
+        const response = await fetch(new URL('manifest.json', root), { redirect: 'error' });
+        const manifest = await response.json();
+        if (!manifest.theme || !manifest.dark_theme) return null;
+        const localImage = image => {
+            if (typeof image !== 'string') return image;
+            const url = new URL(image, root);
+            return url.href.startsWith(root.href) ? url.href : null;
+        };
+        for (const variant of [manifest.theme, manifest.dark_theme]) {
+            variant.properties = { ...variant.properties, color_scheme: 'system' };
+            const assets = variant.images;
+            if (assets?.theme_frame) assets.theme_frame = localImage(assets.theme_frame);
+            if (assets?.additional_backgrounds) {
+                assets.additional_backgrounds = assets.additional_backgrounds.map(localImage);
+            }
         }
+        return { light: manifest.theme, dark: manifest.dark_theme };
+    } catch (_) {
+        return null;
+    }
+}
+
+// theme.update rejects other extensions' URLs and SVG data. Decode locally
+// once per base theme and keep the rasterized backgrounds out of storage.
+async function prepareThemeImage(image) {
+    if (typeof image !== 'string' || !image.startsWith('moz-extension://')) return image;
+    let url;
+    try {
+        const response = await fetch(image, { redirect: 'error' });
+        if (!response.ok) return null;
+        url = URL.createObjectURL(await response.blob());
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth * img.naturalHeight > 16777216) return null;
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        return canvas.toDataURL('image/png');
+    } catch (_) {
+        return null;
+    } finally {
+        if (url) URL.revokeObjectURL(url);
+    }
+}
+
+async function prepareFirefoxBase(base) {
+    if (!base?.images) return base;
+    const images = { ...base.images };
+    if (images.theme_frame) images.theme_frame = await prepareThemeImage(images.theme_frame);
+    if (images.additional_backgrounds) {
+        images.additional_backgrounds = await Promise.all(images.additional_backgrounds.map(prepareThemeImage));
+    }
+    return { ...base, images };
+}
+
+async function rememberFirefoxBase(theme, dark) {
+    preparedBase = null;
+    userBaseFirefoxTheme = baseVariants
+        ? (dark ? baseVariants.dark : baseVariants.light)
+        : (WorkspacesThemes.isNonEmptyTheme(theme) ? theme : null);
+    devicePrefersDark = baseVariants ? dark : WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, dark);
+    hasStoredDeviceScheme = true;
+    hasCapturedBaseTheme = true;
+    await browser.storage.local.set({ devicePrefersDark, userBaseFirefoxTheme });
+}
+
+async function captureBaseFirefoxThemeIfNeeded() {
+    if (hasCapturedBaseTheme || typeof WorkspacesThemes === 'undefined') return;
+    if (!browser.theme?.getCurrent) {
+        await rememberFirefoxBase(null, readRawMediaPrefersDark());
         return;
     }
-    try {
-        const current = await browser.theme.getCurrent();
-        const isOurAppliedTheme = lastAppliedThemeSnapshot && themeObjectsMatch(current, lastAppliedThemeSnapshot);
-        if (!isOurAppliedTheme) {
-            userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(current) ? current : null;
-            devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
-            hasStoredDeviceScheme = true;
-            await browser.storage.local.set({ devicePrefersDark, userBaseFirefoxTheme }).catch(() => {});
-        } else if (userBaseFirefoxTheme) {
-            devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
-            hasStoredDeviceScheme = true;
-            await browser.storage.local.set({ devicePrefersDark }).catch(() => {});
+    const current = await browser.theme.getCurrent();
+    const overlay = lastAppliedThemeSnapshot && themeObjectsMatch(current, lastAppliedThemeSnapshot);
+    if (lastAppliedThemeSnapshot && browser.windows?.getAll) {
+        const windows = await browser.windows.getAll({ windowTypes: ['normal'] });
+        for (const win of windows) {
+            const live = await browser.theme.getCurrent(win.id).catch(() => null);
+            if (live && themeObjectsMatch(live, lastAppliedThemeSnapshot)) appliedThemeWindows.add(win.id);
         }
-    } catch (_) {}
+        if (!appliedThemeWindows.size) {
+            lastAppliedThemeSnapshot = null;
+            await browser.storage.local.set({ lastAppliedWorkspacesTheme: null });
+        }
+    }
+    // A suspended MV3 page can wake up with our overlay still on every window.
+    // A restored theme can also contain local PNG copies of the original assets.
+    const restored = userBaseFirefoxTheme?.images && current?.images
+        && themeObjectsMatch(current, userBaseFirefoxTheme)
+        && [current.images.theme_frame, ...(current.images.additional_backgrounds || [])]
+            .some(url => typeof url === 'string' && url.startsWith('data:image/'));
+    const source = overlay || restored ? userBaseFirefoxTheme : current;
+    baseVariants = await readThemeVariants(source);
+    const forced = overlay && lastAppliedThemeSnapshot?.properties?.color_scheme !== 'system';
+    await rememberFirefoxBase(source, forced && hasStoredDeviceScheme ? devicePrefersDark : readRawMediaPrefersDark());
+    if (restored && baseVariants && browser.windows?.getAll) {
+        for (const win of await browser.windows.getAll({ windowTypes: ['normal'] })) {
+            restoredVariantWindows.add(win.id);
+        }
+    }
+}
+
+function followsSystemScheme() {
+    return !userBaseFirefoxTheme || !!baseVariants || userBaseFirefoxTheme.properties?.color_scheme === 'system';
 }
 
 async function applyWorkspaceThemeForWindow(windowId, ws) {
     if (!browser.theme?.update || typeof WorkspacesThemes === 'undefined') return;
-    const wsTheme = !isAllTabsMode && ws
-        ? WorkspacesThemes.normalizeWorkspaceTheme(ws.theme)
-        : null;
-    const parts = WorkspacesThemes.normalizeThemeParts(workspaceThemeParts);
-    const hasChromeRegion = ['frame', 'tabs', 'toolbar', 'urlbar', 'popup'].some(k => parts[k] !== false);
-    const built = hasChromeRegion
-        ? WorkspacesThemes.buildFirefoxTheme(
-            wsTheme,
-            parts,
-            userBaseFirefoxTheme,
-            prefersDarkScheme()
-        )
-        : null;
+    const theme = !isAllTabsMode && ws ? WorkspacesThemes.normalizeWorkspaceTheme(ws.theme) : null;
+    const parts = WorkspacesThemes.partsForWorkspace(workspaceThemeParts, ws?.id);
+    const overlay = theme && WorkspacesThemes.THEME_PART_KEYS.some(key => key !== 'sidebar' && parts[key]);
+    if (!overlay && !appliedThemeWindows.has(windowId)) return;
 
-    if (!built) {
-        if (appliedThemeWindows.has(windowId) || lastAppliedThemeSnapshot) {
-            suppressThemeOnUpdatedUntil = Date.now() + 800;
-            if (typeof browser.theme.reset === 'function') {
-                resettingThemeWindows.add(windowId);
-                try {
-                    await browser.theme.reset(windowId);
-                } catch (err) {
-                    console.warn('browser.theme.reset failed:', err);
-                } finally {
-                    setTimeout(() => resettingThemeWindows.delete(windowId), 600);
-                }
-            }
-            appliedThemeWindows.delete(windowId);
-            if (appliedThemeWindows.size === 0) {
-                lastAppliedThemeSnapshot = null;
-                await browser.storage.local.set({ lastAppliedWorkspacesTheme: null }).catch(() => {});
-            }
-            try {
-                const restored = browser.theme?.getCurrent
-                    ? await browser.theme.getCurrent(windowId)
-                    : null;
-                if (restored !== undefined) {
-                    userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(restored) ? restored : null;
-                    devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
-                    hasStoredDeviceScheme = true;
-                    await browser.storage.local.set({ userBaseFirefoxTheme, devicePrefersDark }).catch(() => {});
-                }
-            } catch (_) {}
+    let base = userBaseFirefoxTheme;
+    if (base?.images && (!overlay || !parts.frame)) {
+        preparedBase ||= prepareFirefoxBase(base);
+        base = await preparedBase;
+    }
+    const next = overlay
+        ? WorkspacesThemes.buildFirefoxTheme(theme, parts, base, devicePrefersDark)
+        : WorkspacesThemes.buildRestorableBaseTheme(base, devicePrefersDark);
+    // Firefox reset paints Default even when getCurrent still reports the
+    // installed theme (bug 1415267). Only use it for the actual default.
+    if (next) {
+        const full = overlay && WorkspacesThemes.THEME_PART_KEYS.every(key => parts[key]);
+        if (followsSystemScheme() && (!full || theme.mode === 'auto')) {
+            next.properties.color_scheme = 'system';
         }
-        return;
+        try {
+            await browser.theme.update(windowId, next);
+        } catch (error) {
+            if (!next.images) throw error;
+            // Older Firefox builds may reject newer background formats.
+            delete next.images;
+            for (const key of Object.keys(next.properties)) {
+                if (key.startsWith('additional_backgrounds_')) delete next.properties[key];
+            }
+            await browser.theme.update(windowId, next);
+        }
+    } else {
+        await browser.theme.reset(windowId);
     }
 
-    applyingThemeWindows.add(windowId);
-    suppressThemeOnUpdatedUntil = Date.now() + 800;
-    try {
-        await browser.theme.update(windowId, built);
-        lastAppliedThemeSnapshot = built;
+    if (overlay) {
+        restoredVariantWindows.delete(windowId);
         appliedThemeWindows.add(windowId);
-        await browser.storage.local.set({ lastAppliedWorkspacesTheme: built }).catch(() => {});
-    } catch (err) {
-        console.warn('browser.theme.update failed:', err);
+        lastAppliedThemeSnapshot = { colors: next.colors, properties: next.properties };
+    } else {
         appliedThemeWindows.delete(windowId);
-    } finally {
-        setTimeout(() => applyingThemeWindows.delete(windowId), 600);
+        if (baseVariants) restoredVariantWindows.add(windowId);
+        if (!appliedThemeWindows.size) lastAppliedThemeSnapshot = null;
     }
+    await browser.storage.local.set({ lastAppliedWorkspacesTheme: lastAppliedThemeSnapshot });
 }
 
 function applyActiveWorkspaceTheme(targetWindowId = null) {
@@ -3425,7 +3488,9 @@ function applyActiveWorkspaceTheme(targetWindowId = null) {
             windowIds = windows.map(w => w.id).filter(id => typeof id === 'number');
         }
         for (const winId of windowIds) {
-            await applyWorkspaceThemeForWindow(winId, ws);
+            await applyWorkspaceThemeForWindow(winId, ws).catch(error => {
+                console.warn('Could not apply workspace theme to window', winId, error);
+            });
         }
         if (typeof updateContextMenus === 'function') {
             updateContextMenus().catch(() => {});
@@ -3709,43 +3774,20 @@ function updateToolbarActionAppearance() {
 }
 
 let globalThemeUpdateTimer = null;
-let latestGlobalTheme = null;
 if (typeof browser !== 'undefined' && browser.theme?.onUpdated) {
-    browser.theme.onUpdated.addListener((updateInfo) => {
-        const winId = updateInfo?.windowId;
-        const incoming = updateInfo?.theme;
-        if (typeof WorkspacesThemes === 'undefined') return;
-
-        if (typeof winId === 'number') {
-            if (Date.now() < suppressThemeOnUpdatedUntil) return;
-            if (applyingThemeWindows.has(winId) || resettingThemeWindows.has(winId)) return;
-            if (lastAppliedThemeSnapshot && themeObjectsMatch(incoming, lastAppliedThemeSnapshot)) return;
-            hasCapturedBaseTheme = true;
-            userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(incoming) ? incoming : null;
-            devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
-            hasStoredDeviceScheme = true;
-            browser.storage.local.set({ userBaseFirefoxTheme, devicePrefersDark }).catch(() => {});
-            applyActiveWorkspaceTheme(winId).catch(() => {});
-            updateToolbarActionAppearance().catch(() => {});
-            updateContextMenus().catch(() => {});
-            return;
-        }
-
-        // Global static theme switch from Firefox / about:addons (windowId === undefined).
-        // Firefox often emits {} for the outgoing theme followed ~10-50ms later by the new theme.
-        latestGlobalTheme = incoming;
-        if (globalThemeUpdateTimer) clearTimeout(globalThemeUpdateTimer);
+    browser.theme.onUpdated.addListener(({ windowId, theme }) => {
+        // Our updates and resets are per-window. Only a global event changes
+        // Firefox's installed theme. A switch emits an empty theme first.
+        if (typeof windowId === 'number' || typeof WorkspacesThemes === 'undefined') return;
+        clearTimeout(globalThemeUpdateTimer);
         globalThemeUpdateTimer = setTimeout(() => {
             globalThemeUpdateTimer = null;
-            const settled = latestGlobalTheme;
-            hasCapturedBaseTheme = true;
-            userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(settled) ? settled : null;
-            devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
-            hasStoredDeviceScheme = true;
-            browser.storage.local.set({ userBaseFirefoxTheme, devicePrefersDark }).catch(() => {});
-            applyActiveWorkspaceTheme().catch(() => {});
-            updateToolbarActionAppearance().catch(() => {});
-            updateContextMenus().catch(() => {});
+            themeApplyQueue = themeApplyQueue.then(async () => {
+                restoredVariantWindows.clear();
+                baseVariants = await readThemeVariants(theme);
+                await rememberFirefoxBase(theme, readRawMediaPrefersDark());
+            }).catch(console.warn);
+            applyActiveWorkspaceTheme().then(() => updateToolbarActionAppearance()).catch(console.warn);
         }, 150);
     });
 }
@@ -3775,6 +3817,8 @@ if (typeof browser !== 'undefined' && browser.windows?.onCreated) {
 }
 if (typeof browser !== 'undefined' && browser.windows?.onRemoved) {
     browser.windows.onRemoved.addListener((windowId) => {
+        appliedThemeWindows.delete(windowId);
+        restoredVariantWindows.delete(windowId);
         const winUuid = windowUuidMap.get(windowId);
         windowUuidMap.delete(windowId);
         if (sessionJournal && winUuid) {
@@ -3787,19 +3831,16 @@ try {
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
         const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
         const onSchemeChange = () => {
-            if (isInitializingState) return;
-            // Ignore matchMedia changes caused by our own browser.theme.update calls.
-            if (Date.now() < suppressThemeOnUpdatedUntil || appliedThemeWindows.size > 0 || lastAppliedThemeSnapshot) {
-                return;
-            }
-            devicePrefersDark = userBaseFirefoxTheme
-                ? WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, darkMedia.matches)
-                : darkMedia.matches;
-            hasStoredDeviceScheme = true;
-            browser.storage.local.set({ devicePrefersDark }).catch(() => {});
-            applyActiveWorkspaceTheme().catch(() => {});
-            updateToolbarActionAppearance().catch(() => {});
-            updateContextMenus().catch(() => {});
+            if (isInitializingState || globalThemeUpdateTimer || !hasCapturedBaseTheme) return;
+            // The background page follows Firefox chrome. Ignore changes from
+            // explicitly forced workspace palettes, but track live system changes.
+            if (lastAppliedThemeSnapshot && lastAppliedThemeSnapshot.properties?.color_scheme !== 'system') return;
+            if (!followsSystemScheme() || devicePrefersDark === darkMedia.matches) return;
+            themeApplyQueue = themeApplyQueue.then(async () => {
+                for (const id of restoredVariantWindows) appliedThemeWindows.add(id);
+                await rememberFirefoxBase(userBaseFirefoxTheme, darkMedia.matches);
+            }).catch(console.warn);
+            applyActiveWorkspaceTheme().then(() => updateToolbarActionAppearance()).catch(console.warn);
         };
         if (typeof darkMedia.addEventListener === 'function') {
             darkMedia.addEventListener('change', onSchemeChange);
@@ -4601,7 +4642,7 @@ async function applySyncedSettings(settings) {
             toolbarIconMode = normalizeToolbarIconMode(patch.toolbarIconMode);
         }
         if ('workspaceThemeParts' in patch && typeof WorkspacesThemes !== 'undefined') {
-            workspaceThemeParts = WorkspacesThemes.normalizeThemeParts(patch.workspaceThemeParts);
+            workspaceThemeParts = patch.workspaceThemeParts;
         }
         if ('workspaceThemeParts' in patch && typeof applyActiveWorkspaceTheme === 'function') {
             applyActiveWorkspaceTheme().catch(() => {});

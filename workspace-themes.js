@@ -468,7 +468,7 @@
             frame = hslToHex(hsl.h, Math.min(hsl.s, 42), 86);
             frameInactive = mixHex(frame, '#ffffff', 0.25);
             toolbar = hslToHex(hsl.h, Math.min(neutralSat, 22), 97);
-            tabSelected = '#ffffff';
+            tabSelected = mixHex('#ffffff', accent, 0.16);
             urlbar = hslToHex(hsl.h, Math.min(neutralSat, 24), 92);
             urlbarFocus = '#ffffff';
             sidebar = hslToHex(hsl.h, Math.min(neutralSat, 18), 96);
@@ -552,6 +552,9 @@
         }
         if (spec.lightAccent) {
             lightBuilt.accent = spec.lightAccent;
+            if (!spec.lightOverrides?.tab_selected) {
+                lightBuilt.colors.tab_selected = mixHex('#ffffff', spec.lightAccent, 0.16);
+            }
             lightBuilt.colors.tab_line = spec.lightAccent;
             lightBuilt.colors.tab_loading = spec.lightAccent;
             lightBuilt.colors.icons_attention = spec.lightAccent;
@@ -889,6 +892,28 @@
         return out;
     }
 
+    // The six top-level flags are the existing shared preference. Keep them
+    // as defaults for workspaces whose regions have never been edited.
+    function partsForWorkspace(settings, id, selectedOnly = false) {
+        const entry = settings?.byWorkspace?.[id];
+        const parts = normalizeThemeParts(entry || settings);
+        if (selectedOnly && THEME_PART_KEYS.every(key => parts[key])) {
+            return normalizeThemeParts(entry?.previous || ACCENT_ONLY_THEME_PARTS);
+        }
+        return parts;
+    }
+
+    function updateWorkspaceParts(settings, id, input, workspaces) {
+        const parts = normalizeThemeParts(input);
+        if (THEME_PART_KEYS.every(key => parts[key])) {
+            parts.previous = partsForWorkspace(settings, id, true);
+        }
+        const byWorkspace = Object.fromEntries(workspaces
+            .filter(ws => ws.id !== id && Object.hasOwn(settings?.byWorkspace || {}, ws.id))
+            .map(ws => [ws.id, settings.byWorkspace[ws.id]]));
+        return { ...normalizeThemeParts(settings), byWorkspace: { ...byWorkspace, [id]: parts } };
+    }
+
     function resolveModeIsDark(mode, prefersDark = true) {
         if (mode === 'dark') return true;
         if (mode === 'light') return false;
@@ -991,7 +1016,8 @@
                 // theme_frame, additional_backgrounds) which theme.update() rejects as invalid.
                 if (k === 'headerURL' || v === null || v === undefined) continue;
                 if (Array.isArray(v)) {
-                    const safeArr = v.filter(isSafeInlineThemeImage);
+                    const safeArr = v.filter(image => isSafeInlineThemeImage(image)
+                        || typeof image?.['linear-gradient'] === 'string');
                     if (safeArr.length > 0) cleanImages[k] = safeArr;
                 } else if (isSafeInlineThemeImage(v)) {
                     cleanImages[k] = v;
@@ -1004,7 +1030,7 @@
             const hasAdditionalBgs = Array.isArray(clone.images?.additional_backgrounds)
                 && clone.images.additional_backgrounds.length > 0;
             const allowedPropKeys = hasAdditionalBgs
-                ? ['color_scheme', 'content_color_scheme', 'additional_backgrounds_alignment', 'additional_backgrounds_tiling']
+                ? ['color_scheme', 'content_color_scheme', 'additional_backgrounds_alignment', 'additional_backgrounds_tiling', 'additional_backgrounds_size']
                 : ['color_scheme', 'content_color_scheme'];
             for (const k of allowedPropKeys) {
                 const v = baseTheme.properties[k];
@@ -1026,7 +1052,7 @@
         clone.properties = {
             ...(clone.properties || {}),
             color_scheme: clone.properties?.color_scheme || scheme,
-            content_color_scheme: clone.properties?.content_color_scheme || scheme
+            content_color_scheme: clone.properties?.content_color_scheme || 'system'
         };
         return clone;
     }
@@ -1040,20 +1066,21 @@
     }
 
     function detectThemeIsDark(themeObj, fallbackDark = true) {
+        const scheme = themeObj?.properties?.color_scheme;
+        if (scheme === 'light') return false;
+        if (scheme === 'dark') return true;
+        if (scheme === 'system') return fallbackDark !== false;
         const colors = themeObj && themeObj.colors;
         if (colors && typeof colors === 'object') {
-            for (const key of ['frame', 'toolbar', 'sidebar', 'toolbar_field', 'popup']) {
+            for (const key of ['toolbar', 'frame', 'sidebar', 'toolbar_field', 'popup']) {
                 const sample = parseAnyColorWithAlpha(colors[key]);
                 if (sample && sample.a >= 0.6) return relativeLuminance(sample) < 0.35;
             }
-            for (const key of ['tab_background_text', 'toolbar_text', 'toolbar_field_text', 'sidebar_text', 'popup_text']) {
+            for (const key of ['toolbar_text', 'tab_background_text', 'toolbar_field_text', 'sidebar_text', 'popup_text']) {
                 const sample = parseAnyColorWithAlpha(colors[key]);
                 if (sample && sample.a >= 0.5) return relativeLuminance(sample) > 0.5;
             }
         }
-        const scheme = themeObj?.properties?.color_scheme;
-        if (scheme === 'light') return false;
-        if (scheme === 'dark') return true;
         return fallbackDark !== false;
     }
 
@@ -1077,8 +1104,7 @@
         const baseIsDark = hasBase
             ? detectThemeIsDark(baseTheme, prefersDark)
             : (prefersDark !== false);
-        const effectivePrefersDark = hasBase ? baseIsDark : prefersDark;
-        const bundle = resolveThemeBundle(activeWsTheme, effectivePrefersDark);
+        const bundle = resolveThemeBundle(activeWsTheme, baseIsDark);
         const allEnabled = THEME_PART_KEYS.every(key => parts[key]);
 
         if (allEnabled && bundle) {
@@ -1102,6 +1128,7 @@
         const inheritedBase = { ...baseColors };
         if (hasBase) {
             if (!inheritedBase.frame_inactive && baseColors.frame) inheritedBase.frame_inactive = baseColors.frame;
+            if (!inheritedBase.tab_selected && baseColors.toolbar) inheritedBase.tab_selected = baseColors.toolbar;
             if (!inheritedBase.tab_text && (baseColors.toolbar_text || baseColors.tab_background_text)) {
                 inheritedBase.tab_text = baseColors.toolbar_text || baseColors.tab_background_text;
             }
@@ -1177,6 +1204,7 @@
             if (result.properties) {
                 delete result.properties.additional_backgrounds_alignment;
                 delete result.properties.additional_backgrounds_tiling;
+                delete result.properties.additional_backgrounds_size;
             }
         }
 
@@ -1195,9 +1223,8 @@
     function getRegionDiagramPalettes(activeTheme, baseTheme, prefersDark = true) {
         const dark = prefersDark !== false;
         const normActive = normalizeWorkspaceTheme(activeTheme);
-        const targetTheme = normActive || { id: 'classic_blue', mode: dark ? 'dark' : 'light' };
-        const p = getPreviewPalette(targetTheme, dark);
-        const built = buildFirefoxTheme(targetTheme, DEFAULT_THEME_PARTS, null, dark);
+        const p = getPreviewPalette(normActive, dark);
+        const built = buildFirefoxTheme(normActive, DEFAULT_THEME_PARTS, null, dark);
         const c = (built && built.colors) || {};
         const fgDefault = p.isDark ? '#fbfbfe' : '#15141a';
         const onSet = {
@@ -1236,15 +1263,15 @@
             ? {
                 accent: colors.tab_line || colors.icons_attention || nativeSet.accent,
                 frame: { bg: colors.frame || nativeSet.frame.bg, fg: colors.tab_background_text || nativeSet.frame.fg },
-                tabs: { bg: colors.tab_selected || nativeSet.tabs.bg, fg: colors.tab_text || nativeSet.tabs.fg, top: colors.tab_line || nativeSet.tabs.top },
+                tabs: { bg: colors.tab_selected || colors.toolbar || nativeSet.tabs.bg, fg: colors.tab_text || colors.toolbar_text || colors.tab_background_text || nativeSet.tabs.fg, top: colors.tab_line || nativeSet.tabs.top },
                 toolbar: { bg: colors.toolbar || nativeSet.toolbar.bg, fg: colors.toolbar_text || nativeSet.toolbar.fg },
                 urlbar: { bg: colors.toolbar_field || nativeSet.urlbar.bg, fg: colors.toolbar_field_text || nativeSet.urlbar.fg },
                 sidebar: { bg: colors.sidebar || nativeSet.sidebar.bg, fg: colors.sidebar_text || nativeSet.sidebar.fg },
-                popup: { bg: colors.popup || nativeSet.popup.bg, fg: colors.popup_text || nativeSet.popup.fg }
+                popup: { bg: colors.popup || colors.toolbar || colors.frame || nativeSet.popup.bg, fg: colors.popup_text || colors.toolbar_text || colors.tab_background_text || nativeSet.popup.fg }
             }
             : nativeSet;
 
-        return { onSet, offSet };
+        return { onSet: normActive ? onSet : offSet, offSet };
     }
 
     function getSidebarSurfaceColors(wsTheme, prefersDark = true) {
@@ -1343,6 +1370,8 @@
         normalizeHex,
         normalizeWorkspaceTheme,
         normalizeThemeParts,
+        partsForWorkspace,
+        updateWorkspaceParts,
         resolveModeIsDark,
         buildCustomPalette,
         getPresets,

@@ -1081,9 +1081,6 @@
             background: currentColor;
             opacity: 0.24;
         }
-        .region-zone.is-off {
-            opacity: 0.72;
-        }
         .theme-parts-list {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1183,9 +1180,8 @@
         }
         .theme-region-label {
             min-width: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow-wrap: anywhere;
+            line-height: 1.25;
         }
         body.theme-picker-open #all-tabs-section,
         body.theme-picker-open #add-workspace {

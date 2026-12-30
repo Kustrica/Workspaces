@@ -862,9 +862,6 @@
             background: currentColor;
             opacity: 0.24;
         }
-        .region-zone.is-off {
-            opacity: 0.72;
-        }
         .region-diag-badge {
             margin-inline-start: auto;
             font-size: 9.5px;
@@ -939,9 +936,8 @@
         }
         .theme-region-label {
             min-width: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow-wrap: anywhere;
+            line-height: 1.25;
         }
         #appearance-themes-section.is-hydrated .region-zone {
             transition: opacity 0.15s, outline-color 0.15s, background-color 0.15s, border-color 0.15s;
@@ -1596,7 +1592,7 @@
         </div>
 
         <div class="appearance-subsection">
-            <p class="appearance-subtitle" data-i18n="themeRegionsTitle">Coloring regions</p>
+            <p class="appearance-subtitle"><span data-i18n="themeRegionsTitle">Coloring regions</span> · <bdi id="options-regions-workspace"></bdi></p>
             <p class="info-text" style="margin-bottom: 10px;" data-i18n="themeRegionsHint">Unchecked areas stay untouched and keep your current Firefox theme.</p>
             <div class="regions-builder">
                 <div id="options-regions-mode-switch" class="options-regions-mode" role="radiogroup">

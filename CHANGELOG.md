@@ -1,11 +1,13 @@
 # Changelog
 
 1.26
-- Fixed workspace theme disabling, global Firefox theme switches, and partial coloring regions so disabling a theme or using sidebar-only mode restores your active Firefox theme via native reset, dark/translucent AMO themes (using `rgba`/`hsla`/background images) are detected accurately so automatic workspace themes stay dark instead of turning white, `content_color_scheme` stays at `system` so websites keep their own appearance, and unchecked areas keep your base colors.
-- Moved closed-window tab recovery out of the sidebar into Settings, grouped by workspace with per-workspace restore and one-click URL copying.
-- Added an "Open link in Workspace" right-click context menu for links to open pages in the background of any workspace without switching.
-- Redesigned the Settings review bar into a compact bar with a Telegram link for ideas and automatic dismissal after clicking Leave a review.
-- Clarified the combined ICON-LICENSES.txt link inside the Icon licenses footer in Settings.
+- Fixed a bug that made Firefox show its default colors after disabling a workspace theme, clearing the last coloring region, or switching to an unthemed workspace.
+- Coloring regions are now saved separately for each workspace. You can tint just the active tab or window frame while keeping the rest of your Firefox theme.
+- Fixed light previews on dark Firefox themes. Device mode and the region preview now follow the active color scheme, including Firefox Alpenglow.
+- Moved closed-window recovery from the sidebar to Settings. Restore tabs by workspace, restore everything, or copy individual URLs.
+- Added “Open link in Workspace” to the link context menu. Links open in the background without switching workspaces.
+- Made the review bar in Settings more compact. It includes a Telegram link for suggestions and hides after you click “Leave a review”.
+- Clarified the link to the combined icon licenses in Settings.
 
 1.25
 - Adapted monochrome and default workspace icons in the tab and tab-group context menus to match light and dark Firefox menu themes for crisp contrast.
