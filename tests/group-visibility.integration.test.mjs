@@ -17,6 +17,7 @@ const calls = [];
 const eventSuppressions = [];
 const nativeGroups = new Map([[40, { id: 40, title: 'Research', color: 'blue', collapsed: true }]]);
 const browser = {
+    storage: { local: { get: async () => ({}) } },
     tabs: {
         async query(query = {}) {
             if (query.active) return tabs.filter(tab => tab.active).map(tab => ({ ...tab }));
@@ -75,6 +76,10 @@ const context = vm.createContext({
     assignTabToWorkspace: async () => {}, rememberTabMeta: () => {}
 });
 vm.runInContext(moduleSource, context);
+const pinsStart = background.indexOf('const WORKSPACE_PIN_KEY =');
+const pinsEnd = background.indexOf('async function repairWorkspaceVisibility(', pinsStart);
+assert.ok(pinsStart >= 0 && pinsEnd > pinsStart);
+vm.runInContext(background.slice(pinsStart, pinsEnd), context);
 vm.runInContext(background.slice(start, end), context);
 
 await context.switchWorkspace('workspace-b');
