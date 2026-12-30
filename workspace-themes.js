@@ -966,14 +966,16 @@
         }
         if (baseTheme.properties && typeof baseTheme.properties === 'object') {
             const cleanProps = {};
-            for (const [k, v] of Object.entries(baseTheme.properties)) {
+            const hasAdditionalBgs = Array.isArray(clone.images?.additional_backgrounds)
+                && clone.images.additional_backgrounds.length > 0;
+            const allowedPropKeys = hasAdditionalBgs
+                ? ['color_scheme', 'content_color_scheme', 'additional_backgrounds_alignment', 'additional_backgrounds_tiling']
+                : ['color_scheme', 'content_color_scheme'];
+            for (const k of allowedPropKeys) {
+                const v = baseTheme.properties[k];
                 if (v !== null && v !== undefined) {
                     cleanProps[k] = Array.isArray(v) ? v.slice() : v;
                 }
-            }
-            if (!clone.images) {
-                delete cleanProps.additional_backgrounds_alignment;
-                delete cleanProps.additional_backgrounds_tiling;
             }
             if (Object.keys(cleanProps).length > 0) clone.properties = cleanProps;
         }

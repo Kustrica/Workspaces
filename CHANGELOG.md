@@ -1,7 +1,7 @@
 # Changelog
 
 1.26
-- Fixed workspace theme disabling and partial coloring regions so disabling a theme restores the browser's active Firefox theme via native reset and unchecked areas (including the address bar and dropdown) keep your dark, gray, light, or custom base colors instead of turning white.
+- Fixed workspace theme disabling, global Firefox theme switches, and partial coloring regions so disabling a theme or using sidebar-only mode restores your active Firefox theme via native reset, static theme switches are preserved cleanly without breaking theme updates, and unchecked areas keep your dark, gray, light, or custom base colors instead of turning white.
 - Moved closed-window tab recovery out of the sidebar into Settings, grouped by workspace with per-workspace restore and one-click URL copying.
 - Added an "Open link in Workspace" right-click context menu for links to open pages in the background of any workspace without switching.
 - Redesigned the Settings review bar into a compact bar with a Telegram link for ideas and automatic dismissal after clicking Leave a review.

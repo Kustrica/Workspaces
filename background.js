@@ -3351,12 +3351,16 @@ async function applyWorkspaceThemeForWindow(windowId, ws) {
     const wsTheme = !isAllTabsMode && ws
         ? WorkspacesThemes.normalizeWorkspaceTheme(ws.theme)
         : null;
-    const built = WorkspacesThemes.buildFirefoxTheme(
-        wsTheme,
-        workspaceThemeParts,
-        userBaseFirefoxTheme,
-        prefersDarkScheme()
-    );
+    const parts = WorkspacesThemes.normalizeThemeParts(workspaceThemeParts);
+    const hasChromeRegion = ['frame', 'tabs', 'toolbar', 'urlbar', 'popup'].some(k => parts[k] !== false);
+    const built = hasChromeRegion
+        ? WorkspacesThemes.buildFirefoxTheme(
+            wsTheme,
+            parts,
+            userBaseFirefoxTheme,
+            prefersDarkScheme()
+        )
+        : null;
 
     if (!built) {
         if (appliedThemeWindows.has(windowId) || lastAppliedThemeSnapshot) {
@@ -3365,7 +3369,8 @@ async function applyWorkspaceThemeForWindow(windowId, ws) {
                 resettingThemeWindows.add(windowId);
                 try {
                     await browser.theme.reset(windowId);
-                } catch (_) {
+                } catch (err) {
+                    console.warn('browser.theme.reset failed:', err);
                 } finally {
                     setTimeout(() => resettingThemeWindows.delete(windowId), 600);
                 }
@@ -3392,12 +3397,14 @@ async function applyWorkspaceThemeForWindow(windowId, ws) {
 
     applyingThemeWindows.add(windowId);
     suppressThemeOnUpdatedUntil = Date.now() + 800;
-    lastAppliedThemeSnapshot = built;
     try {
         await browser.theme.update(windowId, built);
+        lastAppliedThemeSnapshot = built;
         appliedThemeWindows.add(windowId);
         await browser.storage.local.set({ lastAppliedWorkspacesTheme: built }).catch(() => {});
-    } catch (_) {
+    } catch (err) {
+        console.warn('browser.theme.update failed:', err);
+        appliedThemeWindows.delete(windowId);
     } finally {
         setTimeout(() => applyingThemeWindows.delete(windowId), 600);
     }
@@ -3701,41 +3708,45 @@ function updateToolbarActionAppearance() {
     return run;
 }
 
+let globalThemeUpdateTimer = null;
+let latestGlobalTheme = null;
 if (typeof browser !== 'undefined' && browser.theme?.onUpdated) {
     browser.theme.onUpdated.addListener((updateInfo) => {
         const winId = updateInfo?.windowId;
-        if (Date.now() < suppressThemeOnUpdatedUntil) {
-            return;
-        }
-        if (applyingThemeWindows.size > 0 || resettingThemeWindows.size > 0) {
-            return;
-        }
-        if (typeof winId === 'number' && (applyingThemeWindows.has(winId) || resettingThemeWindows.has(winId))) {
-            return;
-        }
-        if (typeof WorkspacesThemes === 'undefined') return;
         const incoming = updateInfo?.theme;
-        if (lastAppliedThemeSnapshot && themeObjectsMatch(incoming, lastAppliedThemeSnapshot)) return;
-        if (!WorkspacesThemes.isNonEmptyTheme(incoming) && appliedThemeWindows.size > 0 && typeof winId !== 'number') {
+        if (typeof WorkspacesThemes === 'undefined') return;
+
+        if (typeof winId === 'number') {
+            if (Date.now() < suppressThemeOnUpdatedUntil) return;
+            if (applyingThemeWindows.has(winId) || resettingThemeWindows.has(winId)) return;
+            if (lastAppliedThemeSnapshot && themeObjectsMatch(incoming, lastAppliedThemeSnapshot)) return;
+            hasCapturedBaseTheme = true;
+            userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(incoming) ? incoming : null;
+            devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
+            hasStoredDeviceScheme = true;
+            browser.storage.local.set({ userBaseFirefoxTheme, devicePrefersDark }).catch(() => {});
+            applyActiveWorkspaceTheme(winId).catch(() => {});
+            updateToolbarActionAppearance().catch(() => {});
+            updateContextMenus().catch(() => {});
             return;
         }
-        hasCapturedBaseTheme = true;
-        userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(incoming) ? incoming : null;
-        devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
-        hasStoredDeviceScheme = true;
-        browser.storage.local.set({ userBaseFirefoxTheme, devicePrefersDark }).catch(() => {});
-        if (!userBaseFirefoxTheme && lastAppliedThemeSnapshot) {
-            lastAppliedThemeSnapshot = null;
-            appliedThemeWindows.clear();
-            browser.storage.local.set({ lastAppliedWorkspacesTheme: null }).catch(() => {});
-            if (typeof browser.theme.reset === 'function') {
-                suppressThemeOnUpdatedUntil = Date.now() + 800;
-                browser.theme.reset().catch(() => {});
-            }
-        }
-        applyActiveWorkspaceTheme().catch(() => {});
-        updateToolbarActionAppearance().catch(() => {});
-        updateContextMenus().catch(() => {});
+
+        // Global static theme switch from Firefox / about:addons (windowId === undefined).
+        // Firefox often emits {} for the outgoing theme followed ~10-50ms later by the new theme.
+        latestGlobalTheme = incoming;
+        if (globalThemeUpdateTimer) clearTimeout(globalThemeUpdateTimer);
+        globalThemeUpdateTimer = setTimeout(() => {
+            globalThemeUpdateTimer = null;
+            const settled = latestGlobalTheme;
+            hasCapturedBaseTheme = true;
+            userBaseFirefoxTheme = WorkspacesThemes.isNonEmptyTheme(settled) ? settled : null;
+            devicePrefersDark = WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, readRawMediaPrefersDark());
+            hasStoredDeviceScheme = true;
+            browser.storage.local.set({ userBaseFirefoxTheme, devicePrefersDark }).catch(() => {});
+            applyActiveWorkspaceTheme().catch(() => {});
+            updateToolbarActionAppearance().catch(() => {});
+            updateContextMenus().catch(() => {});
+        }, 150);
     });
 }
 
@@ -3781,7 +3792,9 @@ try {
             if (Date.now() < suppressThemeOnUpdatedUntil || appliedThemeWindows.size > 0 || lastAppliedThemeSnapshot) {
                 return;
             }
-            devicePrefersDark = darkMedia.matches;
+            devicePrefersDark = userBaseFirefoxTheme
+                ? WorkspacesThemes.detectThemeIsDark(userBaseFirefoxTheme, darkMedia.matches)
+                : darkMedia.matches;
             hasStoredDeviceScheme = true;
             browser.storage.local.set({ devicePrefersDark }).catch(() => {});
             applyActiveWorkspaceTheme().catch(() => {});

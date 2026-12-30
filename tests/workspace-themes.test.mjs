@@ -420,4 +420,82 @@ await bgCtx.applyWorkspaceThemeForWindow(1, { id: 'ws_1', theme: null });
 assert.equal(themeCalls.at(-1)[0], 'reset', 'disabling workspace theme resets via browser.theme.reset');
 assert.equal(themeCalls.at(-1)[1], 1);
 assert.equal(currentBrowserTheme.colors.toolbar, 'hsla(240, 1%, 20%, 1)', 'original gray Firefox theme restored cleanly');
+
+// Verify global theme.onUpdated two-event sequence ({} followed by <BlueStaticTheme>) & sidebar-only no-op
+const fullThemeSliceStart = bgSource.indexOf('let globalThemeUpdateTimer = null;');
+const fullThemeSliceEnd = bgSource.indexOf("\nif (typeof browser !== 'undefined' && browser.windows?.onCreated)", fullThemeSliceStart);
+assert.ok(fullThemeSliceStart >= 0 && fullThemeSliceEnd > fullThemeSliceStart);
+let onUpdatedCb = null;
+const blueStaticTheme = {
+    colors: {
+        frame: '#14305c',
+        toolbar: '#1d4480',
+        toolbar_text: '#ffffff',
+        toolbar_field: '#10284c',
+        toolbar_field_text: '#ffffff'
+    },
+    properties: {
+        zap_gradient: 'linear-gradient(90deg, #000, #fff)',
+        additional_backgrounds_size: ['auto']
+    }
+};
+const listenerCtx = vm.createContext({
+    Promise, Set, Map, Date, setTimeout, clearTimeout, console,
+    WorkspacesThemes: T,
+    isAllTabsMode: false,
+    currentWorkspaceId: 'ws_1',
+    workspaces: [{ id: 'ws_1', name: 'Work', theme: { id: 'fx_flame', mode: 'dark' } }],
+    userBaseFirefoxTheme: null,
+    hasCapturedBaseTheme: false,
+    lastAppliedThemeSnapshot: null,
+    devicePrefersDark: false,
+    hasStoredDeviceScheme: false,
+    suppressThemeOnUpdatedUntil: 0,
+    appliedThemeWindows: new Set(),
+    applyingThemeWindows: new Set(),
+    resettingThemeWindows: new Set(),
+    workspaceThemeParts: { frame: false, tabs: false, toolbar: false, urlbar: false, sidebar: true, popup: false },
+    readRawMediaPrefersDark: () => false,
+    prefersDarkScheme: () => listenerCtx.devicePrefersDark,
+    applyActiveWorkspaceTheme: async () => {},
+    updateToolbarActionAppearance: async () => {},
+    updateContextMenus: async () => {},
+    browser: {
+        storage: { local: { async set() {} } },
+        theme: { onUpdated: { addListener(fn) { onUpdatedCb = fn; } } }
+    }
+});
+vm.runInContext(bgSource.slice(fullThemeSliceStart, fullThemeSliceEnd), listenerCtx);
+assert.equal(typeof onUpdatedCb, 'function');
+
+// Simulate Firefox emitting {} for outgoing theme, then 20ms later emitting <BlueStaticTheme>
+onUpdatedCb({ theme: {} });
+await new Promise(r => setTimeout(r, 20));
+onUpdatedCb({ theme: blueStaticTheme });
+await new Promise(r => setTimeout(r, 200));
+assert.equal(listenerCtx.userBaseFirefoxTheme?.colors?.frame, '#14305c', 'global onUpdated settles on the new Blue static theme');
+assert.equal(listenerCtx.devicePrefersDark, true, 'Blue dark theme updates devicePrefersDark=true');
+
+// Verify cloneThemeBase strips invalid getCurrent() properties like zap_gradient & additional_backgrounds_size
+const builtOnBlue = T.buildFirefoxTheme(
+    { id: 'fx_flame', mode: 'dark' },
+    { frame: false, tabs: false, toolbar: true, urlbar: false, sidebar: false, popup: false },
+    blueStaticTheme,
+    true
+);
+assert.equal(builtOnBlue.properties.zap_gradient, undefined, 'invalid zap_gradient stripped');
+assert.equal(builtOnBlue.properties.additional_backgrounds_size, undefined, 'invalid additional_backgrounds_size stripped');
+assert.equal(builtOnBlue.colors.frame, '#14305c', 'Blue static theme frame preserved');
+assert.equal(builtOnBlue.colors.toolbar_field_focus, '#10284c', 'Blue static theme urlbar focus preserved');
+
+// Verify sidebar-only returns null in background chrome application
+vm.runInContext(bgSource.slice(startBg, endBg), listenerCtx);
+listenerCtx.browser.windows = { getAll: async () => [{ id: 1 }] };
+const sidebarOnlyThemeCalls = [];
+listenerCtx.browser.theme.update = async (winId, theme) => { sidebarOnlyThemeCalls.push(['update', winId, theme]); };
+listenerCtx.browser.theme.reset = async (winId) => { sidebarOnlyThemeCalls.push(['reset', winId]); };
+listenerCtx.browser.theme.getCurrent = async () => blueStaticTheme;
+await listenerCtx.applyWorkspaceThemeForWindow(1, { id: 'ws_1', theme: { id: 'fx_flame', mode: 'dark' } });
+assert.equal(sidebarOnlyThemeCalls.length, 0, 'sidebar-only mode leaves static Blue theme untouched when no dynamic theme was active');
+
 console.log('ok color parsing, partial inheritance, contrast safety, RGB matching, and theme.reset verified');
